@@ -1,11 +1,12 @@
 ---
 title: Jobs
-lead: Some operations take longer than a single request should wait - process publishing and status changes, and bulk member imports sent with ?async=true. These return a job id you poll until the work finishes.
+lead: Some operations take longer than a single request should wait - process publishing, status changes and metadata edits, and bulk member imports sent with ?async=true. These return a job id you poll until the work finishes.
 group: core_concepts
 order: 60
 ---
 
-Anything that touches the chain - publishing a process, changing its status, relaying a vote - and
+Anything that touches the chain - publishing a process, changing its status, editing its published
+text, relaying a vote - and
 bulk member imports sent with `?async=true` run **asynchronously**. The write returns a **`jobId`**, and you poll one endpoint
 to learn the outcome. This is the async spine of the API.
 
@@ -31,8 +32,8 @@ const job = await client.jobs.get(jobId) // a single poll; see below to poll to 
 ```jsonc
 { "jobId": "a1b2c3...",
   "type": "publish_voting_process",   // org_members | publish_voting_process | set_process_status |
-                                      //   set_process_census | set_process_end_date | relay_vote |
-                                      //   relay_votes
+                                      //   set_process_census | set_process_end_date |
+                                      //   set_process_metadata | relay_vote | relay_votes
   "status": "completed",              // pending | completed | failed
   "result": { "status": "READY",      // on status change: the new status; on an end date
                                       //   change: the requested end date
@@ -88,6 +89,9 @@ while True:
   of a published process. See [End date jobs](#end-date-jobs).
 - `set_process_census` - raising the on-chain `maxCensusSize` of live elections that need more room.
   See [Census-update jobs](#census-update-jobs).
+- `set_process_metadata` - editing the text of a published process (one `SET_PROCESS_METADATA`
+  transaction per affected question). See
+  [Editing the text of a published process](/developers/docs/voting-processes#editing-the-text-of-a-published-process).
 - `relay_vote` - relaying a single vote to the protocol.
 - `relay_votes` - relaying a batch of votes (`POST /votes`) to the protocol.
 
@@ -104,6 +108,19 @@ accepted:
       { "processId": "9d3f...", "nullifier": "7ac1...", "voteID": "7ac1...", "status": "completed" },
       { "processId": "4e77...", "nullifier": "b209...", "voteID": "b209...", "status": "completed" },
       { "processId": "c015...", "nullifier": "33fa...", "status": "failed", "error": "vote already exists" } ] } }
+```
+
+A `set_process_metadata` job lists in `result.questions` one entry per question whose election
+metadata the edit changes, in process order: the `questionId`, its on-chain election id
+(`processId`), the `metadataURL` and `metadataHash` its transaction commits, and its own `status`.
+On `completed` that version is what the question now serves and every vote must attest; on `failed`
+the question kept its previous version - send the same edit again to retry just the failed ones:
+
+```jsonc
+{ "jobId": "c7d8e9...", "type": "set_process_metadata", "status": "completed",
+  "result": { "questions": [
+    { "questionId": "b2c3...", "processId": "a1b2...", "status": "completed",
+      "metadataURL": "https://.../storage/8e31....json", "metadataHash": "2c26..." } ] } }
 ```
 
 ## Census-update jobs
