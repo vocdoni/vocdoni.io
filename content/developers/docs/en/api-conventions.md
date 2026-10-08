@@ -59,7 +59,7 @@ it does not exist. Send your key when you need the manager view.
 
 ## Asynchronous operations
 
-Some operations take longer than a single request should wait - process publishing and status changes, relaying a vote, and bulk member imports sent with `?async=true`. These return a `{ "jobId": "..." }` body (`202 Accepted`, or `200` for a member import). Poll the job until it finishes, then read the outcome from `result`. See [Jobs](/developers/docs/jobs) for the full model.
+Some operations take longer than a single request should wait - process publishing and status changes, metadata edits of a published process, relaying a vote, and bulk member imports sent with `?async=true`. These return a `{ "jobId": "..." }` body (`202 Accepted`, or `200` for a member import). Poll the job until it finishes, then read the outcome from `result`. See [Jobs](/developers/docs/jobs) for the full model.
 
 ## Pagination
 
