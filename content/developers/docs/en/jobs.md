@@ -120,6 +120,9 @@ A transaction that fails is reported on the job entry (in `errors`, and as the q
 
 - `rejected by the chain: <reason>`: the chain refused it. This is final; do not resend unchanged.
 - `transaction not sent, retry`: it never left the server. Sending the request again may succeed.
+- `not mined: another transaction took its nonce`, `not mined in time`, or `dropped behind another
+  transaction, send the request again`: the chain never included it. Check the process state, then send
+  the request again if the change is still needed.
 
 ## Census-update jobs
 

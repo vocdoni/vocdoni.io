@@ -556,7 +556,7 @@ as the snippets above do. When several reasons apply, the permanent one is repor
 | `zero_weight` | The voter's weight in a weighted census is zero. | Permanent |
 | `closed` | The question ended, or the process is past its end date. | Permanent |
 | `canceled` | The question was canceled. | Permanent |
-| `signature_limit_reached` | The voter spent the question's signature budget (one signature in a blind census). | Permanent |
+| `signature_limit_reached` | The voter spent the question's signature budget: 10 signatures per question, one in a blind census. | Permanent |
 | `not_published` | The question is not on chain yet. | Temporary: wait |
 | `not_started` | The process has not started. | Temporary: wait |
 | `paused` | The question is not open (paused, or a status the server does not know). | Temporary: wait |
@@ -578,8 +578,9 @@ holds `reason` or `ballots`, never both:
   process. A single `sign` reports its one ballot at `index` 0.
 
 ```jsonc
-// 401 from sign-batch with three ballots; the second and third are refused
-{ "code": 40001, "error": "<message>",
+// 401 from sign-batch with three ballots; the second and third are refused.
+// The message names only the first refusal; read `data` for the cause.
+{ "code": 40001, "error": "authentication required: question is not open for voting",
   "data": { "ballots": [
     { "index": 1, "upstreamId": "<upstreamId 2>", "reason": "paused" },
     { "index": 2, "upstreamId": "<upstreamId 3>", "reason": "not_eligible" } ] } }
