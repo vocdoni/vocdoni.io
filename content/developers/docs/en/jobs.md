@@ -113,8 +113,8 @@ transactions signed with the organization's key. They usually finish within two 
 the chain drops leaves the job `pending` for up to about 15 minutes (about 30 minutes when a publish is
 involved), so do not time these jobs out earlier. The request that creates the job can be refused
 before any transaction is sent: `409` code `40905` when the question already has a change not confirmed
-yet (retry after a few seconds), and `503` code `50303` after a 10 s lock wait or while the organization
-recovers a dropped transaction (the recovery answers `Retry-After: 60`).
+yet (retry after a few seconds), and `503` code `50303` after a 10 s lock wait (`Retry-After: 10`) or while
+the organization recovers a dropped transaction, which lasts 15 to 30 minutes (`Retry-After: 60`).
 
 A transaction that fails is reported on the job entry (in `errors`, and as the question's `error`):
 
