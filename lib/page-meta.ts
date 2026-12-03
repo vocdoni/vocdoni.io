@@ -163,11 +163,11 @@ export const metaDefaults = {
   ),
   'meta.learn.anonymous_voting_explained.title': t(
     'meta.learn.anonymous_voting_explained.title',
-    'Anonymous voting explained | Vocdoni'
+    'Anonymous voting: what it means and how it works | Vocdoni'
   ),
   'meta.learn.anonymous_voting_explained.description': t(
     'meta.learn.anonymous_voting_explained.description',
-    'How anonymous online voting keeps ballots secret while results stay verifiable, and how zero-knowledge cryptography prevents coercion and vote buying.'
+    'What anonymous voting means in an election: no one, not even the organizer, can link a ballot to a voter, and the result stays verifiable by anyone.'
   ),
   'meta.learn.blockchain_voting_myths_vs_reality.title': t(
     'meta.learn.blockchain_voting_myths_vs_reality.title',
