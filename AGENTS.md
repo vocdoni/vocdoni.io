@@ -66,6 +66,23 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
 - A new skill also needs its own un-ignore lines in `.gitignore` (and its `.claude/skills/` symlink); the skill folders
   are otherwise ignored so locally installed skills stay out of git.
 
+## Required agent skills
+
+- Agents need two skills from [vocdoni/skills](https://github.com/vocdoni/skills): `contributing` (what an agent posts
+  on the git host: issues, PR descriptions, reviews, commits) and `comments` (code comments). Before starting a task,
+  check that both are loaded (as Claude Code plugins: `vocdoni-contributing:contributing`, `vocdoni-comments:comments`).
+- If either is missing, install both for this checkout yourself, without asking first:
+  `npx -y skills@1.7.0 add vocdoni/skills --skill contributing comments -y -a claude-code codex`. Name both skills (the
+  CLI does not follow the dependency between them) and keep the `-a` list. They land in `.agents/skills/` with symlinks
+  in `.claude/skills/`, plus a `skills-lock.json`; all three are git-ignored, so never commit them. Then read both
+  `.agents/skills/<name>/SKILL.md` files, since most agents only pick up new skills when a session starts.
+- The install is per checkout: every clone or git worktree needs its own. Re-run the same command to update.
+- If the install fails (offline, sandboxed), tell the user before you open an issue or a pull request.
+- Claude Code users may install the plugin instead, which also pulls in `vocdoni-comments` and applies both in every
+  session and subagent: `claude plugin marketplace add vocdoni/skills`, then
+  `claude plugin install vocdoni-contributing@vocdoni`.
+- Where a skill and this repository disagree (the PR template, the commit format), this repository wins.
+
 ## Commits and pull requests
 
 - Conventional commits with a scope (`feat(i18n): ...`, `fix(blog): ...`); header and body lines up to 120 characters
