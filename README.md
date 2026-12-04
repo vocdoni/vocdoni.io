@@ -144,6 +144,8 @@ To add, change, or remove a redirect, edit `lib/legacyRedirects.ts` only.
 
 Please review our [development guidelines](https://developer.vocdoni.io/development-guidelines) and the [AGENTS.md](./AGENTS.md) contributor guide before opening a pull request.
 
+If you work with a coding agent (Claude Code, Codex, Cursor, ...), it needs the `contributing` and `comments` skills from [vocdoni/skills](https://github.com/vocdoni/skills). Agents install them on their own following [AGENTS.md](./AGENTS.md#required-agent-skills); [`docs/agent-skills.md`](./docs/agent-skills.md) has the details.
+
 ## License [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 This repository is licensed under the [GNU General Public License v3.0](./LICENSE).
