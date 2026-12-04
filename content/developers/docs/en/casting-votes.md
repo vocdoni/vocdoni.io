@@ -86,7 +86,7 @@ const { authToken } = await client.elections.authStep0(processId, { memberNumber
 // 2. Check where the voter stands - census membership plus, per question,
 //    eligibility and that question's on-chain election id (upstreamId).
 const { belongsToProcess, questions } = await client.elections.check(processId, { authToken })
-const question = questions.find((q) => q.canVote && !q.hasVoted)
+const question = questions.find((q) => q.canVote && q.votableNow !== false && !q.hasVoted)
 if (!belongsToProcess || !question?.upstreamId) throw new Error('nothing to vote on')
 
 // 3. Fresh ephemeral key per ballot; the CSP signs its address for this
@@ -260,7 +260,7 @@ import { JobFailedError } from '@vocdoni/api-client'
 import { EphemeralSigner, buildVoteTransaction } from '@vocdoni/api-voting'
 
 // One fresh ephemeral signer per question, then one sign call for all of them.
-const votable = questions.filter((q) => q.canVote && !q.hasVoted)
+const votable = questions.filter((q) => q.canVote && q.votableNow !== false && !q.hasVoted)
 const signers = new Map(votable.map((q) => [q.upstreamId!, new EphemeralSigner()]))
 const { signatures } = await client.elections.signBatch(processId, {
   authToken,
@@ -504,8 +504,9 @@ Public helpers let a UI show a voter where they stand without casting anything. 
 voter by their verified `authToken`:
 
 - **POST** `/processes/{processId}/check` (`client.elections.check`) - voter status:
-  `belongsToProcess`, `weight`, and per question `{ questionId, upstreamId, canVote, hasVoted }`.
-  Ineligibility is `belongsToProcess: false` with a `200`, not an error.
+  `belongsToProcess`, `weight`, and per question
+  `{ questionId, upstreamId, canVote, votableNow, reason, hasSigned, hasVoted }`
+  (see [Why a question is not votable](#why-a-question-is-not-votable)). Ineligibility is `belongsToProcess: false` with a `200`, not an error.
 - **POST** `/processes/{processId}/weight` (`client.elections.weight`) - the voter's vote weight.
 - **POST** `/processes/{processId}/sign-info` (`client.elections.signInfo`) - the voter's receipts:
   per **voted** question its `{ questionId, upstreamId, address, nullifier, at }`. On an
@@ -517,7 +518,8 @@ voter by their verified `authToken`:
 ```bash
 curl -X POST "$B/processes/$PROCESS/check" -d '{ "authToken": "<authToken>" }'
 # -> { "belongsToProcess": true, "weight": "1",
-#      "questions": [ { "questionId": "...", "upstreamId": "...", "canVote": true, "hasVoted": false } ] }
+#      "questions": [ { "questionId": "...", "upstreamId": "...", "canVote": true, "votableNow": false,
+#                       "reason": "not_started", "hasSigned": false, "hasVoted": false } ] }
 ```
 ```ts
 const { belongsToProcess, weight, questions } = await client.elections.check(processId, { authToken })
@@ -533,6 +535,59 @@ Looking up whether specific members voted is an admin task, not a voter one:
   per-question voted status.
 - **GET** `/processes/{processId}/participants/{participantId}` - public, but a placeholder for
   now: it validates the ids and always returns `null`.
+
+### Why a question is not votable
+
+Per question, `/check` answers two different things:
+
+- `canVote` is **eligibility**: the voter is in the census, in the question's eligibility list, and the
+  process has not ended. It ignores pause, start date, weight and signature budget, and it stays `true`
+  after the voter has voted.
+- `votableNow` is **availability**: a sign request made now with this token would pass every
+  authorization check. When it is `false`, `reason` says why; `reason` is absent otherwise.
+
+An absent `votableNow` means an older backend that does not report it, so test `votableNow !== false`,
+as the snippets above do. When several reasons apply, the permanent one is reported first.
+
+| `reason` | Meaning | Kind |
+| --- | --- | --- |
+| `not_in_census` | The voter is not in the process census. | Permanent |
+| `not_eligible` | The question's eligibility list excludes the voter. | Permanent |
+| `zero_weight` | The voter's weight in a weighted census is zero. | Permanent |
+| `closed` | The question ended, or the process is past its end date. | Permanent |
+| `canceled` | The question was canceled. | Permanent |
+| `signature_limit_reached` | The voter spent the question's signature budget: 10 signatures per question, one in a blind census. | Permanent |
+| `not_published` | The question is not on chain yet. | Temporary: wait |
+| `not_started` | The process has not started. | Temporary: wait |
+| `paused` | The question is not open (paused, or a status the server does not know). | Temporary: wait |
+| `unavailable` | Anonymous voting is switched off on this server for now. | Temporary: wait |
+
+`/check` never returns `unknown_election`; only sign refusals do.
+
+### Sign refusals
+
+`sign`, `sign-batch`, `blind-point` and `blind-sign` explain a refusal in the error's `data`, which
+holds `reason` or `ballots`, never both:
+
+- `data.reason` refuses the whole request: `not_in_census` (`401` code `40001`, or `404` code `40018`
+  when the member is gone), `zero_weight` (`401`, code `40801`) or `unavailable` (`400`, code `40037`,
+  anonymous voting off).
+- `data.ballots` lists **every** refused ballot as `{ index, upstreamId, reason }` (`401`, code
+  `40001`). `index` is the ballot's position in the request. The reasons are `not_eligible`, `closed`,
+  `canceled`, `not_started`, `paused`, and `unknown_election` when the id names no question of this
+  process. A single `sign` reports its one ballot at `index` 0.
+
+```jsonc
+// 401 from sign-batch with three ballots; the second and third are refused.
+// The message names only the first refusal; read `data` for the cause.
+{ "code": 40001, "error": "authentication required: question is not open for voting",
+  "data": { "ballots": [
+    { "index": 1, "upstreamId": "<upstreamId 2>", "reason": "paused" },
+    { "index": 2, "upstreamId": "<upstreamId 3>", "reason": "not_eligible" } ] } }
+```
+
+A refused batch signs nothing and spends no signature. Drop the refused ballots and resend the rest;
+a refusal that is temporary in the table above can be retried unchanged later.
 
 ## Doing the signing yourself
 

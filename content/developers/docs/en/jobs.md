@@ -106,6 +106,24 @@ accepted:
       { "processId": "c015...", "nullifier": "33fa...", "status": "failed", "error": "vote already exists" } ] } }
 ```
 
+## Organization transaction jobs
+
+`publish_voting_process`, `set_process_status`, `set_process_end_date` and `set_process_census` send
+transactions signed with the organization's key. They usually finish within two blocks. A transaction
+the chain drops leaves the job `pending` for up to about 15 minutes (about 30 minutes when a publish is
+involved), so do not time these jobs out earlier. The request that creates the job can be refused
+before any transaction is sent: `409` code `40905` when the question already has a change not confirmed
+yet (retry after a few seconds), and `503` code `50303` after a 10 s lock wait (`Retry-After: 10`) or while
+the organization recovers a dropped transaction, which lasts 15 to 30 minutes (`Retry-After: 60`).
+
+A transaction that fails is reported on the job entry (in `errors`, and as the question's `error`):
+
+- `rejected by the chain: <reason>`: the chain refused it. This is final; do not resend unchanged.
+- `transaction not sent, retry`: it never left the server. Sending the request again may succeed.
+- `not mined: another transaction took its nonce`, `not mined in time`, or `dropped behind another
+  transaction, send the request again`: the chain never included it. Check the process state, then send
+  the request again if the change is still needed.
+
 ## Census-update jobs
 
 A `set_process_census` job raises the on-chain `maxCensusSize` of live elections that need more room

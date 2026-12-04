@@ -105,7 +105,7 @@ const { authToken } = await client.elections.authStep0(processId, { memberNumber
 // 2. Check the voter's standing - census membership plus, per question,
 //    eligibility and that question's on-chain election id (upstreamId)
 const { belongsToProcess, questions } = await client.elections.check(processId, { authToken })
-const question = questions.find((q) => q.canVote && !q.hasVoted)
+const question = questions.find((q) => q.canVote && q.votableNow !== false && !q.hasVoted)
 if (!belongsToProcess || !question?.upstreamId) throw new Error('Cannot vote')
 
 // 3. Get a CSP signature over a fresh ephemeral address for that question's election
