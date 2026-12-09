@@ -21,6 +21,12 @@ const LADDER_SEGMENTS = [
   { upTo: 50000, step: 250 },
 ] as const
 
+/**
+ * Each slider segment's upper end (`upTo`), used as the sample sizes of the published price list.
+ * Derived from LADDER_SEGMENTS so they cannot drift.
+ */
+export const PRICE_LIST_SIZES: readonly number[] = LADDER_SEGMENTS.map(({ upTo }) => upTo)
+
 function buildLadder(): readonly number[] {
   const stops: number[] = []
   let prevUpTo = 0
