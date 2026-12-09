@@ -30,8 +30,8 @@ export function keystaticApiPlugin(): Plugin {
     name: 'keystatic-local-api',
     apply: 'serve',
     async configureServer(server) {
-      // Vike 301s a slashless /keystatic route to its slash form, but Keystatic's router needs the
-      // exact segments that form gives, so the slash is added here and the browser URL stays as typed.
+      // Vike 301s a slashless /keystatic route to its slash form, whose empty last segment makes
+      // Keystatic's router answer Not found. Adding the slash here serves 200 and keeps the URL slashless.
       server.middlewares.use((req: IncomingMessage & { originalUrl?: string }, _res: ServerResponse, next) => {
         const path = req.url?.split(/[?#]/)[0] ?? ''
         if (path === '/keystatic' || path.startsWith('/keystatic/')) {
