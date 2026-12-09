@@ -29,7 +29,8 @@ export function legacyRedirectsPlugin(): Plugin {
       ran = true
 
       await fs.mkdir(clientOutDir, { recursive: true })
-      await fs.writeFile(path.join(clientOutDir, '_redirects'), buildNetlifyRedirects(), 'utf8')
+      const content = buildNetlifyRedirects()
+      await fs.writeFile(path.join(clientOutDir, '_redirects'), content, 'utf8')
     },
   }
 }

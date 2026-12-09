@@ -12,6 +12,8 @@ export default {
     'Cutting-edge blockchain technology powering the future of democratic participation with transparent, secure, and accessible voting infrastructure.',
   extends: vikeReact,
   passToClient: ['locale', 'initialI18nStore', 'initialLocale'],
+  // Dev serves the same trailing-slash form Netlify does, instead of 301ing it back to the slashless URL.
+  trailingSlash: true,
   prerender: {
     enable: true,
     keepDistServer: false,

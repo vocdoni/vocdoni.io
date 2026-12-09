@@ -11,6 +11,9 @@ edit that file only. A renamed route goes in `RENAMED_ROUTES` as one unprefixed 
 `buildRedirects` expands it to the unprefixed path and every served locale, so never add locale-prefixed entries. Update
 every internal link too so navigation does not take a 301 hop.
 
+The bare `/` is not a `_redirects` rule, see [Root locale redirect](#root-locale-redirect). Dev sets `trailingSlash: true`
+in `pages/+config.ts`, so `pnpm dev` serves the same trailing-slash URLs as production.
+
 ## Security headers and the CSP
 
 Security headers (an enforced Content-Security-Policy, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`,
@@ -73,6 +76,17 @@ uploads with `netlify deploy --no-build`, which bundles them; that is why the de
 than a deploy action. Keep edge functions as a thin shell over a pure, unit-tested module in `lib/`, and keep
 `netlify.toml` free of redirect and header rules: those are generated into `dist/client` and toml rules would silently
 take precedence.
+
+### Root locale redirect
+
+`netlify/edge-functions/root-locale.ts` answers `/` with a 302 to `/<locale>/`. The locale is the `nf_lang` cookie when it
+names a supported locale, else the `Accept-Language` entries, ordered by q-value, matched under `matchLocale` in
+`lib/locale-match.ts` (exact region, then base language, then region code), else `en`. A `Language=` rule cannot do
+this, because Netlify reads only the first `Accept-Language` entry. The declaration uses `onError: 'bypass'`: if the
+function fails, the prerendered shell at `/index.html` is served and client-side detection takes over. The response is
+`Vary: Accept-Language, Cookie` with `no-store`, so a cache never hands one visitor's locale to another. `nf_lang` is a
+contract with `setLocalePreference`, which writes only the locale code. `pnpm dev` serves the shell at `/`, so this
+redirect is verified only on a deploy preview.
 
 ### Crawler logging
 

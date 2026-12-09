@@ -1,4 +1,5 @@
 import { Locale, locales } from '@/locales'
+import { matchLocale } from './locale-match'
 
 const LOCALE_PREFERENCE_KEY = 'vocdoni-locale-preference'
 
@@ -18,31 +19,7 @@ export function detectBrowserLocale(): Locale {
 
   const browserLanguages = window.navigator.languages || [window.navigator.language].filter(Boolean)
 
-  for (const lang of browserLanguages) {
-    if (!lang) continue
-
-    // Split on '-' or '_' (e.g., 'ca-ES', 'ca_ES' → ['ca', 'ES'])
-    const parts = lang.split(/[-_]/).map((part) => part.toLowerCase())
-
-    // Try the exact region-specific code first (e.g., 'pt-br' from 'pt-BR')
-    const full = parts.join('-')
-    if (locales.includes(full as Locale)) {
-      return full as Locale
-    }
-
-    // Try matching first part (e.g. `pt` from `pt-PT`)
-    if (locales.includes(parts[0] as Locale)) {
-      return parts[0] as Locale
-    }
-
-    // Try matching second part if it exists
-    if (parts[1] && locales.includes(parts[1] as Locale)) {
-      return parts[1] as Locale
-    }
-  }
-
-  // Fallback to English
-  return 'en'
+  return matchLocale(browserLanguages, locales, 'en') as Locale
 }
 
 /**
@@ -68,8 +45,8 @@ export function getLocalePreference(): Locale | null {
 }
 
 /**
- * Saves the locale preference to localStorage.
- * This prevents auto-detection from running on subsequent visits.
+ * Saves the locale preference to localStorage and to the `nf_lang` cookie, which
+ * `netlify/edge-functions/root-locale.ts` reads to pick the locale for `/`.
  */
 export function setLocalePreference(locale: Locale): void {
   if (typeof window === 'undefined') {
@@ -81,5 +58,13 @@ export function setLocalePreference(locale: Locale): void {
   } catch (error) {
     // localStorage might not be available (private browsing, etc.)
     console.warn('Failed to save locale preference to localStorage:', error)
+  }
+
+  try {
+    // max-age=31536000 = 1 year. SameSite=Lax is the safe default for a first-party
+    // preference cookie; Secure ensures it is only sent over HTTPS on production.
+    document.cookie = `nf_lang=${locale}; path=/; max-age=31536000; SameSite=Lax; Secure`
+  } catch {
+    // Should not throw in normal use, but guard anyway.
   }
 }

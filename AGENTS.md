@@ -92,7 +92,8 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
 - Netlify, one workflow: a push to `lts` deploys production (`vocdoni.io`, the only indexable deploy), a push to `main`
   deploys the dev site with `NOINDEX=true`, and pull requests get noindexed previews. `main` is the development branch;
   a release is a merge of `main` into `lts`, so only merge into `main` what you are willing to release next.
-- Redirects: edit `lib/legacyRedirects.ts` only; a renamed route needs an entry or indexed URLs 404.
+- Redirects: edit `lib/legacyRedirects.ts` only; a renamed route needs an entry or indexed URLs 404. The bare `/` is
+  `netlify/edge-functions/root-locale.ts`, not a `_redirects` rule.
 - The CSP is an allowlist: any new third-party origin must be added to `buildContentSecurityPolicy` in
   `plugins/well-known.ts` first, or the browser silently blocks it.
 - Environments, headers, `NOINDEX`, edge functions, the docs version selector and the content-only `stage` branch:
