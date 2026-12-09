@@ -30,6 +30,13 @@ locally.
 `NOINDEX=true` makes the build emit `X-Robots-Tag: noindex, nofollow` in `_headers`, drop the `Sitemap:` line from
 `robots.txt`, and add a `robots` meta tag. Never set it for a production build.
 
+## Pricing price list
+
+The `/pricing` table is prerendered from the SaaS backend at `SAAS_URL`, one request per sample size with retries. If a
+size still fails, the build logs a warning. `PRICE_LIST_REQUIRED` makes that a build failure: the workflow sets it only on
+a push to `lts`, so production never ships the page without the table. Other CI builds get a warning annotation. After
+hydration the client refreshes the rows from the same endpoint, so a price change shows without a rebuild.
+
 ## Documentation versions
 
 `/developers/docs` pages ship with the markdown baked in at build time, but the sidebar has a version selector

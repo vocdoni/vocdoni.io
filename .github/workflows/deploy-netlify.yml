@@ -117,6 +117,8 @@ jobs:
           # Only the production branch is indexable. Dev and preview deploys are production deploys
           # of their own Netlify site, so Netlify does not noindex them for us.
           NOINDEX: ${{ !(github.event_name == 'push' && github.ref_name == 'lts') }}
+          # Production must ship the pricing page's price list: the build fails without it.
+          PRICE_LIST_REQUIRED: ${{ github.event_name == 'push' && github.ref_name == 'lts' }}
 
       # The deploy used to run through nwtgck/actions-netlify, which uploads via the `netlify` JS
       # client. That client only hashes static files and serverless functions - it has no notion of

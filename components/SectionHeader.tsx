@@ -29,6 +29,8 @@ interface SectionHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   size?: keyof typeof HEADING_SIZE
   /** Extra classes for the heading element (e.g. size overrides). */
   titleClassName?: string
+  /** Id for the heading element, so a table or region can be labelled by it. */
+  titleId?: string
 }
 
 /**
@@ -43,6 +45,7 @@ export function SectionHeader({
   align = 'center',
   size = 'display',
   titleClassName,
+  titleId,
   className,
   ...props
 }: SectionHeaderProps) {
@@ -50,7 +53,7 @@ export function SectionHeader({
   return (
     <div className={cn('flex flex-col gap-4', centered && 'items-center text-center', className)} {...props}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      {createElement(headingLevel, { className: cn(HEADING_SIZE[size], titleClassName) }, title)}
+      {createElement(headingLevel, { id: titleId, className: cn(HEADING_SIZE[size], titleClassName) }, title)}
       {lede && <p className={cn('max-w-2xl text-lg text-muted-foreground', centered && 'mx-auto')}>{lede}</p>}
     </div>
   )

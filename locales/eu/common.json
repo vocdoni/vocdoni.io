@@ -4532,11 +4532,14 @@
       "vat_suffix": "+ BEZ"
     },
     "price_list": {
-      "col_people": "Boto-eman dezaketenak",
+      "col_people": "Bozka dezaketen pertsonak",
       "col_per_person": "Pertsonako",
-      "col_total": "Prezioa boto-emate bakoitzeko",
+      "col_total": "Prezioa bozketa bakoitzeko",
       "heading": "Argitaratutako prezioak",
-      "row_above": "{{limit}} pertsona baino gehiago"
+      "lede": "Adibide gisa hartutako zenbait tamainaren prezioak. Beste edozein kopurutarako, erabili goiko kalkulagailua.",
+      "row_above": "{{limit}} pertsona baino gehiago",
+      "row_free": "Gehienez {{people}} pertsona",
+      "row_people": "{{people}} pertsona"
     },
     "request": {
       "book_call": "Antolatu dei bat",

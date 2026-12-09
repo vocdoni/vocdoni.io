@@ -1,39 +1,25 @@
-import { estimateFromQuote } from '@/lib/pricing/compute'
-import { fetchPricing } from '@/lib/pricing/api'
-import { PRICE_LIST_EDGES } from '@/lib/pricing/ladder'
-
-export type PriceListRow = {
-  voters: number
-  voterPriceCents: number
-  perPersonHundredthsOfCent: number
-  isFree: boolean
-  priceAvailable: boolean
-}
+import { BUILD_RETRY_DELAYS_MS, fetchPriceList, type PriceListRow } from '@/lib/pricing/price-list'
 
 export type PricingPageData = { priceList: PriceListRow[] } | null
+
+function warnPriceList(message: string) {
+  console.warn(message)
+  // GitHub Actions turns this line into a warning annotation on the run.
+  if (process.env.GITHUB_ACTIONS === 'true') console.log(`::warning title=Pricing price list::${message}`)
+}
 
 // Module-level promise: shared by all 11 locale prerenders in a single build run,
 // so only one set of HTTP requests goes out per build.
 let fetchOnce: Promise<PriceListRow[] | null> | undefined
 
-function fetchAllEdgePrices(): Promise<PriceListRow[] | null> {
+function loadPriceList(): Promise<PriceListRow[] | null> {
   if (!fetchOnce) {
-    fetchOnce = Promise.all(
-      PRICE_LIST_EDGES.map(async (voters) => {
-        const quote = await fetchPricing(voters, {})
-        const estimate = estimateFromQuote(voters, quote)
-        return {
-          voters,
-          voterPriceCents: estimate.voterPriceCents,
-          perPersonHundredthsOfCent: estimate.perPersonHundredthsOfCent,
-          isFree: estimate.zone === 'free',
-          priceAvailable: estimate.priceAvailable,
-        } satisfies PriceListRow
-      })
-    ).catch((error: unknown) => {
-      console.warn(
-        `pricing: ${SAAS_URL} unreachable, skipping price list: ${error instanceof Error ? error.message : String(error)}`
-      )
+    fetchOnce = fetchPriceList({ retryDelaysMs: BUILD_RETRY_DELAYS_MS }).catch((error: unknown) => {
+      const message = `pricing: price list from ${SAAS_URL} failed: ${error instanceof Error ? error.message : String(error)}`
+      if (process.env.PRICE_LIST_REQUIRED === 'true') throw new Error(message)
+      warnPriceList(message)
+      // Prerender keeps the failure for the other locales, so the warning is logged once; dev retries on the next page.
+      if (import.meta.env.DEV) fetchOnce = undefined
       return null
     })
   }
@@ -41,6 +27,6 @@ function fetchAllEdgePrices(): Promise<PriceListRow[] | null> {
 }
 
 export default async function data(): Promise<PricingPageData> {
-  const priceList = await fetchAllEdgePrices()
+  const priceList = await loadPriceList()
   return priceList ? { priceList } : null
 }
