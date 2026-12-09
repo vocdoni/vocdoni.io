@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
+import { withTrailingSlash } from '../lib/url-form'
 
 // Dev-only middleware that serves Keystatic's local API at /api/keystatic/*, so
 // the admin at /keystatic can read and write content files on disk during
@@ -29,6 +30,17 @@ export function keystaticApiPlugin(): Plugin {
     name: 'keystatic-local-api',
     apply: 'serve',
     async configureServer(server) {
+      // Vike 301s a slashless /keystatic route to its slash form, but Keystatic's router needs the
+      // exact segments that form gives, so the slash is added here and the browser URL stays as typed.
+      server.middlewares.use((req: IncomingMessage & { originalUrl?: string }, _res: ServerResponse, next) => {
+        const path = req.url?.split(/[?#]/)[0] ?? ''
+        if (path === '/keystatic' || path.startsWith('/keystatic/')) {
+          // Vike reads req.originalUrl first, so both must change.
+          req.url = req.originalUrl = withTrailingSlash(req.url ?? '')
+        }
+        next()
+      })
+
       // Load keystatic.config through Vite's runtime module loader rather than a
       // static `import('../keystatic.config')`. A relative dynamic import is
       // statically analyzable, so Vite's esbuild config bundler inlines the config
