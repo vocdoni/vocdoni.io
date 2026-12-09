@@ -28,8 +28,7 @@ function createI18nSync(lng: string, resources: any) {
     lowerCaseLng: true,
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
-    initImmediate: false,
-    showSupportNotice: false,
+    initAsync: false,
   })
   return i
 }
