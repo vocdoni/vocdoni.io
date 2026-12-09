@@ -61,4 +61,19 @@ describe('withTrailingSlash', () => {
   it('does not add a slash to .webp image paths', () => {
     expect(withTrailingSlash('/images/a.webp')).toBe('/images/a.webp')
   })
+
+  it('adds a slash to a slug that ends in digits after a dot', () => {
+    expect(withTrailingSlash('/en/blog/release-2.0')).toBe('/en/blog/release-2.0/')
+    expect(withTrailingSlash('/en/blog/v1.10')).toBe('/en/blog/v1.10/')
+  })
+
+  it('matches file extensions case-insensitively', () => {
+    expect(withTrailingSlash('/files/report.PDF')).toBe('/files/report.PDF')
+  })
+
+  it('does not add a slash to other static file types', () => {
+    expect(withTrailingSlash('/llms.txt')).toBe('/llms.txt')
+    expect(withTrailingSlash('/site.webmanifest')).toBe('/site.webmanifest')
+    expect(withTrailingSlash('/data/feed.json')).toBe('/data/feed.json')
+  })
 })
