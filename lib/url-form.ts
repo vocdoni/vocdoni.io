@@ -12,18 +12,8 @@ const FILE_EXTENSIONS = new Set(
 )
 
 /**
- * Appends a trailing slash to a page path so the emitted URL matches the
- * trailing-slash form Netlify serves with 200 (the static file lives at
- * `en/pricing/index.html`, so `/en/pricing/` is the canonical form).
- *
- * Rules:
- * - External URLs (`http://` / `https://`) are returned unchanged.
- * - `/` is returned unchanged (already the canonical root form).
- * - Paths whose last segment ends in a known file extension (`FILE_EXTENSIONS`)
- *   are returned unchanged. A slug that merely contains a dot (e.g.
- *   `app-2.3-release`, `release-2.0`) is not affected.
- * - `?query` and `#hash` are preserved after the slash, never before it.
- * - Already-slashed paths are returned unchanged (idempotent).
+ * Appends a trailing slash, the form Netlify serves with 200 (`en/pricing/index.html`). Only a
+ * `FILE_EXTENSIONS` suffix on the last segment counts as a file. Query and hash stay after the slash.
  */
 export function withTrailingSlash(path: string): string {
   if (!path) return path

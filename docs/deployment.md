@@ -73,7 +73,7 @@ take precedence.
 ### Root locale redirect
 
 `netlify/edge-functions/root-locale.ts` answers `/` with a 302 to `/<locale>/`. The locale is the `nf_lang` cookie when it
-names a supported locale, else the first `Accept-Language` entry that matches under `matchLocale` in
+names a supported locale, else the `Accept-Language` entries, ordered by q-value, matched under `matchLocale` in
 `lib/locale-match.ts` (exact region, then base language, then region code), else `en`. A `Language=` rule cannot do
 this, because Netlify reads only the first `Accept-Language` entry. The declaration uses `onError: 'bypass'`: if the
 function fails, the prerendered shell at `/index.html` is served and client-side detection takes over. The response is
