@@ -37,13 +37,18 @@ const onBeforeRoute = (pageContext: PageContext) => {
     }
   }
 
-  const { urlPathnameWithoutLocale, locale, hasLocalePrefix } = extractLocale(urlOriginal)
+  // Split off the query and hash so the trailing slash is stripped from the path only.
+  const suffixIdx = urlOriginal.search(/[?#]/)
+  const pathOnly = suffixIdx === -1 ? urlOriginal : urlOriginal.slice(0, suffixIdx)
+  const suffix = suffixIdx === -1 ? '' : urlOriginal.slice(suffixIdx)
+
+  const { urlPathnameWithoutLocale, locale, hasLocalePrefix } = extractLocale(pathOnly)
 
   // Strip one trailing slash so a client-side navigation to /en/pricing/ gives
-  // urlLogical = '/pricing' exactly as /en/pricing does. The root '/' is left
-  // unchanged, and the prerender urlOriginal values are not affected.
+  // urlLogical = '/pricing' exactly as /en/pricing does. The root '/' is left unchanged.
   const rawLogical = urlPathnameWithoutLocale
-  const urlLogical = rawLogical !== '/' && rawLogical.endsWith('/') ? rawLogical.slice(0, -1) : rawLogical
+  const logicalPath = rawLogical !== '/' && rawLogical.endsWith('/') ? rawLogical.slice(0, -1) : rawLogical
+  const urlLogical = logicalPath + suffix
 
   return {
     pageContext: {

@@ -40,4 +40,9 @@ describe('onBeforeRoute trailing-slash normalisation', () => {
     const result = await routeUrl('/en/solutions/associations/')
     expect(result.urlLogical).toBe('/solutions/associations')
   })
+
+  it('strips the trailing slash from the path only, keeping the query', async () => {
+    expect((await routeUrl('/en/pricing/?plan=pro')).urlLogical).toBe('/pricing?plan=pro')
+    expect((await routeUrl('/en/pricing?plan=pro')).urlLogical).toBe('/pricing?plan=pro')
+  })
 })
