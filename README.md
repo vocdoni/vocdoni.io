@@ -140,6 +140,8 @@ All legacy URL redirects (301s) are defined in **`lib/legacyRedirects.ts`** (the
 
 To add, change, or remove a redirect, edit `lib/legacyRedirects.ts` only.
 
+The bare `/` is not in `_redirects`: it is a 302 from the `netlify/edge-functions/root-locale.ts` edge function, which picks the `nf_lang` cookie first, then the full `Accept-Language` list, then `/en/`. `setLocalePreference` (`lib/localeDetection.ts`) writes `nf_lang` with the locale code only, for one year, `SameSite=Lax; Secure`. Every page URL uses the trailing-slash form (`lib/url-form.ts`).
+
 ## Contributing
 
 Please review our [development guidelines](https://developer.vocdoni.io/development-guidelines) and the [AGENTS.md](./AGENTS.md) contributor guide before opening a pull request.
