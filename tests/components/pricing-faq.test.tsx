@@ -2,6 +2,8 @@
 
 import '@testing-library/jest-dom/vitest'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
 import enCommon from '@/locales/en/common.json'
@@ -29,5 +31,28 @@ describe('PricingFaq', () => {
     expect(items).toHaveLength(7)
     expect(screen.getAllByRole('button')).toHaveLength(7)
     expect(screen.getByRole('button', { name: 'Do prices include VAT?' })).toBeInTheDocument()
+  })
+
+  it('renders every closed answer into the server markup', () => {
+    const container = document.createElement('div')
+    container.innerHTML = renderToStaticMarkup(<PricingFaq />)
+    for (const item of items) {
+      expect(container.textContent).toContain(item.answer)
+    }
+  })
+
+  it('toggles an answer panel between closed and open', async () => {
+    render(<PricingFaq />)
+    const trigger = screen.getByRole('button', { name: items[0].question })
+    const panel = document.getElementById(trigger.getAttribute('aria-controls')!)!
+    expect(panel).toHaveAttribute('data-state', 'closed')
+    expect(panel).toHaveTextContent(items[0].answer)
+
+    const user = userEvent.setup()
+    await user.click(trigger)
+    expect(panel).toHaveAttribute('data-state', 'open')
+
+    await user.click(trigger)
+    expect(panel).toHaveAttribute('data-state', 'closed')
   })
 })

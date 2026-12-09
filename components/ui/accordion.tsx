@@ -37,15 +37,30 @@ AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName
 const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Content
-    ref={ref}
-    className='overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down'
-    {...props}
-  >
-    <div className={cn('pb-4 pt-0', className)}>{children}</div>
-  </AccordionPrimitive.Content>
-))
+>(({ className, children, forceMount, ...props }, ref) => {
+  const body = <div className={cn('pb-4 pt-0', className)}>{children}</div>
+
+  if (!forceMount) {
+    return (
+      <AccordionPrimitive.Content
+        ref={ref}
+        className='overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down'
+        {...props}
+      >
+        {body}
+      </AccordionPrimitive.Content>
+    )
+  }
+
+  return (
+    <AccordionPrimitive.Content ref={ref} forceMount className='group/accordion-content text-sm' {...props}>
+      {/* Radix zeroes the Content node's transition while measuring it, so the slide runs on an inner grid. */}
+      <div className='grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-200 ease-out motion-reduce:transition-none group-data-[state=open]/accordion-content:grid-rows-[1fr] group-data-[state=closed]/accordion-content:invisible'>
+        <div className='min-h-0 overflow-hidden'>{body}</div>
+      </div>
+    </AccordionPrimitive.Content>
+  )
+})
 
 AccordionContent.displayName = AccordionPrimitive.Content.displayName
 
