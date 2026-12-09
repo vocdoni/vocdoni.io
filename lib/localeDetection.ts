@@ -1,4 +1,5 @@
 import { Locale, locales } from '@/locales'
+import { matchLocale } from './locale-match'
 
 const LOCALE_PREFERENCE_KEY = 'vocdoni-locale-preference'
 
@@ -18,31 +19,7 @@ export function detectBrowserLocale(): Locale {
 
   const browserLanguages = window.navigator.languages || [window.navigator.language].filter(Boolean)
 
-  for (const lang of browserLanguages) {
-    if (!lang) continue
-
-    // Split on '-' or '_' (e.g., 'ca-ES', 'ca_ES' → ['ca', 'ES'])
-    const parts = lang.split(/[-_]/).map((part) => part.toLowerCase())
-
-    // Try the exact region-specific code first (e.g., 'pt-br' from 'pt-BR')
-    const full = parts.join('-')
-    if (locales.includes(full as Locale)) {
-      return full as Locale
-    }
-
-    // Try matching first part (e.g. `pt` from `pt-PT`)
-    if (locales.includes(parts[0] as Locale)) {
-      return parts[0] as Locale
-    }
-
-    // Try matching second part if it exists
-    if (parts[1] && locales.includes(parts[1] as Locale)) {
-      return parts[1] as Locale
-    }
-  }
-
-  // Fallback to English
-  return 'en'
+  return matchLocale(browserLanguages, locales, 'en') as Locale
 }
 
 /**
@@ -68,13 +45,8 @@ export function getLocalePreference(): Locale | null {
 }
 
 /**
- * Saves the locale preference to localStorage and to the `nf_lang` cookie.
- *
- * The `nf_lang` cookie is read by Netlify before evaluating the `Language` condition
- * on the bare-root redirect (`/`), so a visitor who has explicitly picked a language
- * in the UI will always land in that language even when arriving at `/`. This is a
- * strictly functional preference cookie: it stores only the locale code (e.g. `en`,
- * `pt-br`) and contains no personal data.
+ * Saves the locale preference to localStorage and to the `nf_lang` cookie, which
+ * `netlify/edge-functions/root-locale.ts` reads to pick the locale for `/`.
  */
 export function setLocalePreference(locale: Locale): void {
   if (typeof window === 'undefined') {

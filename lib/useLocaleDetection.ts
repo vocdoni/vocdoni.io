@@ -19,7 +19,7 @@ export function useLocaleDetection(currentLocale: string, urlLogical: string) {
     if (!isClient) return
 
     // Backfill the nf_lang cookie for visitors who saved a preference before the cookie
-    // existed, so the Netlify root redirect honours the saved choice on their next visit.
+    // existed, so the root edge function honours the saved choice on their next visit.
     const savedPreference = getLocalePreference()
     if (savedPreference) setLocalePreference(savedPreference)
 
