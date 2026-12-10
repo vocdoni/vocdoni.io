@@ -28,7 +28,8 @@ process, then **signs and relays a ballot per question** they are eligible for.
    in the question's [eligibility subset](/developers/docs/census#per-question-eligibility). Signatures
    are salted per election, so one cannot be replayed on another question.
 3. **Build and sign** - the voter builds the protobuf vote envelope, attesting the question's
-   and the process's [metadata hashes](#the-ballot-metadata-hashes), and signs it locally with the ephemeral key.
+   and the process's [metadata hashes](#the-ballot-metadata-hashes) when the process commits them, and
+   signs it locally with the ephemeral key.
 4. **Relay** - the signed envelope is relayed (asynchronously) to the protocol, which returns a vote
    receipt (nullifier).
 
@@ -255,8 +256,10 @@ question, each on its own vote.
 
 ## The ballot metadata hashes
 
-The text and images the voter is shown are committed on chain as hashes: each question's election
-commits the SHA-256 of its metadata document (the question's **`metadataHash`**), and the process's
+A process created with
+[`commitMetadataHash`](/developers/docs/voting-processes#the-on-chain-metadata) (off by default in the
+API, always on in vocdoni-app) commits the text and images the voter is shown on chain as hashes: each
+question's election commits the SHA-256 of its metadata document (the question's **`metadataHash`**), and the process's
 metadata-only parent election commits the SHA-256 of the process title, description and media (the
 process's **`metadataHash`**). Both are in the
 [process read](/developers/docs/voting-processes#reading-a-process). A vote envelope must carry **both**:
@@ -264,7 +267,8 @@ the question's in `metadataHash` and the process's in `parentMetadataHash`. They
 the ballot the voter saw, and the chain **rejects any vote whose hashes differ from the elections'
 current ones**. Because the content of a published process
 [can be edited](/developers/docs/voting-processes#editing-the-content-of-a-published-process), a voter
-can be holding an outdated ballot by the time they vote.
+can be holding an outdated ballot by the time they vote. A process without `commitMetadataHash`
+commits no hashes: its reads carry none, and votes leave both fields empty.
 
 - With the SDK, pass `metadataHash` and `parentMetadataHash` to `vote()` / `buildVoteTransaction()`,
   taken from the same read you render the ballot from. `@vocdoni/react-providers` does it

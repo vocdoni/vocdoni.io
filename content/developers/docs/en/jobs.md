@@ -83,8 +83,8 @@ while True:
 ## Job types
 
 - `org_members` - bulk member import.
-- `publish_voting_process` - publishing a process (its census, its metadata-only parent election and
-  one election per question, in one batch).
+- `publish_voting_process` - publishing a process (its census, its metadata-only parent election when
+  it commits its metadata hash, and one election per question, in one batch).
 - `set_process_status` - changing a question's status.
 - `set_process_end_date` - [extending the end date](/developers/docs/voting-processes#extending-the-end-date)
   of a published process. See [End date jobs](#end-date-jobs).
