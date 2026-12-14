@@ -180,7 +180,7 @@ export const CURATED_SECTIONS: CuratedSection[] = [
         slug: 'from-blockchain-voting-to-cryptographic-voting',
         noteKey: 'llms.notes.posts.cryptographic',
       },
-      { type: 'post', slug: 'anonymous-voting-zksnarks', noteKey: 'llms.notes.posts.zksnarks' },
+      { type: 'post', slug: 'vocdoni-post-quantum-cryptography', noteKey: 'llms.notes.posts.post_quantum' },
       { type: 'post', slug: 'introducing-ni-dkg', noteKey: 'llms.notes.posts.nidkg' },
     ],
   },

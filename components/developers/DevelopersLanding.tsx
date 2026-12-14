@@ -247,7 +247,7 @@ function Capabilities() {
       title: t('developers.landing.capabilities.anonymous.title', 'Configurable privacy'),
       description: t(
         'developers.landing.capabilities.anonymous.description',
-        'Privacy is configurable to match your governance requirements. Support anonymous voting with zkSNARKs, blind signatures, or other cryptographic approaches, while preserving end-to-end verifiability.'
+        'Privacy is configurable to match your governance requirements. Anonymous voting uses blind signatures, so no one can link a ballot to a voter, while end-to-end verifiability is preserved.'
       ),
     },
     {

@@ -528,7 +528,7 @@
           "question": "Como a votação online é diferente de uma pesquisa online?"
         },
         {
-          "answer": "A Vocdoni criptografa os votos no dispositivo do eleitor, usa criptografia de conhecimento zero para manter os votos anônimos, publica resultados que qualquer pessoa pode verificar e é totalmente open source para que as garantias possam ser examinadas.",
+          "answer": "A Vocdoni criptografa os votos no dispositivo do eleitor, autoriza cada um com uma assinatura cega para manter os votos anônimos, publica resultados que qualquer pessoa pode verificar e é totalmente open source para que as garantias possam ser examinadas.",
           "question": "O que torna a abordagem da Vocdoni segura?"
         }
       ],
@@ -1498,7 +1498,7 @@
           "title": "Verificável de ponta a ponta"
         },
         {
-          "description": "A criptografia de conhecimento zero separa a identidade do voto, mantendo a votação em segredo e impedindo rastreamento, compra ou coerção.",
+          "description": "A Vocdoni verifica a elegibilidade e depois autoriza cada voto com uma assinatura cega, mantendo a votação em segredo e impedindo rastreamento, compra ou coerção.",
           "title": "Votação anônima e resistente à coerção"
         },
         {
@@ -1607,7 +1607,7 @@
           "title": "Verificável ponta a ponta"
         },
         {
-          "description": "A criptografia de conhecimento zero separa a identidade do voto, então os votos ficam em sigilo e não podem ser rastreados, comprados ou coagidos.",
+          "description": "A Vocdoni verifica a elegibilidade e depois autoriza cada voto com uma assinatura cega, mantendo a votação em segredo e impedindo rastreamento, compra ou coerção.",
           "title": "Anônima e resistente à coação"
         },
         {
@@ -1719,7 +1719,7 @@
           "title": "Verificável de ponta a ponta"
         },
         {
-          "description": "A criptografia de conhecimento zero separa identidade do voto, então os votos permanecem secretos e não podem ser rastreados, comprados ou coagidos.",
+          "description": "A Vocdoni verifica a elegibilidade e depois autoriza cada voto com uma assinatura cega, mantendo a votação em segredo e impedindo rastreamento, compra ou coerção.",
           "title": "Anônimo e resistente à coerção"
         },
         {
@@ -1747,7 +1747,7 @@
             "question": "Os membros podem votar com segurança de países diferentes?"
           },
           {
-            "answer": "A criptografia de conhecimento zero torna os votos inassociáveis a identidades, e a minimização de dados limita o que é coletado, para que os membros em risco participem com segurança.",
+            "answer": "As assinaturas cegas tornam os votos inassociáveis a identidades, e a minimização de dados limita o que é coletado, para que os membros em risco participem com segurança.",
             "question": "Como você protege a privacidade dos eleitores em risco?"
           },
           {
@@ -1832,7 +1832,7 @@
           "title": "Verificável de ponta a ponta"
         },
         {
-          "description": "A criptografia de conhecimento zero separa a identidade do voto, então os votos permanecem secretos e não podem ser rastreados, comprados ou coagidos.",
+          "description": "A Vocdoni verifica a elegibilidade e depois autoriza cada voto com uma assinatura cega, mantendo a votação em segredo e impedindo rastreamento, compra ou coerção.",
           "title": "Anônima e resistente à coerção"
         },
         {
@@ -1872,7 +1872,7 @@
             "question": "Podemos realizar eleições por classificação ou com múltiplos assentos?"
           },
           {
-            "answer": "Sim. A criptografia de conhecimento zero separa identidade do voto em um nível matemático, então os votos permanecem secretos mesmo para administradores e mesmo para a Vocdoni.",
+            "answer": "Sim. Uma assinatura cega separa identidade e voto, então os votos permanecem secretos mesmo para administradores e mesmo para a Vocdoni.",
             "question": "O voto é realmente secreto?"
           }
         ],
@@ -1944,7 +1944,7 @@
           "title": "Verificável de ponta a ponta"
         },
         {
-          "description": "A criptografia de conhecimento zero separa identidade do voto, então os votos permanecem secretos e não podem ser rastreados, comprados ou coagidos.",
+          "description": "A Vocdoni verifica a elegibilidade e depois autoriza cada voto com uma assinatura cega, mantendo a votação em segredo e impedindo rastreamento, compra ou coerção.",
           "title": "Anônimo e resistente à coerção"
         },
         {
@@ -2566,7 +2566,7 @@
           "title": "Verificável de ponta a ponta"
         },
         {
-          "description": "A criptografia de conhecimento zero separa a identidade do voto, então seus votos permanecem secretos e não podem ser rastreados, comprados ou coagidos.",
+          "description": "A Vocdoni verifica a elegibilidade e depois autoriza cada voto com uma assinatura cega, mantendo a votação em segredo e impedindo rastreamento, compra ou coerção.",
           "title": "Anônima e resistente à coerção"
         },
         {
@@ -2590,7 +2590,7 @@
       "faq": {
         "items": [
           {
-            "answer": "A criptografia de conhecimento zero separa a identidade de um membro do respectivo voto, então nenhum administrador, empregador ou facção consegue, de forma alguma, vincular um voto a uma pessoa.",
+            "answer": "Uma assinatura cega separa a identidade de um membro do respectivo voto, então nenhum administrador, empregador ou facção consegue, de forma alguma, vincular um voto a uma pessoa.",
             "question": "Como você garante que o voto seja secreto?"
           },
           {
@@ -2675,7 +2675,7 @@
           "title": "Verificável de ponta a ponta"
         },
         {
-          "description": "A criptografia de conhecimento zero separa identidade do voto, então as votações continuam secretas e não podem ser rastreadas, compradas ou submetidas à coerção.",
+          "description": "A Vocdoni verifica a elegibilidade e depois autoriza cada voto com uma assinatura cega, mantendo a votação em segredo e impedindo rastreamento, compra ou coerção.",
           "title": "Anônimo e resistente à coerção"
         },
         {
@@ -2784,7 +2784,7 @@
           "title": "Verificável ponta a ponta"
         },
         {
-          "description": "A criptografia de conhecimento zero separa a identidade do voto, então os votos continuam em segredo e não podem ser rastreados, comprados ou coagidos.",
+          "description": "A Vocdoni verifica a elegibilidade e depois autoriza cada voto com uma assinatura cega, mantendo a votação em segredo e impedindo rastreamento, compra ou coerção.",
           "title": "Anônima e resistente à coerção"
         },
         {
@@ -3828,7 +3828,7 @@
       },
       "capabilities": {
         "anonymous": {
-          "description": "A criptografia de conhecimento zero mantém as cédulas em sigilo, enquanto os resultados continuam verificáveis.",
+          "description": "As assinaturas cegas impedem que uma cédula seja vinculada a quem votou, enquanto os resultados continuam verificáveis.",
           "title": "Anônimo por design"
         },
         "census": {

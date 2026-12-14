@@ -528,7 +528,7 @@
           "question": "¿En qué se diferencia el voto en línea de una encuesta en línea?"
         },
         {
-          "answer": "Vocdoni cifra las papeletas en el dispositivo del votante, usa criptografía de conocimiento cero para mantener el voto anónimo, publica resultados que cualquiera puede verificar y es totalmente de código abierto para que las garantías se puedan inspeccionar.",
+          "answer": "Vocdoni cifra las papeletas en el dispositivo del votante, autoriza cada una con una firma ciega para mantener el voto anónimo, publica resultados que cualquiera puede verificar y es totalmente de código abierto para que las garantías se puedan inspeccionar.",
           "question": "¿Qué hace seguro el enfoque de Vocdoni?"
         }
       ],
@@ -1498,7 +1498,7 @@
           "title": "Verificable de extremo a extremo"
         },
         {
-          "description": "La criptografía de conocimiento cero separa la identidad de la papeleta, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
+          "description": "Vocdoni comprueba que la persona puede votar y después autoriza cada papeleta con una firma ciega, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
           "title": "Anónimo y resistente a la coacción"
         },
         {
@@ -1607,7 +1607,7 @@
           "title": "Verificable de extremo a extremo"
         },
         {
-          "description": "La criptografía de conocimiento cero separa la identidad de la papeleta, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
+          "description": "Vocdoni comprueba que la persona puede votar y después autoriza cada papeleta con una firma ciega, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
           "title": "Anónimo y resistente a la coacción"
         },
         {
@@ -1719,7 +1719,7 @@
           "title": "Verificable de extremo a extremo"
         },
         {
-          "description": "La criptografía de conocimiento cero separa la identidad de la papeleta, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
+          "description": "Vocdoni comprueba que la persona puede votar y después autoriza cada papeleta con una firma ciega, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
           "title": "Anónimo y resistente a la coacción"
         },
         {
@@ -1747,7 +1747,7 @@
             "question": "¿Pueden los miembros votar de forma segura desde distintos países?"
           },
           {
-            "answer": "La criptografía de conocimiento cero hace que los votos no se puedan vincular a las identidades, y la minimización de datos limita lo que se recopila, de modo que los miembros en riesgo puedan participar de forma segura.",
+            "answer": "Las firmas ciegas hacen que los votos no se puedan vincular a las identidades, y la minimización de datos limita lo que se recopila, de modo que los miembros en riesgo puedan participar de forma segura.",
             "question": "¿Cómo se protege la privacidad de los votantes en riesgo?"
           },
           {
@@ -1832,7 +1832,7 @@
           "title": "Verificable de extremo a extremo"
         },
         {
-          "description": "La criptografía de conocimiento cero separa la identidad de la papeleta, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
+          "description": "Vocdoni comprueba que la persona puede votar y después autoriza cada papeleta con una firma ciega, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
           "title": "Anónimo y resistente a la coacción"
         },
         {
@@ -1872,7 +1872,7 @@
             "question": "¿Podemos organizar elecciones preferenciales o a cargos múltiples?"
           },
           {
-            "answer": "Sí. La criptografía de conocimiento cero separa la identidad de la papeleta a nivel matemático, así que el voto es secreto incluso frente a los administradores y a Vocdoni.",
+            "answer": "Sí. Una firma ciega separa la identidad de la papeleta, así que el voto es secreto incluso frente a los administradores y a Vocdoni.",
             "question": "¿El voto es realmente secreto?"
           }
         ],
@@ -1944,7 +1944,7 @@
           "title": "Verificable de extremo a extremo"
         },
         {
-          "description": "La criptografía de conocimiento cero separa la identidad de la papeleta, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
+          "description": "Vocdoni comprueba que la persona puede votar y después autoriza cada papeleta con una firma ciega, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
           "title": "Anónimo y resistente a la coacción"
         },
         {
@@ -2566,7 +2566,7 @@
           "title": "Verificable de extremo a extremo"
         },
         {
-          "description": "La criptografía de conocimiento cero separa la identidad de la papeleta, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
+          "description": "Vocdoni comprueba que la persona puede votar y después autoriza cada papeleta con una firma ciega, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
           "title": "Anónimo y resistente a la coacción"
         },
         {
@@ -2590,7 +2590,7 @@
       "faq": {
         "items": [
           {
-            "answer": "La criptografía de conocimiento cero separa la identidad del afiliado de su papeleta, así que ningún administrador, empresa ni facción puede vincular jamás un voto a una persona.",
+            "answer": "Una firma ciega separa la identidad del afiliado de su papeleta, así que ningún administrador, empresa ni facción puede vincular jamás un voto a una persona.",
             "question": "¿Cómo se garantiza que la papeleta es secreta?"
           },
           {
@@ -2675,7 +2675,7 @@
           "title": "Verificable de extremo a extremo"
         },
         {
-          "description": "La criptografía de conocimiento cero separa la identidad de la papeleta, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
+          "description": "Vocdoni comprueba que la persona puede votar y después autoriza cada papeleta con una firma ciega, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
           "title": "Anónimo y resistente a la coacción"
         },
         {
@@ -2784,7 +2784,7 @@
           "title": "Verificable de extremo a extremo"
         },
         {
-          "description": "La criptografía de conocimiento cero separa la identidad de la papeleta, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
+          "description": "Vocdoni comprueba que la persona puede votar y después autoriza cada papeleta con una firma ciega, así el voto es secreto y no se puede rastrear, comprar ni coaccionar.",
           "title": "Anónimo y resistente a la coacción"
         },
         {
@@ -3828,7 +3828,7 @@
       },
       "capabilities": {
         "anonymous": {
-          "description": "La criptografía de conocimiento cero mantiene las papeletas en secreto mientras los resultados siguen siendo comprobables.",
+          "description": "Las firmas ciegas impiden vincular una papeleta con quien votó, mientras los resultados siguen siendo comprobables.",
           "title": "Anónimo por diseño"
         },
         "census": {

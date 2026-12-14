@@ -528,7 +528,7 @@
           "question": "Worin unterscheidet sich Online-Abstimmung von einer Online-Umfrage?"
         },
         {
-          "answer": "Vocdoni verschlüsselt Stimmzettel auf dem Gerät der Wählenden, nutzt Zero-Knowledge-Kryptografie, um Stimmen geheim zu halten, veröffentlicht Ergebnisse, die jede Person verifizieren kann, und ist vollständig Open Source, sodass sich die Garantien prüfen lassen.",
+          "answer": "Vocdoni verschlüsselt Stimmzettel auf dem Gerät der Wählenden, genehmigt jeden mit einer blinden Signatur, um Stimmen anonym zu halten, veröffentlicht Ergebnisse, die jede Person verifizieren kann, und ist vollständig Open Source, sodass sich die Garantien prüfen lassen.",
           "question": "Was macht Vocdonis Ansatz sicher?"
         }
       ],
@@ -1498,7 +1498,7 @@
           "title": "Ende-zu-Ende verifizierbar"
         },
         {
-          "description": "Zero-Knowledge-Kryptografie trennt Identität und Stimmabgabe, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder unter Druck gesetzt werden können.",
+          "description": "Vocdoni prüft die Wahlberechtigung und genehmigt dann jeden Stimmzettel mit einer blinden Signatur, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder unter Druck gesetzt werden können.",
           "title": "Geheim und gegen Zwang geschützt"
         },
         {
@@ -1607,7 +1607,7 @@
           "title": "Ende-zu-Ende verifizierbar"
         },
         {
-          "description": "Zero-knowledge-Kryptografie trennt Identität von der Stimmabgabe, sodass Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder erzwungen werden können.",
+          "description": "Vocdoni prüft die Wahlberechtigung und genehmigt dann jeden Stimmzettel mit einer blinden Signatur, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder unter Druck gesetzt werden können.",
           "title": "Geheim und vor Zwang geschützt"
         },
         {
@@ -1719,7 +1719,7 @@
           "title": "Ende-zu-Ende verifizierbar"
         },
         {
-          "description": "Zero-Knowledge-Kryptografie trennt Identität und Stimmabgabe, sodass Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder erzwungen werden können.",
+          "description": "Vocdoni prüft die Wahlberechtigung und genehmigt dann jeden Stimmzettel mit einer blinden Signatur, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder unter Druck gesetzt werden können.",
           "title": "Geheim und druckresistent"
         },
         {
@@ -1747,7 +1747,7 @@
             "question": "Können Mitglieder aus verschiedenen Ländern sicher abstimmen?"
           },
           {
-            "answer": "Zero-Knowledge-Kryptografie macht Stimmen nicht mit Identitäten verknüpfbar, und Datensparsamkeit begrenzt die erhobenen Daten, sodass gefährdete Mitglieder sicher teilnehmen können.",
+            "answer": "Blinde Signaturen machen Stimmen nicht mit Identitäten verknüpfbar, und Datensparsamkeit begrenzt die erhobenen Daten, sodass gefährdete Mitglieder sicher teilnehmen können.",
             "question": "Wie schützt ihr die Privatsphäre gefährdeter Mitglieder?"
           },
           {
@@ -1832,7 +1832,7 @@
           "title": "Ende-zu-Ende überprüfbar"
         },
         {
-          "description": "Zero-Knowledge-Kryptografie trennt Identität und Stimmzettel, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder erzwungen werden können.",
+          "description": "Vocdoni prüft die Wahlberechtigung und genehmigt dann jeden Stimmzettel mit einer blinden Signatur, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder unter Druck gesetzt werden können.",
           "title": "Geheim und gegen Zwang resistent"
         },
         {
@@ -1872,7 +1872,7 @@
             "question": "Können wir Rangwahl- oder Mehrsitz-Abstimmungen durchführen?"
           },
           {
-            "answer": "Ja. Zero-Knowledge-Kryptografie trennt Identität und Stimmabgabe auf mathematischer Ebene, sodass die Stimmabgabe selbst für Administratoren und für Vocdoni geheim bleibt.",
+            "answer": "Ja. Eine blinde Signatur trennt Identität und Stimmabgabe, sodass die Stimmabgabe selbst für Administratoren und für Vocdoni geheim bleibt.",
             "question": "Ist die Stimmabgabe wirklich geheim?"
           }
         ],
@@ -1944,7 +1944,7 @@
           "title": "Ende-zu-Ende verifizierbar"
         },
         {
-          "description": "Zero-Knowledge-Kryptografie trennt Identität von der Stimmabgabe, sodass Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder erzwungen werden können.",
+          "description": "Vocdoni prüft die Wahlberechtigung und genehmigt dann jeden Stimmzettel mit einer blinden Signatur, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder unter Druck gesetzt werden können.",
           "title": "Geheim und gegen Zwang geschützt"
         },
         {
@@ -2566,7 +2566,7 @@
           "title": "Ende-zu-Ende überprüfbar"
         },
         {
-          "description": "Zero-Knowledge-Kryptografie trennt Identität von der Stimmabgabe, damit Stimmen geheim bleiben und sich nicht zurückverfolgen, kaufen oder erzwingen lassen.",
+          "description": "Vocdoni prüft die Wahlberechtigung und genehmigt dann jeden Stimmzettel mit einer blinden Signatur, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder unter Druck gesetzt werden können.",
           "title": "Geheim und gegen Zwang geschützt"
         },
         {
@@ -2590,7 +2590,7 @@
       "faq": {
         "items": [
           {
-            "answer": "Zero-Knowledge-Kryptografie trennt die Identität eines Mitglieds von der Stimmabgabe, sodass weder ein Administrator noch ein Arbeitgeber oder eine Fraktion eine Stimme jemals einer Person zuordnen kann.",
+            "answer": "Eine blinde Signatur trennt die Identität eines Mitglieds von der Stimmabgabe, sodass weder ein Administrator noch ein Arbeitgeber oder eine Fraktion eine Stimme jemals einer Person zuordnen kann.",
             "question": "Wie garantiert ihr, dass die Stimmabgabe geheim bleibt?"
           },
           {
@@ -2675,7 +2675,7 @@
           "title": "Ende-zu-Ende überprüfbar"
         },
         {
-          "description": "Zero-Knowledge-Kryptografie trennt Identität von der Stimmabgabe, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder erzwungen werden können.",
+          "description": "Vocdoni prüft die Wahlberechtigung und genehmigt dann jeden Stimmzettel mit einer blinden Signatur, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder unter Druck gesetzt werden können.",
           "title": "Geheim und druckresistent"
         },
         {
@@ -2784,7 +2784,7 @@
           "title": "Ende-zu-Ende verifizierbar"
         },
         {
-          "description": "Zero-Knowledge-Kryptografie trennt Identität und Stimme, sodass die Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder erzwungen werden können.",
+          "description": "Vocdoni prüft die Wahlberechtigung und genehmigt dann jeden Stimmzettel mit einer blinden Signatur, damit Stimmen geheim bleiben und nicht zurückverfolgt, gekauft oder unter Druck gesetzt werden können.",
           "title": "Geheim und gegen Zwang geschützt"
         },
         {
@@ -3828,7 +3828,7 @@
       },
       "capabilities": {
         "anonymous": {
-          "description": "Zero-Knowledge-Kryptografie hält Stimmzettel geheim, während Ergebnisse weiterhin nachweisbar bleiben.",
+          "description": "Blinde Signaturen verhindern, dass sich ein Stimmzettel einer wählenden Person zuordnen lässt, während die Ergebnisse weiterhin nachweisbar bleiben.",
           "title": "Von Grund auf anonym"
         },
         "census": {

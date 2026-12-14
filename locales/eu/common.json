@@ -528,7 +528,7 @@
           "question": "Zertan desberdintzen da lineako bozketa lineako inkesta batetik?"
         },
         {
-          "answer": "Vocdoni-k botoak botogilearen gailuan zifratzen ditu, zero-ezagutzako kriptografia erabiltzen du botoak sekretu mantentzeko, edonork egiaztatu ditzakeen emaitzak argitaratzen ditu, eta guztiz kode irekikoa da, bermeak ikuska daitezen.",
+          "answer": "Vocdonik boto-orriak botogilearen gailuan zifratzen ditu, bakoitza sinadura itsu batekin baimentzen du botoak anonimo mantentzeko, edonork egiaztatu ditzakeen emaitzak argitaratzen ditu, eta guztiz kode irekikoa da, bermeak ikuska daitezen.",
           "question": "Zerk egiten du Vocdoni-ren ikuspegia segurua?"
         }
       ],
@@ -1498,7 +1498,7 @@
           "title": "Muturretik muturrera egiaztagarria"
         },
         {
-          "description": "Zero-knowledge kriptografiak identitatea eta botoa bereizten ditu, eta horrela botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
+          "description": "Vocdonik bozkatzeko eskubidea egiaztatzen du eta gero boto-orri bakoitza sinadura itsu batekin baimentzen du, eta horrela botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
           "title": "Anonimoa eta derrigortzearekiko erresistentea"
         },
         {
@@ -1607,7 +1607,7 @@
           "title": "Amaieratik amaierara egiaztagarria"
         },
         {
-          "description": "Ezagutzarik gabeko kriptografiak identitatea eta botoa bereizten ditu, beraz botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
+          "description": "Vocdonik bozkatzeko eskubidea egiaztatzen du eta gero boto-orri bakoitza sinadura itsu batekin baimentzen du, eta horrela botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
           "title": "Boto sekretua eta behartzearekiko erresistentea"
         },
         {
@@ -1719,7 +1719,7 @@
           "title": "Amaieratik amaierara egiaztagarria"
         },
         {
-          "description": "Zero-ezagutza kriptografiak identitatea boto-paperetik bereizten du, eta hala botoak sekretuan mantentzen dira, eta ezin dira jarraitu, erosi edo hertsatu.",
+          "description": "Vocdonik bozkatzeko eskubidea egiaztatzen du eta gero boto-orri bakoitza sinadura itsu batekin baimentzen du, eta horrela botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
           "title": "Anonimoa eta hertsapenarekiko erresistentea"
         },
         {
@@ -1747,7 +1747,7 @@
             "question": "Kideek segurtasunez bozka dezakete herrialde desberdinetatik?"
           },
           {
-            "answer": "Zero-knowledge kriptografiak botoak identitateekin lotu ezin izatea bermatzen du, eta datuen minimizazioak biltzen dena mugatzen du; horrela, arriskuan dauden kideek segurtasunez parte har dezakete.",
+            "answer": "Sinadura itsuek botoak identitateekin lotu ezin izatea bermatzen dute, eta datuen minimizazioak biltzen dena mugatzen du; horrela, arriskuan dauden kideek segurtasunez parte har dezakete.",
             "question": "Nola babesten duzue arriskuan dauden botogileen pribatutasuna?"
           },
           {
@@ -1832,7 +1832,7 @@
           "title": "Muturretik muturrera egiaztagarria"
         },
         {
-          "description": "Zero-ezagutza kriptografiak nortasuna eta botoa bereizten ditu, beraz botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
+          "description": "Vocdonik bozkatzeko eskubidea egiaztatzen du eta gero boto-orri bakoitza sinadura itsu batekin baimentzen du, eta horrela botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
           "title": "Sekretua eta behartzearekiko erresistentea"
         },
         {
@@ -1872,7 +1872,7 @@
             "question": "Sailkatutako edo eserleku anitzeko hauteskundeak egin ditzakegu?"
           },
           {
-            "answer": "Bai. Zero-ezagutza kriptografiak nortasuna eta botoa maila matematikoan bereizten ditu, eta botoak sekretuan geratzen dira administratzaileentzat eta Vocdoni ere ezin ditu ikusi.",
+            "answer": "Bai. Sinadura itsu batek identitatea eta boto-orria bereizten ditu, eta boto-orriak sekretuan geratzen dira administratzaileentzat eta Vocdoniri ere ezin diote ikusi.",
             "question": "Botoa benetan sekretua al da?"
           }
         ],
@@ -1944,7 +1944,7 @@
           "title": "Muturretik muturrera egiaztagarria"
         },
         {
-          "description": "Ezagutza-zero kriptografiak identitatea eta botoa bereizten ditu; hala, botoak sekretuan geratzen dira, eta ezin dira jarraitu, erosi edo behartu.",
+          "description": "Vocdonik bozkatzeko eskubidea egiaztatzen du eta gero boto-orri bakoitza sinadura itsu batekin baimentzen du, eta horrela botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
           "title": "Anonimoa eta behartzearekiko erresistentea"
         },
         {
@@ -2566,7 +2566,7 @@
           "title": "Muturretik muturrera egiaztagarria"
         },
         {
-          "description": "Zero-knowledge kriptografiak identitatea bozkatik bereizten du, eta, horrela, botoak sekretuan geratzen dira eta ezin dira atzeman, erosi edo behartu.",
+          "description": "Vocdonik bozkatzeko eskubidea egiaztatzen du eta gero boto-orri bakoitza sinadura itsu batekin baimentzen du, eta horrela botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
           "title": "Boto sekretua eta hertsatzearekiko erresistentea"
         },
         {
@@ -2590,7 +2590,7 @@
       "faq": {
         "items": [
           {
-            "answer": "Zero-knowledge kriptografiak kidearen identitatea bere bototik bereizten du, eta, horrela, administratzaile, enplegatzaile edo fakzio batek ere ezin du botoa pertsona bati lotu.",
+            "answer": "Sinadura itsu batek kidearen identitatea bere boto-orritik bereizten du, eta, horrela, administratzaile, enplegatzaile edo fakzio batek ere ezin du botoa pertsona bati lotu.",
             "question": "Nola bermatzen duzue boto-sekretua?"
           },
           {
@@ -2675,7 +2675,7 @@
           "title": "Muturretik muturreraino egiaztagarria"
         },
         {
-          "description": "Ezagutza zerozko kriptografiari esker identitatea eta botoa bereizten dira; horrela, botoak sekretuan mantentzen dira eta ezin dira identifikatu, erosi edo behartu.",
+          "description": "Vocdonik bozkatzeko eskubidea egiaztatzen du eta gero boto-orri bakoitza sinadura itsu batekin baimentzen du, eta horrela botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
           "title": "Boto sekretua eta bortxaketaren aurkako"
         },
         {
@@ -2784,7 +2784,7 @@
           "title": "Hasieratik amaierara egiaztagarria"
         },
         {
-          "description": "Ezagutzarik gabeko kriptografiak identitatea eta botoa bereizten ditu, beraz, botoak sekretu jarraitzen dute eta ez dira identifikatu, erosi edo behartu daitezke.",
+          "description": "Vocdonik bozkatzeko eskubidea egiaztatzen du eta gero boto-orri bakoitza sinadura itsu batekin baimentzen du, eta horrela botoak sekretuan geratzen dira eta ezin dira jarraitu, erosi edo behartu.",
           "title": "Anonimoa eta behartzearekiko erresistentea"
         },
         {
@@ -3828,7 +3828,7 @@
       },
       "capabilities": {
         "anonymous": {
-          "description": "Ezagutza zeroeko kriptografiari esker botoak sekretuak dira, baina emaitzak frogagarriak izaten dira.",
+          "description": "Sinadura itsuek boto-orri bat botoa eman duenarekin lotzea eragozten dute, eta emaitzak frogagarriak izaten jarraitzen dute.",
           "title": "Diseinuz anonimoa"
         },
         "census": {
