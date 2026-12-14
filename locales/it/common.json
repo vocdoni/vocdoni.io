@@ -528,7 +528,7 @@
           "question": "In che modo il voto online è diverso da un sondaggio online?"
         },
         {
-          "answer": "Vocdoni cripta le schede di voto sul dispositivo del votante, utilizza crittografia a conoscenza zero per mantenere i voti anonimi, pubblica i risultati che chiunque può verificare, ed è completamente open source così le garanzie possono essere ispezionate.",
+          "answer": "Vocdoni cripta le schede di voto sul dispositivo del votante, autorizza ciascuna con una firma cieca per mantenere i voti anonimi, pubblica i risultati che chiunque può verificare, ed è completamente open source così le garanzie possono essere ispezionate.",
           "question": "Cosa rende sicuro l'approccio di Vocdoni?"
         }
       ],
@@ -1498,7 +1498,7 @@
           "title": "Verificabile end-to-end"
         },
         {
-          "description": "La crittografia zero-knowledge separa l'identità dalla scheda, così i voti rimangono anonimi e non possono essere tracciati, acquistati o forzati.",
+          "description": "Vocdoni verifica il diritto di voto e poi autorizza ogni scheda con una firma cieca, così i voti rimangono anonimi e non possono essere tracciati, acquistati o forzati.",
           "title": "Anonimo e resistente alla coercizione"
         },
         {
@@ -1607,7 +1607,7 @@
           "title": "Verificabile end-to-end"
         },
         {
-          "description": "La crittografia a conoscenza zero separa l'identità dal voto, così i voti rimangono segreti e non possono essere tracciati, acquistati o forzati.",
+          "description": "Vocdoni verifica il diritto di voto e poi autorizza ogni scheda con una firma cieca, così i voti rimangono anonimi e non possono essere tracciati, acquistati o forzati.",
           "title": "Anonimo e resistente alla coercizione"
         },
         {
@@ -1719,7 +1719,7 @@
           "title": "Verificabile end-to-end"
         },
         {
-          "description": "La crittografia zero-knowledge separa l'identità dal voto, così i voti rimangono segreti e non possono essere rintracciati, comprati o forzati.",
+          "description": "Vocdoni verifica il diritto di voto e poi autorizza ogni scheda con una firma cieca, così i voti rimangono anonimi e non possono essere tracciati, acquistati o forzati.",
           "title": "Anonimo e resistente alla coercizione"
         },
         {
@@ -1747,7 +1747,7 @@
             "question": "I membri possono votare in sicurezza da diversi paesi?"
           },
           {
-            "answer": "La crittografia zero-knowledge rende i voti non collegabili alle identità, e la minimizzazione dei dati limita ciò che viene raccolto, così i membri a rischio possono partecipare in sicurezza.",
+            "answer": "Le firme cieche rendono i voti non collegabili alle identità, e la minimizzazione dei dati limita ciò che viene raccolto, così i membri a rischio possono partecipare in sicurezza.",
             "question": "Come proteggi la privacy dei votanti a rischio?"
           },
           {
@@ -1832,7 +1832,7 @@
           "title": "Verificabile end-to-end"
         },
         {
-          "description": "La crittografia a conoscenza zero separa l'identità dal voto, così i voti restano segreti e non possono essere tracciati, comprati o costretti.",
+          "description": "Vocdoni verifica il diritto di voto e poi autorizza ogni scheda con una firma cieca, così i voti rimangono anonimi e non possono essere tracciati, acquistati o forzati.",
           "title": "Anonimo e resistente alle coercizioni"
         },
         {
@@ -1872,7 +1872,7 @@
             "question": "Possiamo organizzare elezioni con graduatoria o per più seggi?"
           },
           {
-            "answer": "Sì. La crittografia a conoscenza zero separa l'identità dalla scheda a livello matematico, quindi le schede restano segrete anche per gli amministratori e persino per Vocdoni.",
+            "answer": "Sì. Una firma cieca separa l'identità dalla scheda, quindi le schede restano segrete anche per gli amministratori e persino per Vocdoni.",
             "question": "La scheda è davvero segreta?"
           }
         ],
@@ -1944,7 +1944,7 @@
           "title": "Verificabile end-to-end"
         },
         {
-          "description": "La crittografia a conoscenza zero separa l'identità dalla scheda, così i voti restano segreti e non possono essere tracciati, comprati o forzati.",
+          "description": "Vocdoni verifica il diritto di voto e poi autorizza ogni scheda con una firma cieca, così i voti rimangono anonimi e non possono essere tracciati, acquistati o forzati.",
           "title": "Anonimo e resistente alle pressioni"
         },
         {
@@ -2566,7 +2566,7 @@
           "title": "Verificabile da capo a coda"
         },
         {
-          "description": "La crittografia a conoscenza zero separa l'identità dalla scheda, così i voti restano segreti e non possono essere ricondotti a qualcuno, comprati o sottoposti a coercizione.",
+          "description": "Vocdoni verifica il diritto di voto e poi autorizza ogni scheda con una firma cieca, così i voti rimangono anonimi e non possono essere tracciati, acquistati o forzati.",
           "title": "Anonimo e resistente alle pressioni"
         },
         {
@@ -2590,7 +2590,7 @@
       "faq": {
         "items": [
           {
-            "answer": "La crittografia a conoscenza zero separa l'identità di un membro dalla sua scheda, così nessun amministratore, datore di lavoro o fazione potrà mai collegare un voto a una persona.",
+            "answer": "Una firma cieca separa l'identità di un membro dalla sua scheda, così nessun amministratore, datore di lavoro o fazione potrà mai collegare un voto a una persona.",
             "question": "Come garantisci che la scheda sia segreta?"
           },
           {
@@ -2675,7 +2675,7 @@
           "title": "Verificabile end-to-end"
         },
         {
-          "description": "La crittografia a conoscenza zero separa l'identità dal voto, così i voti restano segreti e non sono tracciabili, acquistabili o coercibili.",
+          "description": "Vocdoni verifica il diritto di voto e poi autorizza ogni scheda con una firma cieca, così i voti rimangono anonimi e non possono essere tracciati, acquistati o forzati.",
           "title": "Anonimo e resistente alle coercizioni"
         },
         {
@@ -2784,7 +2784,7 @@
           "title": "Verificabile end-to-end"
         },
         {
-          "description": "La crittografia a conoscenza zero separa l'identità dalla scheda, così i voti restano segreti e non possono essere tracciati, comprati o forzati.",
+          "description": "Vocdoni verifica il diritto di voto e poi autorizza ogni scheda con una firma cieca, così i voti rimangono anonimi e non possono essere tracciati, acquistati o forzati.",
           "title": "Anonimo e resistente alle coercizioni"
         },
         {
@@ -3828,7 +3828,7 @@
       },
       "capabilities": {
         "anonymous": {
-          "description": "La crittografia a conoscenza zero mantiene i voti segreti, mentre i risultati restano dimostrabili.",
+          "description": "Le firme cieche impediscono di collegare una scheda a chi ha votato, mentre i risultati restano dimostrabili.",
           "title": "Anonimo per progettazione"
         },
         "census": {

@@ -528,7 +528,7 @@
           "question": "How is online voting different from an online survey?"
         },
         {
-          "answer": "Vocdoni encrypts ballots on the voter's device, uses zero-knowledge cryptography to keep votes anonymous, publishes results that anyone can verify, and is fully open source so the guarantees can be inspected.",
+          "answer": "Vocdoni encrypts ballots on the voter's device, authorizes each one with a blind signature to keep votes anonymous, publishes results that anyone can verify, and is fully open source so the guarantees can be inspected.",
           "question": "What makes Vocdoni's approach secure?"
         }
       ],
@@ -1498,7 +1498,7 @@
           "title": "End-to-end verifiable"
         },
         {
-          "description": "Zero-knowledge cryptography separates identity from ballot, so votes stay secret and cannot be traced, bought or coerced.",
+          "description": "Vocdoni checks eligibility, then authorizes each ballot with a blind signature, so votes stay secret and cannot be traced, bought or coerced.",
           "title": "Anonymous and coercion-resistant"
         },
         {
@@ -1607,7 +1607,7 @@
           "title": "End-to-end verifiable"
         },
         {
-          "description": "Zero-knowledge cryptography separates identity from ballot, so votes stay secret and cannot be traced, bought or coerced.",
+          "description": "Vocdoni checks eligibility, then authorizes each ballot with a blind signature, so votes stay secret and cannot be traced, bought or coerced.",
           "title": "Anonymous and coercion-resistant"
         },
         {
@@ -1719,7 +1719,7 @@
           "title": "End-to-end verifiable"
         },
         {
-          "description": "Zero-knowledge cryptography separates identity from ballot, so votes stay secret and cannot be traced, bought or coerced.",
+          "description": "Vocdoni checks eligibility, then authorizes each ballot with a blind signature, so votes stay secret and cannot be traced, bought or coerced.",
           "title": "Anonymous and coercion-resistant"
         },
         {
@@ -1747,7 +1747,7 @@
             "question": "Can members vote safely from different countries?"
           },
           {
-            "answer": "Zero-knowledge cryptography makes votes unlinkable to identities, and data minimization limits what is collected, so at-risk members can participate safely.",
+            "answer": "Blind signatures make votes unlinkable to identities, and data minimization limits what is collected, so at-risk members can participate safely.",
             "question": "How do you protect at-risk voters' privacy?"
           },
           {
@@ -1832,7 +1832,7 @@
           "title": "End-to-end verifiable"
         },
         {
-          "description": "Zero-knowledge cryptography separates identity from ballot, so votes stay secret and cannot be traced, bought or coerced.",
+          "description": "Vocdoni checks eligibility, then authorizes each ballot with a blind signature, so votes stay secret and cannot be traced, bought or coerced.",
           "title": "Anonymous and coercion-resistant"
         },
         {
@@ -1872,7 +1872,7 @@
             "question": "Can we run ranked or multi-seat elections?"
           },
           {
-            "answer": "Yes. Zero-knowledge cryptography separates identity from ballot at a mathematical level, so ballots stay secret even from administrators and from Vocdoni.",
+            "answer": "Yes. A blind signature separates identity from ballot, so ballots stay secret even from administrators and from Vocdoni.",
             "question": "Is the ballot really secret?"
           }
         ],
@@ -1944,7 +1944,7 @@
           "title": "End-to-end verifiable"
         },
         {
-          "description": "Zero-knowledge cryptography separates identity from ballot, so votes stay secret and cannot be traced, bought or coerced.",
+          "description": "Vocdoni checks eligibility, then authorizes each ballot with a blind signature, so votes stay secret and cannot be traced, bought or coerced.",
           "title": "Anonymous and coercion-resistant"
         },
         {
@@ -2567,7 +2567,7 @@
           "title": "End-to-end verifiable"
         },
         {
-          "description": "Zero-knowledge cryptography separates identity from ballot, so votes stay secret and cannot be traced, bought or coerced.",
+          "description": "Vocdoni checks eligibility, then authorizes each ballot with a blind signature, so votes stay secret and cannot be traced, bought or coerced.",
           "title": "Anonymous and coercion-resistant"
         },
         {
@@ -2591,7 +2591,7 @@
       "faq": {
         "items": [
           {
-            "answer": "Zero-knowledge cryptography separates a member's identity from their ballot, so no administrator, employer or faction can ever link a vote to a person.",
+            "answer": "A blind signature separates a member's identity from their ballot, so no administrator, employer or faction can ever link a vote to a person.",
             "question": "How do you guarantee the ballot is secret?"
           },
           {
@@ -2676,7 +2676,7 @@
           "title": "End-to-end verifiable"
         },
         {
-          "description": "Zero-knowledge cryptography separates identity from ballot, so votes stay secret and cannot be traced, bought or coerced.",
+          "description": "Vocdoni checks eligibility, then authorizes each ballot with a blind signature, so votes stay secret and cannot be traced, bought or coerced.",
           "title": "Anonymous and coercion-resistant"
         },
         {
@@ -2785,7 +2785,7 @@
           "title": "End-to-end verifiable"
         },
         {
-          "description": "Zero-knowledge cryptography separates identity from ballot, so votes stay secret and cannot be traced, bought or coerced.",
+          "description": "Vocdoni checks eligibility, then authorizes each ballot with a blind signature, so votes stay secret and cannot be traced, bought or coerced.",
           "title": "Anonymous and coercion-resistant"
         },
         {
@@ -3829,7 +3829,7 @@
       },
       "capabilities": {
         "anonymous": {
-          "description": "Privacy is configurable to match your governance requirements. Support anonymous voting with zkSNARKs, blind signatures, or other cryptographic approaches, while preserving end-to-end verifiability.",
+          "description": "Privacy is configurable to match your governance requirements. Anonymous voting uses blind signatures, so no one can link a ballot to a voter, while end-to-end verifiability is preserved.",
           "title": "Configurable privacy"
         },
         "census": {

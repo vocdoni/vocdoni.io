@@ -528,7 +528,7 @@
           "question": "En què es diferencia el vot en línia d'una enquesta en línia?"
         },
         {
-          "answer": "Vocdoni xifra les paperetes al dispositiu del votant, fa servir criptografia de coneixement zero per mantenir el vot anònim, publica resultats que qualsevol pot verificar i és totalment de codi obert perquè les garanties es puguin inspeccionar.",
+          "answer": "Vocdoni xifra les paperetes al dispositiu del votant, autoritza cadascuna amb una signatura cega per mantenir el vot anònim, publica resultats que qualsevol pot verificar i és totalment de codi obert perquè les garanties es puguin inspeccionar.",
           "question": "Què fa segur l'enfocament de Vocdoni?"
         }
       ],
@@ -1498,7 +1498,7 @@
           "title": "Verificable d'extrem a extrem"
         },
         {
-          "description": "La criptografia de coneixement zero separa la identitat de la papereta, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
+          "description": "Vocdoni comprova que la persona pot votar i després autoritza cada papereta amb una signatura cega, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
           "title": "Anònim i resistent a la coacció"
         },
         {
@@ -1607,7 +1607,7 @@
           "title": "Verificable d'extrem a extrem"
         },
         {
-          "description": "La criptografia de coneixement zero separa la identitat de la papereta, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
+          "description": "Vocdoni comprova que la persona pot votar i després autoritza cada papereta amb una signatura cega, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
           "title": "Anònim i resistent a la coacció"
         },
         {
@@ -1719,7 +1719,7 @@
           "title": "Verificable d'extrem a extrem"
         },
         {
-          "description": "La criptografia de coneixement zero separa la identitat de la papereta, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
+          "description": "Vocdoni comprova que la persona pot votar i després autoritza cada papereta amb una signatura cega, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
           "title": "Anònim i resistent a la coacció"
         },
         {
@@ -1747,7 +1747,7 @@
             "question": "Poden els membres votar de manera segura des de països diferents?"
           },
           {
-            "answer": "La criptografia de coneixement zero fa que els vots no es puguin vincular a les identitats, i la minimització de dades limita el que es recull, de manera que els membres en risc puguin participar de manera segura.",
+            "answer": "Les signatures cegues fan que els vots no es puguin vincular a les identitats, i la minimització de dades limita el que es recull, de manera que els membres en risc puguin participar de manera segura.",
             "question": "Com es protegeix la privadesa dels votants en risc?"
           },
           {
@@ -1832,7 +1832,7 @@
           "title": "Verificable d'extrem a extrem"
         },
         {
-          "description": "La criptografia de coneixement zero separa la identitat de la papereta, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
+          "description": "Vocdoni comprova que la persona pot votar i després autoritza cada papereta amb una signatura cega, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
           "title": "Anònim i resistent a la coacció"
         },
         {
@@ -1872,7 +1872,7 @@
             "question": "Podem organitzar eleccions preferencials o a càrrecs múltiples?"
           },
           {
-            "answer": "Sí. La criptografia de coneixement zero separa la identitat de la papereta a nivell matemàtic, així que el vot és secret fins i tot davant dels administradors i de Vocdoni.",
+            "answer": "Sí. Una signatura cega separa la identitat de la papereta, així que el vot és secret fins i tot davant dels administradors i de Vocdoni.",
             "question": "El vot és realment secret?"
           }
         ],
@@ -1944,7 +1944,7 @@
           "title": "Verificable d'extrem a extrem"
         },
         {
-          "description": "La criptografia de coneixement zero separa la identitat de la papereta, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
+          "description": "Vocdoni comprova que la persona pot votar i després autoritza cada papereta amb una signatura cega, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
           "title": "Anònim i resistent a la coacció"
         },
         {
@@ -2566,7 +2566,7 @@
           "title": "Verificable d'extrem a extrem"
         },
         {
-          "description": "La criptografia de coneixement zero separa la identitat de la papereta, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
+          "description": "Vocdoni comprova que la persona pot votar i després autoritza cada papereta amb una signatura cega, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
           "title": "Anònim i resistent a la coacció"
         },
         {
@@ -2590,7 +2590,7 @@
       "faq": {
         "items": [
           {
-            "answer": "La criptografia de coneixement zero separa la identitat de l'afiliat de la seva papereta, així que cap administrador, empresa ni facció pot vincular mai un vot a una persona.",
+            "answer": "Una signatura cega separa la identitat de l'afiliat de la seva papereta, així que cap administrador, empresa ni facció pot vincular mai un vot a una persona.",
             "question": "Com es garanteix que la papereta és secreta?"
           },
           {
@@ -2675,7 +2675,7 @@
           "title": "Verificable d'extrem a extrem"
         },
         {
-          "description": "La criptografia de coneixement zero separa la identitat de la papereta, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
+          "description": "Vocdoni comprova que la persona pot votar i després autoritza cada papereta amb una signatura cega, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
           "title": "Anònim i resistent a la coacció"
         },
         {
@@ -2784,7 +2784,7 @@
           "title": "Verificable d'extrem a extrem"
         },
         {
-          "description": "La criptografia de coneixement zero separa la identitat de la papereta, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
+          "description": "Vocdoni comprova que la persona pot votar i després autoritza cada papereta amb una signatura cega, així el vot és secret i no es pot rastrejar, comprar ni coaccionar.",
           "title": "Anònim i resistent a la coacció"
         },
         {
@@ -3828,7 +3828,7 @@
       },
       "capabilities": {
         "anonymous": {
-          "description": "La criptografia de coneixement zero manté els vots en secret mentre els resultats segueixen sent demostrables.",
+          "description": "Les signatures cegues impedeixen vincular una papereta amb qui ha votat, mentre els resultats segueixen sent demostrables.",
           "title": "Anònim per disseny"
         },
         "census": {

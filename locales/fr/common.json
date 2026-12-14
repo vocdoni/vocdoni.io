@@ -528,7 +528,7 @@
           "question": "En quoi le vote en ligne diffère-t-il d'un sondage en ligne ?"
         },
         {
-          "answer": "Vocdoni chiffre les bulletins sur l'appareil de l'électeur, utilise la cryptographie à connaissance zéro pour préserver l'anonymat des votes, publie des résultats que quiconque peut vérifier, et est entièrement open source pour que les garanties puissent être inspectées.",
+          "answer": "Vocdoni chiffre les bulletins sur l'appareil de l'électeur, autorise chacun d'eux grâce à une signature aveugle pour préserver l'anonymat des votes, publie des résultats que quiconque peut vérifier, et est entièrement open source pour que les garanties puissent être inspectées.",
           "question": "Qu'est-ce qui rend l'approche de Vocdoni sûre ?"
         }
       ],
@@ -1498,7 +1498,7 @@
           "title": "Vérifiable de bout en bout"
         },
         {
-          "description": "La cryptographie à divulgation nulle de connaissance sépare l'identité du bulletin, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou extorqués.",
+          "description": "Vocdoni vérifie l'éligibilité, puis autorise chaque bulletin grâce à une signature aveugle, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou extorqués.",
           "title": "Anonyme et résistant à la coercition"
         },
         {
@@ -1607,7 +1607,7 @@
           "title": "Vérifiable de bout en bout"
         },
         {
-          "description": "La cryptographie à connaissance zéro sépare l'identité du bulletin, de sorte que les votes restent secrets et ne peuvent pas être tracés, achetés ou forcés.",
+          "description": "Vocdoni vérifie l'éligibilité, puis autorise chaque bulletin grâce à une signature aveugle, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou extorqués.",
           "title": "Vote anonyme et résistant à la coercition"
         },
         {
@@ -1719,7 +1719,7 @@
           "title": "Vérifiable de bout en bout"
         },
         {
-          "description": "La cryptographie à connaissance zéro sépare l'identité du bulletin, de sorte que les votes restent secrets et ne peuvent pas être tracés, achetés ou contraints.",
+          "description": "Vocdoni vérifie l'éligibilité, puis autorise chaque bulletin grâce à une signature aveugle, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou extorqués.",
           "title": "Anonyme et résistant à la coercition"
         },
         {
@@ -1747,7 +1747,7 @@
             "question": "Les membres peuvent-ils voter en toute sécurité depuis différents pays ?"
           },
           {
-            "answer": "La cryptographie à connaissance zéro rend les votes impossibles à lier aux identités, et la minimisation des données limite ce qui est collecté, de sorte que les membres à risque peuvent participer en toute sécurité.",
+            "answer": "Les signatures aveugles rendent les votes impossibles à lier aux identités, et la minimisation des données limite ce qui est collecté, de sorte que les membres à risque peuvent participer en toute sécurité.",
             "question": "Comment protégez-vous la confidentialité des électeurs à risque ?"
           },
           {
@@ -1832,7 +1832,7 @@
           "title": "Vérifiable de bout en bout"
         },
         {
-          "description": "La cryptographie à connaissance zéro sépare l'identité du bulletin, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou forcés.",
+          "description": "Vocdoni vérifie l'éligibilité, puis autorise chaque bulletin grâce à une signature aveugle, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou extorqués.",
           "title": "Anonyme et résistant à la coercition"
         },
         {
@@ -1872,7 +1872,7 @@
             "question": "Pouvons-nous organiser des élections classées ou multi-sièges ?"
           },
           {
-            "answer": "Oui. La cryptographie à connaissance zéro sépare mathématiquement l'identité du bulletin, de sorte que les bulletins restent secrets même pour les administrateurs et pour Vocdoni.",
+            "answer": "Oui. Une signature aveugle sépare l'identité du bulletin, de sorte que les bulletins restent secrets même pour les administrateurs et pour Vocdoni.",
             "question": "Le bulletin de vote est-il vraiment secret ?"
           }
         ],
@@ -1944,7 +1944,7 @@
           "title": "Vérifiable de bout en bout"
         },
         {
-          "description": "La cryptographie à connaissance zéro sépare l'identité du bulletin, de sorte que les votes restent secrets et ne peuvent pas être tracés, achetés ou coercés.",
+          "description": "Vocdoni vérifie l'éligibilité, puis autorise chaque bulletin grâce à une signature aveugle, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou extorqués.",
           "title": "Anonyme et résistant à la coercition"
         },
         {
@@ -2566,7 +2566,7 @@
           "title": "Vérifiable de bout en bout"
         },
         {
-          "description": "La cryptographie à zéro connaissance sépare l'identité du bulletin, ce qui maintient les votes secrets et empêche qu'ils soient retracés, achetés ou extorqués.",
+          "description": "Vocdoni vérifie l'éligibilité, puis autorise chaque bulletin grâce à une signature aveugle, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou extorqués.",
           "title": "Vote anonyme et résistant à la coercition"
         },
         {
@@ -2590,7 +2590,7 @@
       "faq": {
         "items": [
           {
-            "answer": "La cryptographie à zéro connaissance sépare l'identité d'un adhérent de son bulletin, de sorte qu'aucun administrateur, employeur ou faction ne peut jamais associer un vote à une personne.",
+            "answer": "Une signature aveugle sépare l'identité d'un adhérent de son bulletin, de sorte qu'aucun administrateur, employeur ou faction ne peut jamais associer un vote à une personne.",
             "question": "Comment garantissez-vous que le scrutin est secret ?"
           },
           {
@@ -2675,7 +2675,7 @@
           "title": "Vérifiable de bout en bout"
         },
         {
-          "description": "La cryptographie à connaissance zéro sépare l'identité du bulletin, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou coercés.",
+          "description": "Vocdoni vérifie l'éligibilité, puis autorise chaque bulletin grâce à une signature aveugle, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou extorqués.",
           "title": "Anonyme et résistant à la coercition"
         },
         {
@@ -2784,7 +2784,7 @@
           "title": "Vérifiable de bout en bout"
         },
         {
-          "description": "La cryptographie à connaissance zéro dissocie l'identité du vote, ainsi les votes restent secrets et ne peuvent pas être retracés, achetés ou contraints.",
+          "description": "Vocdoni vérifie l'éligibilité, puis autorise chaque bulletin grâce à une signature aveugle, de sorte que les votes restent secrets et ne peuvent pas être retracés, achetés ou extorqués.",
           "title": "Anonyme et résistant à la coercition"
         },
         {
@@ -3828,7 +3828,7 @@
       },
       "capabilities": {
         "anonymous": {
-          "description": "La cryptographie à connaissance nulle garde les bulletins secrets, tout en rendant les résultats vérifiables.",
+          "description": "Les signatures aveugles empêchent de relier un bulletin à son électeur, tout en rendant les résultats vérifiables.",
           "title": "Anonyme par conception"
         },
         "census": {
