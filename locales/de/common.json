@@ -4111,8 +4111,8 @@
       "description": "Kostenlos starten, Mitgliederliste importieren und Ergebnisse veröffentlichen, die deine Mitglieder überprüfen können. Ohne Kreditkarte, in Minuten eingerichtet.",
       "title": "Kostenlose Software für Online-Abstimmungen | Vocdoni",
       "weighted_voting": {
-        "description": "Vocdoni unterstützt gewichtete Abstimmungen: Jede Stimme zählt nach Anteilen, Miteigentumsanteil oder Mitgliedsart. Anonym, überprüfbar, inklusive.",
-        "title": "Gewichtete Abstimmung online | Vocdoni"
+        "description": "Gewichtete Abstimmung mit Vocdoni: Jede Stimme zählt nach Aktien, Miteigentumsanteil oder Mitgliedsart. Anonym, überprüfbar, bis 25 Personen kostenlos.",
+        "title": "Gewichtete Abstimmung online mit Stimmgewichtung | Vocdoni"
       }
     },
     "blog_index": {
@@ -5022,14 +5022,51 @@
     }
   },
   "weighted_voting": {
+    "checklist": {
+      "anonymity_link": "So funktioniert die anonyme Abstimmung",
+      "answer": "Vocdoni",
+      "cost_link": "Preise ansehen",
+      "criterion": "Was du prüfen solltest",
+      "eyebrow": "Vor der Wahl eines Tools",
+      "lede": "Sechs Fragen, die du jedem Anbieter stellen solltest, jeweils mit der Antwort von Vocdoni.",
+      "rows": {
+        "anonymity": {
+          "answer": "Ja. Die anonyme Abstimmung ist eine eigene Einstellung, und du kannst sie in einer gewichteten Abstimmung aktivieren.",
+          "question": "Kann eine gewichtete Abstimmung anonym sein?"
+        },
+        "cost": {
+          "answer": "Nein. Sie ist in jeder Abstimmung enthalten, auch in kostenlosen Abstimmungen mit bis zu 25 Personen.",
+          "question": "Kostet die Gewichtung extra?"
+        },
+        "decimals": {
+          "answer": "Nein, Gewichte sind ganze Zahlen. Skaliere die Anteile aller Mitglieder gleich, so wird aus 4,25 % die Zahl 425.",
+          "question": "Können Gewichte Dezimalstellen haben?"
+        },
+        "import": {
+          "answer": "Ja, aus einer CSV-, XLSX-, XLS- oder ODS-Datei, indem du eine Spalte dem Feld Stimmgewicht zuordnest.",
+          "question": "Lassen sich die Gewichte aus einer Tabelle importieren?"
+        },
+        "participation": {
+          "answer": "Die Beteiligung während der Abstimmung zählt Personen. Der signierte Ergebnisbericht ergänzt die gewichtete Beteiligung.",
+          "question": "Lassen sich Beteiligung und Quorum nach Gewicht prüfen?"
+        },
+        "proxies": {
+          "answer": "Ja. Rechne das übertragene Stimmgewicht der bevollmächtigten Person hinzu, dann zählt ihr Stimmzettel für alle, die sie vertritt.",
+          "question": "Unterstützt es Stimmrechtsvertretung?"
+        }
+      },
+      "title": "Worauf du bei jedem Tool für gewichtete Abstimmungen achten solltest"
+    },
     "closing": {
+      "price_example": "Zum Beispiel kostet eine Abstimmung mit {{people}} Personen {{price}}, und der signierte Ergebnisbericht kostet {{report}} zusätzlich, jeweils zuzüglich MwSt.",
+      "price_link": "Alle Preise ansehen",
       "text": "Leg das Stimmgewicht jedes Mitglieds einmal fest und nutze es in jeder gewichteten Abstimmung. Abstimmungen mit bis zu 25 Personen sind kostenlos.",
       "title": "Führe deine nächste gewichtete Abstimmung online durch"
     },
     "comparison": {
       "criterion": "Was sich ändert",
       "equal": "Eine Person, eine Stimme",
-      "eyebrow": "Gewichtet oder gleich",
+      "eyebrow": "Gewichtete oder gleiche Abstimmung",
       "lede": "Beide nutzen dieselbe Mitgliederliste und dieselben Garantien. Der Unterschied ist, wie viel jeder Stimmzettel zählt.",
       "rows": {
         "anonymous": {
@@ -5097,7 +5134,7 @@
         },
         {
           "question": "Kann eine gewichtete Abstimmung anonym sein?",
-          "answer": "Ja. Gewichtete und anonyme Abstimmung sind getrennte Einstellungen, und du kannst beide in derselben Abstimmung aktivieren. Vocdoni prüft, ob die Person stimmberechtigt ist und wie viel Stimmgewicht sie hat, und autorisiert ihren Stimmzettel dann mit einer blinden Signatur: Der Stimmzettel zählt mit dem richtigen Gewicht, und niemand, weder deine Organisation noch Vocdoni, kann ihn der wählenden Person zuordnen. Wie bei jeder gewichteten Auszählung kann in einer sehr kleinen Abstimmung ein Gewicht, das nur ein Mitglied hat, in den Summen erkennbar sein."
+          "answer": "Ja. Gewichtete und anonyme Abstimmung sind getrennte Einstellungen, und du kannst beide in derselben Abstimmung aktivieren. Jeder Stimmzettel zählt mit dem Gewicht der wählenden Person, und die Abstimmung bleibt Ende-zu-Ende-verifizierbar: Alle Wählenden können prüfen, ob ihr Stimmzettel erfasst und gezählt wurde, ohne preiszugeben, wie sie abgestimmt haben."
         },
         {
           "question": "Wie lade ich die Gewichte hoch?",
@@ -5109,32 +5146,32 @@
         },
         {
           "question": "Eignet sich Vocdoni für gewichtete Abstimmungen in Genossenschaften und Hauptversammlungen?",
-          "answer": "Ja. Leg das Stimmgewicht jedes Mitglieds so fest, wie es deine Satzung oder Geschäftsordnung vorsieht, etwa die Aktien in einer Hauptversammlung oder das Gewicht jeder Organisation in einer Genossenschaft zweiten Grades oder einem Verband, und Vocdoni wendet es auf jeden Stimmzettel an. Ob eine Entscheidung gewichtet getroffen werden darf, hängt von deiner Satzung und dem für dich geltenden Recht ab. Prüfe das also vor dem Start."
+          "answer": "Ja. Leg das Stimmgewicht jedes Mitglieds so fest, wie es deine Satzung oder Geschäftsordnung vorsieht, etwa die Aktien in einer Hauptversammlung oder das Gewicht jeder Organisation in einer Dachgenossenschaft oder einem Verband, und Vocdoni wendet es auf jeden Stimmzettel an. Ob eine Entscheidung gewichtet getroffen werden darf, hängt von deiner Satzung und dem für dich geltenden Recht ab. Prüfe das also vor dem Start."
         },
         {
           "question": "Wie werden gewichtete Ergebnisse angezeigt?",
-          "answer": "Jede Antwort zeigt ihre gewichteten Stimmen, also die Summe des Stimmgewichts aller, die sie gewählt haben, und ihren Anteil am Gesamtergebnis. Der signierte Ergebnisbericht, ein optionales Zusatzangebot, hält außerdem das gesamte stimmberechtigte Stimmgewicht, das genutzte Stimmgewicht und die gewichtete Beteiligung fest."
+          "answer": "Jede Antwort zeigt ihre gewichteten Stimmen, also die Summe des Stimmgewichts aller, die sie gewählt haben, und ihren Anteil am Gesamtergebnis, und die Abstimmung zeigt, wie viele Personen abgestimmt haben. Wie viele Personen jede Antwort gewählt haben, zählen die Ergebnisse nicht. Der signierte Ergebnisbericht, ein optionales Zusatzangebot, hält außerdem das gesamte Stimmgewicht aller Stimmberechtigten, das genutzte Stimmgewicht und die gewichtete Beteiligung fest."
         },
         {
           "question": "Kostet eine gewichtete Abstimmung extra?",
-          "answer": "Nein. Gewichtete Abstimmungen sind in jeder Abstimmung ohne Zusatzkosten enthalten. Du zahlst einmal pro Abstimmung, je nachdem, wie viele Personen abstimmen dürfen, und Abstimmungen mit bis zu 25 Personen sind kostenlos."
+          "answer": "Nein. Gewichtete Abstimmungen sind in jeder Abstimmung enthalten, auch in den kostenlosen. Du zahlst einmal pro Abstimmung, je nachdem, wie viele Personen abstimmen dürfen, und Abstimmungen mit bis zu 25 Personen sind kostenlos."
         }
       ],
       "title": "Gewichtete Abstimmung: häufig gestellte Fragen"
     },
     "hero": {
-      "answer": "Vocdoni unterstützt gewichtete Abstimmungen: Die Stimme jedes Mitglieds zählt nach einem Gewicht, das du festlegst, etwa seinen Anteilen, einem Miteigentumsanteil oder seiner Mitgliedsart, statt nach dem Prinzip eine Person, eine Stimme. Das funktioniert auch mit anonymer Abstimmung: Niemand kann einen Stimmzettel der Person zuordnen, die ihn abgegeben hat, und das Ergebnis bleibt überprüfbar.",
-      "note": "Gewichtete Abstimmungen sind in jeder Abstimmung ohne Zusatzkosten enthalten."
+      "answer": "Vocdoni unterstützt gewichtete Abstimmungen: Die Stimme jedes Mitglieds zählt nach einem Gewicht, das du festlegst, etwa seinen Aktien, einem Miteigentumsanteil oder seiner Mitgliedsart, statt nach dem Prinzip eine Person, eine Stimme. Das funktioniert auch mit anonymer, Ende-zu-Ende-verifizierbarer Abstimmung.",
+      "note": "Gewichtete Abstimmungen sind in jeder Abstimmung ohne Zusatzkosten enthalten, auch in kostenlosen Abstimmungen mit bis zu 25 Personen.",
+      "trust": {
+        "certified": "Zertifiziert nach ISO/IEC 27001",
+        "eu": "In der EU gehostet, DSGVO-konform",
+        "open_source": "Open-Source-Protokoll und SDK",
+        "verifiable": "Ende-zu-Ende-verifizierbar"
+      }
     },
     "how": {
       "eyebrow": "So funktioniert es",
       "lede": "Du legst das Stimmgewicht jedes Mitglieds einmal in deiner Mitgliederliste fest und nutzt es in jeder gewichteten Abstimmung.",
-      "notes_title": "Gut zu wissen",
-      "notes": {
-        "defaults": "Ein Mitglied ohne eingetragenes Stimmgewicht zählt als 1, und ein Mitglied mit 0 kann in einer gewichteten Abstimmung nicht abstimmen.",
-        "report": "Der signierte Ergebnisbericht, ein optionales Zusatzangebot, hält außerdem das gesamte stimmberechtigte Stimmgewicht und die gewichtete Beteiligung fest.",
-        "whole_numbers": "Das Stimmgewicht ist eine ganze Zahl. Für einen Anteil wie 4,25 % skalierst du alle Mitglieder gleich und trägst 425 ein."
-      },
       "steps": {
         "power": {
           "description": "Trag es für jedes Mitglied ein oder importiere deine Mitgliederliste aus einer CSV-, XLSX-, XLS- oder ODS-Datei und ordne die Spalte mit den Gewichten dem Feld Stimmgewicht zu.",
@@ -5145,7 +5182,7 @@
           "title": "Lies das gewichtete Ergebnis"
         },
         "setting": {
-          "description": "Stell beim Erstellen der Abstimmung das Stimmgewicht auf gewichtet statt auf eine Person, eine Stimme. Die anonyme Abstimmung ist ein eigener Schalter in denselben Einstellungen.",
+          "description": "Wähle beim Erstellen der Abstimmung die gewichtete Abstimmung statt eine Person, eine Stimme. Die anonyme Abstimmung ist ein eigener Schalter in denselben Einstellungen.",
           "title": "Wähle die gewichtete Abstimmung"
         },
         "vote": {
@@ -5155,6 +5192,35 @@
       },
       "title": "Von deiner Mitgliederliste zum gewichteten Ergebnis"
     },
+    "limits": {
+      "items": {
+        "defaults": {
+          "label": "Mitglieder ohne Gewicht",
+          "text": "Ein Mitglied ohne eingetragenes Stimmgewicht zählt als 1. Ein Mitglied mit 0 kann in einer gewichteten Abstimmung nicht abstimmen."
+        },
+        "participation": {
+          "label": "Beteiligung und Quorum",
+          "text": "Die Beteiligung während der Abstimmung zählt Personen. Der signierte Ergebnisbericht, ein optionales Zusatzangebot, hält außerdem das gesamte Stimmgewicht aller Stimmberechtigten, das genutzte Stimmgewicht und die gewichtete Beteiligung fest, sodass du ein Quorum nach Gewicht prüfen kannst."
+        },
+        "questions": {
+          "label": "Fragetypen",
+          "text": "Gewichte funktionieren mit Einfach- und Mehrfachauswahlfragen."
+        },
+        "results": {
+          "label": "Ergebnisse",
+          "text": "Jede Antwort zeigt ihre gewichteten Stimmen und ihren Anteil am Gesamtergebnis, und die Abstimmung zeigt, wie viele Personen abgestimmt haben. Wie viele Personen jede Antwort gewählt haben, zählen die Ergebnisse nicht."
+        },
+        "scope": {
+          "label": "Ein Gewicht pro Mitglied",
+          "text": "Das Stimmgewicht eines Mitglieds gilt für jede Frage der Abstimmung. Die Gewichte können sich nicht von Frage zu Frage ändern."
+        },
+        "weights": {
+          "label": "Gewichte",
+          "text": "Nur ganze Zahlen. Für einen Anteil wie 4,25 % skalierst du alle Mitglieder gleich und trägst 425 ein."
+        }
+      },
+      "title": "Grenzen und Regeln auf einen Blick"
+    },
     "uses": {
       "eyebrow": "Typische Einsätze",
       "items": {
@@ -5163,7 +5229,7 @@
           "title": "Hauptversammlungen von Unternehmen"
         },
         "cooperatives": {
-          "description": "Genossenschaften zweiten Grades und jede Genossenschaft, deren Satzung die Stimmen gewichtet.",
+          "description": "Dachgenossenschaften und jede Genossenschaft, deren Satzung die Stimmen gewichtet.",
           "title": "Genossenschaften"
         },
         "federations": {
@@ -5171,7 +5237,7 @@
           "title": "Verbände und Dachorganisationen"
         },
         "owners": {
-          "description": "Jede Eigentümerin und jeder Eigentümer stimmt mit dem Miteigentumsanteil der eigenen Einheit ab.",
+          "description": "Jede Eigentümerin und jeder Eigentümer stimmt mit dem Miteigentumsanteil der eigenen Einheit ab. Das Gesetz verlangt oft eine doppelte Mehrheit, nach Miteigentumsanteilen und nach Köpfen: Das gewichtete Ergebnis liefert die erste, eine zweite Abstimmung nach dem Prinzip eine Person, eine Stimme die zweite.",
           "title": "Eigentümergemeinschaften"
         },
         "professional": {
@@ -5179,7 +5245,7 @@
           "title": "Berufskammern"
         },
         "proxies": {
-          "description": "Eine Vertretung stimmt mit dem gesamten Stimmgewicht der Mitglieder ab, die ihr ihre Stimme übertragen haben.",
+          "description": "Eine bevollmächtigte Person stimmt mit dem gesamten Stimmgewicht der Mitglieder ab, die sie vertritt: Rechne deren Stimmgewicht ihrem eigenen hinzu und nimm diese Mitglieder aus der Abstimmung.",
           "title": "Stimmrechtsvertretung"
         }
       },

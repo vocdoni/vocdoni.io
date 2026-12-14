@@ -94,6 +94,13 @@ const getLocalizedValue = (pageContext: PageContext, locale: string, key: string
   return getNestedValue(store?.[locale]?.common, key)
 }
 
+/** Pages about one feature of the Vocdoni App, whose WebPage node is about the app's SoftwareApplication. */
+const APP_FEATURE_PAGES: ReadonlySet<string> = new Set(['/app/weighted-voting'])
+
+/** The `{ title }` objects of a locale array, skipping anything that is not one. */
+const asItems = (value: unknown): { title?: unknown }[] =>
+  Array.isArray(value) ? value.filter((item): item is { title?: unknown } => !!item && typeof item === 'object') : []
+
 const getPageSchemaType = (urlLogical: string) => {
   if (urlLogical === '/about-us') return 'AboutPage'
   if (urlLogical === '/contact') return 'ContactPage'
@@ -402,6 +409,9 @@ export function HeadTags(pageContext: PageContext) {
     publisher: { '@id': `${siteUrl}/#organization` },
   }
 
+  // A feature page of the app describes the app itself: point at its one SoftwareApplication node by @id
+  // rather than emitting a second one here.
+  const describesApp = APP_FEATURE_PAGES.has(urlLogical)
   const pageSchema = {
     '@context': 'https://schema.org',
     '@type': getPageSchemaType(urlLogical),
@@ -411,9 +421,18 @@ export function HeadTags(pageContext: PageContext) {
     isPartOf: {
       '@id': `${siteUrl}/#website`,
     },
+    ...(describesApp
+      ? { about: { '@id': `${siteUrl}/#vocdoni-app` }, mainEntity: { '@id': `${siteUrl}/#vocdoni-app` } }
+      : {}),
     ...(description ? { description } : {}),
     ...(ogImageUrl ? { image: ogImageUrl } : {}),
   }
+
+  // The app's features as the landing names them, led by weighted voting, which has its own page.
+  const appFeatureList = [
+    getLocalizedValue(pageContext, effectiveLocale, 'weighted_voting.comparison.weighted'),
+    ...asItems(getLocalizedValue(pageContext, effectiveLocale, 'app_landing.features.items')).map((item) => item.title),
+  ].filter((feature): feature is string => typeof feature === 'string' && feature.trim() !== '')
 
   const appSchema =
     urlLogical === '/app'
@@ -436,6 +455,7 @@ export function HeadTags(pageContext: PageContext) {
             priceCurrency: 'EUR',
           },
           ...(description ? { description } : {}),
+          ...(appFeatureList.length ? { featureList: appFeatureList } : {}),
         }
       : null
 

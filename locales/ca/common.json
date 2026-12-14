@@ -4111,8 +4111,8 @@
       "description": "Comenceu gratis, importeu la vostra llista de socis i publiqueu resultats que els vostres membres poden verificar. Sense targeta de crèdit, configureu en minuts.",
       "title": "Programari de vot en línia gratuït per a organitzacions | Vocdoni",
       "weighted_voting": {
-        "description": "Vocdoni permet el vot ponderat: el vot de cada membre compta segons les seves accions, el seu coeficient o el tipus de soci. Anònim, verificable i inclòs.",
-        "title": "Votació en línia amb vot ponderat | Vocdoni"
+        "description": "Vocdoni permet el vot ponderat: cada vot compta segons accions, coeficient o tipus de soci. Anònim, verificable i gratuït fins a 25 votants.",
+        "title": "Vot ponderat en línia: plataforma de votació | Vocdoni"
       }
     },
     "blog_index": {
@@ -5022,7 +5022,44 @@
     }
   },
   "weighted_voting": {
+    "checklist": {
+      "anonymity_link": "Com funciona el vot anònim",
+      "answer": "Vocdoni",
+      "cost_link": "Vegeu els preus",
+      "criterion": "Què cal comprovar",
+      "eyebrow": "Abans de triar",
+      "lede": "Sis preguntes que val la pena fer a qualsevol proveïdor, amb la resposta de Vocdoni a cadascuna.",
+      "rows": {
+        "anonymity": {
+          "answer": "Sí. El vot anònim és un ajust a part, i el podeu activar en una votació ponderada.",
+          "question": "Una votació ponderada pot ser anònima?"
+        },
+        "cost": {
+          "answer": "No. Està inclòs en cada votació, també en les votacions gratuïtes de fins a 25 persones.",
+          "question": "Ponderar el vot costa més?"
+        },
+        "decimals": {
+          "answer": "No, els pesos són nombres enters. Apliqueu la mateixa escala als coeficients de tots els membres, de manera que 4,25 % passa a ser 425.",
+          "question": "Els pesos poden tenir decimals?"
+        },
+        "import": {
+          "answer": "Sí, des d'un fitxer CSV, XLSX, XLS o ODS, assignant una columna al camp de poder de votació.",
+          "question": "Es poden importar els pesos des d'un full de càlcul?"
+        },
+        "participation": {
+          "answer": "La participació durant la votació compta persones. L'informe signat de resultats hi afegeix la participació ponderada.",
+          "question": "Es pot comprovar la participació i el quòrum per pes?"
+        },
+        "proxies": {
+          "answer": "Sí. Sumeu el poder de votació delegat al del representant, i la seva papereta compta per totes les persones que representa.",
+          "question": "Admet vots delegats?"
+        }
+      },
+      "title": "Què cal comprovar en qualsevol eina de vot ponderat"
+    },
     "closing": {
+      "price_example": "Per exemple, una votació amb {{people}} persones costa {{price}}, i l'informe signat de resultats hi afegeix {{report}}, IVA a part en tots dos casos.",
+      "price_link": "Vegeu tots els preus",
       "text": "Definiu una sola vegada el poder de votació de cada membre i feu-lo servir en totes les votacions ponderades. Les votacions de fins a 25 persones són gratuïtes.",
       "title": "Organitzeu en línia la vostra propera votació ponderada"
     },
@@ -5097,7 +5134,7 @@
         },
         {
           "question": "El vot ponderat pot ser anònim?",
-          "answer": "Sí. El vot ponderat i el vot anònim són ajustos independents, i podeu activar-los tots dos en la mateixa votació. Vocdoni comprova que la persona té dret a votar i quant poder de votació té, i després autoritza la seva papereta amb una signatura cega: la papereta compta amb el pes correcte i ningú, ni la vostra organització ni Vocdoni, no la pot vincular amb qui vota. Com en qualsevol recompte ponderat, en una votació molt petita un pes que només té un membre es pot reconèixer als totals."
+          "answer": "Sí. El vot ponderat i el vot anònim són ajustos independents, i podeu activar-los tots dos en la mateixa votació. Cada papereta compta amb el pes de qui vota, i la votació continua sent verificable d'extrem a extrem: cada persona pot comprovar que la seva papereta s'ha registrat i comptat, sense revelar el seu vot."
         },
         {
           "question": "Com pujo els pesos?",
@@ -5113,28 +5150,28 @@
         },
         {
           "question": "Com es mostren els resultats ponderats?",
-          "answer": "Cada resposta mostra els seus vots ponderats, la suma del poder de votació de totes les persones que l'han triada, i el seu percentatge del total. L'informe signat de resultats, un complement opcional, també recull el poder de votació total amb dret a vot, el poder de votació utilitzat i la participació ponderada."
+          "answer": "Cada resposta mostra els seus vots ponderats, la suma del poder de votació de totes les persones que l'han triada, i el seu percentatge del total, i la votació mostra quantes persones han votat. Els resultats no compten quantes persones han triat cada resposta. L'informe signat de resultats, un complement opcional, també recull el poder de votació total de qui té dret a vot, el poder de votació utilitzat i la participació ponderada."
         },
         {
           "question": "El vot ponderat costa més?",
-          "answer": "No. El vot ponderat està inclòs en cada votació, sense cap cost addicional. Pagueu una vegada per votació, segons quantes persones poden votar, i les votacions de fins a 25 persones són gratuïtes."
+          "answer": "No. El vot ponderat està inclòs en cada votació, també en les gratuïtes. Pagueu una vegada per votació, segons quantes persones poden votar, i les votacions de fins a 25 persones són gratuïtes."
         }
       ],
       "title": "Vot ponderat: preguntes freqüents"
     },
     "hero": {
-      "answer": "Vocdoni permet el vot ponderat: el vot de cada membre compta segons un pes que vosaltres definiu, com les seves accions, un coeficient de propietat o el seu tipus de soci, en lloc d'una persona, un vot. Funciona amb el vot anònim, de manera que ningú no pot vincular una papereta amb la persona que l'ha emesa, i el resultat continua sent verificable.",
-      "note": "El vot ponderat està inclòs en cada votació, sense cap cost addicional."
+      "answer": "Vocdoni permet el vot ponderat: el vot de cada membre compta segons un pes que vosaltres definiu, com les seves accions, un coeficient de propietat o el seu tipus de soci, en lloc d'una persona, un vot. Funciona amb el vot anònim i verificable d'extrem a extrem.",
+      "note": "El vot ponderat està inclòs en cada votació sense cap cost addicional, també en les votacions gratuïtes de fins a 25 persones.",
+      "trust": {
+        "certified": "Certificació ISO/IEC 27001",
+        "eu": "Allotjat a la UE, conforme al RGPD",
+        "open_source": "Protocol i SDK de codi obert",
+        "verifiable": "Verificable d'extrem a extrem"
+      }
     },
     "how": {
       "eyebrow": "Com funciona",
       "lede": "Definiu el poder de votació de cada membre una sola vegada, a la vostra llista de membres, i el feu servir en totes les votacions ponderades.",
-      "notes_title": "Bo de saber",
-      "notes": {
-        "defaults": "Un membre sense poder de votació definit compta com a 1, i un membre amb 0 no pot votar en una votació ponderada.",
-        "report": "L'informe signat de resultats, un complement opcional, també recull el poder de votació total amb dret a vot i la participació ponderada.",
-        "whole_numbers": "El poder de votació és un nombre enter. Per fer servir un coeficient com 4,25 %, escaleu igual tots els membres i introduïu 425."
-      },
       "steps": {
         "power": {
           "description": "Escriviu-lo per a cada membre, o importeu la llista de membres des d'un fitxer CSV, XLSX, XLS o ODS i assigneu la columna dels pesos al camp de poder de votació.",
@@ -5145,7 +5182,7 @@
           "title": "Consulteu el resultat ponderat"
         },
         "setting": {
-          "description": "En crear la votació, trieu el poder de votació ponderat en lloc d'una persona, un vot. El vot anònim és un altre interruptor als mateixos ajustos.",
+          "description": "En crear la votació, trieu el vot ponderat pel poder de votació en lloc d'una persona, un vot. El vot anònim és un altre interruptor als mateixos ajustos.",
           "title": "Trieu el vot ponderat per a la votació"
         },
         "vote": {
@@ -5155,12 +5192,41 @@
       },
       "title": "De la llista de membres a un resultat ponderat"
     },
+    "limits": {
+      "items": {
+        "defaults": {
+          "label": "Membres sense pes",
+          "text": "Un membre sense poder de votació definit compta com a 1. Un membre amb 0 no pot votar en una votació ponderada."
+        },
+        "participation": {
+          "label": "Participació i quòrum",
+          "text": "La participació durant la votació compta persones. L'informe signat de resultats, un complement opcional, també recull el poder de votació total de qui té dret a vot, el poder de votació utilitzat i la participació ponderada, perquè pugueu comprovar un quòrum per pes."
+        },
+        "questions": {
+          "label": "Tipus de pregunta",
+          "text": "Els pesos funcionen amb preguntes d'opció única i d'opció múltiple."
+        },
+        "results": {
+          "label": "Resultats",
+          "text": "Cada resposta mostra els seus vots ponderats i el seu percentatge del total, i la votació mostra quantes persones han votat. Els resultats no compten quantes persones han triat cada resposta."
+        },
+        "scope": {
+          "label": "Un pes per membre",
+          "text": "El poder de votació d'un membre s'aplica a totes les preguntes de la votació. Els pesos no poden canviar d'una pregunta a una altra."
+        },
+        "weights": {
+          "label": "Pesos",
+          "text": "Només nombres enters. Per fer servir un coeficient com 4,25 %, apliqueu la mateixa escala a tots els membres i introduïu 425."
+        }
+      },
+      "title": "Límits i regles d'un cop d'ull"
+    },
     "uses": {
       "eyebrow": "Usos habituals",
       "items": {
         "agm": {
           "description": "Cada accionista vota en proporció a les accions que té.",
-          "title": "Juntes generals d'empreses"
+          "title": "Juntes generals de societats"
         },
         "cooperatives": {
           "description": "Cooperatives de segon grau i qualsevol cooperativa amb uns estatuts que ponderin el vot.",
@@ -5171,7 +5237,7 @@
           "title": "Federacions i entitats de segon grau"
         },
         "owners": {
-          "description": "Cada propietari vota amb el coeficient de participació del seu immoble.",
+          "description": "Cada propietari vota amb el coeficient del seu immoble. La llei sovint exigeix una doble majoria, per coeficients i per nombre de propietaris: el resultat ponderat us dona la primera, i una segona votació d'una persona, un vot, us dona la segona.",
           "title": "Comunitats de propietaris"
         },
         "professional": {
@@ -5179,7 +5245,7 @@
           "title": "Col·legis professionals"
         },
         "proxies": {
-          "description": "Un representant vota amb la suma del poder de votació dels membres que li han delegat el vot.",
+          "description": "Sumeu el poder de votació dels membres que deleguen al del seu representant i deixeu aquests membres fora de la votació, així una sola papereta compta per totes les persones representades.",
           "title": "Vots delegats"
         }
       },

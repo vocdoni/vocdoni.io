@@ -4111,8 +4111,8 @@
       "description": "Comece grátis, importe sua lista de associados e publique resultados que seus membros podem verificar. Sem cartão de crédito, configuração em minutos.",
       "title": "Software de votação online gratuito para organizações | Vocdoni",
       "weighted_voting": {
-        "description": "A Vocdoni oferece voto ponderado: o voto de cada membro conta pelas ações, fração ideal ou tipo de associado. Anônimo, verificável e sempre incluído.",
-        "title": "Votação online com voto ponderado | Vocdoni"
+        "description": "A Vocdoni oferece voto ponderado: cada voto conta pelas ações, fração ideal ou tipo de associado. Anônimo, verificável e grátis para até 25 eleitores.",
+        "title": "Voto ponderado online: plataforma de votação | Vocdoni"
       }
     },
     "blog_index": {
@@ -5022,9 +5022,46 @@
     }
   },
   "weighted_voting": {
+    "checklist": {
+      "anonymity_link": "Como funciona o voto anônimo",
+      "answer": "Vocdoni",
+      "cost_link": "Ver preços",
+      "criterion": "O que verificar",
+      "eyebrow": "Antes de escolher",
+      "lede": "Seis perguntas para fazer a qualquer fornecedor, com a resposta da Vocdoni para cada uma.",
+      "rows": {
+        "anonymity": {
+          "answer": "Sim. O voto anônimo é uma configuração separada, e você pode ativá-lo em uma votação ponderada.",
+          "question": "Uma votação ponderada pode ser anônima?"
+        },
+        "cost": {
+          "answer": "Não. Ela está incluída em toda votação, inclusive nas votações gratuitas com até 25 pessoas.",
+          "question": "A ponderação custa mais?"
+        },
+        "decimals": {
+          "answer": "Não, os pesos são números inteiros. Aplique a mesma escala aos coeficientes de todos os membros, e 4,25% vira 425.",
+          "question": "Os pesos podem ter casas decimais?"
+        },
+        "import": {
+          "answer": "Sim, de um arquivo CSV, XLSX, XLS ou ODS, associando uma coluna ao campo poder de voto.",
+          "question": "Dá para importar os pesos de uma planilha?"
+        },
+        "participation": {
+          "answer": "A participação durante a votação conta pessoas. O relatório de resultados assinado acrescenta a participação ponderada.",
+          "question": "Dá para conferir a participação e o quórum por peso?"
+        },
+        "proxies": {
+          "answer": "Sim. Some o poder de voto delegado ao do representante, e a cédula dele conta por todas as pessoas que ele representa.",
+          "question": "Aceita votos por procuração?"
+        }
+      },
+      "title": "O que verificar em qualquer ferramenta de voto ponderado"
+    },
     "closing": {
+      "price_example": "Por exemplo, uma votação com {{people}} pessoas custa {{price}}, e o relatório de resultados assinado acrescenta {{report}}, sem IVA incluído.",
+      "price_link": "Ver todos os preços",
       "text": "Defina uma vez o poder de voto de cada membro e use-o em todas as votações ponderadas. Votações com até 25 pessoas são gratuitas.",
-      "title": "Faça online sua próxima votação ponderada"
+      "title": "Faça sua próxima votação ponderada online"
     },
     "comparison": {
       "criterion": "O que muda",
@@ -5097,7 +5134,7 @@
         },
         {
           "question": "O voto ponderado pode ser anônimo?",
-          "answer": "Sim. Voto ponderado e voto anônimo são configurações independentes, e você pode ativar as duas na mesma votação. A Vocdoni verifica se a pessoa tem direito a votar e quanto poder de voto ela tem, e depois autoriza a cédula com uma assinatura cega: a cédula conta com o peso certo e ninguém, nem sua organização nem a Vocdoni, consegue ligá-la a quem votou. Como em qualquer apuração ponderada, em uma votação muito pequena um peso que só um membro tem pode ser reconhecido nos totais."
+          "answer": "Sim. Voto ponderado e voto anônimo são configurações independentes, e você pode ativar as duas na mesma votação. Cada cédula conta com o peso de quem vota, e a votação continua verificável de ponta a ponta: cada pessoa pode conferir que sua cédula foi registrada e contada, sem revelar o próprio voto."
         },
         {
           "question": "Como envio os pesos?",
@@ -5113,28 +5150,28 @@
         },
         {
           "question": "Como os resultados ponderados são mostrados?",
-          "answer": "Cada resposta mostra seus votos ponderados, ou seja, a soma do poder de voto de todos que a escolheram, e sua porcentagem do total. O relatório de resultados assinado, um adicional opcional, também registra o poder de voto total dos eleitores, o poder de voto usado e a participação ponderada."
+          "answer": "Cada resposta mostra seus votos ponderados, ou seja, a soma do poder de voto de todos que a escolheram, e sua porcentagem do total, e a votação mostra quantas pessoas votaram. Os resultados não contam quantas pessoas escolheram cada resposta. O relatório de resultados assinado, um adicional opcional, também registra o poder de voto total de quem tem direito a voto, o poder de voto usado e a participação ponderada."
         },
         {
           "question": "O voto ponderado custa mais?",
-          "answer": "Não. O voto ponderado está incluído em toda votação, sem custo adicional. Você paga uma vez por votação, de acordo com quantas pessoas podem votar, e votações com até 25 pessoas são gratuitas."
+          "answer": "Não. O voto ponderado está incluído em toda votação, inclusive nas gratuitas. Você paga uma vez por votação, de acordo com quantas pessoas podem votar, e votações com até 25 pessoas são gratuitas."
         }
       ],
       "title": "Voto ponderado: perguntas frequentes"
     },
     "hero": {
-      "answer": "A Vocdoni oferece voto ponderado: o voto de cada membro conta segundo um peso que você define, como as ações, a fração ideal do imóvel ou o tipo de associado, em vez de uma pessoa, um voto. Funciona com o voto anônimo, então ninguém consegue ligar uma cédula à pessoa que votou, e o resultado continua verificável.",
-      "note": "O voto ponderado está incluído em toda votação, sem custo adicional."
+      "answer": "A Vocdoni oferece voto ponderado: o voto de cada membro conta segundo um peso que você define, como as ações, a fração ideal do imóvel ou o tipo de associado, em vez de uma pessoa, um voto. Funciona com o voto anônimo e verificável de ponta a ponta.",
+      "note": "O voto ponderado está incluído em toda votação sem custo adicional, inclusive nas votações gratuitas com até 25 pessoas.",
+      "trust": {
+        "certified": "Certificação ISO/IEC 27001",
+        "eu": "Hospedado na UE, em conformidade com o GDPR",
+        "open_source": "Protocolo e SDK de código aberto",
+        "verifiable": "Verificável de ponta a ponta"
+      }
     },
     "how": {
       "eyebrow": "Como funciona",
       "lede": "Você define o poder de voto de cada membro uma única vez, na sua lista de membros, e usa em todas as votações ponderadas.",
-      "notes_title": "Bom saber",
-      "notes": {
-        "defaults": "Um membro sem poder de voto definido conta como 1, e um membro com 0 não pode votar em uma votação ponderada.",
-        "report": "O relatório de resultados assinado, um adicional opcional, também registra o poder de voto total dos eleitores e a participação ponderada.",
-        "whole_numbers": "O poder de voto é um número inteiro. Para usar um coeficiente como 4,25%, aplique a mesma escala a todos os membros e digite 425."
-      },
       "steps": {
         "power": {
           "description": "Digite o valor de cada membro, ou importe sua lista de membros de um arquivo CSV, XLSX, XLS ou ODS e associe a coluna dos pesos ao campo poder de voto.",
@@ -5145,7 +5182,7 @@
           "title": "Veja o resultado ponderado"
         },
         "setting": {
-          "description": "Ao criar a votação, escolha o poder de voto ponderado em vez de uma pessoa, um voto. O voto anônimo é outra chave nas mesmas configurações.",
+          "description": "Ao criar a votação, escolha o voto ponderado pelo poder de voto em vez de uma pessoa, um voto. O voto anônimo é outra opção nas mesmas configurações.",
           "title": "Escolha o voto ponderado"
         },
         "vote": {
@@ -5154,6 +5191,35 @@
         }
       },
       "title": "Da sua lista de membros a um resultado ponderado"
+    },
+    "limits": {
+      "items": {
+        "defaults": {
+          "label": "Membros sem peso",
+          "text": "Um membro sem poder de voto definido conta como 1. Um membro com 0 não pode votar em uma votação ponderada."
+        },
+        "participation": {
+          "label": "Participação e quórum",
+          "text": "A participação durante a votação conta pessoas. O relatório de resultados assinado, um adicional opcional, também registra o poder de voto total de quem tem direito a voto, o poder de voto usado e a participação ponderada, para você conferir um quórum por peso."
+        },
+        "questions": {
+          "label": "Tipos de pergunta",
+          "text": "Os pesos funcionam com perguntas de escolha única e de múltipla escolha."
+        },
+        "results": {
+          "label": "Resultados",
+          "text": "Cada resposta mostra seus votos ponderados e sua porcentagem do total, e a votação mostra quantas pessoas votaram. Os resultados não contam quantas pessoas escolheram cada resposta."
+        },
+        "scope": {
+          "label": "Um peso por membro",
+          "text": "O poder de voto de um membro vale para todas as perguntas da votação. Os pesos não podem mudar de uma pergunta para outra."
+        },
+        "weights": {
+          "label": "Pesos",
+          "text": "Somente números inteiros. Para usar um coeficiente como 4,25%, aplique a mesma escala a todos os membros e digite 425."
+        }
+      },
+      "title": "Limites e regras em resumo"
     },
     "uses": {
       "eyebrow": "Usos comuns",
@@ -5171,7 +5237,7 @@
           "title": "Federações e entidades de segundo grau"
         },
         "owners": {
-          "description": "Cada condômino vota com a fração ideal da sua unidade.",
+          "description": "Cada condômino vota com a fração ideal da sua unidade. A lei costuma exigir uma dupla maioria, por fração ideal e por número de condôminos: o resultado ponderado dá a primeira, e uma segunda votação de uma pessoa, um voto, dá a segunda.",
           "title": "Condomínios"
         },
         "professional": {
@@ -5179,7 +5245,7 @@
           "title": "Conselhos profissionais"
         },
         "proxies": {
-          "description": "Um representante vota com a soma do poder de voto dos membros que o nomearam procurador.",
+          "description": "Some o poder de voto dos membros que delegam ao do representante e deixe esses membros fora da votação: assim uma única cédula conta por todas as pessoas representadas.",
           "title": "Votos por procuração"
         }
       },

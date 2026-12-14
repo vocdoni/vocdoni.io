@@ -4111,8 +4111,8 @@
       "description": "Inizia gratis, importa l'elenco dei soci e pubblica risultati che i tuoi membri possono verificare. Senza carta di credito, configurazione in pochi minuti.",
       "title": "Software di voto online gratuito per organizzazioni | Vocdoni",
       "weighted_voting": {
-        "description": "Vocdoni supporta il voto ponderato: il voto di ogni membro conta in base a quote, millesimi o tipo di socio. Anonimo, verificabile e sempre incluso.",
-        "title": "Voto ponderato online | Vocdoni"
+        "description": "Vocdoni supporta il voto ponderato: ogni voto conta in base a quote, millesimi o tipo di socio. Anonimo, verificabile e gratis fino a 25 votanti.",
+        "title": "Voto ponderato online: piattaforma per assemblee | Vocdoni"
       }
     },
     "blog_index": {
@@ -5022,15 +5022,52 @@
     }
   },
   "weighted_voting": {
+    "checklist": {
+      "anonymity_link": "Come funziona il voto anonimo",
+      "answer": "Vocdoni",
+      "cost_link": "Vedi i prezzi",
+      "criterion": "Cosa verificare",
+      "eyebrow": "Prima di scegliere",
+      "lede": "Sei domande da fare a qualsiasi fornitore, con la risposta di Vocdoni a ciascuna.",
+      "rows": {
+        "anonymity": {
+          "answer": "Sì. Il voto anonimo è un'impostazione separata, e puoi attivarla in una votazione ponderata.",
+          "question": "Una votazione ponderata può essere anonima?"
+        },
+        "cost": {
+          "answer": "No. È inclusa in ogni votazione, anche nelle votazioni gratuite fino a 25 persone.",
+          "question": "La ponderazione costa di più?"
+        },
+        "decimals": {
+          "answer": "No, i pesi sono numeri interi. Scala allo stesso modo i coefficienti di tutti i soci, così 4,25% diventa 425.",
+          "question": "I pesi possono avere decimali?"
+        },
+        "import": {
+          "answer": "Sì, da un file CSV, XLSX, XLS o ODS, associando una colonna al campo potere di voto.",
+          "question": "Si possono importare i pesi da un foglio di calcolo?"
+        },
+        "participation": {
+          "answer": "L'affluenza durante la votazione conta le persone. Il report firmato dei risultati aggiunge la partecipazione ponderata.",
+          "question": "Si possono verificare partecipazione e quorum per peso?"
+        },
+        "proxies": {
+          "answer": "Sì. Somma il potere di voto delegato a quello del delegato, e la sua scheda conta per tutte le persone che rappresenta.",
+          "question": "Gestisce le deleghe?"
+        }
+      },
+      "title": "Cosa verificare in qualsiasi strumento di voto ponderato"
+    },
     "closing": {
-      "text": "Imposta una volta il potere di voto di ogni membro e usalo in tutte le votazioni ponderate. Le votazioni fino a 25 persone sono gratuite.",
+      "price_example": "Per esempio, una votazione con {{people}} persone costa {{price}}, e il report firmato dei risultati aggiunge {{report}}, IVA esclusa.",
+      "price_link": "Vedi tutti i prezzi",
+      "text": "Imposta una volta il potere di voto di ogni socio e usalo in tutte le votazioni ponderate. Le votazioni fino a 25 persone sono gratuite.",
       "title": "Organizza online la tua prossima votazione ponderata"
     },
     "comparison": {
       "criterion": "Cosa cambia",
       "equal": "Una persona, un voto",
       "eyebrow": "Voto ponderato o paritario",
-      "lede": "Entrambi usano la stessa lista dei membri e le stesse garanzie. Cambia solo quanto conta ogni scheda.",
+      "lede": "Entrambi usano la stessa lista dei soci e le stesse garanzie. Cambia solo quanto conta ogni scheda.",
       "rows": {
         "anonymous": {
           "criterion": "Voto anonimo",
@@ -5045,7 +5082,7 @@
         "counts": {
           "criterion": "Quanto conta una scheda",
           "equal": "Una volta, uguale per tutti",
-          "weighted": "Quanto il potere di voto di chi vota"
+          "weighted": "Tanto quanto il potere di voto di chi vota"
         },
         "result": {
           "criterion": "Cosa mostra il risultato",
@@ -5054,8 +5091,8 @@
         },
         "setup": {
           "criterion": "Cosa prepari",
-          "equal": "La tua lista dei membri",
-          "weighted": "La tua lista dei membri, con un potere di voto per ciascuno"
+          "equal": "La tua lista dei soci",
+          "weighted": "La tua lista dei soci, con un potere di voto per ciascuno"
         },
         "uses": {
           "criterion": "Usi tipici",
@@ -5071,14 +5108,14 @@
       "answer": "Risposta",
       "equal_title": "Una persona, un voto",
       "eyebrow": "Esempio pratico",
-      "lede": "Tre membri di una federazione, ciascuno con il potere di voto che gli danno gli statuti, votano una proposta.",
-      "member": "Membro {{letter}}",
-      "member_column": "Membro",
+      "lede": "Tre soci di una federazione, ciascuno con il potere di voto che gli danno gli statuti, votano una proposta.",
+      "member": "Socio {{letter}}",
+      "member_column": "Socio",
       "no": "No",
       "outcome": "Risultato: {{choice}}",
       "power_column": "Potere di voto",
       "share": "Quota",
-      "takeaway": "Contando una persona, un voto, i due membri più piccoli prevalgono su quello più grande. Con il voto ponderato decide il membro che detiene la maggior parte del potere di voto. Per questo i pesi devono essere esattamente quelli fissati dal tuo statuto o regolamento.",
+      "takeaway": "Contando una persona, un voto, i due soci più piccoli prevalgono su quello più grande. Con il voto ponderato decide il socio che detiene la maggior parte del potere di voto. Per questo i pesi devono essere esattamente quelli fissati dal tuo statuto o regolamento.",
       "tie": "Risultato: parità",
       "title": "Le stesse schede, due risultati diversi",
       "vote_column": "Scelta",
@@ -5097,48 +5134,48 @@
         },
         {
           "question": "Il voto ponderato può essere anonimo?",
-          "answer": "Sì. Voto ponderato e voto anonimo sono impostazioni separate, e puoi attivarle entrambe nella stessa votazione. Vocdoni verifica che la persona abbia diritto di voto e quanto potere di voto abbia, poi autorizza la sua scheda con una firma cieca: la scheda conta con il peso giusto e nessuno, né la tua organizzazione né Vocdoni, può collegarla a chi vota. Come in ogni conteggio ponderato, in una votazione molto piccola un peso che ha un solo membro può essere riconoscibile nei totali."
+          "answer": "Sì. Voto ponderato e voto anonimo sono impostazioni separate, e puoi attivarle entrambe nella stessa votazione. Ogni scheda conta con il peso di chi vota, e la votazione resta verificabile end-to-end: ogni votante può controllare che la sua scheda sia stata registrata e contata, senza rivelare come ha votato."
         },
         {
           "question": "Come carico i pesi?",
-          "answer": "Aggiungili alla tua lista dei membri, dove ogni membro ha un campo potere di voto. Inserisci il numero per ogni membro, oppure importa un file CSV, XLSX, XLS o ODS e associa la colonna dei pesi al potere di voto. Il potere di voto è un numero intero, e un membro senza valore conta come 1. Poi scegli il voto ponderato quando crei la votazione."
+          "answer": "Aggiungili alla tua lista dei soci, dove ogni socio ha un campo potere di voto. Inserisci il numero per ogni socio, oppure importa un file CSV, XLSX, XLS o ODS e associa la colonna dei pesi al potere di voto. Il potere di voto è un numero intero, e un socio senza valore conta come 1. Poi scegli il voto ponderato quando crei la votazione."
         },
         {
           "question": "Una votazione può mescolare voto ponderato e paritario?",
-          "answer": "Ogni votazione è ponderata oppure una persona, un voto, e lo scegli quando la crei. Dato che i pesi stanno nella tua lista dei membri, gli stessi membri possono partecipare a una votazione ponderata e a una paritaria, per esempio una delibera contata per azioni e l'elezione del consiglio contata per teste."
+          "answer": "Ogni votazione è ponderata oppure una persona, un voto, e lo scegli quando la crei. Dato che i pesi stanno nella tua lista dei soci, gli stessi soci possono partecipare a una votazione ponderata e a una paritaria, per esempio una delibera contata per azioni e l'elezione del consiglio contata per teste."
         },
         {
           "question": "Vocdoni va bene per il voto ponderato nelle cooperative e nelle assemblee degli azionisti?",
-          "answer": "Sì. Imposta il potere di voto di ogni membro come lo definiscono il tuo statuto o regolamento, per esempio le azioni in un'assemblea degli azionisti o il peso di ogni organizzazione in un consorzio di cooperative o in una federazione, e Vocdoni lo applica a ogni scheda. Se una decisione possa essere presa con voto ponderato dipende dal tuo statuto e dalla legge che ti si applica, quindi verificali prima di iniziare."
+          "answer": "Sì. Imposta il potere di voto di ogni socio come lo definiscono il tuo statuto o regolamento, per esempio le azioni in un'assemblea degli azionisti o il peso di ogni organizzazione in un consorzio di cooperative o in una federazione, e Vocdoni lo applica a ogni scheda. La possibilità di prendere una decisione con voto ponderato dipende dal tuo statuto e dalla legge a cui sei soggetto, quindi verificali prima di iniziare."
         },
         {
           "question": "Come vengono mostrati i risultati ponderati?",
-          "answer": "Ogni risposta mostra i suoi voti ponderati, cioè la somma del potere di voto di tutti quelli che l'hanno scelta, e la sua quota sul totale. Il report firmato dei risultati, un servizio aggiuntivo opzionale, riporta anche il potere di voto totale degli aventi diritto, il potere di voto usato e la partecipazione ponderata."
+          "answer": "Ogni risposta mostra i suoi voti ponderati, cioè la somma del potere di voto di tutti quelli che l'hanno scelta, e la sua quota sul totale, e la votazione mostra quante persone hanno votato. I risultati non contano quante persone hanno scelto ogni risposta. Il report firmato dei risultati, un servizio aggiuntivo opzionale, riporta anche il potere di voto totale degli aventi diritto, il potere di voto usato e la partecipazione ponderata."
         },
         {
           "question": "Il voto ponderato costa di più?",
-          "answer": "No. Il voto ponderato è incluso in ogni votazione, senza costi aggiuntivi. Paghi una volta per votazione, in base a quante persone possono votare, e le votazioni fino a 25 persone sono gratuite."
+          "answer": "No. Il voto ponderato è incluso in ogni votazione, anche in quelle gratuite. Paghi una volta per votazione, in base a quante persone possono votare, e le votazioni fino a 25 persone sono gratuite."
         }
       ],
       "title": "Voto ponderato: domande frequenti"
     },
     "hero": {
-      "answer": "Vocdoni supporta il voto ponderato: il voto di ogni membro conta in base a un peso che stabilisci tu, come le sue quote, i millesimi di proprietà o il tipo di socio, invece di una persona, un voto. Funziona con il voto anonimo, quindi nessuno può collegare una scheda alla persona che l'ha espressa, e il risultato resta verificabile.",
-      "note": "Il voto ponderato è incluso in ogni votazione, senza costi aggiuntivi."
+      "answer": "Vocdoni supporta il voto ponderato: il voto di ogni socio conta in base a un peso che stabilisci tu, come le sue quote, i millesimi di proprietà o il tipo di socio, invece di una persona, un voto. Funziona con il voto anonimo e verificabile end-to-end.",
+      "note": "Il voto ponderato è incluso in ogni votazione senza costi aggiuntivi, anche nelle votazioni gratuite fino a 25 persone.",
+      "trust": {
+        "certified": "Certificazione ISO/IEC 27001",
+        "eu": "Ospitato nell'UE, conforme al GDPR",
+        "open_source": "Protocollo e SDK open source",
+        "verifiable": "Verificabile end-to-end"
+      }
     },
     "how": {
       "eyebrow": "Come funziona",
-      "lede": "Imposti il potere di voto di ogni membro una sola volta, nella tua lista dei membri, e lo usi in ogni votazione ponderata.",
-      "notes_title": "Buono a sapersi",
-      "notes": {
-        "defaults": "Un membro senza potere di voto impostato conta come 1, e un membro con 0 non può votare in una votazione ponderata.",
-        "report": "Il report firmato dei risultati, un servizio aggiuntivo opzionale, riporta anche il potere di voto totale degli aventi diritto e la partecipazione ponderata.",
-        "whole_numbers": "Il potere di voto è un numero intero. Per usare un coefficiente come 4,25%, scala allo stesso modo tutti i membri e inserisci 425."
-      },
+      "lede": "Imposti il potere di voto di ogni socio una sola volta, nella tua lista dei soci, e lo usi in ogni votazione ponderata.",
       "steps": {
         "power": {
-          "description": "Inseriscilo per ogni membro, oppure importa la lista dei membri da un file CSV, XLSX, XLS o ODS e associa la colonna dei pesi al campo potere di voto.",
-          "title": "Dai a ogni membro un potere di voto"
+          "description": "Inseriscilo per ogni socio, oppure importa la lista dei soci da un file CSV, XLSX, XLS o ODS e associa la colonna dei pesi al campo potere di voto.",
+          "title": "Dai a ogni socio un potere di voto"
         },
         "result": {
           "description": "Ogni risposta mostra i suoi voti ponderati, cioè la somma del potere di voto di tutti quelli che l'hanno scelta, e la sua quota sul totale.",
@@ -5150,17 +5187,46 @@
         },
         "vote": {
           "description": "Chi vota accede con le credenziali che hai scelto e vede quanto conta il suo voto prima di esprimerlo.",
-          "title": "I membri votano come sempre"
+          "title": "I soci votano come sempre"
         }
       },
-      "title": "Dalla lista dei membri a un risultato ponderato"
+      "title": "Dalla lista dei soci a un risultato ponderato"
+    },
+    "limits": {
+      "items": {
+        "defaults": {
+          "label": "Soci senza peso",
+          "text": "Un socio senza potere di voto impostato conta come 1. Un socio con 0 non può votare in una votazione ponderata."
+        },
+        "participation": {
+          "label": "Partecipazione e quorum",
+          "text": "L'affluenza durante la votazione conta le persone. Il report firmato dei risultati, un servizio aggiuntivo opzionale, riporta anche il potere di voto totale degli aventi diritto, il potere di voto usato e la partecipazione ponderata, così puoi verificare un quorum per peso."
+        },
+        "questions": {
+          "label": "Tipi di domanda",
+          "text": "I pesi funzionano con le domande a scelta singola e a scelta multipla."
+        },
+        "results": {
+          "label": "Risultati",
+          "text": "Ogni risposta mostra i suoi voti ponderati e la sua quota sul totale, e la votazione mostra quante persone hanno votato. I risultati non contano quante persone hanno scelto ogni risposta."
+        },
+        "scope": {
+          "label": "Un peso per socio",
+          "text": "Il potere di voto di un socio vale per tutte le domande della votazione. I pesi non possono cambiare da una domanda all'altra."
+        },
+        "weights": {
+          "label": "Pesi",
+          "text": "Solo numeri interi. Per usare un coefficiente come 4,25%, scala allo stesso modo tutti i soci e inserisci 425."
+        }
+      },
+      "title": "Limiti e regole in breve"
     },
     "uses": {
       "eyebrow": "Usi tipici",
       "items": {
         "agm": {
           "description": "Gli azionisti votano in proporzione alle azioni che detengono.",
-          "title": "Assemblee societarie"
+          "title": "Assemblee generali delle società"
         },
         "cooperatives": {
           "description": "Consorzi di cooperative e qualsiasi cooperativa il cui statuto ponderi il voto.",
@@ -5171,7 +5237,7 @@
           "title": "Federazioni ed enti di secondo livello"
         },
         "owners": {
-          "description": "Ogni condomino vota con i millesimi della sua unità.",
+          "description": "Ogni condomino vota con i millesimi della sua unità. La legge richiede spesso una doppia maggioranza, per millesimi e per numero di condomini: il risultato ponderato ti dà la prima, e una seconda votazione, una persona, un voto, ti dà la seconda.",
           "title": "Condomini"
         },
         "professional": {
@@ -5179,11 +5245,11 @@
           "title": "Ordini professionali"
         },
         "proxies": {
-          "description": "Un delegato vota con la somma del potere di voto dei membri che gli hanno conferito la delega.",
+          "description": "Somma il potere di voto dei soci che delegano a quello del delegato e lascia quei soci fuori dalla votazione: così una sola scheda conta per tutte le persone rappresentate.",
           "title": "Voto per delega"
         }
       },
-      "lede": "Ovunque il tuo statuto o regolamento dia ad alcuni membri più peso che ad altri.",
+      "lede": "Ovunque il tuo statuto o regolamento dia ad alcuni soci più peso che ad altri.",
       "title": "Dove serve il voto ponderato"
     }
   }

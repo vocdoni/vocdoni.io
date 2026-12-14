@@ -1,13 +1,17 @@
 import {
   ArrowRightIcon,
+  BadgeCheckIcon,
   BriefcaseBusinessIcon,
   Building2Icon,
   CheckCircle2Icon,
+  CodeIcon,
+  GlobeLockIcon,
   HandshakeIcon,
   HomeIcon,
   InfoIcon,
   type LucideIcon,
   NetworkIcon,
+  ShieldCheckIcon,
   UserCheckIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -18,7 +22,7 @@ import { Eyebrow } from '@/components/Eyebrow'
 import { Link } from '@/components/Link'
 import { Section } from '@/components/Section'
 import { SectionHeader } from '@/components/SectionHeader'
-import { PricingLink } from '@/components/app/pricing/PricingLink'
+import { PRICING_HREF, PricingLink } from '@/components/app/pricing/PricingLink'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -26,7 +30,8 @@ import { MotionPreset } from '@/components/ui/motion-preset'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAppAuthUrl } from '@/hooks/useAppAuthUrl'
 import { stripBrandSuffix } from '@/lib/brand'
-import { tallyBallots, type Tally } from '@/lib/weighted-voting'
+import { formatCurrency, formatPeople } from '@/lib/pricing/format'
+import { tallyBallots, type PriceExample, type Tally } from '@/lib/weighted-voting'
 
 type FaqItem = { question: string; answer: string }
 
@@ -42,6 +47,11 @@ const EXAMPLE_BALLOTS = [
 const EXAMPLE_CHOICES = ['yes', 'no']
 
 const asArray = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : [])
+
+/** The guide the anonymity row of the checklist points to. */
+const ANONYMOUS_VOTING_GUIDE_HREF = '/learn/anonymous-voting-explained'
+
+const linkClassName = 'text-primary inline-flex items-center gap-1 font-medium hover:underline'
 
 function CreateVoteCta({ ctaId, pricingCtaId }: { ctaId: string; pricingCtaId: string }) {
   const { t } = useTranslation()
@@ -105,7 +115,7 @@ function ResultCard({ title, unit, tally }: { title: string; unit: string; tally
   )
 }
 
-export function WeightedVotingPage() {
+export function WeightedVotingPage({ priceExample }: { priceExample: PriceExample | null }) {
   const { t } = useTranslation()
   const pageContext = usePageContext()
   const locale = (pageContext as { locale?: string }).locale ?? 'en'
@@ -114,7 +124,7 @@ export function WeightedVotingPage() {
 
   // The H1 is the meta title without the brand, so the page answers exactly the query its title targets.
   const heading = stripBrandSuffix(
-    t('meta.app.weighted_voting.title', 'Weighted voting software for organizations | Vocdoni')
+    t('meta.app.weighted_voting.title', 'Weighted voting software for online votes and AGMs | Vocdoni')
   )
 
   const steps = [
@@ -129,7 +139,7 @@ export function WeightedVotingPage() {
       title: t('weighted_voting.how.steps.setting.title', 'Choose weighted voting for the vote'),
       description: t(
         'weighted_voting.how.steps.setting.description',
-        'When you create the vote, set voting power to weighted instead of one person, one vote. Anonymous voting is a separate switch in the same settings.'
+        'When you create the vote, choose weighted by voting power instead of one person, one vote. Anonymous voting is a separate switch in the same settings.'
       ),
     },
     {
@@ -148,19 +158,50 @@ export function WeightedVotingPage() {
     },
   ]
 
-  const notes = [
-    t(
-      'weighted_voting.how.notes.whole_numbers',
-      'Voting power is a whole number. To use a coefficient such as 4.25%, scale every member the same way and enter 425.'
-    ),
-    t(
-      'weighted_voting.how.notes.defaults',
-      'A member with no voting power set counts as 1, and a member with 0 cannot vote in a weighted vote.'
-    ),
-    t(
-      'weighted_voting.how.notes.report',
-      'The signed results report, an optional add-on, also records the total eligible voting power and the weighted participation.'
-    ),
+  // Every limit here is what the app and the backend do today; nothing is stated that the code does not enforce.
+  const limits = [
+    {
+      label: t('weighted_voting.limits.items.weights.label', 'Weights'),
+      text: t(
+        'weighted_voting.limits.items.weights.text',
+        'Whole numbers only. To use a coefficient such as 4.25%, scale every member the same way and enter 425.'
+      ),
+    },
+    {
+      label: t('weighted_voting.limits.items.defaults.label', 'Members without a weight'),
+      text: t(
+        'weighted_voting.limits.items.defaults.text',
+        'A member with no voting power set counts as 1. A member with 0 cannot vote in a weighted vote.'
+      ),
+    },
+    {
+      label: t('weighted_voting.limits.items.scope.label', 'One weight per member'),
+      text: t(
+        'weighted_voting.limits.items.scope.text',
+        "A member's voting power applies to every question in the vote. Weights cannot change from one question to another."
+      ),
+    },
+    {
+      label: t('weighted_voting.limits.items.questions.label', 'Question types'),
+      text: t(
+        'weighted_voting.limits.items.questions.text',
+        'Weights work with single-choice and multiple-choice questions.'
+      ),
+    },
+    {
+      label: t('weighted_voting.limits.items.results.label', 'Results'),
+      text: t(
+        'weighted_voting.limits.items.results.text',
+        'Each answer shows its weighted votes and its share of the total, and the vote shows how many people have voted. Results do not count how many people chose each answer.'
+      ),
+    },
+    {
+      label: t('weighted_voting.limits.items.participation.label', 'Participation and quorum'),
+      text: t(
+        'weighted_voting.limits.items.participation.text',
+        'Turnout during the vote counts people. The signed results report, an optional add-on, also records the total voting power of everyone eligible, the voting power used and the weighted participation, so you can check a quorum by weight.'
+      ),
+    },
   ]
 
   const uses: { icon: LucideIcon; title: string; description: string; href?: string }[] = [
@@ -196,7 +237,7 @@ export function WeightedVotingPage() {
       title: t('weighted_voting.uses.items.owners.title', "Owners' communities"),
       description: t(
         'weighted_voting.uses.items.owners.description',
-        'Each owner votes with the ownership coefficient of their property.'
+        "Each owner votes with their property's coefficient. The law often requires a double majority, by coefficient and by number of owners: the weighted result gives you the first, and a second vote, one person, one vote, gives you the second."
       ),
     },
     {
@@ -213,7 +254,7 @@ export function WeightedVotingPage() {
       title: t('weighted_voting.uses.items.proxies.title', 'Proxy votes'),
       description: t(
         'weighted_voting.uses.items.proxies.description',
-        'A representative votes with the combined voting power of the members who delegated to them.'
+        "Add the delegated members' voting power to the representative's and leave those members out of the vote, so one ballot counts for everyone represented."
       ),
     },
   ]
@@ -254,6 +295,66 @@ export function WeightedVotingPage() {
     },
   ]
 
+  const checklist: { question: string; answer: string; link?: { href: string; label: string } }[] = [
+    {
+      question: t('weighted_voting.checklist.rows.decimals.question', 'Can weights have decimals?'),
+      answer: t(
+        'weighted_voting.checklist.rows.decimals.answer',
+        'No, weights are whole numbers. Scale coefficients the same way for every member, so 4.25% becomes 425.'
+      ),
+    },
+    {
+      question: t('weighted_voting.checklist.rows.anonymity.question', 'Can a weighted vote be anonymous?'),
+      answer: t(
+        'weighted_voting.checklist.rows.anonymity.answer',
+        'Yes. Anonymous voting is a separate setting, and you can turn it on in a weighted vote.'
+      ),
+      link: {
+        href: ANONYMOUS_VOTING_GUIDE_HREF,
+        label: t('weighted_voting.checklist.anonymity_link', 'How anonymous voting works'),
+      },
+    },
+    {
+      question: t('weighted_voting.checklist.rows.import.question', 'Can you import the weights from a spreadsheet?'),
+      answer: t(
+        'weighted_voting.checklist.rows.import.answer',
+        'Yes, from a CSV, XLSX, XLS or ODS file, by matching a column to the voting power field.'
+      ),
+    },
+    {
+      question: t(
+        'weighted_voting.checklist.rows.participation.question',
+        'Can you check participation and quorum by weight?'
+      ),
+      answer: t(
+        'weighted_voting.checklist.rows.participation.answer',
+        'Turnout during the vote counts people. The signed results report adds the weighted participation.'
+      ),
+    },
+    {
+      question: t('weighted_voting.checklist.rows.proxies.question', 'Does it handle proxies?'),
+      answer: t(
+        'weighted_voting.checklist.rows.proxies.answer',
+        "Yes. Add the delegated voting power to the representative's, and their ballot counts for everyone they represent."
+      ),
+    },
+    {
+      question: t('weighted_voting.checklist.rows.cost.question', 'Does weighting cost extra?'),
+      answer: t(
+        'weighted_voting.checklist.rows.cost.answer',
+        'No. It is included in every vote, also in free votes with up to 25 people.'
+      ),
+      link: { href: PRICING_HREF, label: t('weighted_voting.checklist.cost_link', 'See prices') },
+    },
+  ]
+
+  const trust: { icon: LucideIcon; label: string }[] = [
+    { icon: ShieldCheckIcon, label: t('weighted_voting.hero.trust.verifiable', 'End-to-end verifiable') },
+    { icon: BadgeCheckIcon, label: t('weighted_voting.hero.trust.certified', 'ISO/IEC 27001 certified') },
+    { icon: GlobeLockIcon, label: t('weighted_voting.hero.trust.eu', 'Hosted in the EU, GDPR compliant') },
+    { icon: CodeIcon, label: t('weighted_voting.hero.trust.open_source', 'Open-source protocol and SDK') },
+  ]
+
   const equalTally = tallyBallots(EXAMPLE_BALLOTS, EXAMPLE_CHOICES, false)
   const weightedTally = tallyBallots(EXAMPLE_BALLOTS, EXAMPLE_CHOICES, true)
   const choiceLabel = (choice: string) =>
@@ -289,14 +390,25 @@ export function WeightedVotingPage() {
           >
             {t(
               'weighted_voting.hero.answer',
-              "Vocdoni supports weighted voting: each member's vote counts according to a weight you set, such as their shares, an ownership coefficient or their membership type, instead of one person, one vote. It works with anonymous voting, so nobody can link a ballot to the person who cast it, and the result stays verifiable."
+              "Vocdoni supports weighted voting: each member's vote counts according to a weight you set, such as their shares, an ownership coefficient or their membership type, instead of one person, one vote. It works with anonymous, end-to-end verifiable voting."
             )}
           </MotionPreset>
           <MotionPreset className='mt-8' fade blur slide delay={0.45} transition={{ duration: 0.5 }}>
             <CreateVoteCta ctaId='weighted_voting_page_create_vote' pricingCtaId='weighted_voting_page_pricing' />
             <p className='text-muted-foreground mt-4 text-sm'>
-              {t('weighted_voting.hero.note', 'Weighted voting is included in every vote at no extra cost.')}
+              {t(
+                'weighted_voting.hero.note',
+                'Weighted voting is included in every vote at no extra cost, also in free votes with up to 25 people.'
+              )}
             </p>
+            <ul className='text-muted-foreground mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm'>
+              {trust.map(({ icon: Icon, label }) => (
+                <li key={label} className='inline-flex items-center gap-2'>
+                  <Icon className='text-primary size-4 shrink-0' aria-hidden='true' />
+                  {label}
+                </li>
+              ))}
+            </ul>
           </MotionPreset>
         </Container>
       </section>
@@ -329,16 +441,20 @@ export function WeightedVotingPage() {
               </li>
             ))}
           </ol>
+          {/* One quotable box with every limit, so an answer engine can lift it whole */}
           <div className='bg-background mt-6 rounded-card border border-dashed p-6'>
-            <p className='mb-3 inline-flex items-center gap-2 font-medium'>
+            <h3 className='mb-4 inline-flex items-center gap-2 text-lg'>
               <InfoIcon className='text-primary size-5' aria-hidden='true' />
-              {t('weighted_voting.how.notes_title', 'Good to know')}
-            </p>
-            <ul className='text-muted-foreground space-y-2 text-sm leading-relaxed'>
-              {notes.map((note) => (
-                <li key={note}>{note}</li>
+              {t('weighted_voting.limits.title', 'Limits and rules at a glance')}
+            </h3>
+            <dl className='grid gap-x-6 gap-y-3 text-sm leading-relaxed sm:grid-cols-[minmax(0,12rem)_1fr]'>
+              {limits.map((limit) => (
+                <div key={limit.label} className='contents'>
+                  <dt className='font-medium'>{limit.label}</dt>
+                  <dd className='text-muted-foreground'>{limit.text}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
         </Container>
       </Section>
@@ -478,8 +594,57 @@ export function WeightedVotingPage() {
         </Container>
       </Section>
 
+      {/* What to ask any provider, answered for Vocdoni */}
+      <Section className='bg-muted/50'>
+        <Container className='max-w-4xl'>
+          <SectionHeader
+            size='section'
+            eyebrow={t('weighted_voting.checklist.eyebrow', 'Before you choose')}
+            title={t('weighted_voting.checklist.title', 'What to check in any weighted voting tool')}
+            lede={t(
+              'weighted_voting.checklist.lede',
+              "Six questions worth asking any provider, with Vocdoni's answer to each."
+            )}
+            titleId='weighted-voting-checklist-heading'
+          />
+          <Card className='mt-12 sm:mt-16'>
+            <CardContent className='p-2 sm:p-4'>
+              <Table aria-labelledby='weighted-voting-checklist-heading'>
+                <TableHeader>
+                  <TableRow className='hover:bg-transparent'>
+                    <TableHead>{t('weighted_voting.checklist.criterion', 'What to check')}</TableHead>
+                    <TableHead>{t('weighted_voting.checklist.answer', 'Vocdoni')}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {checklist.map((row) => (
+                    <TableRow key={row.question} className='hover:bg-transparent'>
+                      <TableHead scope='row' className='text-foreground h-auto py-4 whitespace-normal'>
+                        {row.question}
+                      </TableHead>
+                      <TableCell className='whitespace-normal'>
+                        {row.answer}
+                        {row.link && (
+                          <>
+                            {' '}
+                            <Link href={row.link.href} className={linkClassName}>
+                              {row.link.label}
+                              <ArrowRightIcon className='size-4' aria-hidden='true' />
+                            </Link>
+                          </>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </Container>
+      </Section>
+
       {/* FAQ: also the FAQPage JSON-LD, read by lib/seo-head.tsx from `weighted_voting.faq.items` */}
-      <Section className='bg-muted/35'>
+      <Section>
         <Container className='max-w-4xl'>
           <SectionHeader
             size='section'
@@ -506,7 +671,7 @@ export function WeightedVotingPage() {
       </Section>
 
       {/* Closing call to action */}
-      <Section>
+      <Section className='bg-muted/35'>
         <Container className='max-w-3xl text-center'>
           <h2 className='text-3xl text-balance sm:text-4xl'>
             {t('weighted_voting.closing.title', 'Run your next weighted vote online')}
@@ -517,6 +682,24 @@ export function WeightedVotingPage() {
               "Set each member's voting power once and use it in every weighted vote. Votes with up to 25 people are free."
             )}
           </p>
+          {/* The figures come from the pricing API at build time; without them the sentence is left out. */}
+          {priceExample && (
+            <p className='text-muted-foreground mx-auto mt-4 max-w-2xl'>
+              {t(
+                'weighted_voting.closing.price_example',
+                'For example, a vote with {{people}} people costs {{price}}, and the signed results report adds {{report}}, both plus VAT.',
+                {
+                  people: formatPeople(priceExample.voters, locale),
+                  price: formatCurrency(priceExample.voteCents, locale),
+                  report: formatCurrency(priceExample.reportCents, locale),
+                }
+              )}{' '}
+              <Link href={PRICING_HREF} className={linkClassName} ctaId='weighted_voting_page_price_example'>
+                {t('weighted_voting.closing.price_link', 'See all prices')}
+                <ArrowRightIcon className='size-4' aria-hidden='true' />
+              </Link>
+            </p>
+          )}
           <div className='mt-8'>
             <CreateVoteCta
               ctaId='weighted_voting_page_create_vote_closing'
