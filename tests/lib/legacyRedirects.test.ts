@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -7,6 +7,12 @@ import { buildNetlifyRedirects, LEGACY_REDIRECTS } from '@/lib/legacyRedirects'
 import { localeDefault, locales } from '@/locales'
 
 const PAGES_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../pages')
+const BLOG_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../content/blog')
+
+// Blog posts are dynamic routes (`pages/blog/@slug`), so a redirect may target any post that exists.
+const isRealRoute = (route: string) =>
+  REAL_BASE_ROUTES.includes(route) ||
+  (/^\/blog\/[^/]+$/.test(route) && existsSync(join(BLOG_DIR, 'en', `${route.slice('/blog/'.length)}.mdoc`)))
 
 /** Every directory under `pages/` that holds a `+Page.*` file (Vike filesystem routing). */
 const collectPageDirs = (dir: string): string[] => {
@@ -64,7 +70,7 @@ describe('LEGACY_REDIRECTS source of truth', () => {
     for (const { to } of LEGACY_REDIRECTS) {
       const rest = stripLocale(to)
       expect(rest, `"${to}" must be locale-prefixed`).not.toBeNull()
-      expect(REAL_BASE_ROUTES).toContain(rest)
+      expect(isRealRoute(rest ?? ''), `"${to}" must be a real route`).toBe(true)
       expect(froms.has(to)).toBe(false) // a target must not itself be a redirect source
     }
   })
