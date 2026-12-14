@@ -65,6 +65,12 @@ export const CURATED_SECTIONS: CuratedSection[] = [
     id: 'products',
     blocks: [
       { type: 'route', route: '/app', titleKey: 'llms.titles.product_app', noteKey: 'llms.notes.products.app' },
+      {
+        type: 'route',
+        route: '/app/weighted-voting',
+        titleKey: 'meta.app.weighted_voting.title',
+        noteKey: 'llms.notes.products.weighted_voting',
+      },
       { type: 'route', route: '/pricing', titleKey: 'llms.titles.pricing', noteKey: 'llms.notes.products.pricing' },
       // TODO: repoint at /projects once that page ships (tracked as a separate change).
       {
