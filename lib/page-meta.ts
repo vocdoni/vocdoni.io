@@ -203,11 +203,11 @@ export const metaDefaults = {
   ),
   'meta.learn.how_to_prevent_election_fraud_online.title': t(
     'meta.learn.how_to_prevent_election_fraud_online.title',
-    'How to prevent election fraud in online voting | Vocdoni'
+    'Election fraud in online voting: 5 risks and how to stop them | Vocdoni'
   ),
   'meta.learn.how_to_prevent_election_fraud_online.description': t(
     'meta.learn.how_to_prevent_election_fraud_online.description',
-    'The real risks in online voting and how to prevent fraud: voter authentication, ballot secrecy, verifiable tallies, audit trails and open-source scrutiny.'
+    'Ineligible voters, double voting, altered ballots, a manipulated count and coercion: the five election fraud risks in online voting and the defense for each.'
   ),
   'meta.case_studies_index.title': t('meta.case_studies_index.title', 'Online voting case studies | Vocdoni'),
   'meta.case_studies_index.description': t(
