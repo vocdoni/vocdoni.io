@@ -84,7 +84,9 @@ function buildRedirects(): LegacyRedirect[] {
   // One-offs observed in Google Search Console. Internal-only: never redirect to an external site.
   redirects.push(
     { from: '/api', to: withTrailingSlash(`/${localeDefault}`) }, // API base used to live here; send users home to re-find it
-    { from: '/politica-priv-14fruites', to: withTrailingSlash(`/${localeDefault}/privacy`) } // old client-specific privacy page
+    { from: '/politica-priv-14fruites', to: withTrailingSlash(`/${localeDefault}/privacy`) }, // old client-specific privacy page
+    // The old WordPress blog redirected `blog.vocdoni.io/new-belarus-case-study/` here; the post slug is different.
+    { from: '/blog/new-belarus-case-study', to: withTrailingSlash(`/${localeDefault}/blog/new-belarus-vocdoni`) }
   )
 
   return redirects

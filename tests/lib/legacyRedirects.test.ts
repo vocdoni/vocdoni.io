@@ -80,6 +80,7 @@ describe('LEGACY_REDIRECTS source of truth', () => {
     expect(map['/footer']).toBe('/en/')
     expect(map['/api']).toBe('/en/') // internal only - never an external site
     expect(map['/politica-priv-14fruites']).toBe('/en/privacy/')
+    expect(map['/blog/new-belarus-case-study']).toBe('/en/blog/new-belarus-vocdoni/')
   })
 
   it('keeps the language for active locales and collapses inactive ones to the default', () => {
