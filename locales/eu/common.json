@@ -700,7 +700,7 @@
       "eyebrow": "Gida",
       "faq": [
         {
-          "answer": "Ez dago ehuneko unibertsalik. Estatutuek, bilera-arauek eta tokiko legeak kopuru, ehuneko edo gehiengo bat ezartzen dute.",
+          "answer": "Ez dago ehuneko unibertsalik. Arau ohikoenak eskubidedun kideen erdia baino gehiago edo heren bat bezalako zati bat dira, eta estatutuek, bilera-arauek edo tokiko legeak ezartzen dute baldintza. Probatu zure zenbakiak goiko quorum-kalkulagailuan.",
           "question": "Zein ehunekok osatzen du quoruma?"
         },
         {
@@ -836,6 +836,34 @@
       ],
       "takeaways_title": "Puntu nagusiak",
       "title": "Egiaztagarri den boto-ematea azaldua"
+    },
+    "quorum_calculator": {
+      "cta": "Vocdonik quoruma automatikoki egiaztatzen du",
+      "disclaimer": "Tresna honek zuk sartutako araua aplikatzen du. Estatutuek eta tokiko legeak ezartzen dute araua eta nor zenbatzen den. Hau ez da lege-aholkularitza.",
+      "eligible_label": "Eskubidedun kideak",
+      "error_eligible": "Sartu eskubidedun kideen kopuru oso bat, 1 edo gehiago.",
+      "error_fixed": "Sartu kide kopuru oso bat, 1 edo gehiago.",
+      "error_percent": "Sartu 1 eta 100 arteko ehuneko bat.",
+      "error_present": "Sartu 0 eta eskubidedun kideen guztizkoaren arteko zenbaki oso bat.",
+      "fixed_label": "Beharrezko kide kopurua",
+      "percent_label": "Beharrezko ehunekoa",
+      "present_label": "Bertan dauden edo ordezkatuta dauden kideak",
+      "quick_fixed": "Estatutuetan jasotako kopuru finko bat, adibidez {{required}} kide, kide guztien kopurua edozein dela ere.",
+      "quick_majority": "Eskubidedun kideen erdia baino gehiago. {{eligible}} eskubidedun kiderekin, quoruma {{required}} da.",
+      "quick_second_call": "Bigarren deialdian atalase baxuago bat, arauek onartzen badute. {{eligible}} eskubidedun kideren bosten bat {{required}} da.",
+      "quick_share": "Eskubidedun kideen zati bat, hala nola heren bat edo laurden bat. {{eligible}} eskubidedun kiderekin, {{third}} edo {{quarter}} dira.",
+      "quick_title": "Quorum-arau ohikoenak",
+      "result_invalid": "Begiratu markatutako eremuak emaitza ikusteko.",
+      "result_met": "Quoruma lortu da. Bertan daudenak edo ordezkatuak: {{present}}.",
+      "result_missing": "Quoruma ez da lortu. Falta diren kideak: {{missing}}.",
+      "result_required": "Beharrezko quoruma: {{required}}",
+      "result_unreachable": "Arau honek eskubidedun guztien kopurua ({{eligible}}) baino kide gehiago eskatzen ditu, beraz quoruma ezin da lortu.",
+      "rule_fixed": "Kopuru finko bat",
+      "rule_label": "Quorum-araua",
+      "rule_majority": "Erdia baino gehiago (% 50 + 1)",
+      "rule_percent": "Ehuneko bat",
+      "subtitle": "Sartu zure zenbakiak zenbat kide behar dituzun ikusteko.",
+      "title": "Quorum-kalkulagailua"
     }
   },
   "learn_index": {
@@ -1375,19 +1403,11 @@
         "questions": [
           {
             "title": "2025eko urteko kontuen onarpena",
-            "choices": [
-              "Bai",
-              "Ez",
-              "Abstentzioa"
-            ]
+            "choices": ["Bai", "Ez", "Abstentzioa"]
           },
           {
             "title": "Zuzendaritzaren berritzea: lehendakaritza",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Boto zuria"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Boto zuria"]
           }
         ],
         "participants": [
@@ -1595,12 +1615,7 @@
         "intro": "Pribatutasuna, ikuskarigarritasuna eta legez defendagarritasuna ez dira gehigarriak. Vocdonirekin egiten duzun boto-emate ororen oinarria dira.",
         "title": "Zure kideek onartuko dituzten erabakiak"
       },
-      "trust_badges": [
-        "GDPR betetzen du",
-        "Amaieratik amaierara egiaztagarria",
-        "Kide bat, boto bat",
-        "Kode irekikoa"
-      ],
+      "trust_badges": ["GDPR betetzen du", "Amaieratik amaierara egiaztagarria", "Kide bat, boto bat", "Kode irekikoa"],
       "trust_points": [
         {
           "description": "Botogile bakoitzak egiaztatu dezake bere botoa kontatu dela, eta edonork egiazta dezake azken zenbaketa. Konfiantza frogetatik dator, ez gure hitzetatik.",
@@ -1820,12 +1835,7 @@
         "intro": "Pribatutasuna, ikuskaritzagarritasuna eta lege-babesa ez dira gehigarriak. Vocdonirekin egiten duzun bozketa bakoitzaren oinarria dira.",
         "title": "Zure komunitateak fidatuko dituen erabakiak"
       },
-      "trust_badges": [
-        "Amaieratik amaierara egiaztagarria",
-        "Boto sekretua",
-        "GDPR betetzen du",
-        "Kode irekikoa"
-      ],
+      "trust_badges": ["Amaieratik amaierara egiaztagarria", "Boto sekretua", "GDPR betetzen du", "Kode irekikoa"],
       "trust_points": [
         {
           "description": "Botogile bakoitzak bere botoa zenbatu dela egiazta dezake, eta edonork azken zenbaketa egiazta dezake. Konfiantza frogetatik dator, ez gure hitzetik.",
@@ -2443,19 +2453,11 @@
         "questions": [
           {
             "title": "Elkargoko dekanoa, 2026-2030 agintaldia",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Boto zuria"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Boto zuria"]
           },
           {
             "title": "Hauteskunde-araudiaren aldaketa",
-            "choices": [
-              "Bai",
-              "Ez",
-              "Abstentzioa"
-            ]
+            "choices": ["Bai", "Ez", "Abstentzioa"]
           }
         ],
         "participants": [
@@ -2809,20 +2811,12 @@
         "eyebrow": "Decidimen bazkide ofiziala",
         "title": "Decidimek benetako bermeak behar dituzten bozketetarako gomendatzen duen modulua",
         "description": "0.31 bertsioaren oharretan, Decidimen taldeak azaldu zuen bere hauteskunde-osagaia geruza kriptografikorik gabe dabilela, eta berme sendoagoak behar dituzten erakundeek Vocdoni protokoloaren gainean eraikitako komunitate-modulua begiratu beharko luketela. Hori da kooperatibek, udalek, alderdi politikoek, elkarteek eta federazioek egiten dituzten bozketa lotesle gehienen kasua, estatuko eta eskualdeko araudia ez ezik beren estatutuak ere bete behar baitituzte. Decidim Secure Elections modulu hori da.",
-        "points": [
-          "Software librea AGPL-3.0 lizentziapean",
-          "Decidim 0.33rako egina",
-          "Vocdonik mantendua"
-        ],
+        "points": ["Software librea AGPL-3.0 lizentziapean", "Decidim 0.33rako egina", "Vocdonik mantendua"],
         "cta": "Irakurri Decidimen 0.31 bertsioaren oharrak"
       },
       "trust": {
         "logos_label": "Vocdoniren azpiegituran dagoeneko bozkatzen duten erakundeak",
-        "badges": [
-          "kode irekiko softwarea",
-          "muturretik muturrerako bozketa egiaztagarria",
-          "Decidim 0.33rako egina"
-        ]
+        "badges": ["kode irekiko softwarea", "muturretik muturrerako bozketa egiaztagarria", "Decidim 0.33rako egina"]
       },
       "guarantees": {
         "eyebrow": "moduluak zer gehitzen duen",
@@ -3149,19 +3143,11 @@
         "questions": [
           {
             "title": "Kontseilu errektorea, 2026-2030 agintaldia",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Boto zuria"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Boto zuria"]
           },
           {
             "title": "2025eko urteko kontuen onarpena",
-            "choices": [
-              "Bai",
-              "Ez",
-              "Abstentzioa"
-            ]
+            "choices": ["Bai", "Ez", "Abstentzioa"]
           }
         ]
       }
@@ -4225,8 +4211,8 @@
         "title": "Nola antolatu AGM legez baliozkoa online | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Ikasi quoruma zer den, nola kalkulatu, nor sartzen den eta online edo bozketa hibridoetan nola dokumentatu.",
-        "title": "Quoruma: bilerak eta online bozketa | Vocdoni"
+        "description": "Quoruma bilera batek erabaki baliozkoak hartzeko behar duen gutxieneko asistentzia da. Nola kalkulatu, zer ehuneko aplikatzen den eta nor zenbatzen den, baita online bozketetan ere.",
+        "title": "Zer da quoruma? Esanahia eta nola kalkulatu | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Zer esan nahi dute boto emate egiaztagarriak eta amaieratik amaierako egiaztagarritasunak? Zergatik diren garrantzitsuak, eta botoemaileek zein behatzaileek plataformari fidatu gabe nola egiaztatu dezaketen hauteskundeen emaitza.",
@@ -4732,11 +4718,7 @@
       "items": {
         "associations": {
           "description": "Zuzendaritza-batzordeko hauteskundeak, estatutu-aldaketak eta zure erakundearen arauak betetzen dituzten batzar estatutarioak antolatu. Kide bakoitzak esteka bat jasotzen du bere botoa zenbatu dela egiaztatzeko - nola bozkatu duen agerian jarri gabe.",
-          "features": [
-            "Zuzendaritza-batzordeko hauteskundeak",
-            "Estatutuen aldaketak",
-            "Ekimen handien onarpenak"
-          ],
+          "features": ["Zuzendaritza-batzordeko hauteskundeak", "Estatutuen aldaketak", "Ekimen handien onarpenak"],
           "title": "Elkarteak eta kide-erakundeak"
         },
         "city_councils": {
@@ -4750,11 +4732,7 @@
         },
         "integrators": {
           "description": "Txertatu zure plataforman modu independentean egiaztagarria den botazioa SDK edo REST API bidez. Vocdoni arduratzen da segurtasunaz, pribatutasunaz eta araudia betetzeaz. Zure taldeak erabiltzaile-esperientzian jartzen du arreta.",
-          "features": [
-            "JavaScript SDK eta REST API",
-            "Aurrez eraikitako UI osagaiak",
-            "GDPR betetzea lehen unetik"
-          ],
+          "features": ["JavaScript SDK eta REST API", "Aurrez eraikitako UI osagaiak", "GDPR betetzea lehen unetik"],
           "title": "Software integratzaileak eta plataforma-hornitzaileak"
         },
         "political_parties": {

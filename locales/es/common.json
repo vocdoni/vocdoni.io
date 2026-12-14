@@ -700,7 +700,7 @@
       "eyebrow": "Guía",
       "faq": [
         {
-          "answer": "No hay un porcentaje universal. Los estatutos, las reglas de la reunión y la ley local fijan un número, porcentaje o mayoría.",
+          "answer": "No hay un porcentaje universal. Lo habitual es exigir más de la mitad de los miembros elegibles, o una parte como un tercio, y los estatutos, las reglas de la reunión o la ley local fijan el requisito. Prueba tus cifras en la calculadora de quórum de arriba.",
           "question": "¿Qué porcentaje constituye quórum?"
         },
         {
@@ -836,6 +836,34 @@
       ],
       "takeaways_title": "Puntos clave",
       "title": "El voto verificable, explicado"
+    },
+    "quorum_calculator": {
+      "cta": "Vocdoni comprueba el quórum automáticamente",
+      "disclaimer": "Esta herramienta aplica la regla que introduces. Tus estatutos y la ley local deciden la regla y quién cuenta, y esto no es asesoramiento jurídico.",
+      "eligible_label": "Miembros elegibles",
+      "error_eligible": "Introduce un número entero de miembros elegibles, 1 o más.",
+      "error_fixed": "Introduce un número entero de miembros, 1 o más.",
+      "error_percent": "Introduce un porcentaje entre 1 y 100.",
+      "error_present": "Introduce un número entero entre 0 y el total de miembros elegibles.",
+      "fixed_label": "Número de miembros requerido",
+      "percent_label": "Porcentaje requerido",
+      "present_label": "Miembros presentes o representados",
+      "quick_fixed": "Un número fijo recogido en los estatutos, como {{required}} miembros, sea cual sea el número total de miembros.",
+      "quick_majority": "Más de la mitad de los miembros elegibles. Con {{eligible}} miembros elegibles, el quórum es {{required}}.",
+      "quick_second_call": "Un umbral menor en segunda convocatoria, cuando las reglas lo permiten. Una quinta parte de {{eligible}} miembros elegibles son {{required}}.",
+      "quick_share": "Una parte de los miembros elegibles, como un tercio o un cuarto. Con {{eligible}} miembros elegibles, son {{third}} o {{quarter}}.",
+      "quick_title": "Reglas de quórum habituales",
+      "result_invalid": "Revisa los campos marcados para ver el resultado.",
+      "result_met": "Quórum alcanzado. Presentes o representados: {{present}}.",
+      "result_missing": "Quórum no alcanzado. Miembros que faltan: {{missing}}.",
+      "result_required": "Quórum necesario: {{required}}",
+      "result_unreachable": "Esta regla pide más miembros que el total de elegibles ({{eligible}}), así que no se puede alcanzar el quórum.",
+      "rule_fixed": "Un número fijo",
+      "rule_label": "Regla de quórum",
+      "rule_majority": "Más de la mitad (50 % + 1)",
+      "rule_percent": "Un porcentaje",
+      "subtitle": "Introduce tus cifras para ver cuántos miembros necesitas.",
+      "title": "Calculadora de quórum"
     }
   },
   "learn_index": {
@@ -1375,19 +1403,11 @@
         "questions": [
           {
             "title": "Aprobación de las cuentas anuales 2025",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstención"
-            ]
+            "choices": ["Sí", "No", "Abstención"]
           },
           {
             "title": "Renovación de la junta: presidencia",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Voto en blanco"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Voto en blanco"]
           }
         ],
         "participants": [
@@ -1820,12 +1840,7 @@
         "intro": "La privacidad, la auditabilidad y la defensa legal no son complementos. Son la base de cada votación que organizas con Vocdoni.",
         "title": "Decisiones en las que confiará tu comunidad"
       },
-      "trust_badges": [
-        "Verificable de extremo a extremo",
-        "Voto secreto",
-        "Conforme con el RGPD",
-        "Código abierto"
-      ],
+      "trust_badges": ["Verificable de extremo a extremo", "Voto secreto", "Conforme con el RGPD", "Código abierto"],
       "trust_points": [
         {
           "description": "Cada votante puede comprobar que su voto se contó, y cualquiera puede verificar el recuento final. La confianza nace de la prueba, no de nuestra palabra.",
@@ -2443,19 +2458,11 @@
         "questions": [
           {
             "title": "Decano o decana del colegio, mandato 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Voto en blanco"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Voto en blanco"]
           },
           {
             "title": "Modificación del reglamento electoral",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstención"
-            ]
+            "choices": ["Sí", "No", "Abstención"]
           }
         ],
         "participants": [
@@ -2772,12 +2779,7 @@
         "intro": "La privacidad, la auditabilidad y la defensa legal no son complementos. Son la base de cada votación que organizas con Vocdoni.",
         "title": "Una limpieza que los estudiantes pueden verificar"
       },
-      "trust_badges": [
-        "Verificable de extremo a extremo",
-        "Voto secreto",
-        "Accesible (WCAG)",
-        "Conforme con el RGPD"
-      ],
+      "trust_badges": ["Verificable de extremo a extremo", "Voto secreto", "Accesible (WCAG)", "Conforme con el RGPD"],
       "trust_points": [
         {
           "description": "Cada votante puede comprobar que su voto se contó, y cualquiera puede verificar el recuento final. La confianza nace de la prueba, no de nuestra palabra.",
@@ -2809,20 +2811,12 @@
         "eyebrow": "Socio oficial de Decidim",
         "title": "El módulo que Decidim recomienda para votaciones que necesitan garantías reales",
         "description": "En las notas de la versión 0.31, el equipo de Decidim explicó que su componente de elecciones funciona sin capa criptográfica, y que las organizaciones que necesiten garantías más fuertes deberían fijarse en el módulo comunitario construido sobre el protocolo de Vocdoni. Es el caso de la mayoría de votaciones vinculantes que celebran cooperativas, ayuntamientos, partidos políticos, asociaciones y federaciones, que tienen que cumplir la normativa estatal y autonómica además de sus propios estatutos. Decidim Secure Elections es ese módulo.",
-        "points": [
-          "Software libre bajo AGPL-3.0",
-          "Hecho para Decidim 0.33",
-          "Mantenido por Vocdoni"
-        ],
+        "points": ["Software libre bajo AGPL-3.0", "Hecho para Decidim 0.33", "Mantenido por Vocdoni"],
         "cta": "Lee las notas de la versión 0.31 de Decidim"
       },
       "trust": {
         "logos_label": "organizaciones que ya votan con la infraestructura de Vocdoni",
-        "badges": [
-          "software de código abierto",
-          "voto verificable de principio a fin",
-          "hecho para Decidim 0.33"
-        ]
+        "badges": ["software de código abierto", "voto verificable de principio a fin", "hecho para Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "lo que añade el módulo",
@@ -3149,19 +3143,11 @@
         "questions": [
           {
             "title": "Consejo rector, mandato 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Voto en blanco"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Voto en blanco"]
           },
           {
             "title": "Aprobación de las cuentas anuales de 2025",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstención"
-            ]
+            "choices": ["Sí", "No", "Abstención"]
           }
         ]
       }
@@ -4225,8 +4211,8 @@
         "title": "Cómo celebrar una junta general válida en línea | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Aprende qué significa quórum, cómo calcularlo, quién cuenta y cómo documentarlo en votaciones en línea o híbridas.",
-        "title": "Quórum: reuniones y voto en línea | Vocdoni"
+        "description": "El quórum es la asistencia mínima que necesita una reunión para tomar decisiones válidas. Cómo calcularlo, qué porcentaje se aplica y quién cuenta, también en votaciones en línea.",
+        "title": "¿Qué es el quórum? Significado y cómo calcularlo | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Qué significan el voto verificable y la verificabilidad de extremo a extremo, por qué importan y cómo votantes y observadores pueden comprobar un resultado sin confiar en la plataforma.",

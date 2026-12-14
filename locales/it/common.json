@@ -700,7 +700,7 @@
       "eyebrow": "Guida",
       "faq": [
         {
-          "answer": "Non esiste una percentuale universale. Statuto, regolamento e legge fissano un numero, una percentuale o una maggioranza.",
+          "answer": "Non esiste una percentuale universale. Le regole più comuni prevedono più della metà degli aventi diritto oppure una quota come un terzo, e sono lo statuto, il regolamento o la legge locale a fissare il requisito. Prova i tuoi numeri nel calcolatore del quorum qui sopra.",
           "question": "Quale percentuale costituisce il quorum?"
         },
         {
@@ -836,6 +836,34 @@
       ],
       "takeaways_title": "Punti chiave",
       "title": "Il voto verificabile spiegato"
+    },
+    "quorum_calculator": {
+      "cta": "Vocdoni verifica il quorum in automatico",
+      "disclaimer": "Questo strumento applica la regola che inserisci. Statuto e legge locale decidono la regola e chi viene conteggiato; non è una consulenza legale.",
+      "eligible_label": "Aventi diritto",
+      "error_eligible": "Inserisci un numero intero di aventi diritto, pari ad almeno 1.",
+      "error_fixed": "Inserisci un numero intero di membri, pari ad almeno 1.",
+      "error_percent": "Inserisci una percentuale compresa tra 1 e 100.",
+      "error_present": "Inserisci un numero intero da 0 fino al numero di aventi diritto.",
+      "fixed_label": "Numero di membri richiesto",
+      "percent_label": "Percentuale richiesta",
+      "present_label": "Membri presenti o rappresentati",
+      "quick_fixed": "Un numero fisso indicato nello statuto, per esempio {{required}} membri, qualunque sia il totale dei soci.",
+      "quick_majority": "Più della metà degli aventi diritto. Con {{eligible}} aventi diritto, il quorum è {{required}}.",
+      "quick_second_call": "Una soglia più bassa in seconda convocazione, se le regole lo consentono. Un quinto di {{eligible}} aventi diritto è {{required}}.",
+      "quick_share": "Una quota degli aventi diritto, come un terzo o un quarto. Con {{eligible}} aventi diritto, sono {{third}} o {{quarter}}.",
+      "quick_title": "Regole di quorum più comuni",
+      "result_invalid": "Controlla i campi evidenziati per vedere il risultato.",
+      "result_met": "Quorum raggiunto. Presenti o rappresentati: {{present}}.",
+      "result_missing": "Quorum non raggiunto. Membri ancora necessari: {{missing}}.",
+      "result_required": "Quorum richiesto: {{required}}",
+      "result_unreachable": "Questa regola richiede più membri del totale di {{eligible}} aventi diritto, quindi il quorum non può essere raggiunto.",
+      "rule_fixed": "Un numero fisso",
+      "rule_label": "Regola del quorum",
+      "rule_majority": "Più della metà (50% + 1)",
+      "rule_percent": "Una percentuale",
+      "subtitle": "Inserisci i tuoi numeri per vedere quanti membri servono.",
+      "title": "Calcolatore del quorum"
     }
   },
   "learn_index": {
@@ -1375,19 +1403,11 @@
         "questions": [
           {
             "title": "Approvazione del bilancio 2025",
-            "choices": [
-              "Sì",
-              "No",
-              "Astensione"
-            ]
+            "choices": ["Sì", "No", "Astensione"]
           },
           {
             "title": "Rinnovo del consiglio: presidenza",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Scheda bianca"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Scheda bianca"]
           }
         ],
         "participants": [
@@ -1595,12 +1615,7 @@
         "intro": "Privacy, auditabilità e difendibilità legale non sono opzionali. Sono le fondamenta di ogni voto che gestisci con Vocdoni.",
         "title": "Decisioni che i tuoi membri accetteranno"
       },
-      "trust_badges": [
-        "Conforme al GDPR",
-        "Verificabile end-to-end",
-        "Un membro, un voto",
-        "Open source"
-      ],
+      "trust_badges": ["Conforme al GDPR", "Verificabile end-to-end", "Un membro, un voto", "Open source"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato, e chiunque può verificare il risultato finale. La fiducia nasce dalla prova, non dalla nostra parola.",
@@ -1707,12 +1722,7 @@
         "intro": "Privacy, auditabilità e difendibilità legale non sono opzionali. Sono la base di ogni voto che gestisci con Vocdoni.",
         "title": "Integrità: i cittadini possono verificare da soli"
       },
-      "trust_badges": [
-        "Auditabile pubblicamente",
-        "Conforme al GDPR",
-        "Accessibile (WCAG)",
-        "Verificabile end-to-end"
-      ],
+      "trust_badges": ["Auditabile pubblicamente", "Conforme al GDPR", "Accessibile (WCAG)", "Verificabile end-to-end"],
       "trust_points": [
         {
           "description": "Ogni votante può verificare che il proprio voto sia stato conteggiato, e chiunque può controllare il risultato finale. La fiducia nasce dalla prova, non dalla nostra parola.",
@@ -1820,12 +1830,7 @@
         "intro": "Privacy, verificabilità e difendibilità legale non sono extra. Sono la base di ogni voto che gestisci con Vocdoni.",
         "title": "Decisioni di cui la tua comunità si fiderà"
       },
-      "trust_badges": [
-        "Verificabile end-to-end",
-        "Scrutinio segreto",
-        "Conforme al GDPR",
-        "Open source"
-      ],
+      "trust_badges": ["Verificabile end-to-end", "Scrutinio segreto", "Conforme al GDPR", "Open source"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato e chiunque può verificare il totale finale. La fiducia nasce dalle prove, non dalle nostre parole.",
@@ -1932,12 +1937,7 @@
         "intro": "Privacy, verificabilità e tutela legale non sono extra. Sono la base di ogni processo di voto che gestisci con Vocdoni.",
         "title": "Un processo che supera anche il risultato più contestato"
       },
-      "trust_badges": [
-        "Verificabile end-to-end",
-        "Voto segreto",
-        "Resistente alle pressioni",
-        "Open source"
-      ],
+      "trust_badges": ["Verificabile end-to-end", "Voto segreto", "Resistente alle pressioni", "Open source"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato e chiunque può verificare il totale finale. La fiducia nasce dalla prova, non dalle nostre parole.",
@@ -2443,19 +2443,11 @@
         "questions": [
           {
             "title": "Presidente dell'ordine, mandato 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Scheda bianca"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Scheda bianca"]
           },
           {
             "title": "Modifica del regolamento elettorale",
-            "choices": [
-              "Sì",
-              "No",
-              "Astensione"
-            ]
+            "choices": ["Sì", "No", "Astensione"]
           }
         ],
         "participants": [
@@ -2554,12 +2546,7 @@
         "intro": "Privacy, verificabilità e tutela legale non sono extra. Sono la base di ogni processo di voto che gestisci con Vocdoni.",
         "title": "Un risultato che supera la prova dei riflettori"
       },
-      "trust_badges": [
-        "Verificabile da capo a coda",
-        "Voto segreto",
-        "Scala fino a 100k+ membri",
-        "Conforme al GDPR"
-      ],
+      "trust_badges": ["Verificabile da capo a coda", "Voto segreto", "Scala fino a 100k+ membri", "Conforme al GDPR"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato, e chiunque può verificare il totale finale. La fiducia nasce dalle prove, non dalle nostre parole.",
@@ -2663,12 +2650,7 @@
         "intro": "La privacy, la verificabilità e la difendibilità legale non sono optional. Sono la base di ogni voto che organizzi con Vocdoni.",
         "title": "Un mandato che nessuno può mettere seriamente in discussione"
       },
-      "trust_badges": [
-        "Voto segreto",
-        "Resistente alle coercizioni",
-        "Verificabile end-to-end",
-        "Conforme al GDPR"
-      ],
+      "trust_badges": ["Voto segreto", "Resistente alle coercizioni", "Verificabile end-to-end", "Conforme al GDPR"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato e chiunque può verificare il totale finale. La fiducia nasce dalle prove, non dalle nostre parole.",
@@ -2772,12 +2754,7 @@
         "intro": "Privacy, verificabilità e tutela legale non sono optional. Sono la base di ogni elezione che gestisci con Vocdoni.",
         "title": "Equità che gli studenti possono verificare"
       },
-      "trust_badges": [
-        "Verificabile end-to-end",
-        "Voto segreto",
-        "Accessibile (WCAG)",
-        "Conforme al GDPR"
-      ],
+      "trust_badges": ["Verificabile end-to-end", "Voto segreto", "Accessibile (WCAG)", "Conforme al GDPR"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato e chiunque può verificare il conteggio finale. La fiducia nasce dalla prova, non dalle nostre parole.",
@@ -2809,20 +2786,12 @@
         "eyebrow": "Partner ufficiale di Decidim",
         "title": "Il modulo che Decidim consiglia per le votazioni che richiedono garanzie reali",
         "description": "Nelle note di rilascio della 0.31 il team di Decidim ha spiegato che il proprio componente per le elezioni funziona senza un livello crittografico, e che le organizzazioni con esigenze di garanzia più forti dovrebbero guardare al modulo della community costruito sul protocollo Vocdoni. È il caso della maggior parte delle votazioni vincolanti di cooperative, comuni, partiti politici, associazioni e federazioni, che devono rispettare la normativa nazionale e regionale oltre al proprio statuto. Decidim Secure Elections è quel modulo.",
-        "points": [
-          "Software libero sotto licenza AGPL-3.0",
-          "Costruito per Decidim 0.33",
-          "Mantenuto da Vocdoni"
-        ],
+        "points": ["Software libero sotto licenza AGPL-3.0", "Costruito per Decidim 0.33", "Mantenuto da Vocdoni"],
         "cta": "Leggi le note di rilascio di Decidim 0.31"
       },
       "trust": {
         "logos_label": "organizzazioni che votano già sull'infrastruttura Vocdoni",
-        "badges": [
-          "software open source",
-          "voto verificabile end-to-end",
-          "costruito per Decidim 0.33"
-        ]
+        "badges": ["software open source", "voto verificabile end-to-end", "costruito per Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "che cosa aggiunge il modulo",
@@ -3149,19 +3118,11 @@
         "questions": [
           {
             "title": "Consiglio di amministrazione, mandato 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Scheda bianca"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Scheda bianca"]
           },
           {
             "title": "Approvazione del bilancio 2025",
-            "choices": [
-              "Sì",
-              "No",
-              "Astensione"
-            ]
+            "choices": ["Sì", "No", "Astensione"]
           }
         ]
       }
@@ -4225,8 +4186,8 @@
         "title": "Come gestire un'AGM online valida dal punto di vista legale | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Scopri cosa significa quorum, come calcolarlo, chi conta e come documentarlo nelle votazioni online o ibride.",
-        "title": "Quorum: riunioni e voto online | Vocdoni"
+        "description": "Il quorum è la presenza minima di cui una riunione ha bisogno per prendere decisioni valide. Come calcolarlo, quale percentuale si applica e chi viene conteggiato, anche nelle votazioni online.",
+        "title": "Che cos'è il quorum? Significato e come calcolarlo | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Cosa significano voto verificabile e verificabilità end-to-end, perché sono importanti e come votanti e osservatori possono controllare il risultato di un'elezione senza fidarsi della piattaforma.",
@@ -4741,20 +4702,12 @@
         },
         "city_councils": {
           "description": "Gestisci referendum vincolanti, bilanci partecipativi e consultazioni pubbliche che qualsiasi residente può verificare. I risultati vengono pubblicati su un registro pubblico inalterabile - nessuna parte, inclusa Vocdoni, può modificarli.",
-          "features": [
-            "Referendum locali e votazioni vincolanti",
-            "Bilanci partecipativi",
-            "Consultazioni pubbliche"
-          ],
+          "features": ["Referendum locali e votazioni vincolanti", "Bilanci partecipativi", "Consultazioni pubbliche"],
           "title": "Comuni e governance municipale"
         },
         "integrators": {
           "description": "Integra il voto verificabile in modo indipendente nella tua piattaforma tramite SDK o API REST. Vocdoni si occupa di sicurezza, privacy e conformità. Il tuo team si concentra sull'esperienza utente.",
-          "features": [
-            "SDK JavaScript e API REST",
-            "Componenti UI già pronti",
-            "Conformità al GDPR fin da subito"
-          ],
+          "features": ["SDK JavaScript e API REST", "Componenti UI già pronti", "Conformità al GDPR fin da subito"],
           "title": "Integratori software e fornitori di piattaforme"
         },
         "political_parties": {

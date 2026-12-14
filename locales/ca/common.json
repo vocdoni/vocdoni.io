@@ -700,7 +700,7 @@
       "eyebrow": "Guia",
       "faq": [
         {
-          "answer": "No hi ha cap percentatge universal. Els estatuts, la carta fundacional, les normes de la reunió i la legislació local fixen el requisit. Pot ser un nombre fix, un percentatge o la majoria dels membres amb dret a participar.",
+          "answer": "No hi ha cap percentatge universal. El més habitual és exigir més de la meitat dels membres amb dret a participar, o una part com ara un terç, i els estatuts, les normes de la reunió o la legislació local fixen el requisit. Proveu les vostres xifres a la calculadora de quòrum de més amunt.",
           "question": "Quin percentatge constitueix quòrum?"
         },
         {
@@ -836,6 +836,34 @@
       ],
       "takeaways_title": "Punts clau",
       "title": "El vot verificable, explicat"
+    },
+    "quorum_calculator": {
+      "cta": "Vocdoni comprova el quòrum automàticament",
+      "disclaimer": "Aquesta eina aplica la regla que introduïu. Els vostres estatuts i la legislació local decideixen la regla i qui compta, i això no és assessorament jurídic.",
+      "eligible_label": "Membres amb dret a participar",
+      "error_eligible": "Introduïu un nombre enter de membres amb dret a participar, d'1 o més.",
+      "error_fixed": "Introduïu un nombre enter de membres, d'1 o més.",
+      "error_percent": "Introduïu un percentatge entre 1 i 100.",
+      "error_present": "Introduïu un nombre enter entre 0 i el total de membres amb dret a participar.",
+      "fixed_label": "Nombre de membres requerit",
+      "percent_label": "Percentatge requerit",
+      "present_label": "Membres presents o representats",
+      "quick_fixed": "Un nombre fix recollit als estatuts, com ara {{required}} membres, sigui quin sigui el nombre total de membres.",
+      "quick_majority": "Més de la meitat dels membres amb dret a participar. Amb {{eligible}} membres amb dret a participar, el quòrum és {{required}}.",
+      "quick_second_call": "Un llindar més baix en segona convocatòria, quan les regles ho permeten. Una cinquena part de {{eligible}} membres amb dret a participar són {{required}}.",
+      "quick_share": "Una part dels membres amb dret a participar, com ara un terç o un quart. Amb {{eligible}} membres amb dret a participar, són {{third}} o {{quarter}}.",
+      "quick_title": "Regles de quòrum habituals",
+      "result_invalid": "Reviseu els camps marcats per veure el resultat.",
+      "result_met": "Quòrum assolit. Presents o representats: {{present}}.",
+      "result_missing": "Quòrum no assolit. Membres que falten: {{missing}}.",
+      "result_required": "Quòrum necessari: {{required}}",
+      "result_unreachable": "Aquesta regla demana més membres que el total amb dret a participar ({{eligible}}), així que no es pot assolir el quòrum.",
+      "rule_fixed": "Un nombre fix",
+      "rule_label": "Regla de quòrum",
+      "rule_majority": "Més de la meitat (50 % + 1)",
+      "rule_percent": "Un percentatge",
+      "subtitle": "Introduïu les vostres xifres per veure quants membres necessiteu.",
+      "title": "Calculadora de quòrum"
     }
   },
   "learn_index": {
@@ -1375,19 +1403,11 @@
         "questions": [
           {
             "title": "Aprovació dels comptes anuals 2025",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstenció"
-            ]
+            "choices": ["Sí", "No", "Abstenció"]
           },
           {
             "title": "Renovació de la junta: presidència",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Vot en blanc"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Vot en blanc"]
           }
         ],
         "participants": [
@@ -1595,12 +1615,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Decisions que els vostres socis acceptaran"
       },
-      "trust_badges": [
-        "Compleix el RGPD",
-        "Verificable d'extrem a extrem",
-        "Un soci, un vot",
-        "Codi obert"
-      ],
+      "trust_badges": ["Compleix el RGPD", "Verificable d'extrem a extrem", "Un soci, un vot", "Codi obert"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -1820,12 +1835,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Decisions en què confiarà la vostra comunitat"
       },
-      "trust_badges": [
-        "Verificable d'extrem a extrem",
-        "Vot secret",
-        "Compleix el RGPD",
-        "Codi obert"
-      ],
+      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Compleix el RGPD", "Codi obert"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -1932,12 +1942,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Un procés que sobreviu al resultat més ajustat"
       },
-      "trust_badges": [
-        "Verificable d'extrem a extrem",
-        "Vot secret",
-        "Resistent a la coacció",
-        "Codi obert"
-      ],
+      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Resistent a la coacció", "Codi obert"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2443,19 +2448,11 @@
         "questions": [
           {
             "title": "Degà o degana del col·legi, mandat 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Vot en blanc"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Vot en blanc"]
           },
           {
             "title": "Modificació del reglament electoral",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstenció"
-            ]
+            "choices": ["Sí", "No", "Abstenció"]
           }
         ],
         "participants": [
@@ -2663,12 +2660,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Un mandat que ningú pot qüestionar de manera creïble"
       },
-      "trust_badges": [
-        "Vot secret",
-        "Resistent a la coacció",
-        "Verificable d'extrem a extrem",
-        "Compleix el RGPD"
-      ],
+      "trust_badges": ["Vot secret", "Resistent a la coacció", "Verificable d'extrem a extrem", "Compleix el RGPD"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2772,12 +2764,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Una netedat que els estudiants poden verificar"
       },
-      "trust_badges": [
-        "Verificable d'extrem a extrem",
-        "Vot secret",
-        "Accessible (WCAG)",
-        "Compleix el RGPD"
-      ],
+      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Accessible (WCAG)", "Compleix el RGPD"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2809,20 +2796,12 @@
         "eyebrow": "Soci oficial de Decidim",
         "title": "El mòdul que Decidim recomana per a votacions que necessiten garanties reals",
         "description": "A les notes de la versió 0.31, l'equip de Decidim va explicar que el seu component d'eleccions funciona sense capa criptogràfica, i que les organitzacions que necessitin garanties més fortes s'haurien de fixar en el mòdul comunitari construït sobre el protocol de Vocdoni. És el cas de la majoria de votacions vinculants que fan cooperatives, ajuntaments, partits polítics, associacions i federacions, que han de complir la normativa estatal i autonòmica a més dels seus propis estatuts. Decidim Secure Elections és aquest mòdul.",
-        "points": [
-          "Programari lliure sota AGPL-3.0",
-          "Fet per a Decidim 0.33",
-          "Mantingut per Vocdoni"
-        ],
+        "points": ["Programari lliure sota AGPL-3.0", "Fet per a Decidim 0.33", "Mantingut per Vocdoni"],
         "cta": "Llegiu les notes de la versió 0.31 de Decidim"
       },
       "trust": {
         "logos_label": "organitzacions que ja voten amb la infraestructura de Vocdoni",
-        "badges": [
-          "programari de codi obert",
-          "vot verificable de punta a punta",
-          "fet per a Decidim 0.33"
-        ]
+        "badges": ["programari de codi obert", "vot verificable de punta a punta", "fet per a Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "el que hi afegeix el mòdul",
@@ -3149,19 +3128,11 @@
         "questions": [
           {
             "title": "Consell rector, mandat 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Vot en blanc"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Vot en blanc"]
           },
           {
             "title": "Aprovació dels comptes anuals del 2025",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstenció"
-            ]
+            "choices": ["Sí", "No", "Abstenció"]
           }
         ]
       }
@@ -4225,8 +4196,8 @@
         "title": "Com celebrar una junta general vàlida en línia | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Apreneu què significa quòrum, com calcular-lo, qui compta i com documentar-lo en votacions en línia o híbrides.",
-        "title": "Quòrum: reunions i vot en línia | Vocdoni"
+        "description": "El quòrum és l'assistència mínima que necessita una reunió per prendre decisions vàlides. Com calcular-lo, quin percentatge s'aplica i qui compta, també en votacions en línia.",
+        "title": "Què és el quòrum? Significat i com calcular-lo | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Què signifiquen el vot verificable i la verificabilitat d'extrem a extrem, per què importen i com votants i observadors poden comprovar un resultat sense confiar en la plataforma.",
@@ -4732,11 +4703,7 @@
       "items": {
         "associations": {
           "description": "Celebreu eleccions de junta, esmenes als estatuts i assemblees estatutàries d'acord amb les normes de la vostra organització. Cada membre rep un enllaç per verificar que el seu vot ha estat comptat, sense revelar què ha votat.",
-          "features": [
-            "Eleccions de membres de junta",
-            "Esmenes als estatuts",
-            "Aprovació d'iniciatives importants"
-          ],
+          "features": ["Eleccions de membres de junta", "Esmenes als estatuts", "Aprovació d'iniciatives importants"],
           "title": "Associacions i organitzacions de membres"
         },
         "city_councils": {

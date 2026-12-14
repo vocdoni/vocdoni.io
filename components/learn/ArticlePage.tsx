@@ -1,4 +1,5 @@
 import { ArrowLeftIcon, ArrowRightIcon, BookOpenIcon, LightbulbIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Container } from '@/components/Container'
@@ -29,6 +30,8 @@ export interface ArticlePageProps {
   content: ArticleContent
   currentGuide: GuideSlug
   ctaHref?: string
+  /** An interactive block rendered after the intro and before the sections. */
+  tool?: ReactNode
 }
 
 export type GuideSlug =
@@ -97,7 +100,7 @@ const GUIDE_HREFS: Record<GuideSlug, string> = {
 
 const asArray = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : [])
 
-export function ArticlePage({ content, currentGuide, ctaHref = '/solutions' }: ArticlePageProps) {
+export function ArticlePage({ content, currentGuide, ctaHref = '/solutions', tool }: ArticlePageProps) {
   const { t } = useTranslation()
   const sections = asArray<ArticleSection>(content.sections)
   const takeaways = asArray<string>(content.takeaways)
@@ -179,6 +182,12 @@ export function ArticlePage({ content, currentGuide, ctaHref = '/solutions' }: A
           </MotionPreset>
         </Container>
       </section>
+
+      {tool && (
+        <section className='pb-10'>
+          <Container className='max-w-3xl'>{tool}</Container>
+        </section>
+      )}
 
       {/* Body */}
       <section className='pb-8'>

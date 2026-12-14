@@ -700,7 +700,7 @@
       "eyebrow": "Mode d’emploi",
       "faq": [
         {
-          "answer": "Il n'existe aucun pourcentage universel. Les statuts, le règlement et la loi fixent un nombre, un pourcentage ou une majorité.",
+          "answer": "Il n'existe aucun pourcentage universel. Les règles courantes sont plus de la moitié des membres habilités ou une part comme un tiers, et ce sont les statuts, le règlement ou la loi locale qui fixent l'exigence. Essayez vos propres chiffres dans le calculateur de quorum ci-dessus.",
           "question": "Quel pourcentage constitue un quorum ?"
         },
         {
@@ -836,6 +836,34 @@
       ],
       "takeaways_title": "À retenir",
       "title": "Le vote vérifiable expliqué"
+    },
+    "quorum_calculator": {
+      "cta": "Vocdoni vérifie le quorum automatiquement",
+      "disclaimer": "Cet outil applique la règle que vous saisissez. Vos statuts et la loi locale fixent la règle et déterminent qui compte ; ceci ne constitue pas un conseil juridique.",
+      "eligible_label": "Membres habilités",
+      "error_eligible": "Saisissez un nombre entier de membres habilités, au moins 1.",
+      "error_fixed": "Saisissez un nombre entier de membres, au moins 1.",
+      "error_percent": "Saisissez un pourcentage compris entre 1 et 100.",
+      "error_present": "Saisissez un nombre entier compris entre 0 et le nombre de membres habilités.",
+      "fixed_label": "Nombre de membres requis",
+      "percent_label": "Pourcentage requis",
+      "present_label": "Membres présents ou représentés",
+      "quick_fixed": "Un nombre fixe prévu par les statuts, par exemple {{required}} membres, quel que soit l'effectif total.",
+      "quick_majority": "Plus de la moitié des membres habilités. Avec {{eligible}} membres habilités, le quorum est de {{required}}.",
+      "quick_second_call": "Un seuil plus bas à la seconde convocation, lorsque les règles le permettent. Un cinquième de {{eligible}} membres habilités, c'est {{required}}.",
+      "quick_share": "Une part des membres habilités, comme un tiers ou un quart. Avec {{eligible}} membres habilités, cela donne {{third}} ou {{quarter}}.",
+      "quick_title": "Règles de quorum courantes",
+      "result_invalid": "Vérifiez les champs signalés pour voir le résultat.",
+      "result_met": "Quorum atteint. Présents ou représentés : {{present}}.",
+      "result_missing": "Quorum non atteint. Membres manquants : {{missing}}.",
+      "result_required": "Quorum requis : {{required}}",
+      "result_unreachable": "Cette règle exige plus de membres que le total de {{eligible}} membres habilités, le quorum ne peut donc pas être atteint.",
+      "rule_fixed": "Un nombre fixe",
+      "rule_label": "Règle de quorum",
+      "rule_majority": "Plus de la moitié (50 % + 1)",
+      "rule_percent": "Un pourcentage",
+      "subtitle": "Saisissez vos chiffres pour voir combien de membres il vous faut.",
+      "title": "Calculateur de quorum"
     }
   },
   "learn_index": {
@@ -1375,19 +1403,11 @@
         "questions": [
           {
             "title": "Approbation des comptes annuels 2025",
-            "choices": [
-              "Oui",
-              "Non",
-              "Abstention"
-            ]
+            "choices": ["Oui", "Non", "Abstention"]
           },
           {
             "title": "Renouvellement du bureau : présidence",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Vote blanc"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Vote blanc"]
           }
         ],
         "participants": [
@@ -1595,12 +1615,7 @@
         "intro": "La confidentialité, l'auditabilité et la solidité juridique ne sont pas des options. Elles sont le fondement de chaque vote que vous organisez avec Vocdoni.",
         "title": "Des décisions que vos membres accepteront"
       },
-      "trust_badges": [
-        "Conforme au RGPD",
-        "Vérifiable de bout en bout",
-        "Une personne, une voix",
-        "Open source"
-      ],
+      "trust_badges": ["Conforme au RGPD", "Vérifiable de bout en bout", "Une personne, une voix", "Open source"],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été comptabilisé, et quiconque peut vérifier le décompte final. La confiance vient de la preuve, pas de notre parole.",
@@ -1707,12 +1722,7 @@
         "intro": "La confidentialité, l'auditabilité et la défense légale ne sont pas des options. Elles constituent le fondement de chaque élection que vous organisez avec Vocdoni.",
         "title": "L'intégrité que les citoyens peuvent vérifier eux-mêmes"
       },
-      "trust_badges": [
-        "Auditable publiquement",
-        "Conforme au RGPD",
-        "Accessible (WCAG)",
-        "Vérifiable de bout en bout"
-      ],
+      "trust_badges": ["Auditable publiquement", "Conforme au RGPD", "Accessible (WCAG)", "Vérifiable de bout en bout"],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et quiconque peut vérifier le résultat final. La confiance provient de la preuve, non de notre parole.",
@@ -1820,12 +1830,7 @@
         "intro": "La confidentialité, l'auditabilité et la défendabilité juridique ne sont pas des compléments. Ils sont le fondement de chaque vote que vous organisez avec Vocdoni.",
         "title": "Décisions que votre communauté approuvera"
       },
-      "trust_badges": [
-        "Vérifiable de bout en bout",
-        "Scrutin secret",
-        "Conforme au RGPD",
-        "Open source"
-      ],
+      "trust_badges": ["Vérifiable de bout en bout", "Scrutin secret", "Conforme au RGPD", "Open source"],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et n'importe qui peut vérifier le total final. La confiance vient de la preuve, pas de notre parole.",
@@ -1932,12 +1937,7 @@
         "intro": "La confidentialité, l'auditabilité et la solidité juridique ne sont pas des options. Ce sont le fondement de chaque élection que vous organisez avec Vocdoni.",
         "title": "Un processus qui survit au résultat le plus serré"
       },
-      "trust_badges": [
-        "Vérifiable de bout en bout",
-        "Scrutin secret",
-        "Résistant à la coercition",
-        "Open source"
-      ],
+      "trust_badges": ["Vérifiable de bout en bout", "Scrutin secret", "Résistant à la coercition", "Open source"],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et toute personne peut vérifier le décompte final. La confiance vient de la preuve, pas de notre parole.",
@@ -2443,19 +2443,11 @@
         "questions": [
           {
             "title": "Doyenne ou doyen de l'ordre, mandat 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Vote blanc"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Vote blanc"]
           },
           {
             "title": "Modification du règlement électoral",
-            "choices": [
-              "Oui",
-              "Non",
-              "Abstention"
-            ]
+            "choices": ["Oui", "Non", "Abstention"]
           }
         ],
         "participants": [
@@ -2663,12 +2655,7 @@
         "intro": "La confidentialité, l'auditabilité et la défendabilité juridique ne sont pas des options supplémentaires. Elles sont le fondement de chaque scrutin que vous organisez avec Vocdoni.",
         "title": "Un mandat que personne ne peut raisonnablement contester"
       },
-      "trust_badges": [
-        "Scrutin secret",
-        "Résistant à la coercition",
-        "Vérifiable de bout en bout",
-        "Conforme au RGPD"
-      ],
+      "trust_badges": ["Scrutin secret", "Résistant à la coercition", "Vérifiable de bout en bout", "Conforme au RGPD"],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et tout le monde peut vérifier le total final. La confiance vient de la preuve, pas de notre parole.",
@@ -2772,12 +2759,7 @@
         "intro": "La vie privée, l'auditabilité et la robustesse juridique ne sont pas des options. Elles constituent le fondement de chaque élection que vous organisez avec Vocdoni.",
         "title": "L'équité que les étudiants peuvent vérifier"
       },
-      "trust_badges": [
-        "Vérifiable de bout en bout",
-        "Scrutin secret",
-        "Accessible (WCAG)",
-        "Conforme au RGPD"
-      ],
+      "trust_badges": ["Vérifiable de bout en bout", "Scrutin secret", "Accessible (WCAG)", "Conforme au RGPD"],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et n'importe qui peut vérifier le dépouillement final. La confiance vient de la preuve, pas de notre parole.",
@@ -2809,20 +2791,12 @@
         "eyebrow": "Partenaire officiel de Decidim",
         "title": "Le module que Decidim recommande pour les votes qui exigent de vraies garanties",
         "description": "Dans ses notes de version 0.31, l'équipe de Decidim a expliqué que son propre composant d'élections fonctionne sans couche cryptographique, et que les organisations ayant besoin de garanties plus solides devraient regarder le module communautaire bâti sur le protocole Vocdoni. C'est le cas de la plupart des votes contraignants organisés par des coopératives, des communes, des partis politiques, des associations et des fédérations, qui doivent respecter la réglementation nationale et régionale autant que leurs propres statuts. Decidim Secure Elections est ce module.",
-        "points": [
-          "Logiciel libre sous AGPL-3.0",
-          "Conçu pour Decidim 0.33",
-          "Maintenu par Vocdoni"
-        ],
+        "points": ["Logiciel libre sous AGPL-3.0", "Conçu pour Decidim 0.33", "Maintenu par Vocdoni"],
         "cta": "Lire les notes de version 0.31 de Decidim"
       },
       "trust": {
         "logos_label": "organisations qui votent déjà sur l'infrastructure Vocdoni",
-        "badges": [
-          "logiciel open source",
-          "vote vérifiable de bout en bout",
-          "conçu pour Decidim 0.33"
-        ]
+        "badges": ["logiciel open source", "vote vérifiable de bout en bout", "conçu pour Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "ce que le module apporte",
@@ -3149,19 +3123,11 @@
         "questions": [
           {
             "title": "Conseil d'administration, mandat 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Vote blanc"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Vote blanc"]
           },
           {
             "title": "Approbation des comptes annuels 2025",
-            "choices": [
-              "Oui",
-              "Non",
-              "Abstention"
-            ]
+            "choices": ["Oui", "Non", "Abstention"]
           }
         ]
       }
@@ -4225,8 +4191,8 @@
         "title": "Comment organiser une assemblée générale légalement valide en ligne | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Découvrez la définition du quorum, son calcul, les personnes comptées et sa documentation lors des votes en ligne ou hybrides.",
-        "title": "Quorum : réunions et vote en ligne | Vocdoni"
+        "description": "Le quorum est la présence minimale dont une réunion a besoin pour prendre des décisions valables. Comment le calculer, quel pourcentage s'applique et qui compte, y compris pour les votes en ligne.",
+        "title": "Qu'est-ce que le quorum ? Définition et calcul | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Ce que signifient le vote vérifiable et la vérifiabilité de bout en bout, pourquoi c'est important, et comment les électeurs et les observateurs peuvent vérifier un résultat d'élection sans faire confiance à la plateforme.",

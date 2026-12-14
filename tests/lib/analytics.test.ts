@@ -28,6 +28,7 @@ describe('cross-site event contract', () => {
     expect(AnalyticsEvents.DocsPageViewed).toBe('docs_page_viewed')
     expect(AnalyticsEvents.DemoRequested).toBe('demo_requested')
     expect(AnalyticsEvents.DemoBooked).toBe('demo_booked')
+    expect(AnalyticsEvents.ToolUsed).toBe('tool_used')
   })
 
   it('carries the breakdown properties each funnel groups by', () => {

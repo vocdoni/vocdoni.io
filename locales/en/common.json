@@ -700,7 +700,7 @@
       "eyebrow": "Guide",
       "faq": [
         {
-          "answer": "There is no universal percentage. Your bylaws, charter, meeting rules, and local law set the requirement. It may be a fixed number, a percentage, or a majority of eligible members.",
+          "answer": "There is no universal percentage. Common rules are more than half of the eligible members, or a share such as one third, and your bylaws, charter, meeting rules, or local law set the requirement. Try your own numbers in the quorum calculator above.",
           "question": "What percentage is a quorum?"
         },
         {
@@ -836,6 +836,34 @@
       ],
       "takeaways_title": "Key takeaways",
       "title": "Verifiable voting explained"
+    },
+    "quorum_calculator": {
+      "cta": "Vocdoni checks quorum automatically",
+      "disclaimer": "This tool applies the rule you enter. Your bylaws and local law decide the rule and who counts, and this is not legal advice.",
+      "eligible_label": "Eligible members",
+      "error_eligible": "Enter a whole number of eligible members, 1 or more.",
+      "error_fixed": "Enter a whole number of members, 1 or more.",
+      "error_percent": "Enter a percentage between 1 and 100.",
+      "error_present": "Enter a whole number from 0 up to the number of eligible members.",
+      "fixed_label": "Number of members required",
+      "percent_label": "Percentage required",
+      "present_label": "Members present or represented",
+      "quick_fixed": "A fixed number written into the bylaws, such as {{required}} members, whatever the size of the membership.",
+      "quick_majority": "More than half of the eligible members. With {{eligible}} eligible members, quorum is {{required}}.",
+      "quick_second_call": "A lower threshold on a second call, when the rules allow it. One fifth of {{eligible}} eligible members is {{required}}.",
+      "quick_share": "A share of the eligible members, such as one third or one quarter. With {{eligible}} eligible members, that is {{third}} or {{quarter}}.",
+      "quick_title": "Common quorum rules",
+      "result_invalid": "Check the highlighted fields to see the result.",
+      "result_met": "Quorum reached. Present or represented: {{present}}.",
+      "result_missing": "Quorum not reached. Members still needed: {{missing}}.",
+      "result_required": "Quorum required: {{required}}",
+      "result_unreachable": "This rule asks for more members than the eligible total of {{eligible}}, so quorum cannot be reached.",
+      "rule_fixed": "A fixed number",
+      "rule_label": "Quorum rule",
+      "rule_majority": "More than half (50% + 1)",
+      "rule_percent": "A percentage",
+      "subtitle": "Enter your numbers to see how many members you need.",
+      "title": "Quorum calculator"
     }
   },
   "learn_index": {
@@ -1375,19 +1403,11 @@
         "questions": [
           {
             "title": "Approval of the 2025 annual accounts",
-            "choices": [
-              "Yes",
-              "No",
-              "Abstention"
-            ]
+            "choices": ["Yes", "No", "Abstention"]
           },
           {
             "title": "Renewal of the board: presidency",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Blank vote"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Blank vote"]
           }
         ],
         "participants": [
@@ -1486,12 +1506,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Governance that satisfies auditors"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Weighted shareholder votes",
-        "GDPR compliant",
-        "Full audit trail"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Weighted shareholder votes", "GDPR compliant", "Full audit trail"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -1595,12 +1610,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Decisions your members will accept"
       },
-      "trust_badges": [
-        "GDPR compliant",
-        "End-to-end verifiable",
-        "One member, one vote",
-        "Open source"
-      ],
+      "trust_badges": ["GDPR compliant", "End-to-end verifiable", "One member, one vote", "Open source"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -1707,12 +1717,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Integrity citizens can check for themselves"
       },
-      "trust_badges": [
-        "Publicly auditable",
-        "GDPR compliant",
-        "Accessible (WCAG)",
-        "End-to-end verifiable"
-      ],
+      "trust_badges": ["Publicly auditable", "GDPR compliant", "Accessible (WCAG)", "End-to-end verifiable"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -1820,12 +1825,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Decisions your community will trust"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Secret ballot",
-        "GDPR compliant",
-        "Open source"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Secret ballot", "GDPR compliant", "Open source"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -1932,12 +1932,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "A process that survives the closest result"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Secret ballot",
-        "Coercion-resistant",
-        "Open source"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Secret ballot", "Coercion-resistant", "Open source"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -2444,19 +2439,11 @@
         "questions": [
           {
             "title": "Dean of the college, 2026-2030 term",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Blank vote"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Blank vote"]
           },
           {
             "title": "Amendment of the electoral regulations",
-            "choices": [
-              "Yes",
-              "No",
-              "Abstention"
-            ]
+            "choices": ["Yes", "No", "Abstention"]
           }
         ],
         "participants": [
@@ -2555,12 +2542,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "A result that survives the spotlight"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Secret ballot",
-        "Scales to 100k+ members",
-        "GDPR compliant"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Secret ballot", "Scales to 100k+ members", "GDPR compliant"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -2664,12 +2646,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "A mandate no one can credibly question"
       },
-      "trust_badges": [
-        "Secret ballot",
-        "Coercion-resistant",
-        "End-to-end verifiable",
-        "GDPR compliant"
-      ],
+      "trust_badges": ["Secret ballot", "Coercion-resistant", "End-to-end verifiable", "GDPR compliant"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -2773,12 +2750,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Fairness students can verify"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Secret ballot",
-        "Accessible (WCAG)",
-        "GDPR compliant"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Secret ballot", "Accessible (WCAG)", "GDPR compliant"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -2810,20 +2782,12 @@
         "eyebrow": "Official Decidim partner",
         "title": "The module Decidim recommends for votes that need real guarantees",
         "description": "In its 0.31 release notes, the Decidim team explained that its own elections component runs without a cryptographic layer, and that organizations needing stronger guarantees should look at the community module built on the Vocdoni protocol. That is the case for most binding votes run by cooperatives, municipalities, political parties, associations and federations, which have to satisfy national and regional regulation as well as their own statutes. Decidim Secure Elections is that module.",
-        "points": [
-          "Free software under AGPL-3.0",
-          "Built for Decidim 0.33",
-          "Maintained by Vocdoni"
-        ],
+        "points": ["Free software under AGPL-3.0", "Built for Decidim 0.33", "Maintained by Vocdoni"],
         "cta": "Read Decidim's 0.31 release notes"
       },
       "trust": {
         "logos_label": "organizations already voting on Vocdoni infrastructure",
-        "badges": [
-          "open source software",
-          "e2e verifiable voting",
-          "built for Decidim 0.33"
-        ]
+        "badges": ["open source software", "e2e verifiable voting", "built for Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "what the module adds",
@@ -3150,19 +3114,11 @@
         "questions": [
           {
             "title": "Governing council, 2026-2030 term",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Blank vote"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Blank vote"]
           },
           {
             "title": "Approval of the 2025 annual accounts",
-            "choices": [
-              "Yes",
-              "No",
-              "Abstention"
-            ]
+            "choices": ["Yes", "No", "Abstention"]
           }
         ]
       }
@@ -4733,29 +4689,17 @@
       "items": {
         "associations": {
           "description": "Run board elections, bylaw amendments and statutory assemblies that comply with your organization's rules. Every member receives a link to verify their vote was counted - without revealing how they voted.",
-          "features": [
-            "Board member elections",
-            "Bylaws amendments",
-            "Major initiative approvals"
-          ],
+          "features": ["Board member elections", "Bylaws amendments", "Major initiative approvals"],
           "title": "Associations & member organizations"
         },
         "city_councils": {
           "description": "Run binding referenda, participatory budgets and citizen consultations that any resident can verify. Results are published on a tamper-proof public record - no single party, including Vocdoni, can alter them.",
-          "features": [
-            "Local referenda & binding polls",
-            "Participatory budgeting",
-            "Citizen consultations"
-          ],
+          "features": ["Local referenda & binding polls", "Participatory budgeting", "Citizen consultations"],
           "title": "City councils & municipal governance"
         },
         "integrators": {
           "description": "Embed independently verifiable voting into your platform via SDK or REST API. Vocdoni handles security, privacy and compliance. Your team focuses on user experience.",
-          "features": [
-            "JavaScript SDK & REST API",
-            "Pre-built UI components",
-            "GDPR compliance out-of-the-box"
-          ],
+          "features": ["JavaScript SDK & REST API", "Pre-built UI components", "GDPR compliance out-of-the-box"],
           "title": "Software integrators & platform providers"
         },
         "political_parties": {
@@ -4769,20 +4713,12 @@
         },
         "professional_bodies": {
           "description": "Meet your statutory election obligations and reduce the risk of a disputed result. Online voting increases participation by up to 100% compared to postal ballots - and the result is independently verifiable by any member.",
-          "features": [
-            "Board & committee elections",
-            "AGM votes",
-            "Professional standards decisions"
-          ],
+          "features": ["Board & committee elections", "AGM votes", "Professional standards decisions"],
           "title": "Professional associations & colleges"
         },
         "sports_clubs": {
           "description": "Run club elections and member decisions for thousands of fans worldwide. Any international member can vote from any device. Results are publicly auditable - one link, anyone can check.",
-          "features": [
-            "Club official elections",
-            "Major expenditure approvals",
-            "Policy changes & amendments"
-          ],
+          "features": ["Club official elections", "Major expenditure approvals", "Policy changes & amendments"],
           "title": "Sports clubs & fan organizations"
         }
       },

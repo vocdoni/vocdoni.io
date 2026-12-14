@@ -700,7 +700,7 @@
       "eyebrow": "Guia",
       "faq": [
         {
-          "answer": "Não existe uma porcentagem universal. Estatuto, regras da reunião e legislação definem um número, porcentagem ou maioria.",
+          "answer": "Não existe uma porcentagem universal. As regras comuns exigem mais da metade dos membros elegíveis ou uma parte como um terço, e é o estatuto, as regras da reunião ou a legislação local que fixam o requisito. Experimente seus números na calculadora de quórum acima.",
           "question": "Qual porcentagem constitui quórum?"
         },
         {
@@ -836,6 +836,34 @@
       ],
       "takeaways_title": "Principais pontos",
       "title": "Votação verificável: explicada"
+    },
+    "quorum_calculator": {
+      "cta": "A Vocdoni verifica o quórum automaticamente",
+      "disclaimer": "Esta ferramenta aplica a regra que você inserir. O estatuto e a legislação local definem a regra e quem conta, e isto não é aconselhamento jurídico.",
+      "eligible_label": "Membros elegíveis",
+      "error_eligible": "Informe um número inteiro de membros elegíveis, igual ou maior que 1.",
+      "error_fixed": "Informe um número inteiro de membros, igual ou maior que 1.",
+      "error_percent": "Informe uma porcentagem entre 1 e 100.",
+      "error_present": "Informe um número inteiro entre 0 e o total de membros elegíveis.",
+      "fixed_label": "Número de membros exigido",
+      "percent_label": "Porcentagem exigida",
+      "present_label": "Membros presentes ou representados",
+      "quick_fixed": "Um número fixo previsto no estatuto, como {{required}} membros, seja qual for o total de associados.",
+      "quick_majority": "Mais da metade dos membros elegíveis. Com {{eligible}} membros elegíveis, o quórum é {{required}}.",
+      "quick_second_call": "Um limite menor em segunda convocação, quando as regras permitem. Um quinto de {{eligible}} membros elegíveis é {{required}}.",
+      "quick_share": "Uma parte dos membros elegíveis, como um terço ou um quarto. Com {{eligible}} membros elegíveis, são {{third}} ou {{quarter}}.",
+      "quick_title": "Regras de quórum comuns",
+      "result_invalid": "Confira os campos destacados para ver o resultado.",
+      "result_met": "Quórum atingido. Presentes ou representados: {{present}}.",
+      "result_missing": "Quórum não atingido. Membros que ainda faltam: {{missing}}.",
+      "result_required": "Quórum necessário: {{required}}",
+      "result_unreachable": "Esta regra exige mais membros do que o total de {{eligible}} elegíveis, então o quórum não pode ser atingido.",
+      "rule_fixed": "Um número fixo",
+      "rule_label": "Regra de quórum",
+      "rule_majority": "Mais da metade (50% + 1)",
+      "rule_percent": "Uma porcentagem",
+      "subtitle": "Informe seus números para ver quantos membros são necessários.",
+      "title": "Calculadora de quórum"
     }
   },
   "learn_index": {
@@ -1375,19 +1403,11 @@
         "questions": [
           {
             "title": "Aprovação das contas anuais de 2025",
-            "choices": [
-              "Sim",
-              "Não",
-              "Abstenção"
-            ]
+            "choices": ["Sim", "Não", "Abstenção"]
           },
           {
             "title": "Renovação da diretoria: presidência",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Voto em branco"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Voto em branco"]
           }
         ],
         "participants": [
@@ -1820,12 +1840,7 @@
         "intro": "Privacidade, auditabilidade e defesa legal não são complementos. Elas são a base de cada voto que você realiza com o Vocdoni.",
         "title": "Decisões que sua comunidade vai confiar"
       },
-      "trust_badges": [
-        "Verificável do início ao fim",
-        "Voto secreto",
-        "Em conformidade com o GDPR",
-        "Código aberto"
-      ],
+      "trust_badges": ["Verificável do início ao fim", "Voto secreto", "Em conformidade com o GDPR", "Código aberto"],
       "trust_points": [
         {
           "description": "Cada eleitor(a) pode verificar que seu voto foi contado, e qualquer pessoa pode conferir a apuração final. A confiança vem da evidência, não apenas da nossa palavra.",
@@ -1932,12 +1947,7 @@
         "intro": "Privacidade, auditabilidade e defesa jurídica não são complementos. Elas são a base de cada voto que você realiza com a Vocdoni.",
         "title": "Um processo que resiste ao resultado mais apertado"
       },
-      "trust_badges": [
-        "Verificável de ponta a ponta",
-        "Voto secreto",
-        "Resistente à coerção",
-        "Código aberto"
-      ],
+      "trust_badges": ["Verificável de ponta a ponta", "Voto secreto", "Resistente à coerção", "Código aberto"],
       "trust_points": [
         {
           "description": "Cada eleitor pode verificar que seu voto foi contabilizado, e qualquer pessoa pode conferir a contagem final. A confiança vem da prova, não da nossa palavra.",
@@ -2443,19 +2453,11 @@
         "questions": [
           {
             "title": "Presidente do conselho, mandato 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Voto em branco"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Voto em branco"]
           },
           {
             "title": "Alteração do regulamento eleitoral",
-            "choices": [
-              "Sim",
-              "Não",
-              "Abstenção"
-            ]
+            "choices": ["Sim", "Não", "Abstenção"]
           }
         ],
         "participants": [
@@ -2772,12 +2774,7 @@
         "intro": "Privacidade, auditabilidade e defesa jurídica não são recursos extras. Elas são a base de cada voto que você realiza com a Vocdoni.",
         "title": "Justiça que os estudantes conseguem verificar"
       },
-      "trust_badges": [
-        "Verificável ponta a ponta",
-        "Voto secreto",
-        "Acessível (WCAG)",
-        "Em conformidade com o GDPR"
-      ],
+      "trust_badges": ["Verificável ponta a ponta", "Voto secreto", "Acessível (WCAG)", "Em conformidade com o GDPR"],
       "trust_points": [
         {
           "description": "Cada eleitor(a) pode verificar que seu voto foi contabilizado, e qualquer pessoa pode conferir a contagem final. A confiança vem de provas, não da nossa palavra.",
@@ -2809,20 +2806,12 @@
         "eyebrow": "Parceira oficial do Decidim",
         "title": "O módulo que o Decidim recomenda para votações que precisam de garantias reais",
         "description": "Nas notas da versão 0.31, o time do Decidim explicou que seu próprio componente de eleições funciona sem uma camada criptográfica, e que as organizações que precisam de garantias mais fortes deveriam olhar o módulo da comunidade construído sobre o protocolo Vocdoni. É o caso da maioria das votações vinculantes conduzidas por cooperativas, municípios, partidos políticos, associações e federações, que precisam atender à regulação nacional e regional e também aos próprios estatutos. O Decidim Secure Elections é esse módulo.",
-        "points": [
-          "Software livre sob AGPL-3.0",
-          "Feito para o Decidim 0.33",
-          "Mantido pela Vocdoni"
-        ],
+        "points": ["Software livre sob AGPL-3.0", "Feito para o Decidim 0.33", "Mantido pela Vocdoni"],
         "cta": "Ler as notas da versão 0.31 do Decidim"
       },
       "trust": {
         "logos_label": "organizações que já votam na infraestrutura da Vocdoni",
-        "badges": [
-          "software de código aberto",
-          "votação verificável ponta a ponta",
-          "feito para o Decidim 0.33"
-        ]
+        "badges": ["software de código aberto", "votação verificável ponta a ponta", "feito para o Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "o que o módulo acrescenta",
@@ -3149,19 +3138,11 @@
         "questions": [
           {
             "title": "Conselho diretor, mandato 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Voto em branco"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Voto em branco"]
           },
           {
             "title": "Aprovação das contas anuais de 2025",
-            "choices": [
-              "Sim",
-              "Não",
-              "Abstenção"
-            ]
+            "choices": ["Sim", "Não", "Abstenção"]
           }
         ]
       }
@@ -4741,11 +4722,7 @@
         },
         "city_councils": {
           "description": "Realize referendos vinculantes, orçamentos participativos e consultas cidadãs que qualquer morador possa verificar. Os resultados são publicados em um registro público à prova de adulteração - nenhuma parte, incluindo a Vocdoni, pode alterá-los.",
-          "features": [
-            "Referendos locais e consultas vinculantes",
-            "Orçamento participativo",
-            "Consultas cidadãs"
-          ],
+          "features": ["Referendos locais e consultas vinculantes", "Orçamento participativo", "Consultas cidadãs"],
           "title": "Prefeituras e governança municipal"
         },
         "integrators": {
