@@ -387,7 +387,7 @@
           "heading": "Comment Vocdoni garde les bulletins anonymes",
           "paragraphs": [
             "Voter de façon anonyme et ne voter qu'une fois semblent contradictoires : le système doit savoir qui vous êtes pour vérifier que vous pouvez voter, mais il ne doit pas savoir quel bulletin est le vôtre. Vocdoni résout cela en deux étapes. D'abord, il vérifie que vous êtes un électeur éligible qui n'a pas encore voté. Ensuite, il autorise votre bulletin avec une signature aveugle.",
-            "C'est comme tamponner une enveloppe fermée sans regarder à l'intérieur : le système valide le bulletin sans savoir à qui il appartient, si bien que personne, ni l'organisateur ni Vocdoni, ne peut le relier à vous. Les bulletins restent chiffrés jusqu'à la clôture du vote et le résultat reste vérifiable. DAVINCI, le prochain protocole de Vocdoni, prolonge cette approche."
+            "C'est comme tamponner une enveloppe fermée sans regarder à l'intérieur : le système valide le bulletin sans savoir à qui il appartient, si bien que personne, ni l'organisateur ni Vocdoni, ne peut le relier à vous. Les bulletins restent chiffrés jusqu'à la clôture du vote et le résultat reste vérifiable. À partir de 2027, Vocdoni commence sa transition vers la cryptographie post-quantique : chaque vote sera réparti entre des parties indépendantes, de sorte que personne ne puisse le lire et que seul le résultat final soit révélé."
           ]
         },
         {

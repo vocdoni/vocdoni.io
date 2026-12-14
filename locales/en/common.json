@@ -387,7 +387,7 @@
           "heading": "How Vocdoni keeps ballots anonymous",
           "paragraphs": [
             "Voting anonymously and voting only once can seem to pull in opposite directions: the system must know who you are to check that you are allowed to vote, yet it must not know which ballot is yours. Vocdoni solves this in two steps. First it checks that you are an eligible voter who has not voted yet. Then it authorizes your ballot with a blind signature.",
-            "It works like stamping a sealed envelope without looking inside: the system approves the ballot without knowing who it belongs to, so nobody, not the organizer and not Vocdoni, can link it to you. Ballots stay encrypted until the vote closes, and the results remain verifiable. DAVINCI, the next Vocdoni protocol, extends this approach."
+            "It works like stamping a sealed envelope without looking inside: the system approves the ballot without knowing who it belongs to, so nobody, not the organizer and not Vocdoni, can link it to you. Ballots stay encrypted until the vote closes, and the results remain verifiable. From 2027 Vocdoni starts moving to post-quantum cryptography: each vote will be split among independent parties so nobody can read it and only the final result is revealed."
           ]
         },
         {
