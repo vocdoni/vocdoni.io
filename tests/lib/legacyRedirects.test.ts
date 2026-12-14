@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -9,10 +9,17 @@ import { localeDefault, locales } from '@/locales'
 const PAGES_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../pages')
 const BLOG_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../content/blog')
 
-// Blog posts are dynamic routes (`pages/blog/@slug`), so a redirect may target any post that exists.
+// A blog post is a real target only when its English file exists and is not a draft (drafts 404 in production).
+const isPublishedPost = (slug: string) => {
+  const file = join(BLOG_DIR, 'en', `${slug}.mdoc`)
+  if (!existsSync(file)) return false
+  const frontmatter = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? ''
+  return !/^draft:\s*true\s*$/m.test(frontmatter)
+}
+
+// Blog posts are dynamic routes (`pages/blog/@slug`), so a redirect may target any published post.
 const isRealRoute = (route: string) =>
-  REAL_BASE_ROUTES.includes(route) ||
-  (/^\/blog\/[^/]+$/.test(route) && existsSync(join(BLOG_DIR, 'en', `${route.slice('/blog/'.length)}.mdoc`)))
+  REAL_BASE_ROUTES.includes(route) || (/^\/blog\/[^/]+$/.test(route) && isPublishedPost(route.slice('/blog/'.length)))
 
 /** Every directory under `pages/` that holds a `+Page.*` file (Vike filesystem routing). */
 const collectPageDirs = (dir: string): string[] => {

@@ -384,12 +384,7 @@ export function HeadTags(pageContext: PageContext) {
     ...(organizationLogoUrl
       ? { logo: { '@type': 'ImageObject', '@id': `${siteUrl}/#logo`, url: organizationLogoUrl } }
       : {}),
-    sameAs: [
-      'https://github.com/vocdoni',
-      'https://x.com/vocdoni',
-      'https://www.linkedin.com/company/vocdoni',
-      'https://developer.vocdoni.io',
-    ],
+    sameAs: ['https://github.com/vocdoni', 'https://x.com/vocdoni', 'https://www.linkedin.com/company/vocdoni'],
   }
 
   const websiteSchema = {
