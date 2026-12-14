@@ -13,13 +13,13 @@ featured: false
 draft: false
 ---
 
-# **Vocdoni Ballot Protocol**
+## **Vocdoni Ballot Protocol**
 
 Vocdoni protokoloaren berrikuntza nagusia hau da: inoiz egin den lehen onlineko bozketa-protokolo deszentralizatua, zentsurarekiko erresistentea eta anonimoa inplementatzea. Baina asmo tekniko horiez harago, protokoloak prozesu demokratiko sorta zabal batekin bateragarria izatea lortzen du. Hori, neurri batean, boto-txartelen gure espezifikazio moldakorrari esker lortzen du Vocdonik.
 
 **Vocdoni Ballot Protocol** delakoak espezifikazio sinple baina indartsua izan nahi du, bozketa-prozesu bateko boto-txartelak eta emaitzak adierazteko.
 
-# **Lehenik, definizio batzuk:**
+## **Lehenik, definizio batzuk:**
 
 **_Bozketa-prozesu_** bat **_eremu_** batek edo gehiagok osatzen dute; eremu bakoitzak galdera bakar bat edo galdera baten aukera bat adierazten du, **_prozesu motaren_** arabera. Botoa ematean, hautesleek aurrez definitutako **_erantzun_** multzo batetik aukeratzen dute eremu bakoitzerako. Onartutako erantzun kopurua, erantzun mota eta abar ere prozesu motaren araberakoak dira. Botoa emateko eskubidea duen hautesleak **_boto-txartel_** bat emanez adierazten ditu bere aukerak.
 
@@ -37,7 +37,7 @@ Baliteke hasieran intuitiboa ez izatea. Saiatu boto-txarteletako beste balio par
 
 ---
 
-# **Protokoloa bera**
+## **Protokoloa bera**
 
 Boto-txartelen protokoloa zenbakizko aldagai eta aldagai boolear (egia/gezurra) multzo batek osatzen du, eta aldagai horiek boto-txartel baliodun baten formatua mugatzen dute.
 
@@ -75,7 +75,7 @@ Ezarri beharreko azken aldagaia `costExponent` da, [bozketa koadratikoari](https
 
 Berriro ere, hartu une bat aldagai hauetako bakoitzari buruz hausnartzeko, eta saiatu ulertzen horietako edozein aldatzeak nola eragingo liokeen gure adibideko bozketa-prozesuari.
 
-# **Emaitzen interpretazioa**
+## **Emaitzen interpretazioa**
 
 Goiko aldagaiek Vocdoni Ballot Protocol osoa osatzen dute, eta horrek azpiegitura nagusiak kudeatzen dituen boto-txartelen balidazioa eta emaitzen taulaketa hartzen ditu barnean. Baina, jakina, giza esperientziari dagokionez informazio asko falta da oraindik. Protokoloaren integratzaileek erabaki behar dute nola komunikatu prozesu baten benetako edukia hautesleei, eta nola interpretatu eta aurkeztu emaitzen matrizea. Emaitzen interpretazioa Ballot Protocol-en esparrutik kanpo dago, baina garrantzitsua da protokoloa nola erabil daitekeen ulertzeko.
 
@@ -101,7 +101,7 @@ Bi formatu horiek ez dira zerrenda itxi bat izateko pentsatu. Esan bezala, Ballo
 
 ---
 
-# **Adibideak**
+## **Adibideak**
 
 Errepasa ditzagun mundu errealeko adibide pare bat, Ballot Protocol zein moldakorra den ikus dezazun.
 
@@ -195,7 +195,7 @@ Pentsa dezakezu nola, hautagai eta hautesle gehiagoko prozesu handiago batean, b
 
 ---
 
-# **Protokolo irekia eta malgua**
+## **Protokolo irekia eta malgua**
 
 Espero dugu honezkero argi izatea Vocdoni Ballot Protocol-en zenbait erabilera posible. Protokoloaren ezaugarririk garrantzitsuena, hala ere, malgutasuna da. Goian aurkeztutako konfigurazioez gain, beste aldaera eta interpretazio-mekanismo ugari daude. 8 aldagai hauek eszenatoki sorta zabala hartzen dute barnean: guk ezagutzen ditugun ia bozketa mota guztiak, baita oraindik asmatu ez direnak ere. Eta hau hasierako bertsio bat baino ez da: protokoloa heda liteke, behar izanez gero, aukera gehiago ere gaitzeko.
 
@@ -203,13 +203,13 @@ Protokolo honen malgutasun teknikoa eta irekitasuna mundu errealeko erabileretan
 
 ---
 
-# **Oharra: kode-adibideak**
+## **Oharra: kode-adibideak**
 
 Honaino iritsi zareten teknikariontzat, protokoloak agian ez du ezer esan nahi lurrera jaitsitako kode-adibiderik gabe. Hona hemen nola erabil zenezakeen [dvote-js](https://github.com/vocdoni/dvote-js), protokoloaren typescript/javascript inplementazioa, prozesu bat sortzeko.
 
 Lehenik, presta dezagun ingurunea: inportatu beharrezko paketeak, konektatu Vocdoniren atebideetara (*gateways*) eta sortu hautesle faltsuen errolda bat. Uneko blokearen altuera ere eskuratuko dugu, prozesuaren hasiera-unea zuzen ezarri ahal izateko.
 
-_Ikus&#xA0;_[_dokumentazioa_](https://docs.vocdoni.io/#/integration/overview)_,&#xA0;gida sakonagoak aurkitzeko: ingurunea prestatzea, atebideetara konektatzea, errolda sortzea eta abar._
+_Ikus&#xA0;_[_dokumentazioa_](https://vocdoni.io/eu/developers/)_,&#xA0;gida sakonagoak aurkitzeko: ingurunea prestatzea, atebideetara konektatzea, errolda sortzea eta abar._
 
 Orain gure prozesuaren metadatuak sor ditzakegu. Sor dezagun prozesu bat goian aztertu dugun gozoki-zaporeen adibiderako. Metadatuak bezeroei bozketa-prozesua behar bezala erakusten laguntzen dien informazioa dira: gizakiek irakurtzeko moduko informazioa daukate, prozesua protokolo mailan konfiguratu gabe. Hemen galdera bana definitzen dugu gozoki-zapore bakoitzeko, aurrez definitutako aukera-balioak barne, `0`tik `3`ra. Batze eta bistaratze motak ere adierazten ditugu; horiek bezeroei esaten diete nola interpretatu emaitzak eta nola erakutsi prozesua erabiltzaileei.
 

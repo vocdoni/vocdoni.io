@@ -17,9 +17,9 @@ Dieser Artikel stellt einen Proof of Concept vor, der zk-SNARKs nutzt, um die n�
 
 _Der technische Inhalt dieses Vorschlags wurde zur Diskussion in der Community auch im_ [_Ethresear.ch_](https://ethresear.ch)_-Forum veröffentlicht&#xA0;–&#xA0;_[_hier_](https://ethresear.ch/t/experiment-in-gassless-voting-using-snarks/10927)_._
 
-# **Hintergrund**
+## **Hintergrund**
 
-Als führendes Projekt für digitale Governance investiert Vocdoni stark in die Erforschung und Weiterentwicklung von Governance-Modellen. Wir haben verschiedene Layer-2-Governance-Lösungen identifiziert, die Potenzial zeigen, aber auch mehrere technische Fragen offenlassen. Auf unserer spezialisierten [Voting-Blockchain](https://docs.vocdoni.io/architecture/components.html#vochain) Vochain haben wir bereits gaslose Abstimmungsprozesse umgesetzt und außerdem ein Verfahren entworfen und implementiert, das [Ethereum Storage Proofs](https://docs.vocdoni.io/architecture/census/on-chain.html) nutzt, um einen auf ERC20-Token basierenden Zensus von Ethereum zur Vochain zu übertragen. Ob sich jedoch auch Ergebnisse _zurück nach Ethereum_ übertragen lassen, war bislang eine offene Forschungsfrage.
+Als führendes Projekt für digitale Governance investiert Vocdoni stark in die Erforschung und Weiterentwicklung von Governance-Modellen. Wir haben verschiedene Layer-2-Governance-Lösungen identifiziert, die Potenzial zeigen, aber auch mehrere technische Fragen offenlassen. Auf unserer spezialisierten [Voting-Blockchain](https://vocdoni.io/de/developers/) Vochain haben wir bereits gaslose Abstimmungsprozesse umgesetzt und außerdem ein Verfahren entworfen und implementiert, das [Ethereum Storage Proofs](https://vocdoni.io/de/developers/) nutzt, um einen auf ERC20-Token basierenden Zensus von Ethereum zur Vochain zu übertragen. Ob sich jedoch auch Ergebnisse _zurück nach Ethereum_ übertragen lassen, war bislang eine offene Forschungsfrage.
 
 Zu diesem Zweck hat Vocdoni Experimente mit einem neuen Design durchgeführt, das es erlaubt, die Ergebnisse eines Off-Chain-Abstimmungsprozesses nach Ethereum zu übertragen – ohne subjektive Orakel oder andere vertrauensabhängige Komponenten.
 
@@ -27,7 +27,7 @@ Die Kerninnovation hinter diesem Vorschlag ist klar: Kein uns bekanntes System k
 
 Unser Vorschlag ermöglicht es, dass vollständig off-chain durchgeführte Abstimmungsprozesse ihre Ergebnisse auf Ethereum ausführen – mit derselben Integrität wie On-Chain-Governance, zu einem Bruchteil der Kosten.
 
-# **Anforderungen an den Proof of Concept des Abstimmungsprotokolls**
+## **Anforderungen an den Proof of Concept des Abstimmungsprotokolls**
 
 Bevor wir eine technische Lösung entwarfen, definierten wir Parameter für unseren Forschungsvorschlag:
 
@@ -48,7 +48,7 @@ Als Proof-of-Concept-Design akzeptierten wir folgende **Einschränkungen**:
 3. Nicht für Wahlen auf nationaler Ebene ausgelegt: nur für DAOs bzw. Inhaber von ERC20-Token oder NFTs. Daher sollte eine maximale Zensusgröße festgelegt werden (abhängig von Performance und Kosten).
 4. Kein definiertes Anreizmodell für Relayer.
 
-# **Der ideale Vorschlag**
+## **Der ideale Vorschlag**
 
 Nach dem Design dieses Vorschlags reichen die Organisatoren beim Anlegen eines neuen Abstimmungsprozesses eine Transaktion auf Ethereum ein, die die Contract-Adresse des ERC20-Tokens angibt, der als Wähler-Zensus dienen soll. Der Storage Root Hash dieser Adresse zu einer bestimmten Blockhöhe wird zur Zensus-Wurzel des Prozesses. Wer den betreffenden Token hält, kann seine Berechtigung mit einem Merkle-Beweis (via [EIP1186](https://github.com/ethereum/EIPs/issues/1186)) über sein Token-Guthaben nachweisen. Anschließend gibt er seine Stimme ab, indem er den Beweis (Siblings) und eine Signatur an einen [zk-SNARK](https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof)-Rollup-Relayer sendet, der daraus einen Beweis für das Endergebnis berechnet.
 
@@ -84,7 +84,7 @@ Zusammengefasst: Die meisten Verifikationen lassen sich innerhalb eines SNARKs a
 - Teilergebnisse der Abstimmung berechnen → SNARK
 - Die Signatur der Stimme verifizieren → SNARK
 
-# **Vorschlag**
+## **Vorschlag**
 
 ![](/blog/images/2026/01/vocdoni_zk_scheme_2.webp)
 
@@ -97,7 +97,7 @@ Verbindliche Ausführung auf Ethereum mit zkSNARKs – Vorschlag
 
 ### **Voting-Smart-Contract**
 
-- Registriert den Abstimmungsprozess, darunter: die Adresse des ERC20-Smart-Contracts, den Slot-Index des Mappings ERC20-Adresse→Guthaben, den State Root Hash zum Startblock des Abstimmungsprozesses sowie die Prozessparameter für die Auszählung (siehe das Vocdoni-[Ballot-Protokoll](https://developer.vocdoni.io/protocol)).
+- Registriert den Abstimmungsprozess, darunter: die Adresse des ERC20-Smart-Contracts, den Slot-Index des Mappings ERC20-Adresse→Guthaben, den State Root Hash zum Startblock des Abstimmungsprozesses sowie die Prozessparameter für die Auszählung (siehe das Vocdoni-[Ballot-Protokoll](https://vocdoni.io/de/developers/)).
 - Wartet auf die Registrierung neuer Stimmen per zk-Rollup – ein SNARK, der Folgendes beweist:
 - Die Ergebnisberechnung.
 - Die Stimmsignatur stammt von einem BabyJubJub-Schlüssel.
@@ -143,9 +143,9 @@ Die Eingaben des Smart-Contract-Funktionsaufrufs zum Hochladen der Koordinator-E
 - Berechnung der Abstimmungsergebnisse dieses Batches.
 - SNARK-Beweis.
 
-# **Proof-of-Concept-Implementierung**
+## **Proof-of-Concept-Implementierung**
 
-Wir haben die minimal notwendigen Smart Contracts und Circuits implementiert, um Kosten und Machbarkeit der Lösung zu prüfen – [hier](https://github.com/vocdoni/voterollup). Dieser PoC umfasst nur die Nutzerregistrierung, die Stimmenaggregation und die Verifikation von Fraud Proofs.
+Wir haben die minimal notwendigen Smart Contracts und Circuits implementiert, um Kosten und Machbarkeit der Lösung zu prüfen – hier. Dieser PoC umfasst nur die Nutzerregistrierung, die Stimmenaggregation und die Verifikation von Fraud Proofs.
 
 Unsere Tests ergaben folgende Gas-Kosten:
 
@@ -166,7 +166,7 @@ Bei Messungen zur Abschätzung einer praktikablen Zahl aggregierbarer Stimmen ze
 
 Positiv ist: Der Beweis, der für einen Fraud Proof berechnet werden muss, ist klein genug (50k), um im Browser erzeugt zu werden. Nutzer können ein Abstimmungs-Batch also anfechten, ohne spezielle Software herunterzuladen.
 
-# **Künftige Forschung**
+## **Künftige Forschung**
 
 Aufbauend auf dieser Forschung möchten wir folgende Ideen vertiefen:
 

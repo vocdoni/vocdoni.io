@@ -13,13 +13,13 @@ featured: false
 draft: false
 ---
 
-# **Protocol de Paperetes de Vocdoni**
+## **Protocol de Paperetes de Vocdoni**
 
 La innovació central del protocol de Vocdoni és la implementació del primer protocol de vot online descentralitzat, resistent a la censura i anònim. Però més enllà d'aquestes aspiracions tècniques, el Protocol permet la compatibilitat amb una àmplia gamma de processos democràtics. Vocdoni ho aconsegueix, en part, gràcies a la nostra especificació versàtil per a les paperetes de vot.
 
 El **Protocol de Paperetes de Vocdoni** vol ser una especificació senzilla però potent per representar les paperetes i els resultats d'un procés de votació.
 
-# **Primer, unes quantes definicions:**
+## **Primer, unes quantes definicions:**
 
 Un **_procés de votació_** es compon d'un o més **_camps_**, cadascun dels quals representa una pregunta o una opció d'una pregunta, segons el **_tipus de procés_**. En votar, els votants amb dret a vot trien entre un conjunt de **_respostes_** predefinides per a cada camp. El nombre de respostes permeses, el tipus de resposta, etc. també depenen del tipus concret de procés. Un votant expressa les seves opcions emetent una **_papereta_**.
 
@@ -37,7 +37,7 @@ Potser d'entrada no és intuïtiu. Prova de seguir un parell més de valors d'un
 
 ---
 
-# **El Protocol en si**
+## **El Protocol en si**
 
 El protocol de paperetes es compon d'un conjunt de variables numèriques i booleanes (cert/fals) que restringeixen el format d'una papereta vàlida.
 
@@ -75,7 +75,7 @@ L'última variable que hem de definir és `costExponent`, que té a veure amb el
 
 Un altre cop, dedica un moment a reflexionar sobre cadascuna d'aquestes variables i mira d'entendre com canviar-ne qualsevol podria afectar el nostre procés de votació d'exemple.
 
-# **Interpretació dels resultats**
+## **Interpretació dels resultats**
 
 Les variables de dalt representen la totalitat del Protocol de Paperetes de Vocdoni, que cobreix la validació de paperetes i la tabulació de resultats tal com les gestiona la infraestructura bàsica. Però és evident que encara falta molta informació pel que fa a l'experiència humana. Els integradors del protocol han de decidir com comunicar el contingut real d'un procés als votants, i també com interpretar i representar la matriu de resultats. La interpretació dels resultats queda fora de l'abast del Protocol de Paperetes, però és rellevant per entendre com es pot fer servir el Protocol.
 
@@ -101,7 +101,7 @@ Aquests dos formats no pretenen ser exhaustius. Com hem dit abans, el Protocol d
 
 ---
 
-# **Exemples**
+## **Exemples**
 
 Repassem un parell d'exemples del món real perquè et facis una idea de com n'és, de versàtil, el Protocol de Paperetes.
 
@@ -195,7 +195,7 @@ Pots imaginar com, en un procés més gran amb més candidats i votants, el vot 
 
 ---
 
-# **Un protocol obert i flexible**
+## **Un protocol obert i flexible**
 
 Esperem que ara tinguis una bona idea d'alguns casos d'ús possibles del Protocol de Paperetes de Vocdoni. La característica més important del Protocol, però, és la seva flexibilitat. A més de les configuracions presentades aquí, hi ha incomptables variants i mecanismes d'interpretació més. Aquestes 8 variables cobreixen una àmplia gamma d'escenaris que representen gairebé tots els tipus de votació que coneixem, i d'altres que encara no s'han inventat. I això només és una primera iteració: el Protocol es podria ampliar si calgués per obrir encara més possibilitats.
 
@@ -203,13 +203,13 @@ La flexibilitat tècnica i l'obertura d'aquest Protocol es reflecteixen en els s
 
 ---
 
-# **NB: exemples de codi**
+## **NB: exemples de codi**
 
 Per als més tècnics que heu arribat fins aquí, el Protocol potser no vol dir res sense uns quants exemples de codi ben concrets. Així és com podries fer servir [dvote-js](https://github.com/vocdoni/dvote-js), la implementació en typescript/javascript del Protocol, per crear un procés.
 
 Primer, preparem l'entorn. Importa els paquets necessaris, connecta't als gateways de Vocdoni i genera un cens de votants ficticis. També obtindrem l'alçada de bloc actual per poder definir correctament l'hora d'inici del procés.
 
-_Consulta la&#xA0;_[_documentació_](https://docs.vocdoni.io/#/integration/overview)_&#xA0;per a guies més detallades sobre la configuració inicial, la connexió als gateways, la generació d'un cens, etc._
+_Consulta la&#xA0;_[_documentació_](https://vocdoni.io/ca/developers/)_&#xA0;per a guies més detallades sobre la configuració inicial, la connexió als gateways, la generació d'un cens, etc._
 
 Ara podem crear les metadades del procés. Creem un procés per a l'exemple dels sabors de caramel que hem comentat abans. Les metadades són informació que ajuda els clients a mostrar correctament el procés de votació i contenen la informació llegible per humans, sense configurar el procés a nivell de protocol. Aquí definim una pregunta per sabor de caramel, incloent-hi cadascun dels valors d'opció predefinits de `0` a `3`. També declarem els tipus d'agregació i de visualització, que indiquen als clients com interpretar els resultats i com mostrar el procés als usuaris.
 

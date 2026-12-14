@@ -13,7 +13,7 @@ featured: false
 draft: false
 ---
 
-# **Defining Anonymous Voting**
+## **Defining Anonymous Voting**
 
 Before diving into the technical specifications, it's worth mentioning how we define anonymous voting, and why we arrived at this design. In the product announcement article, we introduce two kinds of anonymity: ballot obfuscation and voter anonymity.
 
@@ -23,7 +23,7 @@ Firstly, ballot obfuscation carries with it some significant tradeoffs. To enabl
 
 Another downside to ballot obfuscation is that it is difficult to implement in a digital voting system. One ballot obfuscation technique is the use of homomorphic encryption, which has been [proposed](https://www.itm-conferences.org/articles/itmconf/pdf/2020/02/itmconf_icacc2020_03023.pdf) to provide cryptographic anonymity to traditional voting systems. Homomorphic encryption enables the computation of encrypted values, meaning a tally of votes can be computed without examining the contents of a single ballot. While sound in theory, homomorphic encryption carries many downsides that make it less desirable as a backbone for voting technology.
 
-Most notably, this method only allows for basic computation of the encrypted ballots, making schemes like [quadratic](https://en.wikipedia.org/wiki/Quadratic_voting?oldformat=true) or [ranked-choice](https://en.wikipedia.org/wiki/Instant-runoff_voting?oldformat=true) [voting](https://www.wikiwand.com/en/Instant-runoff_voting) more difficult to [implement](https://blog.aragon.org/vocdoni-ballot-protocol/). Furthermore, while the computation of results is guaranteed with homomorphic encryption, end-to-end verification of a voter’s ballot is not. This scheme provides no cryptographic proof to guarantee a voter’s ballot was included and represented correctly in the set of results. We also estimate that the validation of the homomorphic proof of a voting process would demand significant computational resources, which only scale with larger voting processes. This could negate the benefits of a universally verifiable system, as the verification could only be computed on powerful, expensive machines over a prohibitively long timescale.
+Most notably, this method only allows for basic computation of the encrypted ballots, making schemes like [quadratic](https://en.wikipedia.org/wiki/Quadratic_voting?oldformat=true) or [ranked-choice](https://en.wikipedia.org/wiki/Instant-runoff_voting?oldformat=true) [voting](https://www.wikiwand.com/en/Instant-runoff_voting) more difficult to implement. Furthermore, while the computation of results is guaranteed with homomorphic encryption, end-to-end verification of a voter’s ballot is not. This scheme provides no cryptographic proof to guarantee a voter’s ballot was included and represented correctly in the set of results. We also estimate that the validation of the homomorphic proof of a voting process would demand significant computational resources, which only scale with larger voting processes. This could negate the benefits of a universally verifiable system, as the verification could only be computed on powerful, expensive machines over a prohibitively long timescale.
 
 Voter anonymity has a number of advantages over homomorphic encryption. Firstly, a much higher degree of end-to-end verifiability is possible. While the link between a voter and their ballot must be opaque to any _third-party_ onlookers, voters themselves can still identify their ballot. Because ballots themselves are visible, therefore, any user can track their vote from the moment it was cast to its inclusion in the results. Furthermore, third parties are able to identify that each ballot belongs to a valid voter and that the contents of this ballot were counted correctly.
 
@@ -31,9 +31,9 @@ Voter anonymity also tends to enable much more computationally efficient designs
 
 Therefore, we have decided to build voter anonymity into our census proof mechanism.
 
-# **Census Merkle Tree**
+## **Census Merkle Tree**
 
-The starting point to the voter census mechanism is a [_census Merkle tree_](https://docs.vocdoni.io/architecture/census/off-chain-tree.html). This is a structure of hashed public keys, each of which represents an eligible voter in a census. The use of a Merkle tree here effectively allows any valid voter to prove that they hold a `censusKey`, which belongs in the census, without knowing any other voters' keys. The voter then submits this proof as part of their ballot. Also attached to this _vote envelope_ is a `nullifier`: a piece of data derived from a user's `censusKey` and the `electionID` that uniquely corresponds to their vote.
+The starting point to the voter census mechanism is a [_census Merkle tree_](https://vocdoni.io/en/developers/). This is a structure of hashed public keys, each of which represents an eligible voter in a census. The use of a Merkle tree here effectively allows any valid voter to prove that they hold a `censusKey`, which belongs in the census, without knowing any other voters' keys. The voter then submits this proof as part of their ballot. Also attached to this _vote envelope_ is a `nullifier`: a piece of data derived from a user's `censusKey` and the `electionID` that uniquely corresponds to their vote.
 
 Using this proof alone would allow the organizer of a process to correlate each vote envelope, via its `nullifier`, with a voter's `censusKey`, de-anonymizing voting. To combat this, Vocdoni uses _zk-SNARKs_ to ensure voting anonymity.
 
@@ -65,7 +65,7 @@ Without revealing the `secretKey` or _Census Merkle Proof_, this circuit is a
 2. The voter's `zkCensusKey` is included in the census Merkle tree.
 3. The `nullifier` provided by the voter uniquely corresponds to their `secretKey` and the `election ID` for a specific voting process.
 
-Although the computation is CPU- and memory-intensive, ZKPs can be generated from the user client, running on modest hardware. In the [Vocdoni](https://vocdoni.app) protocol, the proof is validated by the [Vochain](https://docs.vocdoni.io/architecture/services/vochain.html) nodes, miners, and any third party monitoring the process.
+Although the computation is CPU- and memory-intensive, ZKPs can be generated from the user client, running on modest hardware. In the [Vocdoni](https://vocdoni.app) protocol, the proof is validated by the [Vochain](https://vocdoni.io/en/developers/) nodes, miners, and any third party monitoring the process.
 
 The Circuit is minimized and optimized to its minimum requirements in order to make it accessible for any kind of client hardware. This is the reason behind not using signature verification but a secretKey approach instead.
 
@@ -73,7 +73,7 @@ The Circuit is minimized and optimized to its minimum requirements in order to m
 
 The Merkle tree used for building the _anonymous census_ needs to be a zk-SNARK-friendly implementation. As we currently use the [Circom](https://github.com/iden3/circom) compiler for the zk-SNARK circuits, we need a tree that is compatible with the [circomlib](https://github.com/iden3/circomlib/tree/master/circuits/smt) Merkle tree implementation. A specification of such a Merkle tree [can be found here](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf).
 
-[Vochain](https://docs.vocdoni.io/architecture/services/vochain.html) uses the [arbo](https://github.com/vocdoni/arbo) Merkle tree, a Go implementation compatible with the Circom design. The Merkle tree uses the Poseidon Hash, a 'SNARK-friendly' hash function that can later be proved inside a circuit without requiring too many constraints. The following diagram is a visual representation of the data structure of the leaves on the Merkle tree being used in the scheme of the zk-census-proof.
+[Vochain](https://vocdoni.io/en/developers/) uses the [arbo](https://github.com/vocdoni/arbo) Merkle tree, a Go implementation compatible with the Circom design. The Merkle tree uses the Poseidon Hash, a 'SNARK-friendly' hash function that can later be proved inside a circuit without requiring too many constraints. The following diagram is a visual representation of the data structure of the leaves on the Merkle tree being used in the scheme of the zk-census-proof.
 
 ![](/blog/images/2026/01/zksnarks_anonymous_2.webp)
 
@@ -108,7 +108,7 @@ All the parameters are `string` or `[]string` that represent `bigInt` or 
 - More details can be found in the [Merkle tree spec](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf).
 - In order to input those siblings into the circuit, the `nLevels` of the circuit is fixed, so `siblings.length` needs to be fixed as well.
 - The `siblings.length` will depend on the zk-Circuit being used, specifically from the `nLevels` parameter of the circuit
-- The logic needed to be implemented in the user side can be found [here (go) lines 67-70](https://github.com/vocdoni/zk-franchise-proof-circuit/blob/feature/go-code-inputs-generation/test/go-inputs-generator/census_test.go#L67), and [here (js) line 23](https://github.com/vocdoni/zk-franchise-proof-circuit/blob/feature/go-code-inputs-generation/src/franchise.js#L33): `while (siblings.length < this.levels) siblings.push(BigInt(0));`
+- The logic needed to be implemented in the user side can be found here (go) lines 67-70, and here (js) line 23: `while (siblings.length < this.levels) siblings.push(BigInt(0));`
 - `index`: determined by the Vochain when adding the user's `zkCensusKey` into the census tree
 - `secretKey`: generated by the user
 - `voteValue`: hashed value of the user vote, composed by two big integers.
@@ -127,13 +127,13 @@ And the json input of the `voteValue` for the circuit would be: `"voteValue":
 - `electionID`: the election ID in which the &#x75;_&#x73;er_ is participating
 - `nullifier`: computed by &#x75;_&#x73;er_`nullifier = poseidon.Hash(sk, electionID)`
 
-# **Anonymous voting for DAOs**
+## **Anonymous voting for DAOs**
 
 To answer the question “how can this technology be used for Ethereum DAO voting”, we need to add some context:
 
 - Currently, Ethereum's internal cryptography, data structures, and merkle tree are not zk-SNARK friendly, so the options are limited (for now).
-- Vocdoni currently supports [Ethereum storage proof voting](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21) which is the current more secure and trustless way to execute gasless offchain voting (implemented in [Aragon Voice](https://blog.aragon.org/introducing-vocdoni-anonymous-voting/) frontend)
-- While Vocdoni does not yet provide full offchain binding execution (voting within Ethereum requires an optimistic approach), we have done some [proof-of-concept work on this scope](https://blog.aragon.org/binding-execution-on-ethereum-with-zk-rollups/), and we are continuing to research to achieve full properties (new designs and proof-of-concepts coming soon).
+- Vocdoni currently supports [Ethereum storage proof voting](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21) which is the current more secure and trustless way to execute gasless offchain voting (implemented in Aragon Voice frontend)
+- While Vocdoni does not yet provide full offchain binding execution (voting within Ethereum requires an optimistic approach), we have done some proof-of-concept work on this scope, and we are continuing to research to achieve full properties (new designs and proof-of-concepts coming soon).
 
 The way Vocdoni can currently support voting anonymously on DAOs is by following the next steps:
 

@@ -13,13 +13,13 @@ featured: false
 draft: false
 ---
 
-# **Le protocole de bulletins Vocdoni**
+## **Le protocole de bulletins Vocdoni**
 
 L'innovation centrale du protocole Vocdoni réside dans la mise en œuvre du tout premier protocole de vote en ligne décentralisé, résistant à la censure et anonyme. Au-delà de ces ambitions techniques, le Protocole assure la compatibilité avec un large éventail de processus démocratiques. Vocdoni y parvient en partie grâce à sa spécification polyvalente des bulletins de vote.
 
 Le **protocole de bulletins Vocdoni** (*Vocdoni Ballot Protocol*) se veut une spécification simple mais puissante pour représenter les bulletins et les résultats d'un processus de vote.
 
-# **Commençons par quelques définitions**
+## **Commençons par quelques définitions**
 
 Un **_processus de vote_** se compose d'un ou plusieurs **_champs_**, chacun représentant une question ou l'une des options d'une question, selon le **_type de processus_**. Au moment de voter, les électeurs éligibles choisissent parmi un ensemble de **_réponses_** prédéfinies pour chaque champ. Le nombre de réponses autorisées, leur type, etc. dépendent également du type de processus. Un électeur éligible exprime ses choix en déposant un **_bulletin_**.
 
@@ -37,7 +37,7 @@ Cela peut sembler peu intuitif au premier abord. Suivez le parcours de quelques 
 
 ---
 
-# **Le protocole lui-même**
+## **Le protocole lui-même**
 
 Le protocole de bulletins se compose d'un ensemble de variables numériques et booléennes (vrai/faux) qui restreignent le format d'un bulletin valide.
 
@@ -75,7 +75,7 @@ La dernière variable à définir est `costExponent`, qui concerne le [vote quad
 
 Là encore, prenez un moment pour examiner chacune de ces variables et essayez de comprendre comment la modification de l'une d'elles affecterait notre exemple de processus de vote.
 
-# **Interprétation des résultats**
+## **Interprétation des résultats**
 
 Les variables ci-dessus constituent l'intégralité du protocole de bulletins Vocdoni, qui couvre la validation des bulletins et le décompte des résultats tels que gérés par l'infrastructure de base. Mais il manque évidemment encore beaucoup d'informations du point de vue de l'expérience humaine. Les intégrateurs du protocole doivent décider comment communiquer le contenu réel d'un processus aux électeurs, ainsi que la façon d'interpréter et de présenter la matrice des résultats. L'interprétation des résultats sort du périmètre du protocole de bulletins, mais elle aide à comprendre comment celui-ci peut être utilisé.
 
@@ -101,7 +101,7 @@ Ces deux formats ne se veulent pas exhaustifs. Comme indiqué plus haut, le prot
 
 ---
 
-# **Exemples**
+## **Exemples**
 
 Passons en revue quelques exemples concrets pour vous donner une idée de la polyvalence du protocole de bulletins.
 
@@ -195,7 +195,7 @@ Vous imaginez sans peine comment, dans un processus plus vaste comptant davantag
 
 ---
 
-# **Un protocole ouvert et flexible**
+## **Un protocole ouvert et flexible**
 
 Vous avez maintenant, nous l'espérons, un bon aperçu de quelques cas d'usage possibles du protocole de bulletins Vocdoni. Sa caractéristique la plus importante reste toutefois sa flexibilité. Au-delà des configurations présentées ci-dessus, il existe d'innombrables autres variantes et mécanismes d'interprétation. Ces 8 variables couvrent un large éventail de scénarios représentant la quasi-totalité des types de vote que nous connaissons, sans compter ceux qui n'ont pas encore été inventés. Et il ne s'agit que d'une première itération : le Protocole pourrait s'étendre au besoin pour ouvrir encore plus de possibilités.
 
@@ -203,13 +203,13 @@ La flexibilité technique et l'ouverture de ce Protocole se reflètent dans ses 
 
 ---
 
-# **NB : exemples de code**
+## **NB : exemples de code**
 
 Pour les plus techniques d'entre vous qui êtes arrivés jusqu'ici, le Protocole ne signifierait pas grand-chose sans quelques exemples de code concrets. Voici comment utiliser [dvote-js](https://github.com/vocdoni/dvote-js), l'implémentation TypeScript/JavaScript du Protocole, pour créer un processus.
 
 Commençons par la mise en place : importez les paquets nécessaires, connectez-vous aux passerelles Vocdoni et générez une liste électorale de votants fictifs. Nous récupérerons aussi la hauteur de bloc actuelle afin de définir correctement l'heure de début du processus.
 
-_Consultez la_ [_documentation_](https://docs.vocdoni.io/#/integration/overview) _pour des guides plus détaillés sur la mise en place, la connexion aux passerelles, la génération d'une liste électorale, etc._
+_Consultez la_ [_documentation_](https://vocdoni.io/fr/developers/) _pour des guides plus détaillés sur la mise en place, la connexion aux passerelles, la génération d'une liste électorale, etc._
 
 Nous pouvons maintenant créer les métadonnées du processus. Créons un processus pour l'exemple des parfums de sucettes vu plus haut. Les métadonnées aident les clients à afficher correctement le processus de vote et contiennent les informations lisibles par un humain, sans configurer le processus au niveau du protocole. Nous définissons ici une question par parfum, avec les valeurs de choix prédéfinies de `0` à `3`. Nous déclarons aussi les types d'agrégation et d'affichage, qui indiquent aux clients comment interpréter les résultats et présenter le processus aux utilisateurs.
 

@@ -17,9 +17,9 @@ This article proposes a proof-of-concept that leverages zk-SNARKs to achieve the
 
 _The technical content of this proposal has also been posted to the_ [_Ethresear.ch_](https://ethresear.ch) _forum&#xA0;_[_here_](https://ethresear.ch/t/experiment-in-gassless-voting-using-snarks/10927)_&#xA0;for community discussion._
 
-# **Background**
+## **Background**
 
-As a leading digital governance project, Vocdoni invests heavily in researching and innovating governance models. We have identified various layer-2 governance solutions that exhibit potential but also leave open several technical questions. We have been able to achieve gasless voting processes on our specialized [Voting Blockchain](https://docs.vocdoni.io/architecture/components.html#vochain) - Vochain, as well as designing and implementing a method for using [Ethereum Storage Proofs](https://docs.vocdoni.io/architecture/census/on-chain.html) to bridge ERC20 token-based censuses from Ethereum back to Vochain. Until now though, the possibility of bridging results _back to Ethereum_ has been an open research question.
+As a leading digital governance project, Vocdoni invests heavily in researching and innovating governance models. We have identified various layer-2 governance solutions that exhibit potential but also leave open several technical questions. We have been able to achieve gasless voting processes on our specialized [Voting Blockchain](https://vocdoni.io/en/developers/) - Vochain, as well as designing and implementing a method for using [Ethereum Storage Proofs](https://vocdoni.io/en/developers/) to bridge ERC20 token-based censuses from Ethereum back to Vochain. Until now though, the possibility of bridging results _back to Ethereum_ has been an open research question.
 
 To this end, Vocdoni has been conducting experiments into a new design that would allow for the results of an off-chain voting process to be bridged to Ethereum, without using subjective oracles or any other trusted component.
 
@@ -27,7 +27,7 @@ The core innovation behind such a proposal is clear: no system we know of is abl
 
 Our proposal would allow voting processes that take place wholly off-chain to execute results on Ethereum with the same integrity as on-chain governance, at a fraction of the cost.
 
-# **Voting Protocol Proof-of-Concept Requirements**
+## **Voting Protocol Proof-of-Concept Requirements**
 
 Before devising a technical solution, we defined parameters for our research proposal:
 
@@ -48,7 +48,7 @@ As a proof-of-concept design, we accepted the following **limitations** on the
 3. Not designed to handle national-scale elections: only for DAOs or ERC20 / NFT holders. Therefore, a maximum census size should be set (depending on performance and costs).
 4. No defined incentivization model for relayers.
 
-# **Ideal Proposal**
+## **Ideal Proposal**
 
 Under the design of this proposal, when creating a new voting process, organizers submit a transaction to Ethereum specifying the contract address of an ERC20 token to use as a voter census. The Storage Root Hash of this address, at a specified block height, becomes the census root for this process. Anyone who holds the given token can prove their eligibility by providing a Merkle Proof (via [EIP1186](https://github.com/ethereum/EIPs/issues/1186)) of their balance for the token. They can then cast a vote by sending the proof (siblings) and a signature to a [zk-SNARK](https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof) rollup relayer, which will compute a proof of the final results.
 
@@ -84,7 +84,7 @@ In summary, we can handle most verifications within a SNARK, but not all:
 - Compute partial results of the voting → SNARK
 - Verify the signature of the vote → SNARK
 
-# **Proposal**
+## **Proposal**
 
 ![](/blog/images/2026/01/vocdoni_zk_scheme_2.webp)
 
@@ -97,7 +97,7 @@ Binding Execution on Ethereum with zkSNARKs - proposal
 
 ### **Voting Smart Contract**
 
-- Registers the voting process, including: the ERC20 smart contract address, the slot index of the ERC20 address→balance mapping, the state root hash for the voting process start block, and the process parameters for computing the vote tally (see the Vocdoni [Ballot Protocol](https://developer.vocdoni.io/protocol)).
+- Registers the voting process, including: the ERC20 smart contract address, the slot index of the ERC20 address→balance mapping, the state root hash for the voting process start block, and the process parameters for computing the vote tally (see the Vocdoni [Ballot Protocol](https://vocdoni.io/en/developers/)).
 - Listens for the registration of new votes via zk-Rollup, a SNARK that proves:
 - The result calculation.
 - The vote signature is made by a BabyJubJub key.
@@ -143,9 +143,9 @@ The inputs of the smart contract function call for uploading the coordinator res
 - Computation of the voting results of this batch.
 - SNARK proof.
 
-# **Proof of Concept Implementation**
+## **Proof of Concept Implementation**
 
-We have implemented the minimum viable smart contracts and circuits to check the costs and viability of the solution [here](https://github.com/vocdoni/voterollup). This PoC only includes the user registry, vote aggregation, and fraud proofs verification.
+We have implemented the minimum viable smart contracts and circuits to check the costs and viability of the solution here. This PoC only includes the user registry, vote aggregation, and fraud proofs verification.
 
 Our testing incurred the following gas costs:
 
@@ -166,7 +166,7 @@ In measurements to estimate a feasible number of votes to aggregate, using a sta
 
 On the positive side, the proof that needs to be computed to generate a fraud proof is small enough (50k) to be generated in a browser. This allows users to challenge a voting batch without downloading any specialized software.
 
-# **Future research**
+## **Future research**
 
 Building on this research we would like to explore the following ideas in more depth:
 

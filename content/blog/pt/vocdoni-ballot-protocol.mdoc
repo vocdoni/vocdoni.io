@@ -13,13 +13,13 @@ featured: false
 draft: false
 ---
 
-# **Vocdoni Ballot Protocol**
+## **Vocdoni Ballot Protocol**
 
 A inovação central do protocolo da Vocdoni está na implementação do primeiro protocolo de votação online descentralizado, resistente à censura e anónimo. Mas, para além destas aspirações técnicas, o Protocolo permite a compatibilidade com uma vasta gama de processos democráticos. A Vocdoni consegue-o, em parte, graças à sua especificação versátil para os boletins de voto.
 
 O **Vocdoni Ballot Protocol** pretende ser uma especificação simples, mas poderosa, para a representação de boletins e resultados de um processo de votação.
 
-# **Primeiro, algumas definições:**
+## **Primeiro, algumas definições:**
 
 Um **_processo de votação_** é composto por um ou mais **_campos_**, cada um dos quais representa uma pergunta ou uma opção de uma pergunta, consoante o **_tipo de processo_**. Ao votar, os eleitores elegíveis escolhem entre um conjunto de **_respostas_** predefinidas para cada campo. O número de respostas permitido, o tipo de resposta, etc., também dependem do tipo específico de processo. Um eleitor elegível expressa as suas escolhas ao depositar um **_boletim de voto_**.
 
@@ -37,7 +37,7 @@ Isto pode não ser intuitivo à primeira. Vale a pena seguir mais alguns valores
 
 ---
 
-# **O Protocolo propriamente dito**
+## **O Protocolo propriamente dito**
 
 O protocolo de boletins é composto por um conjunto de variáveis numéricas e booleanas (verdadeiro/falso) que restringem o formato de um boletim válido.
 
@@ -75,7 +75,7 @@ A última variável a definir é `costExponent`, relacionada com a [votação qu
 
 Uma vez mais, vale a pena refletir sobre cada uma destas variáveis e perceber como a alteração de qualquer uma delas afetaria o nosso processo de votação de exemplo.
 
-# **Interpretação dos resultados**
+## **Interpretação dos resultados**
 
 As variáveis acima representam a totalidade do Vocdoni Ballot Protocol, que cobre a validação de boletins e a tabulação de resultados tal como são tratadas pela infraestrutura central. Mas falta, obviamente, muita informação no que toca à experiência humana. Os integradores do protocolo precisam de decidir como comunicar o conteúdo real de um processo aos eleitores, bem como a forma de interpretar e representar a matriz de resultados. A interpretação dos resultados está fora do âmbito do Ballot Protocol, mas é relevante para compreender como o Protocolo pode ser utilizado.
 
@@ -101,7 +101,7 @@ Estes dois formatos não pretendem ser exaustivos. Como referido acima, o Ballot
 
 ---
 
-# **Exemplos**
+## **Exemplos**
 
 Vejamos alguns exemplos do mundo real para dar uma ideia da versatilidade do Ballot Protocol.
 
@@ -195,7 +195,7 @@ O segundo eleitor tem opiniões muito firmes. Só apoia o candidato C. Faz-lhe, 
 
 ---
 
-# **Um protocolo aberto e flexível**
+## **Um protocolo aberto e flexível**
 
 Esperamos que tenha ficado com uma boa noção de alguns casos de uso possíveis do Vocdoni Ballot Protocol. A característica mais importante do Protocolo é, porém, a sua flexibilidade. Para além das configurações apresentadas acima, existem inúmeras outras variantes e mecanismos de interpretação. Estas 8 variáveis abrangem uma vasta gama de cenários, representando quase todos os tipos de votação que conhecemos, além de outros que ainda nem sequer foram inventados. E isto é apenas uma iteração inicial: o Protocolo poderá expandir-se, se necessário, para permitir ainda mais possibilidades.
 
@@ -203,13 +203,13 @@ A flexibilidade técnica e a abertura deste Protocolo refletem-se nos seus usos 
 
 ---
 
-# **Nota: exemplos de código**
+## **Nota: exemplos de código**
 
 Para os mais técnicos que chegaram até aqui, o Protocolo pode não significar nada sem alguns exemplos de código concretos. Eis como se pode usar o [dvote-js](https://github.com/vocdoni/dvote-js), a implementação do Protocolo em TypeScript/JavaScript, para criar um processo.
 
 Primeiro, a preparação. Importam-se os pacotes necessários, estabelece-se a ligação aos gateways da Vocdoni e gera-se um censo de eleitores fictícios. Também vamos obter a altura de bloco atual, para definir corretamente a hora de início do processo.
 
-_Consulte a&#xA0;_[_documentação_](https://docs.vocdoni.io/#/integration/overview)_&#xA0;para guias mais aprofundados sobre a configuração inicial, a ligação a gateways, a geração de um censo, etc._
+_Consulte a&#xA0;_[_documentação_](https://vocdoni.io/pt/developers/)_&#xA0;para guias mais aprofundados sobre a configuração inicial, a ligação a gateways, a geração de um censo, etc._
 
 Agora podemos criar os metadados do processo. Criemos um processo para o exemplo dos sabores de doces discutido acima. Os metadados são informação que ajuda os clientes a apresentar corretamente o processo de votação e contêm a informação legível por humanos, sem configurar o processo ao nível do protocolo. Aqui definimos uma pergunta por sabor de doce, incluindo cada um dos valores de escolha predefinidos de `0` a `3`. Também declaramos os tipos de agregação e de apresentação, que indicam aos clientes como interpretar os resultados e como apresentar o processo aos utilizadores.
 

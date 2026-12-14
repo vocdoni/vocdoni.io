@@ -13,7 +13,7 @@ featured: false
 draft: false
 ---
 
-# **Què entenem per vot anònim**
+## **Què entenem per vot anònim**
 
 Abans d'entrar en les especificacions tècniques, val la pena explicar com definim el vot anònim i per què vam arribar a aquest disseny. A l'article d'anunci del producte presentem dos tipus d'anonimat: l'ofuscació de la papereta i l'anonimat del votant.
 
@@ -23,7 +23,7 @@ En primer lloc, l'ofuscació de la papereta comporta contrapartides importants. 
 
 Un altre inconvenient de l'ofuscació de la papereta és que és difícil d'implementar en un sistema de votació digital. Una de les tècniques d'ofuscació és el xifratge homomòrfic, que s'ha [proposat](https://www.itm-conferences.org/articles/itmconf/pdf/2020/02/itmconf_icacc2020_03023.pdf) per aportar anonimat criptogràfic als sistemes de votació tradicionals. El xifratge homomòrfic permet fer càlculs sobre valors xifrats, de manera que es pot calcular el recompte de vots sense examinar el contingut de cap papereta. Tot i ser sòlid en teoria, el xifratge homomòrfic té molts inconvenients que el fan poc desitjable com a base d'una tecnologia de votació.
 
-El més destacable és que aquest mètode només permet càlculs bàsics sobre les paperetes xifrades, cosa que fa més difícil d'[implementar](https://blog.aragon.org/vocdoni-ballot-protocol/) esquemes com el [vot](https://www.wikiwand.com/en/Instant-runoff_voting) [quadràtic](https://en.wikipedia.org/wiki/Quadratic_voting?oldformat=true) o el [preferencial](https://en.wikipedia.org/wiki/Instant-runoff_voting?oldformat=true). A més, tot i que el càlcul dels resultats està garantit amb el xifratge homomòrfic, la verificació d'extrem a extrem de la papereta d'un votant no ho està. Aquest esquema no ofereix cap prova criptogràfica que garanteixi que la papereta d'un votant s'ha inclòs i representat correctament al conjunt de resultats. També estimem que la validació de la prova homomòrfica d'un procés de votació exigiria recursos computacionals significatius, que a més creixen amb la mida del procés. Això podria anul·lar els avantatges d'un sistema universalment verificable, perquè la verificació només es podria fer en màquines potents i cares, en un termini prohibitivament llarg.
+El més destacable és que aquest mètode només permet càlculs bàsics sobre les paperetes xifrades, cosa que fa més difícil d'implementar esquemes com el [vot](https://www.wikiwand.com/en/Instant-runoff_voting) [quadràtic](https://en.wikipedia.org/wiki/Quadratic_voting?oldformat=true) o el [preferencial](https://en.wikipedia.org/wiki/Instant-runoff_voting?oldformat=true). A més, tot i que el càlcul dels resultats està garantit amb el xifratge homomòrfic, la verificació d'extrem a extrem de la papereta d'un votant no ho està. Aquest esquema no ofereix cap prova criptogràfica que garanteixi que la papereta d'un votant s'ha inclòs i representat correctament al conjunt de resultats. També estimem que la validació de la prova homomòrfica d'un procés de votació exigiria recursos computacionals significatius, que a més creixen amb la mida del procés. Això podria anul·lar els avantatges d'un sistema universalment verificable, perquè la verificació només es podria fer en màquines potents i cares, en un termini prohibitivament llarg.
 
 L'anonimat del votant té diversos avantatges respecte del xifratge homomòrfic. Primer, permet un grau molt més alt de verificabilitat d'extrem a extrem. Tot i que el vincle entre un votant i la seva papereta ha de ser opac per a qualsevol observador _extern_, els votants sí que poden identificar la seva papereta. Com que les paperetes són visibles, qualsevol usuari pot seguir el seu vot des del moment que l'emet fins a la seva inclusió en els resultats. A més, els tercers poden comprovar que cada papereta pertany a un votant vàlid i que el seu contingut s'ha comptat correctament.
 
@@ -31,9 +31,9 @@ L'anonimat del votant també tendeix a permetre dissenys molt més eficients com
 
 Per tot això, hem decidit incorporar l'anonimat del votant al nostre mecanisme de prova de cens.
 
-# **Arbre de Merkle del cens**
+## **Arbre de Merkle del cens**
 
-El punt de partida del mecanisme de cens de votants és un [_arbre de Merkle de cens_](https://docs.vocdoni.io/architecture/census/off-chain-tree.html). Es tracta d'una estructura de claus públiques amb hash, cadascuna de les quals representa un votant elegible del cens. L'ús d'un arbre de Merkle permet que qualsevol votant vàlid demostri que té una `censusKey` que pertany al cens, sense conèixer les claus de cap altre votant. El votant envia aquesta prova com a part de la seva papereta. A aquest _sobre de vot_ també s'hi adjunta un `nullifier`: una dada derivada de la `censusKey` de l'usuari i de l'`electionID` que correspon de manera única al seu vot.
+El punt de partida del mecanisme de cens de votants és un [_arbre de Merkle de cens_](https://vocdoni.io/ca/developers/). Es tracta d'una estructura de claus públiques amb hash, cadascuna de les quals representa un votant elegible del cens. L'ús d'un arbre de Merkle permet que qualsevol votant vàlid demostri que té una `censusKey` que pertany al cens, sense conèixer les claus de cap altre votant. El votant envia aquesta prova com a part de la seva papereta. A aquest _sobre de vot_ també s'hi adjunta un `nullifier`: una dada derivada de la `censusKey` de l'usuari i de l'`electionID` que correspon de manera única al seu vot.
 
 Si es fes servir només aquesta prova, l'organitzador d'un procés podria correlacionar cada sobre de vot, a través del seu `nullifier`, amb la `censusKey` d'un votant, i desanonimitzar la votació. Per evitar-ho, Vocdoni fa servir _zk-SNARKs_ per garantir l'anonimat del vot.
 
@@ -65,7 +65,7 @@ Sense revelar la `secretKey` ni la _prova de Merkle del cens_, aquest circuit é
 2. La `zkCensusKey` del votant està inclosa a l'arbre de Merkle del cens.
 3. El `nullifier` que aporta el votant correspon de manera única a la seva `secretKey` i a l'`election ID` d'un procés de votació concret.
 
-Tot i que el càlcul és intensiu en CPU i memòria, les ZKP es poden generar des del client de l'usuari, en maquinari modest. Al protocol de [Vocdoni](https://vocdoni.app), la prova la validen els nodes de la [Vochain](https://docs.vocdoni.io/architecture/services/vochain.html), els miners i qualsevol tercer que monitori el procés.
+Tot i que el càlcul és intensiu en CPU i memòria, les ZKP es poden generar des del client de l'usuari, en maquinari modest. Al protocol de [Vocdoni](https://vocdoni.app), la prova la validen els nodes de la [Vochain](https://vocdoni.io/ca/developers/), els miners i qualsevol tercer que monitori el procés.
 
 El circuit està minimitzat i optimitzat fins als seus requisits mínims per fer-lo accessible a qualsevol tipus de maquinari de client. Aquesta és la raó per la qual no fem servir verificació de signatura sinó un enfocament basat en secretKey.
 
@@ -73,7 +73,7 @@ El circuit està minimitzat i optimitzat fins als seus requisits mínims per fer
 
 L'arbre de Merkle que es fa servir per construir el _cens anònim_ ha de ser una implementació compatible amb zk-SNARKs. Com que actualment fem servir el compilador [Circom](https://github.com/iden3/circom) per als circuits zk-SNARK, necessitem un arbre compatible amb la implementació d'arbre de Merkle de [circomlib](https://github.com/iden3/circomlib/tree/master/circuits/smt). [Aquí pots trobar](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf) una especificació d'aquest arbre de Merkle.
 
-La [Vochain](https://docs.vocdoni.io/architecture/services/vochain.html) fa servir l'arbre de Merkle [arbo](https://github.com/vocdoni/arbo), una implementació en Go compatible amb el disseny de Circom. L'arbre de Merkle fa servir el hash Poseidon, una funció de hash «amigable amb SNARKs» que després es pot provar dins d'un circuit sense requerir massa restriccions. El diagrama següent és una representació visual de l'estructura de dades de les fulles de l'arbre de Merkle que es fa servir en l'esquema de la zk-census-proof.
+La [Vochain](https://vocdoni.io/ca/developers/) fa servir l'arbre de Merkle [arbo](https://github.com/vocdoni/arbo), una implementació en Go compatible amb el disseny de Circom. L'arbre de Merkle fa servir el hash Poseidon, una funció de hash «amigable amb SNARKs» que després es pot provar dins d'un circuit sense requerir massa restriccions. El diagrama següent és una representació visual de l'estructura de dades de les fulles de l'arbre de Merkle que es fa servir en l'esquema de la zk-census-proof.
 
 ![](/blog/images/2026/01/zksnarks_anonymous_2.webp)
 
@@ -108,7 +108,7 @@ Tots els paràmetres són `string` o `[]string` que representen `bigInt` o `[]bi
 - Pots trobar més detalls a l'[especificació de l'arbre de Merkle](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf).
 - Per poder introduir aquests siblings al circuit, el paràmetre `nLevels` del circuit és fix, així que `siblings.length` també ha de ser fix.
 - La `siblings.length` dependrà del zk-Circuit que es faci servir, concretament del paràmetre `nLevels` del circuit
-- La lògica que cal implementar al costat de l'usuari es pot trobar [aquí (go), línies 67-70](https://github.com/vocdoni/zk-franchise-proof-circuit/blob/feature/go-code-inputs-generation/test/go-inputs-generator/census_test.go#L67), i [aquí (js), línia 23](https://github.com/vocdoni/zk-franchise-proof-circuit/blob/feature/go-code-inputs-generation/src/franchise.js#L33): `while (siblings.length < this.levels) siblings.push(BigInt(0));`
+- La lògica que cal implementar al costat de l'usuari es pot trobar aquí (go), línies 67-70, i aquí (js), línia 23: `while (siblings.length < this.levels) siblings.push(BigInt(0));`
 - `index`: el determina la Vochain en afegir la `zkCensusKey` de l'usuari a l'arbre del cens
 - `secretKey`: la genera l'usuari
 - `voteValue`: valor amb hash del vot de l'usuari, format per dos enters grans.
@@ -127,13 +127,13 @@ I l'entrada json del `voteValue` per al circuit seria: `"voteValue": [b1, b2]`
 - `electionID`: l'ID de l'elecció en què participa l'_usuari_
 - `nullifier`: el calcula l'_usuari_: `nullifier = poseidon.Hash(sk, electionID)`
 
-# **Vot anònim per a DAOs**
+## **Vot anònim per a DAOs**
 
 Per respondre la pregunta «com es pot fer servir aquesta tecnologia per a les votacions de DAOs a Ethereum», cal afegir una mica de context:
 
 - Actualment, la criptografia interna d'Ethereum, les seves estructures de dades i el seu arbre de merkle no són compatibles amb zk-SNARKs, així que les opcions són limitades (de moment).
-- Vocdoni suporta actualment el [vot amb proves d'emmagatzematge d'Ethereum](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21), que ara mateix és la manera més segura i sense confiança d'executar votacions offchain sense gas (implementat al frontend de [Aragon Voice](https://blog.aragon.org/introducing-vocdoni-anonymous-voting/))
-- Tot i que Vocdoni encara no ofereix execució vinculant offchain completa (votar dins d'Ethereum requereix un enfocament optimista), hem fet [proves de concepte en aquest àmbit](https://blog.aragon.org/binding-execution-on-ethereum-with-zk-rollups/) i seguim investigant per assolir totes les propietats (aviat arribaran nous dissenys i proves de concepte).
+- Vocdoni suporta actualment el [vot amb proves d'emmagatzematge d'Ethereum](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21), que ara mateix és la manera més segura i sense confiança d'executar votacions offchain sense gas (implementat al frontend de Aragon Voice)
+- Tot i que Vocdoni encara no ofereix execució vinculant offchain completa (votar dins d'Ethereum requereix un enfocament optimista), hem fet proves de concepte en aquest àmbit i seguim investigant per assolir totes les propietats (aviat arribaran nous dissenys i proves de concepte).
 
 La manera com Vocdoni pot suportar actualment el vot anònim en DAOs és seguint aquests passos:
 
