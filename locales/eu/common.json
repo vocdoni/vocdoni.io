@@ -348,7 +348,11 @@
       "eyebrow": "Azalpena",
       "faq": [
         {
-          "answer": "Behar bezala anonimoa den sistema batean, ez. Vocdonik zero-ezagutza kriptografia erabiltzen du, administratzaile batek ere, ezta Vocdoni bera ere, ezin dezan botoa botogile bati lotu.",
+          "question": "Anonimoa al da botoa?",
+          "answer": "Hauteskunde publikoetan nork bozkatu duen erregistratzen da, baina ez nola bozkatu duen. Erakunde baten online bozketan sistemaren araberakoa da: batzuek boto-orriak pertsona bati lot dakiokeen identifikatzaile batekin gordetzen dituzte, eta benetan anonimoa den sistema batek, Vocdoniren boto anonimoak bezala, lotura hori ezinezko egiten du guztientzat, antolatzailearentzat ere."
+        },
+        {
+          "answer": "Behar bezala anonimoa den sistema batean, ez. Vocdonik lehenengo egiaztatzen du pertsonak bozkatzeko eskubidea duela, eta gero boto-orria sinadura itsu batekin baimentzen du, administratzaile batek ere, ezta Vocdoni berak ere, ezin dezan boto-orri bat botogile bati lotu.",
           "question": "Administratzaileek ikusi dezakete nola bozkatu duen norbaitek?"
         },
         {
@@ -358,6 +362,10 @@
         {
           "answer": "Bai, eta betetzen laguntzen du. Datu pertsonalak minimizatzea eta elkarrekin ez lotzea da GDPRk sustatzen duen diseinuzko datu-babesaren muina.",
           "question": "Boto-emate anonimoa bateragarria da GDPRrekin?"
+        },
+        {
+          "question": "Zein da aldea boto sekretuaren eta boto anonimoaren artean?",
+          "answer": "Boto sekretuak zure aukera besteengandik pribatu mantentzen du, baina sistemak jakin dezake zein den zure boto-orria. Boto anonimoak harago doa: boto-orriaren eta botogilearen arteko lotura hautsita dago, eta inork, antolatzaileak ere ez, ezin du berreraiki, eta emaitza egiaztagarria izaten jarraitzen du."
         }
       ],
       "faq_title": "Maiz egiten diren galderak",
@@ -376,10 +384,10 @@
           ]
         },
         {
-          "heading": "Nola laguntzen duen zero-ezagutza kriptografiak",
+          "heading": "Nola mantentzen ditu Vocdonik boto-orriak anonimo",
           "paragraphs": [
-            "Zero-ezagutza frogek sistemari egia den zerbait baieztatzeko aukera ematen diote - adibidez, botogile batek bozkatzeko eskubidea duela eta dagoeneko bozkatu ez duela - azpiko identitatea agerian jarri gabe. Horrela bermatzen da pertsona bat, boto bat araua, eta hala ere botoa anonimo mantendu daiteke.",
-            "Botogileak bozkatzeko eskubidea duela frogatzen du; sistemak froga hori egiaztatzen du; eta botoa identitaterik gabe erregistratzen da."
+            "Anonimoki bozkatzea eta behin bakarrik bozkatzea eskakizun kontrajarriak dirudite: sistemak jakin behar du nor zaren bozkatu dezakezula egiaztatzeko, baina ez du jakin behar zein den zure boto-orria. Vocdonik bi urratsetan konpontzen du. Lehenik, egiaztatzen du bozkatzeko eskubidea duen botogilea zarela eta oraindik bozkatu ez duzula. Gero, zure boto-orria sinadura itsu batekin baimentzen du.",
+            "Barrura begiratu gabe gutun-azal itxi bat zigilatzea bezalakoa da: sistemak boto-orria baliozkotzen du norena den jakin gabe, beraz inork, ez antolatzaileak ez Vocdonik, ezin du zurekin lotu. Boto-orriak zifratuta egoten dira bozketa itxi arte, eta emaitza egiaztagarria izaten jarraitzen du. DAVINCI, Vocdoniren hurrengo protokoloak, ikuspegi hori zabaltzen du."
           ]
         },
         {
@@ -392,7 +400,7 @@
       "takeaways": [
         "Boto-sekretuak botogileak babesten ditu hertsaduratik, eroskeriatik eta mendekutik.",
         "Pseudonimotasuna ez da anonimotasuna - identitatearekiko lotura leheneratu daiteke.",
-        "Zero-ezagutza frogek bozkatzeko eskubidea baieztatzen dute, identitatea agerian jarri gabe.",
+        "Lehenik bozkatzeko eskubidea egiaztatzen da eta gero sinadura itsu batek boto-orria baimentzen du, beraz inork ezin du botogilearekin lotu.",
         "Boto anonimoak, hala ere, zenbatu eta egiaztatu daitezke.",
         "Menderatzearekiko erresistentzia benetako, atzeraezinezko anonimotasunaren mende dago."
       ],
@@ -596,6 +604,10 @@
         {
           "answer": "Zenbaketa amaieratik amaierara egiaztagarria delako: edonork egiaztatu dezake argitaratutako froga. Zenbaketa botoekin bat ez bazetorren, frogak huts egingo luke, eta manipulazioa hautemangarria izango litzateke.",
           "question": "Nola ziur egon gaitezke zenbaketa ez dela manipulatu?"
+        },
+        {
+          "question": "Zein dira online bozketako hauteskunde-iruzurraren motak?",
+          "answer": "Bost dira: botoa emateko eskubiderik gabeko pertsonak bozkatzea, boto bikoitza, boto-orri aldatuak edo galduak, zenbaketa manipulatua eta botogileen behartzea. Bakoitzak bere defentsa behar du, eta gida honek azaltzen du bakoitza nola estaltzen den."
         }
       ],
       "faq_title": "Maiz egiten diren galderak",
@@ -4217,7 +4229,7 @@
         "title": "Nola funtzionatzen du boto-emate digital seguruak | Vocdoni"
       },
       "how_to_prevent_election_fraud_online": {
-        "description": "Botoa emateko eskubiderik gabekoak, bi aldiz botatzea, boto-orri aldatuak, zenbaketa manipulatua eta behartzea: online boto-emateko iruzurraren bost arriskuak eta bakoitzaren defentsa.",
+        "description": "Eskubiderik gabeko botoak, boto bikoitza, boto-orri aldatuak, zenbaketa manipulatua eta behartzea: online hauteskunde-iruzurraren bost arriskuak eta defentsak.",
         "title": "Hauteskunde-iruzurra online: 5 arrisku eta nola saihestu | Vocdoni"
       },
       "how_to_run_a_legally_valid_agm_online": {

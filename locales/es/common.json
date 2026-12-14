@@ -348,7 +348,11 @@
       "eyebrow": "Explicación",
       "faq": [
         {
-          "answer": "En un sistema correctamente anónimo, no. Vocdoni usa criptografía de conocimiento cero para que ningún administrador, ni la propia Vocdoni, pueda vincular una papeleta a un votante.",
+          "question": "¿El voto es anónimo?",
+          "answer": "En las elecciones públicas se registra quién ha votado, pero no cómo ha votado. En la votación en línea de una organización depende del sistema: algunos guardan las papeletas con un identificador que se puede rastrear hasta una persona, mientras que un sistema realmente anónimo, como el voto anónimo de Vocdoni, hace imposible ese vínculo para todos, también para el organizador."
+        },
+        {
+          "answer": "En un sistema correctamente anónimo, no. Vocdoni primero comprueba que la persona puede votar y después autoriza su papeleta con una firma ciega, de modo que ningún administrador, ni la propia Vocdoni, pueda vincular una papeleta a un votante.",
           "question": "¿Pueden los administradores ver cómo votó alguien?"
         },
         {
@@ -358,6 +362,10 @@
         {
           "answer": "Sí, y favorece el cumplimiento. Minimizar y desligar los datos personales es justo el tipo de protección de datos por diseño que el RGPD promueve.",
           "question": "¿El voto anónimo es compatible con el RGPD?"
+        },
+        {
+          "question": "¿Cuál es la diferencia entre voto secreto y voto anónimo?",
+          "answer": "El voto secreto mantiene tu elección en privado frente a los demás, pero el sistema puede seguir sabiendo qué papeleta es tuya. El voto anónimo va más allá: se rompe el vínculo entre papeleta y votante, de modo que nadie, ni siquiera el organizador, puede reconstruirlo, y el resultado sigue siendo verificable."
         }
       ],
       "faq_title": "Preguntas frecuentes",
@@ -376,10 +384,10 @@
           ]
         },
         {
-          "heading": "Cómo ayuda la criptografía de conocimiento cero",
+          "heading": "Cómo mantiene Vocdoni el anonimato de las papeletas",
           "paragraphs": [
-            "Las pruebas de conocimiento cero permiten al sistema confirmar que algo es cierto (por ejemplo, que un votante es elegible y no ha votado ya) sin revelar la identidad subyacente. Así es como un sistema puede aplicar un voto por persona y mantener la papeleta anónima.",
-            "El votante demuestra que tiene derecho a votar; el sistema verifica esa prueba; y la papeleta se registra sin ninguna identidad asociada."
+            "Votar de forma anónima y votar una sola vez parecen exigencias opuestas: el sistema debe saber quién eres para comprobar que puedes votar, pero no debe saber qué papeleta es la tuya. Vocdoni lo resuelve en dos pasos. Primero comprueba que eres un votante habilitado que aún no ha votado. Después autoriza tu papeleta con una firma ciega.",
+            "Es como sellar un sobre cerrado sin mirar dentro: el sistema valida la papeleta sin saber de quién es, así que nadie, ni el organizador ni Vocdoni, puede vincularla contigo. Las papeletas permanecen cifradas hasta que termina la votación y el resultado sigue siendo verificable. DAVINCI, el próximo protocolo de Vocdoni, amplía este enfoque."
           ]
         },
         {
@@ -392,7 +400,7 @@
       "takeaways": [
         "El secreto del voto protege a los votantes de coacción, soborno y represalias.",
         "El seudonimato no es anonimato: el vínculo con la identidad se puede revertir.",
-        "Las pruebas de conocimiento cero confirman la elegibilidad sin revelar la identidad.",
+        "Primero se comprueba la elegibilidad y después una firma ciega autoriza la papeleta, así que nadie puede vincularla con el votante.",
         "Las papeletas anónimas se pueden contar y verificar igualmente.",
         "La resistencia a la coacción depende de un anonimato real e irreversible."
       ],
@@ -596,6 +604,10 @@
         {
           "answer": "Porque el recuento es verificable de extremo a extremo: cualquiera puede comprobar la prueba publicada. Si el conteo no coincidiera con las papeletas, la prueba fallaría, haciendo detectable la manipulación.",
           "question": "¿Cómo podemos estar seguros de que no se manipuló el recuento?"
+        },
+        {
+          "question": "¿Cuáles son los principales tipos de fraude electoral en la votación en línea?",
+          "answer": "Son cinco: votantes no habilitados, voto doble, papeletas alteradas o perdidas, recuento manipulado y coacción a los votantes. Cada uno necesita su propia defensa, y esta guía explica cómo se cubre cada una."
         }
       ],
       "faq_title": "Preguntas frecuentes",
@@ -634,7 +646,7 @@
         "El secreto resiste la coacción, y el código abierto expone los fallos para corregirlos."
       ],
       "takeaways_title": "Puntos clave",
-      "title": "Fraude electoral en el voto en línea: 5 riesgos y cómo evitarlos"
+      "title": "Fraude electoral en línea: 5 riesgos y cómo evitarlos"
     },
     "how_to_run_a_legally_valid_agm_online": {
       "cta_label": "Ver soluciones",
@@ -4201,7 +4213,7 @@
     },
     "learn": {
       "anonymous_voting_explained": {
-        "description": "Qué significa el voto anónimo en una elección: nadie, ni siquiera el organizador, puede vincular una papeleta con un votante, y cualquiera puede verificar el resultado.",
+        "description": "Qué es el voto anónimo: en una votación anónima nadie, ni el organizador, puede vincular una papeleta con un votante, y el resultado sigue siendo verificable.",
         "title": "Voto anónimo: qué es y cómo funciona | Vocdoni"
       },
       "blockchain_voting_myths_vs_reality": {
@@ -4217,8 +4229,8 @@
         "title": "Cómo funciona el voto en línea seguro | Vocdoni"
       },
       "how_to_prevent_election_fraud_online": {
-        "description": "Votantes no habilitados, voto doble, papeletas alteradas, recuento manipulado y coacción: los cinco riesgos de fraude electoral del voto en línea y la defensa para cada uno.",
-        "title": "Fraude electoral en el voto en línea: 5 riesgos y cómo evitarlos | Vocdoni"
+        "description": "Votantes no habilitados, voto doble, papeletas alteradas, recuento manipulado y coacción: los cinco riesgos de fraude electoral en línea y cómo evitarlos.",
+        "title": "Fraude electoral en línea: 5 riesgos y cómo evitarlos | Vocdoni"
       },
       "how_to_run_a_legally_valid_agm_online": {
         "description": "Una guía práctica para celebrar una junta general válida en línea: estatutos, convocatoria, quórum, delegaciones, voto secreto, resultados verificables y conservación de registros.",

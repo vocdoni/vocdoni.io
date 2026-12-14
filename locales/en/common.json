@@ -348,7 +348,11 @@
       "eyebrow": "Explainer",
       "faq": [
         {
-          "answer": "In a properly anonymous system, no. Vocdoni uses zero-knowledge cryptography so that no administrator, and not Vocdoni itself, can link a ballot to a voter.",
+          "question": "Is voting anonymous?",
+          "answer": "In public elections, the record shows who voted but not how they voted. In an organization's online vote it depends on the system: some store ballots under an identifier that can be traced back to a person, while a properly anonymous one, like Vocdoni's anonymous voting, makes that link impossible for everyone, including the organizer."
+        },
+        {
+          "answer": "In a properly anonymous system, no. Vocdoni first checks that the person is eligible and then authorizes their ballot with a blind signature, so no administrator, and not Vocdoni itself, can link a ballot to a voter.",
           "question": "Can administrators see how someone voted?"
         },
         {
@@ -358,6 +362,10 @@
         {
           "answer": "Yes, and it supports compliance. Minimizing and unlinking personal data is exactly the kind of data protection by design that GDPR encourages.",
           "question": "Is anonymous voting compatible with GDPR?"
+        },
+        {
+          "question": "What is the difference between a secret ballot and an anonymous vote?",
+          "answer": "A secret ballot keeps your choice private from others, but the system behind it may still know which ballot is yours. An anonymous vote goes further: the link between ballot and voter is broken, so nobody, not even the organizer, can rebuild it, and the result stays verifiable."
         }
       ],
       "faq_title": "Frequently asked questions",
@@ -376,10 +384,10 @@
           ]
         },
         {
-          "heading": "How zero-knowledge cryptography helps",
+          "heading": "How Vocdoni keeps ballots anonymous",
           "paragraphs": [
-            "Zero-knowledge proofs let the system confirm something is true - for example, that a voter is eligible and has not already voted - without revealing the underlying identity. This is how a system can enforce one person, one vote and still keep the ballot anonymous.",
-            "The voter proves they have the right to vote; the system verifies that proof; and the ballot is recorded with no identity attached."
+            "Voting anonymously and voting only once can seem to pull in opposite directions: the system must know who you are to check that you are allowed to vote, yet it must not know which ballot is yours. Vocdoni solves this in two steps. First it checks that you are an eligible voter who has not voted yet. Then it authorizes your ballot with a blind signature.",
+            "It works like stamping a sealed envelope without looking inside: the system approves the ballot without knowing who it belongs to, so nobody, not the organizer and not Vocdoni, can link it to you. Ballots stay encrypted until the vote closes, and the results remain verifiable. DAVINCI, the next Vocdoni protocol, extends this approach."
           ]
         },
         {
@@ -392,7 +400,7 @@
       "takeaways": [
         "Ballot secrecy protects voters from coercion, bribery and retaliation.",
         "Pseudonymity is not anonymity - the link to identity can be reversed.",
-        "Zero-knowledge proofs confirm eligibility without revealing identity.",
+        "Eligibility is checked first, then a blind signature authorizes the ballot, so nobody can link it to the voter.",
         "Anonymous ballots can still be counted and verified.",
         "Coercion resistance depends on genuine, irreversible anonymity."
       ],
@@ -596,6 +604,10 @@
         {
           "answer": "Because the tally is end-to-end verifiable: anyone can check the published proof. If the count did not match the ballots, the proof would fail, making manipulation detectable.",
           "question": "How can we be sure the count was not manipulated?"
+        },
+        {
+          "question": "What are the main types of election fraud in online voting?",
+          "answer": "There are five: ineligible people voting, people voting more than once, ballots being altered or lost, the count being manipulated, and voters being coerced. Each needs its own defense, and this guide explains how each one is covered."
         }
       ],
       "faq_title": "Frequently asked questions",
@@ -634,7 +646,7 @@
         "Secrecy resists coercion, and open source exposes flaws to be fixed."
       ],
       "takeaways_title": "Key takeaways",
-      "title": "Election fraud in online voting: 5 risks and how to stop them"
+      "title": "Online election fraud: 5 risks and how to prevent them"
     },
     "how_to_run_a_legally_valid_agm_online": {
       "cta_label": "Explore solutions",
@@ -4218,8 +4230,8 @@
         "title": "How secure online voting works | Vocdoni"
       },
       "how_to_prevent_election_fraud_online": {
-        "description": "Ineligible voters, double voting, altered ballots, a manipulated count and coercion: the five election fraud risks in online voting and the defense for each.",
-        "title": "Election fraud in online voting: 5 risks and how to stop them | Vocdoni"
+        "description": "Ineligible voters, double voting, altered ballots, a manipulated count and coercion: the five election fraud risks in online voting and how to prevent each.",
+        "title": "Online election fraud: 5 risks and how to prevent them | Vocdoni"
       },
       "how_to_run_a_legally_valid_agm_online": {
         "description": "A practical guide to running a legally valid annual general meeting online: bylaws, notice, quorum, proxies, secret ballots, verifiable results and record-keeping.",

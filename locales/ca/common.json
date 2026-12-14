@@ -348,7 +348,11 @@
       "eyebrow": "Explicació",
       "faq": [
         {
-          "answer": "En un sistema correctament anònim, no. Vocdoni fa servir criptografia de coneixement zero perquè cap administrador, ni la mateixa Vocdoni, pugui vincular una papereta a un votant.",
+          "question": "El vot és anònim?",
+          "answer": "A les eleccions públiques es registra qui ha votat, però no com ha votat. En la votació en línia d'una organització depèn del sistema: alguns desen les paperetes amb un identificador que es pot rastrejar fins a una persona, mentre que un sistema realment anònim, com el vot anònim de Vocdoni, fa impossible aquest vincle per a tothom, també per a l'organitzador."
+        },
+        {
+          "answer": "En un sistema correctament anònim, no. Vocdoni primer comprova que la persona pot votar i després autoritza la seva papereta amb una signatura cega, de manera que cap administrador, ni la mateixa Vocdoni, pugui vincular una papereta a un votant.",
           "question": "Poden els administradors veure com ha votat algú?"
         },
         {
@@ -358,6 +362,10 @@
         {
           "answer": "Sí, i afavoreix el compliment. Minimitzar i deslligar les dades personals és just el tipus de protecció de dades per disseny que el RGPD promou.",
           "question": "El vot anònim és compatible amb el RGPD?"
+        },
+        {
+          "question": "Quina diferència hi ha entre el vot secret i el vot anònim?",
+          "answer": "El vot secret manté la teva elecció en privat davant dels altres, però el sistema pot continuar sabent quina papereta és teva. El vot anònim va més enllà: es trenca el vincle entre papereta i votant, de manera que ningú, ni tan sols l'organitzador, no el pot reconstruir, i el resultat continua sent verificable."
         }
       ],
       "faq_title": "Preguntes freqüents",
@@ -376,10 +384,10 @@
           ]
         },
         {
-          "heading": "Com ajuda la criptografia de coneixement zero",
+          "heading": "Com manté Vocdoni l'anonimat de les paperetes",
           "paragraphs": [
-            "Les proves de coneixement zero permeten al sistema confirmar que una cosa és certa (per exemple, que un votant és elegible i no ha votat ja) sense revelar la identitat subjacent. Així és com un sistema pot aplicar un vot per persona i mantenir la papereta anònima.",
-            "El votant demostra que té dret a votar; el sistema verifica aquesta prova; i la papereta es registra sense cap identitat associada."
+            "Votar de forma anònima i votar només una vegada semblen exigències oposades: el sistema ha de saber qui ets per comprovar que pots votar, però no ha de saber quina papereta és la teva. Vocdoni ho resol en dos passos. Primer comprova que ets un votant habilitat que encara no ha votat. Després autoritza la teva papereta amb una signatura cega.",
+            "És com segellar un sobre tancat sense mirar a dins: el sistema valida la papereta sense saber de qui és, així que ningú, ni l'organitzador ni Vocdoni, la pot vincular amb tu. Les paperetes romanen xifrades fins que acaba la votació i el resultat continua sent verificable. DAVINCI, el proper protocol de Vocdoni, amplia aquest enfocament."
           ]
         },
         {
@@ -392,7 +400,7 @@
       "takeaways": [
         "El secret del vot protegeix els votants de coacció, suborn i represàlies.",
         "El pseudonimat no és anonimat: el vincle amb la identitat es pot revertir.",
-        "Les proves de coneixement zero confirmen l'elegibilitat sense revelar la identitat.",
+        "Primer es comprova l'elegibilitat i després una signatura cega autoritza la papereta, de manera que ningú no la pot vincular amb el votant.",
         "Les paperetes anònimes es poden comptar i verificar igualment.",
         "La resistència a la coacció depèn d'un anonimat real i irreversible."
       ],
@@ -596,6 +604,10 @@
         {
           "answer": "Perquè el recompte és verificable d'extrem a extrem: qualsevol pot comprovar la prova publicada. Si el comptatge no coincidís amb les paperetes, la prova fallaria, fent detectable la manipulació.",
           "question": "Com podem estar segurs que no es va manipular el recompte?"
+        },
+        {
+          "question": "Quins són els principals tipus de frau electoral en la votació en línia?",
+          "answer": "N'hi ha cinc: votants no habilitats, vot doble, paperetes alterades o perdudes, recompte manipulat i coacció als votants. Cadascun necessita la seva pròpia defensa, i aquesta guia explica com es cobreix cadascuna."
         }
       ],
       "faq_title": "Preguntes freqüents",

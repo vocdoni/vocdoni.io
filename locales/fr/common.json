@@ -348,7 +348,11 @@
       "eyebrow": "Guide explicatif",
       "faq": [
         {
-          "answer": "Dans un système correctement anonyme, non. Vocdoni utilise la cryptographie à connaissance zéro pour qu'aucun administrateur, ni Vocdoni lui-même, ne puisse associer un bulletin à un électeur.",
+          "question": "Le vote est-il anonyme ?",
+          "answer": "Lors d'élections publiques, on enregistre qui a voté, mais pas comment. Pour le vote en ligne d'une organisation, cela dépend du système : certains stockent les bulletins sous un identifiant que l'on peut rattacher à une personne, alors qu'un système réellement anonyme, comme le vote anonyme de Vocdoni, rend ce lien impossible pour tout le monde, y compris l'organisateur."
+        },
+        {
+          "answer": "Dans un système correctement anonyme, non. Vocdoni vérifie d'abord que la personne est éligible, puis autorise son bulletin grâce à une signature aveugle, de sorte qu'aucun administrateur, ni Vocdoni lui-même, ne puisse associer un bulletin à un électeur.",
           "question": "Les administrateurs peuvent-ils voir comment quelqu'un a voté ?"
         },
         {
@@ -358,6 +362,10 @@
         {
           "answer": "Oui, et cela favorise la conformité. Minimiser et supprimer les liens entre les données personnelles est exactement le type de protection des données dès la conception que le RGPD encourage.",
           "question": "Le vote anonyme est-il compatible avec le RGPD ?"
+        },
+        {
+          "question": "Quelle est la différence entre un vote secret et un vote anonyme ?",
+          "answer": "Le vote secret garde votre choix privé vis-à-vis des autres, mais le système peut encore savoir quel bulletin est le vôtre. Le vote anonyme va plus loin : le lien entre bulletin et électeur est rompu, de sorte que personne, pas même l'organisateur, ne peut le reconstituer, et le résultat reste vérifiable."
         }
       ],
       "faq_title": "Questions fréquemment posées",
@@ -376,10 +384,10 @@
           ]
         },
         {
-          "heading": "Comment la cryptographie à connaissance zéro aide",
+          "heading": "Comment Vocdoni garde les bulletins anonymes",
           "paragraphs": [
-            "Les preuves à connaissance zéro permettent au système de confirmer que quelque chose est vrai (par exemple, qu'un électeur est admissible et n'a pas déjà voté) sans révéler l'identité sous-jacente. C'est ainsi qu'un système peut appliquer un vote par personne et garder le bulletin anonyme.",
-            "L'électeur prouve qu'il a le droit de voter ; le système vérifie cette preuve ; et le bulletin est enregistré sans identité attachée."
+            "Voter de façon anonyme et ne voter qu'une fois semblent contradictoires : le système doit savoir qui vous êtes pour vérifier que vous pouvez voter, mais il ne doit pas savoir quel bulletin est le vôtre. Vocdoni résout cela en deux étapes. D'abord, il vérifie que vous êtes un électeur éligible qui n'a pas encore voté. Ensuite, il autorise votre bulletin avec une signature aveugle.",
+            "C'est comme tamponner une enveloppe fermée sans regarder à l'intérieur : le système valide le bulletin sans savoir à qui il appartient, si bien que personne, ni l'organisateur ni Vocdoni, ne peut le relier à vous. Les bulletins restent chiffrés jusqu'à la clôture du vote et le résultat reste vérifiable. DAVINCI, le prochain protocole de Vocdoni, prolonge cette approche."
           ]
         },
         {
@@ -392,12 +400,12 @@
       "takeaways": [
         "Le secret du scrutin protège les électeurs contre la coercition, le soudoiement et les représailles.",
         "Le pseudonymat n'est pas l'anonymat (le lien à l'identité peut être inversé).",
-        "Les preuves à connaissance zéro confirment l'admissibilité sans révéler l'identité.",
+        "L'éligibilité est vérifiée d'abord, puis une signature aveugle autorise le bulletin, si bien que personne ne peut le relier à l'électeur.",
         "Les bulletins anonymes peuvent toujours être comptabilisés et vérifiés.",
         "La résistance à la coercition dépend d'un anonymat véritable et irréversible."
       ],
       "takeaways_title": "Points clés",
-      "title": "Vote anonyme : définition et fonctionnement"
+      "title": "Vote anonyme en ligne : définition et fonctionnement"
     },
     "blockchain_voting_myths_vs_reality": {
       "cta_label": "Explorez les solutions",
@@ -596,6 +604,10 @@
         {
           "answer": "Parce que le dépouillement est vérifiable de bout en bout : n'importe qui peut vérifier la preuve publiée. Si le comptage ne correspondait pas aux bulletins, la preuve serait invalide, rendant la manipulation détectable.",
           "question": "Comment pouvons-nous être sûrs que le comptage n'a pas été manipulé ?"
+        },
+        {
+          "question": "Quels sont les principaux types de fraude électorale dans le vote en ligne ?",
+          "answer": "Il y en a cinq : des personnes non éligibles qui votent, le double vote, des bulletins altérés ou perdus, un dépouillement manipulé et la coercition des électeurs. Chacun demande sa propre parade, et ce guide explique comment chacune est couverte."
         }
       ],
       "faq_title": "Questions fréquemment posées",
@@ -4201,8 +4213,8 @@
     },
     "learn": {
       "anonymous_voting_explained": {
-        "description": "Le vote anonyme lors d'une élection : personne, pas même l'organisateur, ne peut relier un bulletin à un électeur, et le résultat reste vérifiable par tous.",
-        "title": "Vote anonyme : définition et fonctionnement | Vocdoni"
+        "description": "Le vote anonyme en ligne : personne, pas même l'organisateur, ne peut relier un bulletin à un électeur, et le résultat reste vérifiable par tous.",
+        "title": "Vote anonyme en ligne : définition et fonctionnement | Vocdoni"
       },
       "blockchain_voting_myths_vs_reality": {
         "description": "Une analyse objective du vote blockchain : ce que la blockchain fait et ne fait pas pour les élections, les idées fausses courantes, les vrais risques, et où elle apporte réellement de la valeur.",
@@ -4217,7 +4229,7 @@
         "title": "Comment fonctionne le vote en ligne sécurisé | Vocdoni"
       },
       "how_to_prevent_election_fraud_online": {
-        "description": "Électeurs non éligibles, double vote, bulletins altérés, dépouillement manipulé et coercition : les cinq risques de fraude électorale du vote en ligne et la parade à chacun.",
+        "description": "Électeurs non éligibles, double vote, bulletins altérés, dépouillement manipulé et coercition : les cinq risques de fraude électorale en ligne et leurs parades.",
         "title": "Fraude électorale en ligne : 5 risques et comment les éviter | Vocdoni"
       },
       "how_to_run_a_legally_valid_agm_online": {

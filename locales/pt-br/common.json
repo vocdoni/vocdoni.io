@@ -348,7 +348,11 @@
       "eyebrow": "Explicação",
       "faq": [
         {
-          "answer": "Em um sistema realmente anônimo, não. A Vocdoni usa criptografia de conhecimento zero para que nenhum administrador, e nem mesmo a própria Vocdoni, consiga vincular um boletim de voto a um eleitor.",
+          "question": "O voto é anônimo?",
+          "answer": "Em eleições públicas, registra-se quem votou, mas não como votou. Na votação online de uma organização, depende do sistema: alguns guardam as cédulas com um identificador que pode ser ligado a uma pessoa, enquanto um sistema realmente anônimo, como a votação anônima da Vocdoni, torna esse vínculo impossível para todos, inclusive para o organizador."
+        },
+        {
+          "answer": "Em um sistema realmente anônimo, não. A Vocdoni primeiro verifica se a pessoa pode votar e depois autoriza a cédula dela com uma assinatura cega, para que nenhum administrador, nem mesmo a própria Vocdoni, consiga vincular uma cédula a um eleitor.",
           "question": "Os administradores conseguem ver como alguém votou?"
         },
         {
@@ -358,6 +362,10 @@
         {
           "answer": "Sim, e isso também ajuda na conformidade. Reduzir e desvincular dados pessoais é exatamente o tipo de proteção de dados desde a origem que o GDPR incentiva.",
           "question": "A votação anônima é compatível com o GDPR?"
+        },
+        {
+          "question": "Qual é a diferença entre voto secreto e voto anônimo?",
+          "answer": "O voto secreto mantém sua escolha privada em relação aos outros, mas o sistema ainda pode saber qual cédula é sua. O voto anônimo vai além: o vínculo entre cédula e eleitor é rompido, de modo que ninguém, nem o organizador, consegue reconstituí-lo, e o resultado continua verificável."
         }
       ],
       "faq_title": "Perguntas frequentes",
@@ -376,10 +384,10 @@
           ]
         },
         {
-          "heading": "Como a criptografia de conhecimento zero ajuda",
+          "heading": "Como a Vocdoni mantém as cédulas anônimas",
           "paragraphs": [
-            "As provas de conhecimento zero permitem que o sistema confirme que algo é verdadeiro - por exemplo, que um eleitor é elegível e ainda não votou - sem revelar a identidade por trás disso. É assim que um sistema pode garantir uma pessoa, um voto e ainda manter o boletim anônimo.",
-            "O eleitor prova que tem o direito de votar; o sistema verifica essa prova; e o boletim é registrado sem nenhuma identidade associada."
+            "Votar de forma anônima e votar apenas uma vez parecem exigências opostas: o sistema precisa saber quem você é para verificar que pode votar, mas não pode saber qual é a sua cédula. A Vocdoni resolve isso em dois passos. Primeiro, verifica que você é um eleitor habilitado que ainda não votou. Depois, autoriza sua cédula com uma assinatura cega.",
+            "É como carimbar um envelope fechado sem olhar dentro: o sistema valida a cédula sem saber a quem ela pertence, então ninguém, nem o organizador nem a Vocdoni, consegue vinculá-la a você. As cédulas permanecem criptografadas até o fim da votação e o resultado continua verificável. O DAVINCI, próximo protocolo da Vocdoni, amplia essa abordagem."
           ]
         },
         {
@@ -392,7 +400,7 @@
       "takeaways": [
         "O sigilo do boletim protege os eleitores de coerção, suborno e retaliação.",
         "Pseudonimato não é anonimato - o vínculo com a identidade pode ser revertido.",
-        "As provas de conhecimento zero confirmam a elegibilidade sem revelar a identidade.",
+        "A elegibilidade é verificada primeiro e depois uma assinatura cega autoriza a cédula, então ninguém consegue vinculá-la ao eleitor.",
         "Boletins anônimos ainda podem ser apurados e verificados.",
         "A resistência à coerção depende de uma anonimidade real e irreversível."
       ],
@@ -596,6 +604,10 @@
         {
           "answer": "Porque a contagem é verificável ponta a ponta: qualquer pessoa pode conferir a prova publicada. Se a contagem não correspondesse às cédulas, a prova falharia, o que tornaria a manipulação detectável.",
           "question": "Como podemos ter certeza de que a contagem não foi manipulada?"
+        },
+        {
+          "question": "Quais são os principais tipos de fraude eleitoral na votação online?",
+          "answer": "São cinco: pessoas não habilitadas votando, voto duplo, cédulas alteradas ou perdidas, apuração manipulada e coerção dos eleitores. Cada uma precisa da sua própria defesa, e este guia explica como cada uma é coberta."
         }
       ],
       "faq_title": "Perguntas frequentes",
