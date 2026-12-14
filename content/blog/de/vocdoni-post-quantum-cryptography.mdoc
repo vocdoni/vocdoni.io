@@ -1,0 +1,99 @@
+---
+title: "Vocdoni wechselt zu Post-Quanten-Kryptografie"
+publishedDate: '2026-12-14'
+excerpt: "Unser Forschungsteam hat ein Post-Quanten-Verfahren veröffentlicht, das Stimmen geheim hält, mit formal verifiziertem Kern. Wir planen, ab dem ersten Quartal 2027 darauf umzusteigen, beginnend mit der Vocdoni App."
+coverImage: /blog/images/2026/12/header_vocdoni_post_quantum.webp
+coverAlt: "Vocdoni wechselt zu Post-Quanten-Kryptografie"
+authors:
+  - pau
+categories:
+  - technology
+  - announcements
+featured: true
+draft: false
+seo:
+  metaTitle: "Vocdoni wechselt zu Post-Quanten-Kryptografie | Vocdoni"
+  metaDescription: "Post-Quanten-Geheimhaltung für Stimmen: Shamir-Anteile, ML-KEM, STARK-Beweise und ML-DSA-Signaturen. Die Vocdoni App macht ab Q1 2027 den Anfang."
+---
+
+Die Schätzungen, was ein Quantencomputer braucht, um die heutige Public-Key-Kryptografie zu brechen, sind in diesem Jahr immer weiter gesunken. Im März [schätzte Google Quantum AI](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/), dass sich die elliptischen 256-Bit-Kurven, die die meisten Blockchains verwenden, mit weniger als 500.000 physischen Qubits brechen ließen, etwa 20-mal weniger als bisher angenommen. Im Oktober [bezifferte Alice & Bob die Zahl](https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/) für das eigene Hardwaredesign auf unter 30.000 Qubits und etwa eine Stunde. Das sind Schätzungen auf dem Papier, für Maschinen, die niemand gebaut hat.
+
+Dann [schrieb](https://blog.ethereum.org/2026/11/23/pqai-0) die Ethereum Foundation im November, dass KI ein dringlicheres Risiko geworden sei als Quantencomputer: Modelle finden bereits schneller Fehler in produktiver Software, als Menschen sie prüfen können, und beginnen, jahrzehntealte Algorithmen zu verbessern. Die Ethereum-Community nennt das gemeinsame Problem **PQAI**, für Post-Quanten und Post-KI. Die Antwort der Foundation: auf die konservativsten Annahmen setzen, vor allem auf Hashfunktionen, und die Kernkomponenten formal verifizieren.
+
+Wir verfolgen diese Debatte genau, und **seit einigen Monaten arbeiten wir an einer langfristigen Lösung für Vocdoni**. Dies ist der erste Beitrag einer Serie dazu.
+
+## Kurz gefasst
+
+- Die Abstimmung mit Vocdoni ist heute sicher, stützt sich aber auf Kryptografie, die ein großer Quantencomputer künftig brechen könnte. Einen solchen Computer gibt es noch nicht, und wir bereiten uns jetzt vor.
+- Unser Forschungsteam hat [ein Paper](https://eprint.iacr.org/2026/3202) zu einem neuen Verfahren veröffentlicht, das Stimmen geheim hält und auch gegen Quantencomputer standhält. **Sein Kern wurde mit computergeprüften Beweisen als korrekt nachgewiesen.** Kurz gesagt:
+  - Jede Stimme wird in Teile zerlegt, die unabhängige Parteien halten, sodass keine einzelne Partei, Vocdoni eingeschlossen, sie lesen kann. Nur das Endergebnis wird offengelegt.
+  - Jede Stimme trägt außerdem einen Beweis, dass sie den Wahlregeln folgt, ohne die Stimme zu verraten. Auf einem Desktop-Rechner dauert seine Erzeugung den Bruchteil einer Sekunde.
+- Das neue System funktioniert bereits als Prototyp. **Wir planen, ab dem ersten Quartal 2027 darauf umzusteigen, beginnend mit der Vocdoni App.**
+- Unser DAVINCI-Protokoll folgt danach. Das größte offene Problem dort: Post-Quanten-Stimmen brauchen viel mehr Platz.
+
+## Wo unsere Protokolle heute stehen
+
+[DAVINCI](/blog/davinci-universal-voting-protocol) verschlüsselt Stimmzettel mit ElGamal auf der elliptischen Kurve BabyJubJub und beweist sie mit Groth16-zk-SNARKs über der Kurve BN254, wie in [unserem letzten DAVINCI-Update](/blog/davinci-paper-zisk-sequencer) beschrieben. [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), das Protokoll hinter der heutigen Vocdoni App, nutzt secp256k1-Signaturen und NaCl-Verschlüsselung auf curve25519.
+
+Der Shor-Algorithmus bricht auf einem ausreichend großen Quantencomputer all das. Für ein Abstimmungssystem bedeutet das zweierlei. Heute verschlüsselte Stimmen könnten gespeichert und Jahre später entschlüsselt werden, ein Angriff, der als ["jetzt ernten, später entschlüsseln"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography) bekannt ist. Und sobald ein solcher Computer existiert, ließen sich Beweise und Signaturen fälschen.
+
+Gegen einen Quantenangreifer könnten DAVINCI und Vochain also gebrochen werden oder sind zumindest nicht so sicher, wie wir es erwarten würden. Einen Quantencomputer, der das kann, gibt es heute nicht, und die Antwort des NIST selbst auf die Frage, wann er kommt, lautet "Niemand weiß es". Aber ein Stimmzettel muss lange nach dem Ende der Wahl geheim bleiben, deshalb haben wir mit der Geheimhaltung der Stimmzettel begonnen.
+
+## Ein Paper zur Post-Quanten-Geheimhaltung von Stimmzetteln
+
+Unser Forschungsteam hat das Kernstück im IACR Cryptology ePrint Archive veröffentlicht: [Threshold Tallying from Masked Shamir Shares](https://eprint.iacr.org/2026/3202). Das Verfahren funktioniert so:
+
+- Das Gerät der wählenden Person zerlegt die Stimme in Teile, sogenannte Shamir-Anteile, einen für jeden unabhängigen Schlüsselhalter. Diese Schlüsselhalter nennen wir **Wächter**.
+- Weniger als eine festgelegte Anzahl von Wächtern, der Schwellenwert, erfährt nichts über eine Stimme, selbst wenn sie zusammenarbeiten. Ehrliche Wächter kombinieren nie Anteile eines einzelnen Stimmzettels: Sie veröffentlichen nur Summen. Würde ein Schwellenwert von ihnen zusammenspielen, könnten sie Stimmzettel lesen, weshalb die Wächter von unabhängigen Parteien betrieben werden müssen.
+- Anteile lassen sich addieren. Jeder Wächter summiert seine Anteile aller Stimmzettel und veröffentlicht eine Teilsumme. Ein Schwellenwert an Teilsummen ergibt das Ergebnis, und **kein einzelner Stimmzettel wird je entschlüsselt**.
+- Jeder Anteil reist verborgen unter einer Einmalmaske. Die Maske stammt aus einem Schlüssel, den die wählende Person mit [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), dem Post-Quanten-Standard des NIST für den Schlüsselaustausch, an den jeweiligen Wächter schickt.
+
+![Das Gerät einer wählenden Person zerlegt die Stimme in Shamir-Anteile, einen pro Wächter; jeder Wächter summiert seine Anteile aller Stimmzettel und veröffentlicht eine Teilsumme; ein Schwellenwert an Teilsummen ergibt das Ergebnis.](/blog/images/2026/12/post-quantum-shamir-shares.webp)
+
+Es gibt keinen Entschlüsselungsschlüssel für die Wahl und keine Zeremonie zur Schlüsselerzeugung.
+
+### Warum es Post-Quanten-sicher ist
+
+Das Verfahren verwendet weder elliptische Kurven noch Faktorisierung. Die Aufteilung ist informationstheoretisch sicher, ihre Geheimhaltung gilt also unabhängig von der Rechenleistung des Angreifers. Der Rest sind ML-KEM und Hashfunktionen. Signaturen wechseln zu [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final), dem Post-Quanten-Signaturstandard des NIST: In unserer Implementierung signiert die wählende Person jeden Stimmzettel mit einem ML-DSA-Schlüssel auf dem eigenen Gerät.
+
+### Was formal verifiziert ist
+
+Die zentralen Aussagen des Verfahrens sind maschinell in [Lean 4](https://lean-lang.org/) mit Mathlib geprüft: dass sich Shamir-Anteile addieren, dass maskierte Aggregation die korrekte Summe liefert und dass sie gegenüber einer Koalition von Wächtern unterhalb des Schwellenwerts privat bleibt.
+
+Das Lean-Modell hat Grenzen. Die Wahrscheinlichkeitsfolgerungen, der Schlüsselaustausch, die Hash-Commitments, die Zero-Knowledge-Beweise und das Beschwerdeverfahren liegen außerhalb davon.
+
+## STARKs für die Beweise
+
+Verborgene Anteile könnten einen Betrug verbergen, etwa einen Stimmzettel, der tausendfach zählt. Deshalb erzeugt das Gerät der wählenden Person auch einen Zero-Knowledge-Beweis: Er zeigt, dass der Stimmzettel gültig ist (er folgt den Wahlregeln, nutzt das Stimmgewicht der Person und ist korrekt aufgeteilt), und verrät sonst nichts.
+
+Als Beweissystem verwenden wir STARKs. Sie stützen sich nur auf Hashfunktionen, es gibt also keine Annahme über elliptische Kurven oder Pairings, die ein Quantencomputer brechen könnte. Sie brauchen außerdem kein Trusted Setup und lassen sich schnell beweisen.
+
+Der Preis ist die Größe: STARK-Beweise sind groß. Wir bauen unsere mit [Plonky3](https://github.com/Plonky3/Plonky3) über dem Goldilocks-Körper. In unserem Prototyp dauert das Beweisen eines Stimmzettels etwa 0,3 Sekunden in WebAssembly auf einem Desktop-Rechner, und der Beweis ist etwa 0,4 MB groß. Smartphones haben wir noch nicht gemessen.
+
+![Die heutigen Bausteine auf Basis elliptischer Kurven neben ihren Post-Quanten-Ersatzlösungen: ElGamal- und NaCl-Verschlüsselung weichen Shamir-Anteilen mit ML-KEM und Hashfunktionen, Groth16-zk-SNARKs weichen STARKs, und secp256k1-Signaturen weichen ML-DSA.](/blog/images/2026/12/post-quantum-primitives.webp)
+
+## Vom Paper zum Code
+
+Wir werden so bald wie möglich auf Post-Quanten-Kryptografie umsteigen, und **wir haben bereits ein MVP des neuen Abstimmungssystems implementiert**.
+
+Das MVP baut auf dem Verfahren des Papers auf und hat sich seither weiterentwickelt. Es versiegelt zum Beispiel jeden Anteil in einem Gitter-Commitment, einer Art versiegeltem Umschlag, dessen Inhalte sich addieren lassen, sodass jede Person die Summe jedes Wächters prüfen kann. Es läuft in Tests mit echten Beweisen von Anfang bis Ende. Im Browser ist es noch nicht integriert und für den Produktivbetrieb noch nicht gehärtet.
+
+### Die Vocdoni App macht den Anfang
+
+Wir planen, die Migration im **ersten Quartal 2027** zu beginnen. Als erstes Produkt wechselt die [Vocdoni App](/blog/announcing-vocdoni-app-making-secure-online-voting-accessible-to-every-organization), unser SaaS unter [app.vocdoni.io](https://app.vocdoni.io/), wo die meisten unserer Nutzerinnen und Nutzer sind.
+
+## Und DAVINCI?
+
+Parallel erforschen wir eine Post-Quanten-Architektur für DAVINCI, das Protokoll, das wir in [unserem DAVINCI-Paper](https://eprint.iacr.org/2026/2282) beschrieben haben. DAVINCI ist komplexer, aber die meisten Probleme sind bereits gelöst.
+
+Das größte Hindernis ist die Datenmenge. DAVINCI veröffentlicht seine Wahldaten in Ethereum-Blobs, und Post-Quanten-Stimmzettel sind viel größer als heutige. Ein Blob fasst [128 KB](https://eips.ethereum.org/EIPS/eip-4844), und seit Januar 2026 [peilt Ethereum 14 Blobs pro Block an und erlaubt maximal 21](https://blog.ethereum.org/2026/01/20/checkpoint-8). Heute [passt](/blog/davinci-paper-zisk-sequencer) ein Batch aus 256 DAVINCI-Stimmzetteln mit zwei Feldern in einen Blob. Allein unser aktueller Post-Quanten-Beweis für einen Stimmzettel ist etwa 0,4 MB groß, grob drei Blobs.
+
+![Größenvergleich: Ein Batch aus 256 DAVINCI-Stimmzetteln mit zwei Feldern passt heute in einen 128-KB-Blob, während ein Post-Quanten-Stimmzettelbeweis von etwa 0,4 MB grob drei Blobs entspricht.](/blog/images/2026/12/post-quantum-blob-size.webp)
+
+Wir arbeiten daran, dass das passt, und kommen in dieser Serie darauf zurück.
+
+## Wie es weitergeht
+
+Die nächsten Beiträge gehen tiefer auf das Design, die STARK-Beweise und die Migration ein.
+
+Bis dahin finden Sie das Paper unter [eprint.iacr.org/2026/3202](https://eprint.iacr.org/2026/3202). Wenn Sie mitwirken möchten, durch Entwicklung, Ideen, Review oder Finanzierung, [melden Sie sich bei uns](/contact).

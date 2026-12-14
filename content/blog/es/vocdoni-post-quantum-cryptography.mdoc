@@ -1,0 +1,99 @@
+---
+title: "Vocdoni se pasa a la criptografía poscuántica"
+publishedDate: '2026-12-14'
+excerpt: "Nuestro equipo de investigación ha publicado un esquema poscuántico para mantener secretos los votos, con su núcleo verificado formalmente. Prevemos empezar a migrar en el primer trimestre de 2027, por la Vocdoni App."
+coverImage: /blog/images/2026/12/header_vocdoni_post_quantum.webp
+coverAlt: "Vocdoni se pasa a la criptografía poscuántica"
+authors:
+  - pau
+categories:
+  - technology
+  - announcements
+featured: true
+draft: false
+seo:
+  metaTitle: "Vocdoni se pasa a la criptografía poscuántica | Vocdoni"
+  metaDescription: "Votos secretos poscuánticos: fragmentos de Shamir, ML-KEM, pruebas STARK y firmas ML-DSA. La Vocdoni App va primero, desde el primer trimestre de 2027."
+---
+
+Las estimaciones de lo que necesita un ordenador cuántico para romper la criptografía de clave pública actual siguieron bajando este año. En marzo, [Google Quantum AI estimó](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) que las curvas elípticas de 256 bits que usan la mayoría de las blockchains podrían romperse con menos de 500.000 cúbits físicos, unas 20 veces menos de lo que se pensaba. En octubre, [Alice & Bob situó la cifra](https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/) de su propio diseño de hardware por debajo de los 30.000 cúbits y en una hora aproximadamente. Son estimaciones sobre el papel, para máquinas que nadie ha construido.
+
+Después, en noviembre, la Ethereum Foundation [escribió](https://blog.ethereum.org/2026/11/23/pqai-0) que la IA se ha convertido en un riesgo más urgente que los ordenadores cuánticos: los modelos ya encuentran errores en software en producción más rápido de lo que las personas pueden revisarlos, y empiezan a mejorar algoritmos que tienen décadas. La comunidad de Ethereum llama **PQAI** al problema combinado, de post-quantum y post-AI. La respuesta de la Foundation es apoyarse en las hipótesis más conservadoras, sobre todo las funciones hash, y verificar formalmente los componentes centrales.
+
+Hemos seguido este debate de cerca, y **durante los últimos meses hemos estado trabajando en una solución a largo plazo para Vocdoni**. Esta es la primera entrada de una serie sobre el tema.
+
+## En resumen
+
+- El voto con Vocdoni es seguro hoy, pero se apoya en una criptografía que un ordenador cuántico suficientemente grande podría romper en el futuro. Todavía no existe ninguno, y nos preparamos ya.
+- Nuestro equipo de investigación ha publicado [un artículo](https://eprint.iacr.org/2026/3202) sobre una forma nueva de mantener secretos los votos que también resiste a los ordenadores cuánticos. **Su núcleo se ha demostrado correcto con pruebas verificadas por ordenador.** En pocas palabras:
+  - Cada voto se divide en fragmentos que guardan entidades independientes, de modo que nadie por sí solo, Vocdoni incluido, puede leerlo. Solo se revela el resultado final.
+  - Además, cada voto lleva una prueba de que cumple las reglas de la elección, sin revelarlo. En un ordenador de sobremesa se genera en una fracción de segundo.
+- El nuevo sistema ya funciona como prototipo. **Prevemos empezar a migrar en el primer trimestre de 2027, por la Vocdoni App.**
+- Nuestro protocolo DAVINCI vendrá después. El principal problema abierto es que los votos poscuánticos ocupan mucho más espacio.
+
+## Dónde están hoy nuestros protocolos
+
+[DAVINCI](/blog/davinci-universal-voting-protocol) cifra las papeletas con ElGamal sobre la curva elíptica BabyJubJub y las demuestra con zk-SNARKs Groth16 sobre la curva BN254, tal como explicamos en [nuestra última novedad de DAVINCI](/blog/davinci-paper-zisk-sequencer). [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), el protocolo que hay hoy detrás de la Vocdoni App, usa firmas secp256k1 y cifrado NaCl sobre curve25519.
+
+El algoritmo de Shor, ejecutado en un ordenador cuántico suficientemente grande, rompe todo esto. Para un sistema de votación, eso significa dos cosas. Los votos cifrados hoy podrían almacenarse y descifrarse dentro de unos años, un ataque conocido como ["recoge ahora, descifra después"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography). Y, una vez exista un ordenador así, las pruebas y las firmas podrían falsificarse.
+
+Así que, frente a un adversario cuántico, DAVINCI y Vochain podrían romperse, o al menos no son tan seguros como querríamos. Hoy no existe ningún ordenador cuántico capaz de hacerlo, y la respuesta del propio NIST a cuándo aparecerá uno es «nadie lo sabe». Pero una papeleta tiene que seguir siendo secreta mucho tiempo después de que termine la elección, y por eso hemos empezado por el secreto de las papeletas.
+
+## Un artículo sobre el secreto de las papeletas poscuántico
+
+Nuestro equipo de investigación ha publicado la pieza central en el IACR Cryptology ePrint Archive: [Threshold Tallying from Masked Shamir Shares](https://eprint.iacr.org/2026/3202). El esquema funciona así:
+
+- El dispositivo del votante divide el voto en partes llamadas fragmentos de Shamir, uno para cada titular de clave independiente. A estos titulares de claves los llamamos **custodios**.
+- Menos de un número determinado de custodios, el umbral, no aprenden nada de un voto, aunque trabajen juntos. Los custodios honestos nunca combinan los fragmentos de una misma papeleta: solo publican sumas. Si un umbral de ellos se pusiera de acuerdo, podrían leer las papeletas, y por eso los custodios tienen que ser gestionados por entidades independientes.
+- Los fragmentos se suman. Cada custodio suma sus fragmentos de todas las papeletas y publica una suma parcial. Un umbral de sumas parciales da el resultado, y **ninguna papeleta se descifra nunca de forma individual**.
+- Cada fragmento viaja oculto bajo una máscara de un solo uso. La máscara sale de una clave que el votante envía a ese custodio con [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), el estándar poscuántico del NIST para intercambiar claves.
+
+![El dispositivo del votante divide el voto en fragmentos de Shamir, uno por custodio; cada custodio suma sus fragmentos de todas las papeletas y publica una suma parcial; un umbral de sumas parciales da el resultado.](/blog/images/2026/12/post-quantum-shamir-shares.webp)
+
+No hay clave de descifrado de la elección ni ceremonia de generación de claves.
+
+### Por qué es poscuántico
+
+El esquema no usa curvas elípticas ni factorización. El reparto es teórico-informacional, es decir, el secreto se mantiene sea cual sea la potencia de cálculo del atacante. El resto es ML-KEM y funciones hash. Las firmas pasan a [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final), el estándar poscuántico del NIST para firmas: en nuestra implementación, el votante firma cada papeleta con una clave ML-DSA en su propio dispositivo.
+
+### Qué está verificado formalmente
+
+Los enunciados principales del esquema están comprobados por máquina con [Lean 4](https://lean-lang.org/) y Mathlib: que los fragmentos de Shamir se suman, que la agregación enmascarada da el total correcto y que sigue siendo privada frente a una coalición de custodios por debajo del umbral.
+
+El modelo de Lean tiene límites. Los corolarios de probabilidad, el intercambio de claves, los compromisos hash, las pruebas de conocimiento cero y el procedimiento de reclamaciones quedan fuera.
+
+## STARKs para las pruebas
+
+Unos fragmentos ocultos podrían esconder una trampa, como una papeleta que cuenta mil veces. Por eso el dispositivo del votante también genera una prueba de conocimiento cero: demuestra que la papeleta es válida (cumple las reglas de la elección, usa el peso del votante y está bien repartida) y no revela nada más.
+
+Usamos STARKs como sistema de pruebas. Solo se apoyan en funciones hash, así que no hay ninguna hipótesis de curva elíptica ni de emparejamiento que un ordenador cuántico pueda romper. Tampoco necesitan una trusted setup, y se generan rápido.
+
+El precio es el tamaño: las pruebas STARK son grandes. Construimos las nuestras con [Plonky3](https://github.com/Plonky3/Plonky3) sobre el cuerpo Goldilocks. En nuestro prototipo, demostrar una papeleta lleva unos 0,3 segundos con WebAssembly en un ordenador de sobremesa, y la prueba ocupa unos 0,4 MB. Todavía no hemos medido los móviles.
+
+![Las piezas de curva elíptica de hoy junto a sus sustitutas poscuánticas: el cifrado ElGamal y NaCl da paso a los fragmentos de Shamir con ML-KEM y funciones hash, los zk-SNARKs Groth16 dan paso a los STARKs, y las firmas secp256k1 dan paso a ML-DSA.](/blog/images/2026/12/post-quantum-primitives.webp)
+
+## Del papel al código
+
+Pasaremos a la criptografía poscuántica lo antes posible, y **ya hemos implementado un producto mínimo viable del nuevo sistema de votación**.
+
+El producto mínimo viable se basa en el esquema del artículo y ha evolucionado desde entonces. Por ejemplo, sella cada fragmento en un compromiso reticular, una especie de sobre cerrado cuyo contenido se puede sumar, de modo que cualquiera puede comprobar la suma de cada custodio. Funciona de extremo a extremo en los tests con pruebas reales. Todavía no está integrado en el navegador ni preparado para producción.
+
+### La Vocdoni App va primero
+
+Prevemos empezar la migración en el **primer trimestre de 2027**. El primer producto en migrar será la [Vocdoni App](/blog/announcing-vocdoni-app-making-secure-online-voting-accessible-to-every-organization), nuestro SaaS en [app.vocdoni.io](https://app.vocdoni.io/), que es donde está la mayoría de nuestros usuarios.
+
+## ¿Y DAVINCI?
+
+En paralelo, investigamos una arquitectura poscuántica para DAVINCI, el protocolo que describimos en [nuestro artículo de DAVINCI](https://eprint.iacr.org/2026/2282). DAVINCI es más complejo, pero la mayoría de los problemas ya están resueltos.
+
+El obstáculo principal es el tamaño de los datos. DAVINCI publica los datos de la elección en blobs de Ethereum, y las papeletas poscuánticas son mucho más grandes que las de hoy. Un blob tiene [128 KB](https://eips.ethereum.org/EIPS/eip-4844), y desde enero de 2026 Ethereum [tiene como objetivo 14 blobs por bloque y permite un máximo de 21](https://blog.ethereum.org/2026/01/20/checkpoint-8). Hoy, un lote de 256 papeletas de DAVINCI con dos campos [cabe en un solo blob](/blog/davinci-paper-zisk-sequencer). La prueba de una papeleta poscuántica actual, solo ella, ocupa unos 0,4 MB, es decir, unos tres blobs.
+
+![Comparación de tamaños: un lote de 256 papeletas de DAVINCI con dos campos cabe hoy en un blob de 128 KB, mientras que la prueba de una papeleta poscuántica de unos 0,4 MB ocupa unos tres blobs.](/blog/images/2026/12/post-quantum-blob-size.webp)
+
+Estamos trabajando para que quepa, y volveremos sobre ello en esta serie.
+
+## Qué viene ahora
+
+Las próximas entradas profundizarán en el diseño, las pruebas STARK y la migración.
+
+Hasta entonces, el artículo está en [eprint.iacr.org/2026/3202](https://eprint.iacr.org/2026/3202). Si quieres contribuir, con desarrollo, ideas, revisión o financiación, [ponte en contacto con nosotros](/contact).

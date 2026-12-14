@@ -1,0 +1,99 @@
+---
+title: "Vocdoni passa a la criptografia postquàntica"
+publishedDate: '2026-12-14'
+excerpt: "El nostre equip de recerca ha publicat un esquema postquàntic per mantenir secrets els vots, amb el nucli verificat formalment. Preveiem començar a migrar-hi el primer trimestre del 2027, per la Vocdoni App."
+coverImage: /blog/images/2026/12/header_vocdoni_post_quantum.webp
+coverAlt: "Vocdoni passa a la criptografia postquàntica"
+authors:
+  - pau
+categories:
+  - technology
+  - announcements
+featured: true
+draft: false
+seo:
+  metaTitle: "Vocdoni passa a la criptografia postquàntica | Vocdoni"
+  metaDescription: "Vots secrets postquàntics: fragments de Shamir, ML-KEM, proves STARK i signatures ML-DSA. La Vocdoni App migra primer, des del primer trimestre del 2027."
+---
+
+Les estimacions de què necessita un ordinador quàntic per trencar la criptografia de clau pública actual han continuat baixant aquest any. Al març, [Google Quantum AI va estimar](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) que les corbes el·líptiques de 256 bits que fan servir la majoria de blockchains es podrien trencar amb menys de 500.000 qubits físics, unes 20 vegades menys del que es pensava. A l'octubre, [Alice & Bob va situar la xifra](https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/) del seu propi disseny de maquinari per sota dels 30.000 qubits i en una hora aproximadament. Són estimacions sobre el paper, per a màquines que ningú no ha construït.
+
+Després, al novembre, l'Ethereum Foundation [va escriure](https://blog.ethereum.org/2026/11/23/pqai-0) que la IA s'ha convertit en un risc més urgent que els ordinadors quàntics: els models ja troben errors en programari en producció més de pressa del que les persones poden revisar-los, i comencen a millorar algorismes que tenen dècades. La comunitat d'Ethereum anomena el problema combinat **PQAI**, de post-quantum i post-AI. La resposta de la Foundation és recolzar-se en les hipòtesis més conservadores, sobretot les funcions hash, i verificar formalment els components centrals.
+
+Hem seguit aquest debat de prop, i **els últims mesos hem estat treballant en una solució a llarg termini per a Vocdoni**. Aquesta és la primera entrada d'una sèrie sobre el tema.
+
+## En resum
+
+- El vot amb Vocdoni és segur avui, però es basa en una criptografia que un ordinador quàntic prou gran podria trencar en el futur. Encara no n'existeix cap, i ens hi preparem ara.
+- El nostre equip de recerca ha publicat [un article](https://eprint.iacr.org/2026/3202) sobre una manera nova de mantenir secrets els vots que també resisteix els ordinadors quàntics. **El nucli s'ha demostrat correcte amb proves verificades per ordinador.** En poques paraules:
+  - Cada vot es divideix en fragments que guarden entitats independents, de manera que ningú per si sol, Vocdoni inclòs, el pot llegir. Només es revela el resultat final.
+  - A més, cada vot porta una prova que demostra que compleix les regles de l'elecció, sense revelar-lo. En un ordinador d'escriptori es genera en una fracció de segon.
+- El nou sistema ja funciona com a prototip. **Preveiem començar a migrar-hi el primer trimestre del 2027, per la Vocdoni App.**
+- Després vindrà el nostre protocol DAVINCI. El principal problema obert és que els vots postquàntics ocupen molt més espai.
+
+## On són els nostres protocols avui
+
+[DAVINCI](/blog/davinci-universal-voting-protocol) xifra les paperetes amb ElGamal sobre la corba el·líptica BabyJubJub i les demostra amb zk-SNARKs Groth16 sobre la corba BN254, tal com vam explicar a [la nostra última novetat de DAVINCI](/blog/davinci-paper-zisk-sequencer). [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), el protocol que hi ha avui darrere de la Vocdoni App, fa servir signatures secp256k1 i xifratge NaCl sobre curve25519.
+
+L'algorisme de Shor, executat en un ordinador quàntic prou gran, trenca tot això. Per a un sistema de votació, vol dir dues coses. Els vots xifrats avui es podrien emmagatzemar i desxifrar d'aquí a uns anys, un atac conegut com a ["recopila ara, desxifra després"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography). I, un cop existeixi un ordinador així, les proves i les signatures es podrien falsificar.
+
+Així doncs, davant d'un adversari quàntic, DAVINCI i Vochain es podrien trencar, o almenys no són tan segurs com voldríem. Avui no existeix cap ordinador quàntic capaç de fer-ho, i la resposta del mateix NIST a quan n'apareixerà un és «ningú no ho sap». Però una papereta ha de continuar sent secreta molt de temps després que acabi l'elecció, i per això hem començat pel secret de les paperetes.
+
+## Un article sobre el secret postquàntic de les paperetes
+
+El nostre equip de recerca ha publicat la peça central a l'IACR Cryptology ePrint Archive: [Threshold Tallying from Masked Shamir Shares](https://eprint.iacr.org/2026/3202). L'esquema funciona així:
+
+- El dispositiu del votant divideix el vot en parts anomenades fragments de Shamir, un per a cada titular de clau independent. Aquests titulars de claus els anomenem **custodis**.
+- Menys d'un nombre determinat de custodis, el llindar, no aprenen res d'un vot, ni que treballin units. Els custodis honestos mai no combinen els fragments d'una mateixa papereta: només publiquen sumes. Si un llindar d'ells es posés d'acord, podrien llegir les paperetes, i per això els custodis han de ser gestionats per entitats independents.
+- Els fragments se sumen. Cada custodi suma els seus fragments de totes les paperetes i publica una suma parcial. Un llindar de sumes parcials dona el resultat, i **cap papereta no es desxifra mai individualment**.
+- Cada fragment viatja amagat sota una màscara d'un sol ús. La màscara surt d'una clau que el votant envia a aquell custodi amb [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), l'estàndard postquàntic del NIST per intercanviar claus.
+
+![El dispositiu del votant divideix el vot en fragments de Shamir, un per custodi; cada custodi suma els seus fragments de totes les paperetes i publica una suma parcial; un llindar de sumes parcials dona el resultat.](/blog/images/2026/12/post-quantum-shamir-shares.webp)
+
+No hi ha cap clau de desxifratge de l'elecció ni cap cerimònia de generació de claus.
+
+### Per què és postquàntic
+
+L'esquema no fa servir corbes el·líptiques ni factorització. El repartiment és segur en teoria de la informació, és a dir, el secret es manté sigui quina sigui la potència de càlcul de l'atacant. La resta és ML-KEM i funcions hash. Les signatures passen a [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final), l'estàndard postquàntic del NIST per a signatures: a la nostra implementació, el votant signa cada papereta amb una clau ML-DSA al seu propi dispositiu.
+
+### Què està verificat formalment
+
+Els enunciats principals de l'esquema estan comprovats per màquina amb [Lean 4](https://lean-lang.org/) i Mathlib: que els fragments de Shamir se sumen, que l'agregació emmascarada dona el total correcte i que continua sent privada davant d'una coalició de custodis per sota del llindar.
+
+El model de Lean té límits. Els corol·laris de probabilitat, l'intercanvi de claus, els compromisos hash, les proves de coneixement zero i el procediment de reclamacions en queden fora.
+
+## STARKs per a les proves
+
+Uns fragments amagats podrien amagar una trampa, com ara una papereta que compta mil vegades. Per això el dispositiu del votant també genera una prova de coneixement zero: demostra que la papereta és vàlida (compleix les regles de l'elecció, fa servir el pes del votant i està ben repartida) i no revela res més.
+
+Fem servir STARKs com a sistema de proves. Només es basen en funcions hash, de manera que no hi ha cap hipòtesi de corba el·líptica ni d'aparellament que un ordinador quàntic pugui trencar. Tampoc no necessiten cap configuració inicial de confiança (trusted setup), i es generen de pressa.
+
+El preu és la mida: les proves STARK són grans. Les construïm amb [Plonky3](https://github.com/Plonky3/Plonky3) sobre el cos Goldilocks. Al nostre prototip, demostrar una papereta triga uns 0,3 segons amb WebAssembly en un ordinador d'escriptori, i la prova fa uns 0,4 MB. Encara no hem mesurat els mòbils.
+
+![Les peces de corba el·líptica d'avui al costat de les seves substitutes postquàntiques: el xifratge ElGamal i NaCl dona pas als fragments de Shamir amb ML-KEM i funcions hash, els zk-SNARKs Groth16 donen pas als STARKs, i les signatures secp256k1 donen pas a ML-DSA.](/blog/images/2026/12/post-quantum-primitives.webp)
+
+## Del paper al codi
+
+Passarem a la criptografia postquàntica tan aviat com sigui possible, i **ja hem implementat un producte mínim viable del nou sistema de votació**.
+
+El producte mínim viable es basa en l'esquema de l'article i ha evolucionat des d'aleshores. Per exemple, segella cada fragment en un compromís de reticle, una mena de sobre tancat el contingut del qual es pot sumar, de manera que qualsevol pot comprovar la suma de cada custodi. Funciona de punta a punta als tests amb proves reals. Encara no està integrat al navegador ni preparat per a producció.
+
+### La Vocdoni App va primer
+
+Preveiem començar la migració el **primer trimestre del 2027**. El primer producte a migrar serà la [Vocdoni App](/blog/announcing-vocdoni-app-making-secure-online-voting-accessible-to-every-organization), el nostre SaaS a [app.vocdoni.io](https://app.vocdoni.io/), que és on hi ha la majoria dels nostres usuaris.
+
+## I DAVINCI?
+
+En paral·lel, investiguem una arquitectura postquàntica per a DAVINCI, el protocol que vam descriure al [nostre article de DAVINCI](https://eprint.iacr.org/2026/2282). DAVINCI és més complex, però la majoria dels problemes ja estan resolts.
+
+L'obstacle principal és la mida de les dades. DAVINCI publica les dades de l'elecció en blobs d'Ethereum, i les paperetes postquàntiques són molt més grans que les d'avui. Un blob té [128 KB](https://eips.ethereum.org/EIPS/eip-4844), i des del gener del 2026 Ethereum [té com a objectiu 14 blobs per bloc i en permet un màxim de 21](https://blog.ethereum.org/2026/01/20/checkpoint-8). Avui, un lot de 256 paperetes de DAVINCI amb dos camps [cap en un sol blob](/blog/davinci-paper-zisk-sequencer). La prova d'una papereta postquàntica actual, només ella, fa uns 0,4 MB, això és, uns tres blobs.
+
+![Comparació de mides: un lot de 256 paperetes de DAVINCI amb dos camps cap avui en un blob de 128 KB, mentre que la prova d'una papereta postquàntica d'uns 0,4 MB ocupa uns tres blobs.](/blog/images/2026/12/post-quantum-blob-size.webp)
+
+Estem treballant per aconseguir que hi càpiga, i hi tornarem en aquesta sèrie.
+
+## Què ve ara
+
+Les properes entrades aprofundiran en el disseny, les proves STARK i la migració.
+
+Fins llavors, l'article és a [eprint.iacr.org/2026/3202](https://eprint.iacr.org/2026/3202). Si vols contribuir-hi, amb desenvolupament, idees, revisió o finançament, [posa't en contacte amb nosaltres](/contact).
