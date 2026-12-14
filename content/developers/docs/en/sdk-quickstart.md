@@ -131,10 +131,69 @@ console.log('voteID:', job.result?.voteID)
 
 ::::
 
-> [!TIP] Building with React
-> `@vocdoni/react-providers` wraps the client in context providers and hooks that authenticate,
-> sign and relay for you, and `@vocdoni/react-components` adds unstyled UI on top. See the
-> [SDK repository]({{SDK_URL}}) for the React packages.
+## Networks and explorer links
+
+`@vocdoni/api-client` (from 2.8.0) maps a chain id to its network and builds block-explorer links, so
+a voter app needs no network setting beside the API URL. Always pass the **process's own** `chainId`:
+a process published before a chain migration stays on the older chain.
+
+```ts
+import { explorerElectionUrl, explorerVoteUrl, networkFromChainId } from '@vocdoni/api-client'
+
+const { chainId, questions } = await client.elections.get(processId)
+networkFromChainId(chainId) // 'prod' for vocdoni/LTS/..., also 'stg', 'try' or 'dev'; undefined otherwise
+explorerElectionUrl(chainId, questions[0].upstreamId!) // the question's election on the explorer
+explorerVoteUrl(chainId, voteID) // a vote receipt
+```
+
+- `client.network()` gives the network of the service's **current** chain, for links not tied to one
+  process. `explorerOrganizationUrl(chainId, orgAddress)` links an organization.
+- The builders return `undefined` for an unknown chain rather than guessing a network.
+- `isProcessId`, `isVochainElectionId` and `isOrganizationAddress` tell the three kinds of id apart -
+  handy to validate a route parameter before calling the API.
+
+## Building with React
+
+`@vocdoni/react-providers` wraps the client in context providers and hooks that authenticate, sign and
+relay for you, and `@vocdoni/react-components` adds unstyled UI on top, including `<CspAuth />`, a
+packaged voter login. Both build on TanStack Query; check the components' other peer dependencies in
+the [SDK repository]({{SDK_URL}}):
+
+:::code-tabs
+
+```npm
+npm install @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query
+```
+```pnpm
+pnpm add @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query
+```
+```yarn
+yarn add @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query
+```
+:::
+
+```tsx
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { CspAuth, ElectionQuestions, Voted } from '@vocdoni/react-components'
+import { ClientProvider, ElectionProvider } from '@vocdoni/react-providers'
+
+const queryClient = new QueryClient()
+
+<QueryClientProvider client={queryClient}>
+  <ClientProvider apiUrl='{{API_BASE_URL}}'>
+    <ElectionProvider id={processId}>
+      <CspAuth />
+      <ElectionQuestions />
+      <Voted />
+    </ElectionProvider>
+  </ClientProvider>
+</QueryClientProvider>
+```
+
+`ElectionProvider` takes an optional `explorerUrl` and otherwise uses the explorer of the process's
+`chainId`, which `<Voted />` links each vote id to. See
+[Building with React](/developers/docs/casting-votes#building-with-react) for the login flow and its
+customization slots, and the [SDK repository]({{SDK_URL}}) for the full React packages.
 
 ## AI agent skills
 

@@ -22,7 +22,9 @@ process, then **signs and relays a ballot per question** they are eligible for.
    (including a [member password](#password-censuses)) and/or a one-time code sent to their
    `email`/`phone` (a 2FA census needs no auth fields). Success
    yields a token bound to the process. Leaving a required auth field or the contact for the code
-   empty is refused with `400` (error code `40005`).
+   empty is refused with `400` (error code `40005`). On a process whose questions are **all**
+   canceled, both auth steps and the resend answer `401` (error code `40001`, "process is
+   canceled") before any code is sent; one canceled question among open ones changes nothing.
 2. **Sign per question** - for each question, the credential service (CSP) signs the
    voter's ephemeral voting address for **that question's election**. It refuses unless the voter is
    in the question's [eligibility subset](/developers/docs/census#per-question-eligibility). Signatures
@@ -119,6 +121,11 @@ from steps 1 and 2 are reused across all of them, but each ballot needs a **fres
 they can use to [verify their vote on chain](#verifying-a-vote-on-chain). Once a question ends,
 read its tally from [Results](/developers/docs/results).
 
+A relayed vote can wait a while for its block, so `client.jobs.waitFor` (from `@vocdoni/api-client`
+2.8.0) waits up to 5 minutes by default, backing off between polls, and retries transient failures
+(network errors, `429`, `502`, `503`, `504`) instead of reporting the vote as failed. Tune it with
+`timeoutMs`, `maxIntervalMs` and `maxFailingMs`.
+
 > [!TIP] Multi-question processes: batch the signing and the relay
 > Signing and relaying question by question leaves a window in which some ballots are on chain and
 > the rest are not - a crash mid-loop leaves the voter half-voted. For multi-question processes the
@@ -132,6 +139,16 @@ read its tally from [Results](/developers/docs/results).
 > pending token. Confirm it before signing:
 > `client.elections.authStep1(processId, { authToken, authData: ['123456'] })`. Need a new code?
 > `client.elections.resend(processId, { authToken })`. See [One-time codes](#one-time-codes) for its limits.
+>
+> SMS codes to some countries are delivered through Twilio Verify, so they arrive from Twilio's sender
+> and with Twilio's wording rather than Vocdoni's. Do not tell voters to expect a particular sender or
+> text.
+
+> [!TIP] Testing SMS codes on staging
+> Staging sends no SMS to phone numbers starting with `+442079460`, `+34600000` or `+5511900000`: the
+> code for such a number is its **last 6 digits** (`+442079460123` gets `460123`). Cooldowns, caps,
+> expiry and resends behave as for real numbers, so you can test the whole SMS flow, wrong and expired
+> codes included, without a handset. Production ignores these prefixes.
 
 ### One-time codes
 
@@ -166,9 +183,10 @@ All four answer `401`.
 
 When the census `authFields` include `password`, step 0 also takes `password`: the same
 [client hash](/developers/docs/members-and-groups#member-passwords) the organization set, computed
-from what the voter types and the process's `orgAddress`. The public process read returns that address
-without the `0x`, which the hash's canonical form adds back. The plaintext never leaves the voter's
-device.
+from what the voter types and the process's `orgAddress`. The raw process read returns that address
+without the `0x`, and `client.elections.get()` returns it `0x`-prefixed and lowercase (from
+`@vocdoni/api-client` 2.8.0); the hash's canonical form accepts either. The plaintext never leaves the
+voter's device.
 
 ```ts
 import { hashMemberPassword } from '@vocdoni/api-client' // from 2.7.0
@@ -199,6 +217,48 @@ const { authToken } = await client.elections.authStep0(processId, {
 
 `AuthRequest.password` and `OrgMember.hasPassword` are typed from `@vocdoni/api-types` 2.4.0, and
 `auth0` from `@vocdoni/react-providers` forwards `password` unchanged.
+
+The voter-auth refusals are typed in the SDK (from `@vocdoni/api-client` 2.8.0): `isApiError` narrows the
+error and its `data` by `ApiErrorCode` - `CspAuthFailed` (`40802`), `VerificationMaxAttempts`
+(`40017`, `data.retryAfter` in seconds), `AttemptCooldown` (`40103`, `data.coolDownTime` in
+milliseconds) and `ZeroWeightVoter` (`40801`):
+
+```ts
+import { ApiErrorCode, isApiError } from '@vocdoni/api-client'
+
+try {
+  await client.elections.authStep0(processId, { memberNumber: 'A-101', password })
+} catch (err) {
+  if (isApiError(err, ApiErrorCode.VerificationMaxAttempts)) {
+    showRetryIn(err.data?.retryAfter) // seconds until the hour resets
+  } else if (isApiError(err, ApiErrorCode.CspAuthFailed)) {
+    showError('These credentials do not match any voter')
+  } else throw err
+}
+```
+
+### Certificate censuses
+
+On a [certificate census](/developers/docs/census#certificate-credential) (`census.certAuth: true`)
+the voter does not type their national ID: they prove it with a personal certificate through the
+Vocdoni certificate gateway, which returns a single-use `certCode` to the voting page. The page
+redeems it at step 0 with the PKCE `codeVerifier` whose challenge it sent to the gateway, plus the
+`email` or `phone` when the census has 2FA:
+
+```ts
+const { authToken, voterRef } = await client.elections.authStep0(processId, { certCode, codeVerifier })
+```
+
+- Typed login fields are refused on such a census (`400`, error code `40005`), and so is a `certCode`
+  sent to any other census.
+- An unknown, expired, used or foreign code, or a wrong verifier, answers `401` (error code `40802`)
+  and spends the code. A `40017` or `40103` refusal leaves it redeemable.
+- The response carries `voterRef`, a stable id of the voter on the process. `@vocdoni/react-providers`
+  binds a tab's pending votes to it, so a certificate voter gets them re-sent after a reload.
+- The gateway hands codes only to the voting pages it knows, so a custom voting page needs its origin
+  registered with Vocdoni first.
+
+Sign, check and relay are unchanged.
 
 ### Encrypted questions
 
@@ -267,14 +327,46 @@ question, each on its own vote.
 > than plain text) rides through unchanged, and only a holder of your key can read it back from the
 > results.
 
-> [!TIP] Building with React
-> `@vocdoni/react-providers` wraps this whole flow in context providers and hooks that authenticate,
-> sign and relay for you. Its `vote(encodedBallots, memos?)` takes one optional memo per question and
-> validates the count and the byte cap up front, before any single-use CSP signature is spent. In
-> `@vocdoni/react-components`, registering reserved `memo.0`, `memo.1`, ... fields in the questions
-> form collects them automatically - no memo input is rendered by default, you add one where you want
-> it. See the [SDK repository]({{SDK_URL}}) and the
-> [SDK quickstart](/developers/docs/sdk-quickstart).
+### Building with React
+
+`@vocdoni/react-providers` wraps this whole flow in context providers and hooks that authenticate,
+sign and relay for you, and `@vocdoni/react-components` adds unstyled UI on top. `<CspAuth />`
+(react-components 4.1.0) is the packaged voter login: an Identify button opening a modal with the
+census fields, then the one-time code step (with resend and start over) on a 2FA census, and a Logout
+button once connected. Wrap a page's identify buttons in one `<CspAuthSession>` so they all resume the
+same step:
+
+```tsx
+import { CspAuth, CspAuthSession } from '@vocdoni/react-components'
+import { ElectionProvider } from '@vocdoni/react-providers'
+
+<ElectionProvider id={processId}>
+  <CspAuthSession>
+    <CspAuth requireTerms terms={<>I accept the <a href='/terms'>terms</a></>} />
+  </CspAuthSession>
+</ElectionProvider>
+```
+
+- A member [password](#password-censuses) is sent only as its `hashMemberPassword(orgAddress,
+  password)` hash, never in plaintext.
+- It does not handle [certificate censuses](#certificate-censuses): for those it renders nothing
+  until your app connects the voter, then only the Logout button.
+- Restyle or replace each piece through the `CspAuthTrigger`, `CspAuthLogout`, `CspAuthModal`,
+  `CspAuthIdentifyForm` and `CspAuthCodeForm` slots of `ComponentsProvider` - see the SDK's
+  [React reference]({{SDK_URL}}/blob/main/skills/vocdoni-integrator-sdk/references/react.md).
+- Building your own login instead? `useElectionAuth()` exposes `auth0`, `auth1`, `resend` and
+  `challengePending`, which is `true` from a 2FA `auth0()` until `auth1()` confirms the code - show
+  the code step only while it is set.
+
+The provider's `vote(encodedBallots, memos?)` signs and relays only the questions the voter can vote
+right now: open, eligible and not yet voted. Paused, upcoming, ended and ineligible questions are
+skipped and stay answerable by a later call, so pass `[]` for them; when nothing is left to sign it
+throws `NoOpenQuestionError` (no open question) or `NoEligibleQuestionError` (none the voter is
+eligible for). It takes one optional memo per question and validates the count and the byte cap up
+front, before any single-use CSP signature is spent. In `@vocdoni/react-components`, registering
+reserved `memo.0`, `memo.1`, ... fields in the questions form collects them automatically - no memo
+input is rendered by default, you add one where you want it. See the
+[SDK quickstart](/developers/docs/sdk-quickstart) and the [SDK repository]({{SDK_URL}}).
 
 ## Casting a multi-question process in one batch
 
@@ -523,6 +615,18 @@ curl -X POST "$B/votes/verify" \
 ```
 
 `@vocdoni/api-client` does not wrap this endpoint yet - call it with any HTTP client; it needs no key.
+
+To let the voter check a receipt themselves, link it to the block explorer. `explorerVoteUrl` builds
+that link from the process's own `chainId` (see
+[Networks and explorer links](/developers/docs/sdk-quickstart#networks-and-explorer-links)), and in
+React `<Voted />` already links each vote id there:
+
+```ts
+import { explorerVoteUrl } from '@vocdoni/api-client'
+
+const { chainId } = await client.elections.get(processId)
+const href = explorerVoteUrl(chainId, voteID) // undefined on an unknown chain
+```
 
 `verified: false` means the chain has no vote with that nullifier (yet) - right after relaying,
 poll the [job](/developers/docs/jobs) first and verify once it completes.
