@@ -667,7 +667,7 @@
         {
           "heading": "Convocação, pauta e quórum",
           "paragraphs": [
-            "Envie uma convocação adequada com a pauta dentro do prazo que suas regras exigem e garanta que a plataforma consiga verificar presença e quórum em tempo real. Uma AGA digital deve facilitar a confirmação do quórum, e não dificultá-la - o sistema conta automaticamente quem está presente e quem é elegível. Para saber de quantos associados você precisa antes de enviar a convocação, use a nossa [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
+            "Envie uma convocação adequada com a pauta dentro do prazo que suas regras exigem e garanta que a plataforma consiga verificar presença e quórum em tempo real. Uma AGA digital deve facilitar a confirmação do quórum, e não dificultá-la - o sistema conta automaticamente quem está presente e quem é elegível. Para saber de quantos associados você precisa antes de enviar a convocação, use a nossa [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator). Para verificar qual maioria cada deliberação exige e se ela foi aprovada, use a [calculadora de maioria](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -750,7 +750,7 @@
           "heading": "Quórum e maioria de votos são diferentes",
           "paragraphs": [
             "O quórum define se o grupo pode agir. O limite de votos define se uma proposta passa.",
-            "Podem ser necessários {{majority}} presentes para quórum e mais da metade dos votos para uma moção. Alterações estatutárias podem exigir mais."
+            "Podem ser necessários {{majority}} presentes para quórum e mais da metade dos votos para uma moção. Alterações estatutárias podem exigir mais. Para verificar se uma proposta atinge a maioria necessária, use a [calculadora de maioria](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -853,6 +853,173 @@
       "takeaways_title": "Principais pontos",
       "title": "Votação verificável: explicada"
     },
+    "simple_absolute_and_qualified_majority": {
+      "eyebrow": "Guia",
+      "title": "Maioria absoluta, simples e qualificada: calculadora",
+      "intro": "A maioria simples exige mais votos a favor do que contra. A maioria absoluta exige mais da metade de uma base fixa, como os votos válidos ou todos os membros. A maioria qualificada pede uma proporção maior, como dois terços. Este guia explica cada regra com exemplos e uma calculadora.",
+      "sections": [
+        {
+          "heading": "O que é uma maioria",
+          "paragraphs": [
+            "Uma maioria é o apoio de que uma proposta precisa para ser aprovada. Toda regra de maioria tem duas partes: um limite, como mais da metade ou dois terços, e uma base, o número sobre o qual esse limite é calculado. Quase todas as dúvidas sobre maiorias vêm da base, não do limite.",
+            "A base pode ser os votos válidos a favor e contra, todas as pessoas presentes ou votantes, incluindo as abstenções, ou todos os membros com direito a voto, inclusive os que faltaram. O estatuto, o regimento ou a lei que se aplica à sua organização dizem qual base vale. Se disserem apenas \"por maioria\", normalmente se entende mais da metade dos votos válidos, mas confirme antes de abrir a votação."
+          ]
+        },
+        {
+          "heading": "Maioria simples",
+          "paragraphs": [
+            "A maioria simples significa mais votos a favor do que contra. As abstenções e os votos em branco não contam para nenhum lado, então uma proposta pode ser aprovada mesmo que menos da metade dos presentes a apoie.",
+            "Com {{yes}} votos a favor, {{no}} contra e {{abstentions}} abstenções, a proposta é aprovada: ela precisava de {{simple_required}} votos a favor, um a mais que os votos contra. Muitas vezes a maioria simples também é descrita como maioria dos votos válidos, o que dá o mesmo resultado enquanto os votos em branco não forem contados."
+          ]
+        },
+        {
+          "heading": "Maioria absoluta",
+          "paragraphs": [
+            "A maioria absoluta significa mais da metade de uma base fixa: a metade da base, arredondada para baixo, mais um. Ela não depende de quantos votam contra, mas de quantos votos ou membros a regra conta. Exatamente a metade não basta: a maioria absoluta de {{hundred}} votos é {{absolute_of_100}}.",
+            "A base muda o resultado. Na votação de exemplo, a maioria absoluta dos {{votes_cast}} votos válidos é {{absolute_cast}}, então a proposta é aprovada. Sobre os {{present}} presentes, abstenções incluídas, ela é {{absolute_present}}, e os mesmos {{yes}} votos a favor não bastam. Sobre todos os {{members}} membros, é {{absolute_members}}. Quando uma regra falar em \"maioria absoluta\", veja qual base ela indica: votos válidos, membros presentes ou membros com direito a voto.",
+            "Os parlamentos costumam contar todas as cadeiras. Em uma casa de {{parliament_seats}} cadeiras, a maioria absoluta é de {{parliament_absolute}} cadeiras, não importa quantos parlamentares votem."
+          ]
+        },
+        {
+          "heading": "Maioria qualificada",
+          "paragraphs": [
+            "A maioria qualificada, também chamada de quórum qualificado, pede mais do que a absoluta: pelo menos dois terços, três quintos ou três quartos de uma base. Ela é reservada a decisões difíceis de desfazer ou que mudam as próprias regras, como alterar o estatuto, dissolver ou fundir a organização ou destituir um membro da diretoria.",
+            "Arredonde sempre para cima, até um voto inteiro: dois terços de {{hundred}} votos são {{two_thirds_of_100}} votos a favor, três quintos são {{three_fifths_of_100}} e três quartos são {{three_quarters_of_100}}. Na votação de exemplo, dois terços dos {{votes_cast}} votos válidos são {{two_thirds_cast}} e dois terços de todos os {{members}} membros são {{two_thirds_members}}. Atenção à redação: \"pelo menos dois terços\" é atingido com dois terços exatos, \"mais de dois terços\" não. No Brasil, em um condomínio edilício, as deliberações da assembleia em primeira convocação são tomadas por maioria de votos dos condôminos presentes que representem pelo menos metade das frações ideais, salvo quando exigido quórum especial, e a alteração da convenção depende da aprovação de 2/3 dos votos dos condôminos ([Código Civil, arts. 1.351 e 1.352](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm))."
+          ]
+        },
+        {
+          "heading": "Maioria relativa",
+          "paragraphs": [
+            "Quando há mais de duas opções, como em uma eleição com várias candidaturas, a maioria relativa significa que vence a opção com mais votos, mesmo abaixo da metade. Com {{plurality_first}}, {{plurality_second}} e {{plurality_third}} votos para três candidaturas, a primeira vence por maioria relativa, mas não tem maioria absoluta, que seriam {{absolute_of_100}}.",
+            "As regras que exigem maioria absoluta em uma eleição costumam prever um segundo turno entre as duas candidaturas mais votadas, ou um voto por ordem de preferência. Escolha o método antes de abrir a votação e informe-o no edital de convocação."
+          ]
+        },
+        {
+          "heading": "Abstenções, votos em branco e nulos",
+          "paragraphs": [
+            "Abster-se é escolher não votar nem a favor nem contra. Com maioria simples ou com maioria absoluta dos votos válidos, a abstenção não tem efeito. Com maioria absoluta dos presentes, ou de todos os membros, ela funciona como um voto contra, porque soma à base sem somar um voto a favor.",
+            "Os votos em branco dependem das suas regras: algumas os contam como votos válidos, o que aumenta o número necessário, e outras os tratam como abstenções. Os votos nulos normalmente não contam. Decida antes da votação como tratar cada um e registre-os separadamente na ata."
+          ]
+        },
+        {
+          "heading": "Empate e voto de minerva",
+          "paragraphs": [
+            "Um empate não é uma maioria. Com {{tie_votes}} votos a favor e {{tie_votes}} contra, a proposta precisa de {{tie_required}} votos a favor, então é rejeitada. Alguns estatutos dão ao presidente o voto de minerva para desempatar, e outros preveem uma nova votação. Se as regras não disserem nada, a proposta empatada é rejeitada."
+          ]
+        },
+        {
+          "heading": "Maioria e quórum são testes diferentes",
+          "paragraphs": [
+            "O quórum é a presença mínima de que uma reunião precisa para poder decidir. A maioria é o apoio de que uma proposta precisa para ser aprovada quando a reunião já pode decidir. Uma decisão precisa dos dois: uma proposta com grande maioria não vale se a reunião não tinha quórum. Para verificar a presença antes, use a [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator) do nosso guia sobre quórum.",
+            "Em uma votação online, a plataforma pode aplicar os dois testes para você: ela sabe quem tinha direito a voto, quem participou e quantos votos cada opção recebeu, sem revelar como cada pessoa votou. A regra é escolha sua, então deixe-a por escrito antes de abrir a votação. Este guia traz informações gerais, não aconselhamento jurídico."
+          ]
+        }
+      ],
+      "takeaways_title": "Pontos principais",
+      "takeaways": [
+        "A maioria simples significa mais votos a favor do que contra.",
+        "A maioria absoluta significa mais da metade de uma base definida: votos válidos, membros presentes ou todos os membros.",
+        "A maioria qualificada pede uma proporção maior, como dois terços, arredondada para cima até um voto inteiro.",
+        "As abstenções só contam contra uma proposta quando a base as inclui.",
+        "Um empate nunca aprova nada, a menos que suas regras deem a alguém o voto de minerva."
+      ],
+      "faq_title": "Perguntas frequentes",
+      "faq": [
+        {
+          "question": "O que é maioria absoluta?",
+          "answer": "A maioria absoluta é mais da metade de uma base fixa: a metade da base, arredondada para baixo, mais um. Com {{members}} membros com direito a voto, a maioria absoluta dos membros é de {{absolute_members}} votos a favor, e a de {{votes_cast}} votos válidos é de {{absolute_cast}}. Em um parlamento de {{parliament_seats}} cadeiras são {{parliament_absolute}} cadeiras."
+        },
+        {
+          "question": "Qual a diferença entre maioria simples e maioria absoluta?",
+          "answer": "A maioria simples só exige mais votos a favor do que contra, então as abstenções não contam. A maioria absoluta exige mais da metade de uma base que pode incluir abstenções ou membros ausentes. Com {{yes}} a favor, {{no}} contra e {{abstentions}} abstenções, a maioria simples é atingida porque exige {{simple_required}}, mas a maioria absoluta dos {{present}} presentes não, porque exige {{absolute_present}}."
+        },
+        {
+          "question": "O que é maioria qualificada?",
+          "answer": "A maioria qualificada, ou quórum qualificado, é um limite acima da maioria absoluta, normalmente dois terços, três quintos ou três quartos dos votos válidos ou dos membros. Ela é reservada a decisões importantes, como alterar o estatuto ou dissolver a organização. Em {{hundred}} votos, dois terços são {{two_thirds_of_100}} votos a favor e três quartos são {{three_quarters_of_100}}."
+        },
+        {
+          "question": "Quantos votos são dois terços de {{hundred}}?",
+          "answer": "Dois terços de {{hundred}} não é um número inteiro, então uma maioria de dois terços em {{hundred}} votos precisa de {{two_thirds_of_100}} votos a favor: arredonde sempre para cima, até o próximo voto inteiro. Com {{members}} membros, dois terços dos membros são {{two_thirds_members}}."
+        },
+        {
+          "question": "As abstenções contam em uma votação por maioria?",
+          "answer": "Depende da base. Com maioria simples ou maioria dos votos válidos, as abstenções não contam. Com maioria dos presentes ou de todos os membros, elas entram na base e funcionam como votos contra. Com {{yes}} a favor, {{no}} contra e {{abstentions}} abstenções, a maioria dos votos válidos exige {{absolute_cast}} e a dos presentes exige {{absolute_present}}."
+        },
+        {
+          "question": "O que é maioria relativa?",
+          "answer": "A maioria relativa é o maior número de votos entre várias opções, mesmo abaixo da metade. Com {{plurality_first}}, {{plurality_second}} e {{plurality_third}} votos para três candidaturas, a primeira vence por maioria relativa, mas não tem maioria absoluta, que seriam {{absolute_of_100}}."
+        },
+        {
+          "question": "O que acontece se a votação empatar?",
+          "answer": "Um empate não é uma maioria, então a proposta é rejeitada, a menos que suas regras digam outra coisa. Com {{tie_votes}} votos de cada lado, a aprovação exige {{tie_required}}. Alguns estatutos dão ao presidente o voto de minerva ou preveem uma nova votação, então confira o seu antes da reunião."
+        }
+      ],
+      "cta_title": "Prepare a próxima votação dos associados",
+      "cta_text": "Veja como as associações votam online com voto secreto e um resultado que qualquer pessoa pode conferir.",
+      "cta_label": "Conhecer a votação para associações"
+    },
+    "majority_calculator": {
+      "abstentions_label": "Abstenções",
+      "base_label": "Calculada sobre",
+      "base_members": "Todos os membros com direito a voto",
+      "base_present": "Membros presentes ou votantes, com abstenções",
+      "base_votes_cast": "Votos válidos, sem abstenções",
+      "blank_hint": "Só se suas regras os contarem como válidos. Caso contrário, some-os às abstenções.",
+      "blank_label": "Votos em branco",
+      "cta_button": "Crie agora sua votação segura",
+      "cta_fallback": "Crie a votação com a Vocdoni e o resultado é apurado automaticamente.",
+      "cta_text_one": "Esta proposta precisa de {{required}} voto a favor. Crie a votação com a Vocdoni e o resultado é apurado automaticamente.",
+      "cta_text_other": "Esta proposta precisa de {{required}} votos a favor. Crie a votação com a Vocdoni e o resultado é apurado automaticamente.",
+      "disclaimer": "Esta ferramenta aplica a regra que você escolher. O estatuto e a legislação aplicável definem a maioria e o que conta como voto, e isto não é aconselhamento jurídico.",
+      "error_count": "Informe um número inteiro de votos, 0 ou mais.",
+      "error_members": "Informe os membros com direito a voto: um número inteiro, no mínimo igual ao total de votos e abstenções.",
+      "error_percent": "Informe uma porcentagem acima de 50 e até 100.",
+      "fraction_custom": "Outra porcentagem",
+      "fraction_label": "Proporção exigida",
+      "fraction_three_fifths": "Três quintos (3/5)",
+      "fraction_three_quarters": "Três quartos (3/4)",
+      "fraction_two_thirds": "Dois terços (2/3)",
+      "members_hint": "Só é necessário para calcular sobre todos os membros.",
+      "members_label": "Membros com direito a voto",
+      "no_label": "Votos contra",
+      "percent_label": "Porcentagem exigida",
+      "quick_absolute_term": "Maioria absoluta",
+      "quick_absolute_text": "mais da metade de uma base definida: os votos válidos, os membros presentes ou todos os membros com direito a voto.",
+      "quick_example": "Exemplo: {{members}} membros, {{present}} presentes, {{yes}} votos a favor, {{no}} contra e {{abstentions}} abstenções. A mesma votação é aprovada ou não, dependendo da regra.",
+      "quick_fails": "Rejeitada",
+      "quick_passes": "Aprovada",
+      "quick_qualified_term": "Maioria qualificada",
+      "quick_qualified_text": "pelo menos uma proporção maior de uma base, normalmente dois terços, três quintos ou três quartos.",
+      "quick_row_absolute_cast": "Maioria absoluta dos {{votes_cast}} votos válidos",
+      "quick_row_absolute_members": "Maioria absoluta dos {{members}} membros",
+      "quick_row_absolute_present": "Maioria absoluta dos {{present}} presentes",
+      "quick_row_simple": "Maioria simples",
+      "quick_row_two_thirds_cast": "Dois terços dos {{votes_cast}} votos válidos",
+      "quick_separator": ": ",
+      "quick_simple_term": "Maioria simples",
+      "quick_simple_text": "mais votos a favor do que contra. As abstenções e os votos em branco não contam.",
+      "quick_table_required": "Votos a favor necessários",
+      "quick_table_result": "Com {{yes}} a favor",
+      "quick_table_rule": "Regra",
+      "quick_title": "Qual a diferença entre maioria simples e maioria absoluta?",
+      "result_detail": "Votos a favor necessários: {{required}}. Votos a favor: {{yes}}.",
+      "result_exact": "Exatamente os votos necessários.",
+      "result_fails": "A proposta não foi aprovada.",
+      "result_invalid": "Confira os campos destacados para ver o resultado.",
+      "result_passes": "A proposta foi aprovada.",
+      "result_short_one": "Falta {{short}} voto.",
+      "result_short_other": "Faltam {{short}} votos.",
+      "result_spare_one": "{{margin}} voto acima do mínimo.",
+      "result_spare_other": "{{margin}} votos acima do mínimo.",
+      "result_tie": "Um empate não é uma maioria: a proposta é rejeitada, a menos que suas regras deem a alguém o voto de minerva.",
+      "rule_absolute": "Maioria absoluta (mais da metade)",
+      "rule_label": "Regra de maioria",
+      "rule_qualified": "Maioria qualificada (dois terços ou outras)",
+      "rule_simple": "Maioria simples (mais a favor do que contra)",
+      "subtitle": "Escolha a regra do seu estatuto, informe os votos e veja se a proposta foi aprovada.",
+      "title": "Calculadora de maioria: a proposta foi aprovada?",
+      "yes_label": "Votos a favor"
+    },
     "quorum_calculator": {
       "cta_button": "Crie sua votação grátis",
       "cta_fallback": "Crie a votação com a Vocdoni e o quórum é verificado automaticamente.",
@@ -938,6 +1105,11 @@
         "category": "Explicação",
         "description": "Por que a verificabilidade ponta a ponta permite que qualquer pessoa confira um resultado sem confiar na plataforma.",
         "title": "Votação verificável: explicada"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "category": "Guia",
+        "title": "Maioria simples, absoluta e qualificada",
+        "description": "A diferença entre maioria simples, absoluta e qualificada, com exemplos e uma calculadora para saber se uma proposta foi aprovada."
       }
     },
     "eyebrow": "Aprenda",
@@ -4237,6 +4409,10 @@
       "quorum_meaning_for_online_voting": {
         "description": "Quórum é a presença mínima de que uma reunião precisa para tomar decisões válidas. Saiba como calcular, qual porcentagem se aplica e quem conta, também em votações online.",
         "title": "O que é quórum? Significado e como calcular | Vocdoni"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "description": "Maioria simples: mais votos a favor do que contra. Maioria absoluta: mais da metade dos votos ou dos membros. Qualificada: dois terços ou mais. Com calculadora.",
+        "title": "Maioria absoluta, simples e qualificada: calculadora | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "O que significam votação verificável e verificabilidade ponta a ponta, por que elas importam e como eleitores e observadores podem conferir um resultado sem confiar na plataforma.",

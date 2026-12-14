@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { ArticlePage, type ArticleContent } from '@/components/learn/ArticlePage'
 import { LearnHub } from '@/components/learn/LearnHub'
+import { majorityExampleFigures } from '@/lib/majority'
 import { quorumExampleFigures } from '@/lib/quorum'
 import caCommon from '@/locales/ca/common.json'
 import deCommon from '@/locales/de/common.json'
@@ -61,6 +62,57 @@ describe('Learn article related guides', () => {
 
     expect(html).toContain('/learn/quorum-meaning-for-online-voting')
     expect(html).toContain('Quorum meaning for online voting')
+  })
+
+  it('lists the majority guide on the Learn hub', () => {
+    const html = renderToStaticMarkup(<LearnHub />)
+
+    expect(html).toContain('/learn/simple-absolute-and-qualified-majority')
+    expect(html).toContain('Simple, absolute and qualified majority')
+  })
+
+  it('has complete majority guide content and metadata in every supported locale', () => {
+    const locales = [
+      caCommon,
+      deCommon,
+      elCommon,
+      enCommon,
+      esCommon,
+      euCommon,
+      frCommon,
+      hiCommon,
+      itCommon,
+      ptCommon,
+      ptBrCommon,
+    ]
+    const known = new Set(Object.keys(majorityExampleFigures()))
+
+    for (const locale of locales) {
+      const guide = locale.learn.simple_absolute_and_qualified_majority
+      const meta = locale.meta.learn.simple_absolute_and_qualified_majority
+
+      expect(guide.title).toBe(meta.title.replace(' | Vocdoni', ''))
+      expect(guide.sections).toHaveLength(8)
+      expect(guide.takeaways).toHaveLength(5)
+      expect(guide.faq).toHaveLength(7)
+      expect(locale.learn_index.cards.simple_absolute_and_qualified_majority.title).toBeTruthy()
+      expect(meta.description).toBeTruthy()
+
+      // Every figure in the copy is interpolated from lib/majority.ts.
+      const text = JSON.stringify([guide, locale.learn.majority_calculator])
+      const names = [...text.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map((match) => match[1])
+      const calculatorOnly = new Set(['required', 'margin', 'short'])
+      expect(names.filter((name) => !known.has(name) && !calculatorOnly.has(name))).toEqual([])
+    }
+  })
+
+  it('links the quorum and AGM guides to the majority calculator in every locale', () => {
+    const locales = [caCommon, deCommon, elCommon, enCommon, esCommon, euCommon, frCommon, hiCommon, itCommon]
+    for (const locale of [...locales, ptCommon, ptBrCommon]) {
+      const target = '(/learn/simple-absolute-and-qualified-majority#majority-calculator)'
+      expect(JSON.stringify(locale.learn.quorum_meaning_for_online_voting.sections[2])).toContain(target)
+      expect(JSON.stringify(locale.learn.how_to_run_a_legally_valid_agm_online.sections[1])).toContain(target)
+    }
   })
 
   it('has complete quorum guide content and metadata in every supported locale', () => {
@@ -152,9 +204,21 @@ describe('Learn article related guides', () => {
   it('links the quorum guide to the closest practical guides', () => {
     const html = renderToStaticMarkup(<ArticlePage content={content} currentGuide='quorum_meaning_for_online_voting' />)
 
+    expect(html).toContain('/en/learn/simple-absolute-and-qualified-majority')
     expect(html).toContain('/en/learn/how-to-run-a-legally-valid-agm-online')
     expect(html).toContain('/en/learn/gdpr-requirements-for-digital-voting')
-    expect(html).toContain('/en/learn/how-secure-online-voting-works')
     expect(html).not.toContain('href="/en/learn/quorum-meaning-for-online-voting"')
+  })
+
+  it('links the majority guide back to the quorum and AGM guides', () => {
+    const html = renderToStaticMarkup(
+      <ArticlePage content={content} currentGuide='simple_absolute_and_qualified_majority' />
+    )
+
+    expect(html).toContain('/en/learn/quorum-meaning-for-online-voting')
+    expect(html).toContain('/en/learn/how-to-run-a-legally-valid-agm-online')
+    expect(html).toContain('Quorum meaning for online voting')
+    expect(html).not.toContain('href="/en/learn/simple-absolute-and-qualified-majority"')
+    expect(html).toContain('<time dateTime="2026-12-14">')
   })
 })

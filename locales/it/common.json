@@ -667,7 +667,7 @@
         {
           "heading": "Avviso, ordine del giorno e quorum",
           "paragraphs": [
-            "Invia un avviso corretto con l'ordine del giorno entro i termini richiesti dalle tue norme, e assicurati che la piattaforma possa verificare la presenza e il quorum in tempo reale. Un'assemblea digitale dovrebbe rendere più semplice confermare il quorum, non più difficile: il sistema conta automaticamente chi è presente e idoneo. Per sapere quanti soci ti servono prima di inviare l'avviso, usa il nostro [calcolatore del quorum](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
+            "Invia un avviso corretto con l'ordine del giorno entro i termini richiesti dalle tue norme, e assicurati che la piattaforma possa verificare la presenza e il quorum in tempo reale. Un'assemblea digitale dovrebbe rendere più semplice confermare il quorum, non più difficile: il sistema conta automaticamente chi è presente e idoneo. Per sapere quanti soci ti servono prima di inviare l'avviso, usa il nostro [calcolatore del quorum](/learn/quorum-meaning-for-online-voting#quorum-calculator). Per verificare quale maggioranza serve a ogni delibera e se è stata approvata, usa il [calcolatore di maggioranza](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -750,7 +750,7 @@
           "heading": "Quorum e maggioranza di voto sono diversi",
           "paragraphs": [
             "Il quorum stabilisce se il gruppo può agire. La soglia di voto stabilisce se una proposta passa.",
-            "Possono servire {{majority}} presenti per il quorum e oltre metà dei voti espressi per una mozione. Le modifiche statutarie possono richiedere di più."
+            "Possono servire {{majority}} presenti per il quorum e oltre metà dei voti espressi per una mozione. Le modifiche statutarie possono richiedere di più. Per verificare se una proposta raggiunge la maggioranza necessaria, usa il [calcolatore di maggioranza](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -853,6 +853,173 @@
       "takeaways_title": "Punti chiave",
       "title": "Il voto verificabile spiegato"
     },
+    "simple_absolute_and_qualified_majority": {
+      "eyebrow": "Guida",
+      "title": "Maggioranza assoluta, relativa e qualificata: calcolatore",
+      "intro": "La maggioranza semplice, o relativa, richiede più voti favorevoli che contrari. La maggioranza assoluta richiede più della metà di una base fissa, come i voti espressi o tutti i soci. La maggioranza qualificata chiede una quota più alta, come i due terzi. Questa guida spiega ogni regola con esempi e un calcolatore.",
+      "sections": [
+        {
+          "heading": "Che cos'è una maggioranza",
+          "paragraphs": [
+            "Una maggioranza è il sostegno di cui una proposta ha bisogno per essere approvata. Ogni regola di maggioranza ha due elementi: una soglia, come più della metà o i due terzi, e una base, il numero su cui si calcola la soglia. Quasi tutti i dubbi sulle maggioranze riguardano la base, non la soglia.",
+            "La base possono essere i voti espressi a favore e contro, tutti i presenti o votanti, astenuti compresi, oppure tutti i soci con diritto di voto, anche quelli assenti. Lo statuto, il regolamento o la legge che si applica alla tua organizzazione dicono quale base vale. Se dicono solo \"a maggioranza\", di solito si intende più della metà dei voti espressi, ma verificalo prima di aprire la votazione."
+          ]
+        },
+        {
+          "heading": "Maggioranza semplice o relativa",
+          "paragraphs": [
+            "La maggioranza semplice significa più voti favorevoli che contrari. Gli astenuti e le schede bianche non contano né in un senso né nell'altro, quindi una proposta può passare anche se la sostiene meno della metà dei presenti.",
+            "Con {{yes}} voti favorevoli, {{no}} contrari e {{abstentions}} astenuti, la proposta è approvata: servivano {{simple_required}} voti favorevoli, uno in più dei contrari. Quando le opzioni sono solo due, maggioranza semplice e maggioranza relativa danno lo stesso risultato."
+          ]
+        },
+        {
+          "heading": "Maggioranza assoluta",
+          "paragraphs": [
+            "La maggioranza assoluta significa più della metà di una base fissa: la metà della base, arrotondata per difetto, più uno. Non dipende da quanti votano contro, ma da quanti voti o soci conta la regola. Esattamente la metà non basta: la maggioranza assoluta di {{hundred}} voti è {{absolute_of_100}}.",
+            "La base cambia il risultato. Nella votazione di esempio, la maggioranza assoluta dei {{votes_cast}} voti espressi è {{absolute_cast}}, quindi la proposta passa. Sui {{present}} presenti, astenuti compresi, è {{absolute_present}}, e gli stessi {{yes}} voti favorevoli non bastano. Su tutti i {{members}} soci è {{absolute_members}}. Quando una regola parla di \"maggioranza assoluta\", guarda quale base indica: voti espressi, soci presenti o soci con diritto di voto.",
+            "I parlamenti di solito contano tutti i seggi. In un'assemblea di {{parliament_seats}} seggi, la maggioranza assoluta è di {{parliament_absolute}} seggi, qualunque sia il numero dei votanti."
+          ]
+        },
+        {
+          "heading": "Maggioranza qualificata",
+          "paragraphs": [
+            "La maggioranza qualificata chiede più della maggioranza assoluta: almeno i due terzi, i tre quinti o i tre quarti di una base. È riservata alle decisioni difficili da annullare o che cambiano le regole stesse, come la modifica dello statuto, lo scioglimento o la fusione dell'organizzazione o la revoca di un consigliere.",
+            "Arrotonda sempre per eccesso a un voto intero: i due terzi di {{hundred}} voti sono {{two_thirds_of_100}} voti favorevoli, i tre quinti {{three_fifths_of_100}} e i tre quarti {{three_quarters_of_100}}. Nella votazione di esempio, i due terzi dei {{votes_cast}} voti espressi sono {{two_thirds_cast}} e i due terzi di tutti i {{members}} soci sono {{two_thirds_members}}. Attenzione alla formulazione: \"almeno due terzi\" si raggiunge con due terzi esatti, \"più di due terzi\" no."
+          ]
+        },
+        {
+          "heading": "Maggioranza relativa nelle elezioni",
+          "paragraphs": [
+            "Quando le opzioni sono più di due, come in un'elezione con più candidati, la maggioranza relativa significa che vince l'opzione con più voti, anche sotto la metà. Con {{plurality_first}}, {{plurality_second}} e {{plurality_third}} voti per tre candidati, il primo vince a maggioranza relativa ma non ha la maggioranza assoluta, che sarebbe di {{absolute_of_100}}.",
+            "Le regole che chiedono la maggioranza assoluta in un'elezione prevedono spesso un ballottaggio tra i due candidati più votati, oppure un voto in ordine di preferenza. Scegli il metodo prima di aprire la votazione e indicalo nell'avviso di convocazione."
+          ]
+        },
+        {
+          "heading": "Astenuti, schede bianche e nulle",
+          "paragraphs": [
+            "Astenersi significa scegliere di non votare né a favore né contro. Con la maggioranza semplice o con la maggioranza assoluta dei voti espressi non ha alcun effetto. Con la maggioranza assoluta dei presenti, o di tutti i soci, funziona come un voto contrario, perché si aggiunge alla base senza aggiungere un voto favorevole.",
+            "Le schede bianche dipendono dalle tue regole: alcune le contano come voti espressi, il che alza il numero necessario, altre le trattano come astensioni. Le schede nulle di solito non si contano. Decidi prima del voto come trattare ciascuna e registrale separatamente nel verbale."
+          ]
+        },
+        {
+          "heading": "Parità di voti e voto del presidente",
+          "paragraphs": [
+            "La parità non è una maggioranza. Con {{tie_votes}} voti favorevoli e {{tie_votes}} contrari, la proposta ha bisogno di {{tie_required}} voti favorevoli, quindi è respinta. Alcuni statuti stabiliscono che in caso di parità prevale il voto del presidente, altri prevedono una nuova votazione. Se le regole non dicono nulla, una proposta in parità è respinta."
+          ]
+        },
+        {
+          "heading": "Maggioranza e quorum sono verifiche diverse",
+          "paragraphs": [
+            "Il quorum è la presenza minima di cui una riunione ha bisogno per poter decidere. La maggioranza è il sostegno di cui una proposta ha bisogno per essere approvata quando la riunione può decidere. Una decisione ha bisogno di entrambi: una proposta votata a larga maggioranza non è valida se mancava il quorum. Per verificare prima la presenza, usa il [calcolatore del quorum](/learn/quorum-meaning-for-online-voting#quorum-calculator) della nostra guida sul quorum.",
+            "In una votazione online, la piattaforma può applicare entrambe le verifiche per te: sa chi aveva diritto di voto, chi ha partecipato e quanti voti ha ricevuto ogni opzione, senza rivelare come ha votato ciascuno. La regola la scegli tu, quindi mettila per iscritto prima di aprire la votazione. Questa guida offre informazioni generali, non una consulenza legale."
+          ]
+        }
+      ],
+      "takeaways_title": "Punti chiave",
+      "takeaways": [
+        "La maggioranza semplice significa più voti favorevoli che contrari.",
+        "La maggioranza assoluta significa più della metà di una base precisa: voti espressi, soci presenti o tutti i soci.",
+        "La maggioranza qualificata chiede una quota più alta, come i due terzi, arrotondata per eccesso a un voto intero.",
+        "Gli astenuti contano contro una proposta solo quando la base li include.",
+        "La parità non approva mai nulla, a meno che le tue regole non diano a qualcuno il voto decisivo."
+      ],
+      "faq_title": "Domande frequenti",
+      "faq": [
+        {
+          "question": "Che cos'è la maggioranza assoluta?",
+          "answer": "La maggioranza assoluta è più della metà di una base fissa: la metà della base, arrotondata per difetto, più uno. Con {{members}} soci con diritto di voto, la maggioranza assoluta dei soci è di {{absolute_members}} voti favorevoli, e quella di {{votes_cast}} voti espressi di {{absolute_cast}}. In un parlamento di {{parliament_seats}} seggi è di {{parliament_absolute}} seggi."
+        },
+        {
+          "question": "Che differenza c'è tra maggioranza relativa e maggioranza assoluta?",
+          "answer": "La maggioranza semplice o relativa chiede solo più voti favorevoli che contrari, quindi gli astenuti non contano. La maggioranza assoluta chiede più della metà di una base che può includere astenuti o soci assenti. Con {{yes}} favorevoli, {{no}} contrari e {{abstentions}} astenuti, la maggioranza relativa è raggiunta perché ne servono {{simple_required}}, ma non la maggioranza assoluta dei {{present}} presenti, che ne chiede {{absolute_present}}."
+        },
+        {
+          "question": "Che cos'è la maggioranza qualificata?",
+          "answer": "La maggioranza qualificata è una soglia superiore alla maggioranza assoluta, di solito i due terzi, i tre quinti o i tre quarti dei voti espressi o dei soci. È riservata a decisioni importanti, come la modifica dello statuto o lo scioglimento dell'organizzazione. Su {{hundred}} voti, i due terzi sono {{two_thirds_of_100}} voti favorevoli e i tre quarti {{three_quarters_of_100}}."
+        },
+        {
+          "question": "Quanti voti sono i due terzi di {{hundred}}?",
+          "answer": "I due terzi di {{hundred}} non sono un numero intero, quindi una maggioranza dei due terzi su {{hundred}} voti richiede {{two_thirds_of_100}} voti favorevoli: arrotonda sempre per eccesso al voto intero successivo. Con {{members}} soci, i due terzi dei soci sono {{two_thirds_members}}."
+        },
+        {
+          "question": "Gli astenuti contano in una votazione a maggioranza?",
+          "answer": "Dipende dalla base. Con la maggioranza semplice o la maggioranza dei voti espressi, gli astenuti non contano. Con la maggioranza dei presenti o di tutti i soci, entrano nella base e funzionano come voti contrari. Con {{yes}} favorevoli, {{no}} contrari e {{abstentions}} astenuti, la maggioranza dei voti espressi chiede {{absolute_cast}} e quella dei presenti {{absolute_present}}."
+        },
+        {
+          "question": "Che cos'è la maggioranza relativa?",
+          "answer": "La maggioranza relativa è il numero più alto di voti tra più opzioni, anche se è sotto la metà. Con {{plurality_first}}, {{plurality_second}} e {{plurality_third}} voti per tre candidati, il primo vince a maggioranza relativa ma non ha la maggioranza assoluta, che sarebbe di {{absolute_of_100}}."
+        },
+        {
+          "question": "Cosa succede in caso di parità di voti?",
+          "answer": "La parità non è una maggioranza, quindi la proposta è respinta salvo che le tue regole dicano altro. Con {{tie_votes}} voti per parte, per approvarla ne servono {{tie_required}}. Alcuni statuti fanno prevalere il voto del presidente o prevedono una nuova votazione, quindi controlla il tuo prima della riunione."
+        }
+      ],
+      "cta_title": "Prepara la prossima votazione dei soci",
+      "cta_text": "Scopri come le associazioni votano online con voto segreto e un risultato che tutti possono verificare.",
+      "cta_label": "Scopri il voto per le associazioni"
+    },
+    "majority_calculator": {
+      "abstentions_label": "Astenuti",
+      "base_label": "Calcolata su",
+      "base_members": "Tutti i soci con diritto di voto",
+      "base_present": "Soci presenti o votanti, con astenuti",
+      "base_votes_cast": "Voti espressi, senza astenuti",
+      "blank_hint": "Solo se le tue regole le contano come voti espressi. Altrimenti aggiungile agli astenuti.",
+      "blank_label": "Schede bianche",
+      "cta_button": "Crea ora la tua votazione sicura",
+      "cta_fallback": "Crea la votazione con Vocdoni e il risultato viene calcolato per te.",
+      "cta_text_one": "Questa proposta ha bisogno di {{required}} voto favorevole. Crea la votazione con Vocdoni e il risultato viene calcolato per te.",
+      "cta_text_other": "Questa proposta ha bisogno di {{required}} voti favorevoli. Crea la votazione con Vocdoni e il risultato viene calcolato per te.",
+      "disclaimer": "Questo strumento applica la regola che scegli. Statuto e legge applicabile decidono la maggioranza e cosa conta come voto; non è una consulenza legale.",
+      "error_count": "Inserisci un numero intero di voti, 0 o più.",
+      "error_members": "Inserisci i soci con diritto di voto: un numero intero, almeno pari al totale di voti e astenuti.",
+      "error_percent": "Inserisci una percentuale superiore a 50 e fino a 100.",
+      "fraction_custom": "Un'altra percentuale",
+      "fraction_label": "Quota richiesta",
+      "fraction_three_fifths": "Tre quinti (3/5)",
+      "fraction_three_quarters": "Tre quarti (3/4)",
+      "fraction_two_thirds": "Due terzi (2/3)",
+      "members_hint": "Serve solo per calcolare su tutti i soci.",
+      "members_label": "Soci con diritto di voto",
+      "no_label": "Voti contrari",
+      "percent_label": "Percentuale richiesta",
+      "quick_absolute_term": "Maggioranza assoluta",
+      "quick_absolute_text": "più della metà di una base precisa: i voti espressi, i soci presenti o tutti i soci con diritto di voto.",
+      "quick_example": "Esempio: {{members}} soci, {{present}} presenti, {{yes}} voti favorevoli, {{no}} contrari e {{abstentions}} astenuti. La stessa votazione passa o no a seconda della regola.",
+      "quick_fails": "Respinta",
+      "quick_passes": "Approvata",
+      "quick_qualified_term": "Maggioranza qualificata",
+      "quick_qualified_text": "almeno una quota più alta di una base, di solito i due terzi, i tre quinti o i tre quarti.",
+      "quick_row_absolute_cast": "Maggioranza assoluta dei {{votes_cast}} voti espressi",
+      "quick_row_absolute_members": "Maggioranza assoluta di tutti i {{members}} soci",
+      "quick_row_absolute_present": "Maggioranza assoluta dei {{present}} presenti",
+      "quick_row_simple": "Maggioranza semplice",
+      "quick_row_two_thirds_cast": "Due terzi dei {{votes_cast}} voti espressi",
+      "quick_separator": ": ",
+      "quick_simple_term": "Maggioranza semplice o relativa",
+      "quick_simple_text": "più voti favorevoli che contrari. Astenuti e schede bianche non contano.",
+      "quick_table_required": "Voti favorevoli necessari",
+      "quick_table_result": "Con {{yes}} favorevoli",
+      "quick_table_rule": "Regola",
+      "quick_title": "Che differenza c'è tra maggioranza semplice e maggioranza assoluta?",
+      "result_detail": "Voti favorevoli necessari: {{required}}. Voti favorevoli: {{yes}}.",
+      "result_exact": "Esattamente i voti necessari.",
+      "result_fails": "La proposta è respinta.",
+      "result_invalid": "Controlla i campi evidenziati per vedere il risultato.",
+      "result_passes": "La proposta è approvata.",
+      "result_short_one": "Manca {{short}} voto.",
+      "result_short_other": "Mancano {{short}} voti.",
+      "result_spare_one": "{{margin}} voto sopra il minimo.",
+      "result_spare_other": "{{margin}} voti sopra il minimo.",
+      "result_tie": "La parità non è una maggioranza: la proposta è respinta a meno che le tue regole non diano a qualcuno il voto decisivo.",
+      "rule_absolute": "Maggioranza assoluta (più della metà)",
+      "rule_label": "Regola di maggioranza",
+      "rule_qualified": "Maggioranza qualificata (due terzi e altre)",
+      "rule_simple": "Maggioranza semplice (più favorevoli che contrari)",
+      "subtitle": "Scegli la regola del tuo statuto, inserisci i voti e scopri se la proposta è approvata.",
+      "title": "Calcolatore di maggioranza: la proposta è approvata?",
+      "yes_label": "Voti favorevoli"
+    },
     "quorum_calculator": {
       "cta_button": "Crea la tua votazione gratis",
       "cta_fallback": "Crea la votazione con Vocdoni e il quorum viene verificato in automatico.",
@@ -938,6 +1105,11 @@
         "category": "Spiegazione",
         "description": "Perché la verificabilità end-to-end permette a chiunque di controllare un risultato senza fidarsi della piattaforma.",
         "title": "Voto verificabile spiegato"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "category": "Guida",
+        "title": "Maggioranza semplice, assoluta e qualificata",
+        "description": "La differenza tra maggioranza semplice, assoluta e qualificata, con esempi e un calcolatore per sapere se una proposta è approvata."
       }
     },
     "eyebrow": "Impara",
@@ -4217,6 +4389,10 @@
       "quorum_meaning_for_online_voting": {
         "description": "Il quorum è la presenza minima di cui una riunione ha bisogno per prendere decisioni valide. Come calcolarlo, quale percentuale si applica e chi viene conteggiato, anche nelle votazioni online.",
         "title": "Quorum: significato, percentuale e calcolatore | Vocdoni"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "description": "Maggioranza semplice: più voti favorevoli che contrari. Assoluta: più della metà dei voti o dei soci. Qualificata: due terzi o più. Con calcolatore.",
+        "title": "Maggioranza assoluta, relativa e qualificata: calcolatore | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Cosa significano voto verificabile e verificabilità end-to-end, perché sono importanti e come votanti e osservatori possono controllare il risultato di un'elezione senza fidarsi della piattaforma.",

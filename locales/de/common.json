@@ -667,7 +667,7 @@
         {
           "heading": "Einladung, Tagesordnung und Beschlussfähigkeit",
           "paragraphs": [
-            "Versende eine ordnungsgemäße Einladung mit der Tagesordnung innerhalb der Frist, die deine Regeln vorgeben, und stelle sicher, dass die Plattform Anwesenheit und Beschlussfähigkeit in Echtzeit prüfen kann. Eine digitale Hauptversammlung sollte Beschlussfähigkeit leichter nachweisbar machen, nicht schwieriger - das System zählt automatisch, wer anwesend und stimmberechtigt ist. Wie viele Mitglieder du brauchst, rechnest du vor dem Versand der Einladung mit unserem [Quorum-Rechner](/learn/quorum-meaning-for-online-voting#quorum-calculator) aus."
+            "Versende eine ordnungsgemäße Einladung mit der Tagesordnung innerhalb der Frist, die deine Regeln vorgeben, und stelle sicher, dass die Plattform Anwesenheit und Beschlussfähigkeit in Echtzeit prüfen kann. Eine digitale Hauptversammlung sollte Beschlussfähigkeit leichter nachweisbar machen, nicht schwieriger - das System zählt automatisch, wer anwesend und stimmberechtigt ist. Wie viele Mitglieder du brauchst, rechnest du vor dem Versand der Einladung mit unserem [Quorum-Rechner](/learn/quorum-meaning-for-online-voting#quorum-calculator) aus. Welche Mehrheit jeder Beschluss braucht und ob er angenommen ist, zeigt dir der [Mehrheitsrechner](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -750,7 +750,7 @@
           "heading": "Quorum und Abstimmungsmehrheit sind nicht dasselbe",
           "paragraphs": [
             "Das Quorum entscheidet, ob die Gruppe handeln darf. Die Abstimmungsschwelle entscheidet, ob ein Antrag angenommen wird. Dies sind zwei getrennte Prüfungen.",
-            "Ein Verband kann zum Beispiel {{majority}} anwesende Mitglieder für das Quorum benötigen. Danach können mehr als die Hälfte der abgegebenen Stimmen einen normalen Antrag beschließen. Für Satzungsänderungen kann eine höhere Schwelle gelten."
+            "Ein Verband kann zum Beispiel {{majority}} anwesende Mitglieder für das Quorum benötigen. Danach können mehr als die Hälfte der abgegebenen Stimmen einen normalen Antrag beschließen. Für Satzungsänderungen kann eine höhere Schwelle gelten. Ob ein Antrag die nötige Mehrheit erreicht, zeigt dir der [Mehrheitsrechner](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -853,6 +853,173 @@
       "takeaways_title": "Das Wichtigste auf einen Blick",
       "title": "Verifizierbare Abstimmung erklärt"
     },
+    "simple_absolute_and_qualified_majority": {
+      "eyebrow": "Leitfaden",
+      "title": "Absolute, einfache und qualifizierte Mehrheit: Rechner",
+      "intro": "Die einfache Mehrheit verlangt mehr Ja- als Nein-Stimmen. Die absolute Mehrheit verlangt mehr als die Hälfte einer festen Bezugsgröße, etwa der abgegebenen Stimmen oder aller Mitglieder. Die qualifizierte Mehrheit verlangt einen höheren Anteil, etwa zwei Drittel. Dieser Leitfaden erklärt jede Regel mit Beispielen und einem Rechner.",
+      "sections": [
+        {
+          "heading": "Was eine Mehrheit ist",
+          "paragraphs": [
+            "Eine Mehrheit ist die Zustimmung, die ein Antrag braucht, um angenommen zu werden. Jede Mehrheitsregel hat zwei Teile: eine Schwelle, etwa mehr als die Hälfte oder zwei Drittel, und eine Bezugsgröße, an der diese Schwelle gemessen wird. Die meisten Streitfragen zu Mehrheiten betreffen die Bezugsgröße, nicht die Schwelle.",
+            "Bezugsgröße können die abgegebenen Ja- und Nein-Stimmen sein, alle Anwesenden oder Abstimmenden einschließlich der Enthaltungen oder alle stimmberechtigten Mitglieder, auch die, die nicht gekommen sind. Satzung, Geschäftsordnung oder das für deine Organisation geltende Recht legen fest, welche Bezugsgröße gilt. Heißt es dort nur \"mit Mehrheit\", ist meist die Mehrheit der abgegebenen Stimmen gemeint, aber kläre das, bevor die Abstimmung beginnt."
+          ]
+        },
+        {
+          "heading": "Einfache Mehrheit",
+          "paragraphs": [
+            "Die einfache Mehrheit bedeutet mehr Ja- als Nein-Stimmen. Enthaltungen und leere Stimmzettel zählen in keine Richtung, daher kann ein Antrag angenommen werden, auch wenn weniger als die Hälfte der Anwesenden zustimmt.",
+            "Bei {{yes}} Ja-Stimmen, {{no}} Nein-Stimmen und {{abstentions}} Enthaltungen ist der Antrag angenommen: Er brauchte {{simple_required}} Ja-Stimmen, eine mehr als Nein-Stimmen. Oft wird die einfache Mehrheit auch als Mehrheit der abgegebenen Stimmen beschrieben, was zum selben Ergebnis führt, solange leere Stimmzettel nicht mitzählen."
+          ]
+        },
+        {
+          "heading": "Absolute Mehrheit",
+          "paragraphs": [
+            "Die absolute Mehrheit bedeutet mehr als die Hälfte einer festen Bezugsgröße: die Hälfte, abgerundet, plus eins. Sie hängt nicht davon ab, wie viele mit Nein stimmen, sondern davon, wie viele Stimmen oder Mitglieder die Regel zählt. Genau die Hälfte reicht nicht: Die absolute Mehrheit von {{hundred}} Stimmen sind {{absolute_of_100}}.",
+            "Die Bezugsgröße verändert das Ergebnis. Im Beispiel liegt die absolute Mehrheit der {{votes_cast}} abgegebenen Stimmen bei {{absolute_cast}}, der Antrag ist also angenommen. Bezogen auf die {{present}} Anwesenden, Enthaltungen eingeschlossen, sind es {{absolute_present}}, und dieselben {{yes}} Ja-Stimmen reichen nicht. Bezogen auf alle {{members}} Mitglieder sind es {{absolute_members}}. Wenn eine Regel \"absolute Mehrheit\" verlangt, prüfe, welche Bezugsgröße sie nennt: abgegebene Stimmen, anwesende Mitglieder oder stimmberechtigte Mitglieder.",
+            "Parlamente zählen meist alle Sitze. In einem Parlament mit {{parliament_seats}} Sitzen liegt die absolute Mehrheit bei {{parliament_absolute}} Sitzen, egal wie viele Abgeordnete an der Abstimmung teilnehmen."
+          ]
+        },
+        {
+          "heading": "Qualifizierte Mehrheit",
+          "paragraphs": [
+            "Die qualifizierte Mehrheit verlangt mehr als die absolute: mindestens zwei Drittel, drei Fünftel oder drei Viertel einer Bezugsgröße. Sie ist Entscheidungen vorbehalten, die schwer rückgängig zu machen sind oder die Regeln selbst ändern, etwa Satzungsänderungen, die Auflösung oder Verschmelzung der Organisation oder die Abberufung eines Vorstandsmitglieds.",
+            "Runde immer auf eine ganze Stimme auf: Zwei Drittel von {{hundred}} Stimmen sind {{two_thirds_of_100}} Ja-Stimmen, drei Fünftel sind {{three_fifths_of_100}} und drei Viertel sind {{three_quarters_of_100}}. Im Beispiel sind zwei Drittel der {{votes_cast}} abgegebenen Stimmen {{two_thirds_cast}} und zwei Drittel aller {{members}} Mitglieder {{two_thirds_members}}. Achte auf den Wortlaut: \"mindestens zwei Drittel\" ist bei genau zwei Dritteln erfüllt, \"mehr als zwei Drittel\" nicht. In Deutschland entscheidet in der Mitgliederversammlung eines Vereins die Mehrheit der abgegebenen Stimmen ([§ 32 BGB](https://www.gesetze-im-internet.de/bgb/__32.html)), eine Satzungsänderung braucht drei Viertel der abgegebenen Stimmen ([§ 33 BGB](https://www.gesetze-im-internet.de/bgb/__33.html)), und die Satzung kann beides anders regeln ([§ 40 BGB](https://www.gesetze-im-internet.de/bgb/__40.html))."
+          ]
+        },
+        {
+          "heading": "Relative Mehrheit",
+          "paragraphs": [
+            "Gibt es mehr als zwei Optionen, etwa bei einer Wahl mit mehreren Kandidierenden, bedeutet die relative Mehrheit, dass die Option mit den meisten Stimmen gewinnt, auch unter der Hälfte. Bei {{plurality_first}}, {{plurality_second}} und {{plurality_third}} Stimmen für drei Kandidierende gewinnt die erste Person mit relativer Mehrheit, hat aber keine absolute Mehrheit, für die sie {{absolute_of_100}} bräuchte.",
+            "Regeln, die bei Wahlen eine absolute Mehrheit verlangen, sehen oft eine Stichwahl zwischen den beiden Bestplatzierten vor oder lassen die Wählenden die Kandidierenden nach Präferenz ordnen. Lege das Verfahren vor Beginn der Abstimmung fest und nenne es in der Einladung."
+          ]
+        },
+        {
+          "heading": "Enthaltungen, leere und ungültige Stimmen",
+          "paragraphs": [
+            "Eine Enthaltung ist die Entscheidung, weder mit Ja noch mit Nein zu stimmen. Bei einfacher Mehrheit oder absoluter Mehrheit der abgegebenen Stimmen hat sie keine Wirkung. Bei absoluter Mehrheit der Anwesenden oder aller Mitglieder wirkt sie wie eine Nein-Stimme, weil sie die Bezugsgröße erhöht, ohne eine Ja-Stimme hinzuzufügen.",
+            "Leere Stimmzettel hängen von deinen Regeln ab: Manche zählen sie als abgegebene Stimmen, was die nötige Zahl erhöht, andere behandeln sie wie Enthaltungen. Ungültige Stimmen werden meist nicht mitgezählt. Lege vor der Abstimmung fest, wie du mit jeder Art umgehst, und halte sie im Protokoll getrennt fest."
+          ]
+        },
+        {
+          "heading": "Stimmengleichheit und Stichentscheid",
+          "paragraphs": [
+            "Stimmengleichheit ist keine Mehrheit. Bei {{tie_votes}} Ja- und {{tie_votes}} Nein-Stimmen braucht ein Antrag {{tie_required}} Ja-Stimmen und ist daher abgelehnt. Manche Satzungen geben der Versammlungsleitung einen Stichentscheid, andere sehen eine neue Abstimmung vor. Schweigen die Regeln, gilt ein Antrag bei Stimmengleichheit als abgelehnt."
+          ]
+        },
+        {
+          "heading": "Mehrheit und Quorum sind verschiedene Prüfungen",
+          "paragraphs": [
+            "Das Quorum ist die Mindestanwesenheit, die eine Versammlung braucht, um überhaupt beschließen zu können. Die Mehrheit ist die Zustimmung, die ein Antrag braucht, sobald beschlossen werden kann. Ein Beschluss braucht beides: Ein Antrag mit großer Mehrheit scheitert trotzdem, wenn die Versammlung nicht beschlussfähig war. Um vorher die Anwesenheit zu prüfen, nutze den [Quorum-Rechner](/learn/quorum-meaning-for-online-voting#quorum-calculator) in unserem Leitfaden zum Quorum.",
+            "Bei einer Online-Abstimmung kann die Plattform beide Prüfungen für dich übernehmen: Sie weiß, wer stimmberechtigt war, wer teilgenommen hat und wie viele Stimmen jede Option erhalten hat, ohne offenzulegen, wie jemand abgestimmt hat. Die Regel wählst du, also halte sie vor Beginn der Abstimmung schriftlich fest. Dieser Leitfaden bietet allgemeine Informationen und keine Rechtsberatung."
+          ]
+        }
+      ],
+      "takeaways_title": "Das Wichtigste",
+      "takeaways": [
+        "Die einfache Mehrheit bedeutet mehr Ja- als Nein-Stimmen.",
+        "Die absolute Mehrheit bedeutet mehr als die Hälfte einer festgelegten Bezugsgröße: abgegebene Stimmen, anwesende Mitglieder oder alle Mitglieder.",
+        "Die qualifizierte Mehrheit verlangt einen höheren Anteil, etwa zwei Drittel, aufgerundet auf eine ganze Stimme.",
+        "Enthaltungen wirken nur dann gegen einen Antrag, wenn die Bezugsgröße sie einschließt.",
+        "Stimmengleichheit reicht nie, außer deine Regeln geben jemandem einen Stichentscheid."
+      ],
+      "faq_title": "Häufig gestellte Fragen",
+      "faq": [
+        {
+          "question": "Was ist eine absolute Mehrheit?",
+          "answer": "Die absolute Mehrheit ist mehr als die Hälfte einer festen Bezugsgröße: die Hälfte, abgerundet, plus eins. Bei {{members}} stimmberechtigten Mitgliedern liegt die absolute Mehrheit der Mitglieder bei {{absolute_members}} Ja-Stimmen, bei {{votes_cast}} abgegebenen Stimmen bei {{absolute_cast}}. In einem Parlament mit {{parliament_seats}} Sitzen sind es {{parliament_absolute}} Sitze."
+        },
+        {
+          "question": "Was ist der Unterschied zwischen einfacher und absoluter Mehrheit?",
+          "answer": "Die einfache Mehrheit verlangt nur mehr Ja- als Nein-Stimmen, Enthaltungen spielen also keine Rolle. Die absolute Mehrheit verlangt mehr als die Hälfte einer Bezugsgröße, die Enthaltungen oder abwesende Mitglieder einschließen kann. Bei {{yes}} Ja-Stimmen, {{no}} Nein-Stimmen und {{abstentions}} Enthaltungen ist die einfache Mehrheit erreicht, weil sie {{simple_required}} verlangt, die absolute Mehrheit der {{present}} Anwesenden aber nicht, weil sie {{absolute_present}} verlangt."
+        },
+        {
+          "question": "Was ist eine qualifizierte Mehrheit?",
+          "answer": "Die qualifizierte Mehrheit ist eine Schwelle über der absoluten Mehrheit, meist zwei Drittel, drei Fünftel oder drei Viertel der abgegebenen Stimmen oder der Mitglieder. Sie gilt für wichtige Entscheidungen wie Satzungsänderungen oder die Auflösung der Organisation. Von {{hundred}} Stimmen sind zwei Drittel {{two_thirds_of_100}} Ja-Stimmen und drei Viertel {{three_quarters_of_100}}."
+        },
+        {
+          "question": "Wie viele Stimmen sind zwei Drittel von {{hundred}}?",
+          "answer": "Zwei Drittel von {{hundred}} sind keine ganze Zahl, daher braucht eine Zweidrittelmehrheit bei {{hundred}} Stimmen {{two_thirds_of_100}} Ja-Stimmen: Runde immer auf die nächste ganze Stimme auf. Bei {{members}} Mitgliedern sind zwei Drittel der Mitglieder {{two_thirds_members}}."
+        },
+        {
+          "question": "Zählen Enthaltungen bei einer Mehrheitsabstimmung?",
+          "answer": "Das hängt von der Bezugsgröße ab. Bei einfacher Mehrheit oder Mehrheit der abgegebenen Stimmen zählen Enthaltungen nicht. Bei Mehrheit der Anwesenden oder aller Mitglieder gehören sie zur Bezugsgröße und wirken wie Nein-Stimmen. Bei {{yes}} Ja-Stimmen, {{no}} Nein-Stimmen und {{abstentions}} Enthaltungen braucht die Mehrheit der abgegebenen Stimmen {{absolute_cast}} und die Mehrheit der Anwesenden {{absolute_present}}."
+        },
+        {
+          "question": "Was ist eine relative Mehrheit?",
+          "answer": "Die relative Mehrheit ist die höchste Stimmenzahl unter mehreren Optionen, auch wenn sie unter der Hälfte liegt. Bei {{plurality_first}}, {{plurality_second}} und {{plurality_third}} Stimmen für drei Kandidierende gewinnt die erste Person mit relativer Mehrheit, hat aber keine absolute Mehrheit, für die sie {{absolute_of_100}} bräuchte."
+        },
+        {
+          "question": "Was passiert bei Stimmengleichheit?",
+          "answer": "Stimmengleichheit ist keine Mehrheit, der Antrag ist also abgelehnt, wenn deine Regeln nichts anderes sagen. Bei {{tie_votes}} Stimmen auf jeder Seite braucht die Annahme {{tie_required}}. Manche Satzungen geben der Versammlungsleitung einen Stichentscheid oder sehen eine neue Abstimmung vor, prüfe deine also vor der Versammlung."
+        }
+      ],
+      "cta_title": "Plane deine nächste Mitgliederabstimmung",
+      "cta_text": "Sieh dir an, wie Vereine online mit geheimer Stimmabgabe und einem für alle überprüfbaren Ergebnis abstimmen.",
+      "cta_label": "Abstimmungen für Vereine ansehen"
+    },
+    "majority_calculator": {
+      "abstentions_label": "Enthaltungen",
+      "base_label": "Bezugsgröße",
+      "base_members": "Alle stimmberechtigten Mitglieder",
+      "base_present": "Anwesende oder Abstimmende, mit Enthaltungen",
+      "base_votes_cast": "Abgegebene Stimmen, ohne Enthaltungen",
+      "blank_hint": "Nur wenn deine Regeln sie als abgegeben zählen. Sonst zu den Enthaltungen addieren.",
+      "blank_label": "Leere Stimmzettel",
+      "cta_button": "Jetzt sichere Abstimmung erstellen",
+      "cta_fallback": "Erstelle die Abstimmung mit Vocdoni, dann wird das Ergebnis für dich ausgezählt.",
+      "cta_text_one": "Dieser Antrag braucht {{required}} Ja-Stimme. Erstelle die Abstimmung mit Vocdoni, dann wird das Ergebnis für dich ausgezählt.",
+      "cta_text_other": "Dieser Antrag braucht {{required}} Ja-Stimmen. Erstelle die Abstimmung mit Vocdoni, dann wird das Ergebnis für dich ausgezählt.",
+      "disclaimer": "Dieses Tool wendet die Regel an, die du wählst. Satzung und geltendes Recht legen die Mehrheit fest und bestimmen, was als Stimme zählt. Dies ist keine Rechtsberatung.",
+      "error_count": "Gib eine ganze Zahl von Stimmen ein, 0 oder mehr.",
+      "error_members": "Gib die stimmberechtigten Mitglieder ein: eine ganze Zahl, mindestens die Summe aus Stimmen und Enthaltungen.",
+      "error_percent": "Gib einen Prozentsatz über 50 und bis 100 ein.",
+      "fraction_custom": "Anderer Prozentsatz",
+      "fraction_label": "Nötiger Anteil",
+      "fraction_three_fifths": "Drei Fünftel (3/5)",
+      "fraction_three_quarters": "Drei Viertel (3/4)",
+      "fraction_two_thirds": "Zwei Drittel (2/3)",
+      "members_hint": "Nur nötig, wenn alle Mitglieder die Bezugsgröße sind.",
+      "members_label": "Stimmberechtigte Mitglieder",
+      "no_label": "Nein-Stimmen",
+      "percent_label": "Nötiger Prozentsatz",
+      "quick_absolute_term": "Absolute Mehrheit",
+      "quick_absolute_text": "mehr als die Hälfte einer festgelegten Bezugsgröße: der abgegebenen Stimmen, der anwesenden Mitglieder oder aller stimmberechtigten Mitglieder.",
+      "quick_example": "Beispiel: {{members}} Mitglieder, {{present}} anwesend, {{yes}} Ja-Stimmen, {{no}} Nein-Stimmen und {{abstentions}} Enthaltungen. Dieselbe Abstimmung ist je nach Regel angenommen oder abgelehnt.",
+      "quick_fails": "Abgelehnt",
+      "quick_passes": "Angenommen",
+      "quick_qualified_term": "Qualifizierte Mehrheit",
+      "quick_qualified_text": "mindestens ein höherer Anteil einer Bezugsgröße, meist zwei Drittel, drei Fünftel oder drei Viertel.",
+      "quick_row_absolute_cast": "Absolute Mehrheit der {{votes_cast}} abgegebenen Stimmen",
+      "quick_row_absolute_members": "Absolute Mehrheit aller {{members}} Mitglieder",
+      "quick_row_absolute_present": "Absolute Mehrheit der {{present}} Anwesenden",
+      "quick_row_simple": "Einfache Mehrheit",
+      "quick_row_two_thirds_cast": "Zwei Drittel der {{votes_cast}} abgegebenen Stimmen",
+      "quick_separator": ": ",
+      "quick_simple_term": "Einfache Mehrheit",
+      "quick_simple_text": "mehr Ja- als Nein-Stimmen. Enthaltungen und leere Stimmzettel zählen nicht.",
+      "quick_table_required": "Nötige Ja-Stimmen",
+      "quick_table_result": "Mit {{yes}} Ja-Stimmen",
+      "quick_table_rule": "Regel",
+      "quick_title": "Was ist der Unterschied zwischen einfacher und absoluter Mehrheit?",
+      "result_detail": "Nötige Ja-Stimmen: {{required}}. Ja-Stimmen: {{yes}}.",
+      "result_exact": "Genau die nötigen Stimmen.",
+      "result_fails": "Der Antrag ist abgelehnt.",
+      "result_invalid": "Prüfe die markierten Felder, um das Ergebnis zu sehen.",
+      "result_passes": "Der Antrag ist angenommen.",
+      "result_short_one": "Es fehlt {{short}} Stimme.",
+      "result_short_other": "Es fehlen {{short}} Stimmen.",
+      "result_spare_one": "{{margin}} Stimme über dem Minimum.",
+      "result_spare_other": "{{margin}} Stimmen über dem Minimum.",
+      "result_tie": "Stimmengleichheit ist keine Mehrheit: Der Antrag ist abgelehnt, außer deine Regeln geben jemandem einen Stichentscheid.",
+      "rule_absolute": "Absolute Mehrheit (mehr als die Hälfte)",
+      "rule_label": "Mehrheitsregel",
+      "rule_qualified": "Qualifizierte Mehrheit (zwei Drittel und andere)",
+      "rule_simple": "Einfache Mehrheit (mehr Ja als Nein)",
+      "subtitle": "Wähle die Regel deiner Satzung, gib die Stimmen ein und sieh, ob der Antrag angenommen ist.",
+      "title": "Mehrheitsrechner: Ist der Antrag angenommen?",
+      "yes_label": "Ja-Stimmen"
+    },
     "quorum_calculator": {
       "cta_button": "Abstimmung kostenlos erstellen",
       "cta_fallback": "Erstelle die Abstimmung mit Vocdoni, dann wird das Quorum automatisch geprüft.",
@@ -938,6 +1105,11 @@
         "category": "Erklärung",
         "description": "Warum Ende-zu-Ende-Verifizierbarkeit es jedem ermöglicht, ein Ergebnis zu prüfen, ohne der Plattform vertrauen zu müssen.",
         "title": "Verifizierbare Abstimmung erklärt"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "category": "Leitfaden",
+        "title": "Einfache, absolute und qualifizierte Mehrheit",
+        "description": "Der Unterschied zwischen einfacher, absoluter und qualifizierter Mehrheit, mit Beispielen und einem Rechner, der zeigt, ob ein Antrag angenommen ist."
       }
     },
     "eyebrow": "Mehr erfahren",
@@ -4222,6 +4394,10 @@
       "quorum_meaning_for_online_voting": {
         "description": "Das Quorum ist die Mindestanwesenheit, die eine Versammlung für gültige Beschlüsse braucht. Wie du es berechnest, welcher Prozentsatz gilt und wer zählt, auch bei Online-Abstimmungen.",
         "title": "Quorum: Bedeutung, Prozentsatz und Rechner | Vocdoni"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "description": "Einfache Mehrheit: mehr Ja- als Nein-Stimmen. Absolute Mehrheit: über die Hälfte der Stimmen oder Mitglieder. Qualifiziert: zwei Drittel oder mehr. Mit Rechner.",
+        "title": "Absolute, einfache und qualifizierte Mehrheit: Rechner | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Was überprüfbare Abstimmung und Ende-zu-Ende-Überprüfbarkeit bedeuten, warum sie wichtig sind und wie Wählende und Beobachtende das Ergebnis einer Abstimmung prüfen können, ohne der Plattform zu vertrauen.",
