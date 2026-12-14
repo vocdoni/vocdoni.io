@@ -56,7 +56,7 @@ client and casting a first vote.
 > [!NOTE] One SDK for the whole integrator API
 > Beyond client-side casting, the TypeScript SDK is growing to cover **all the API relevant to
 > integrators** - organization provisioning, members and groups, censuses, processes, results and
-> quota - so you can drive the entire integration from typed TypeScript instead of raw HTTP.
+> billing - so you can drive the entire integration from typed TypeScript instead of raw HTTP.
 > `@vocdoni/api-client` already wraps these endpoints; higher-level helpers are landing incrementally.
 
 Building with an AI coding agent? The [SDK quickstart](/developers/docs/sdk-quickstart) lists the

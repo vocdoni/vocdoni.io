@@ -226,3 +226,17 @@ already restricted to the question's
 `voteCount / maxVoters`**, straight from the response. A bar that fills `votesForOption / maxVoters`
 reads as turnout share; one that fills against the leading option always shows the winner at 100%,
 which hides participation.
+
+On a [weighted census](/developers/docs/census#the-census-object) `voteCount` still counts ballots,
+not weight. `castVotingPower(question, results)` from `@vocdoni/ballot` (1.4.0 on) reads the voting
+power cast on a question from its raw matrix, to set against the census `totalWeight`. It returns
+`null` when the matrix cannot tell: no tally yet, a question with no inferable type, and `cumulative`
+ballots, whose cells already hold credits times weight.
+
+```ts
+import { castVotingPower } from '@vocdoni/ballot'
+
+const process = await client.elections.get(processId)
+const question = process.questions[0]
+const power = castVotingPower(question, question.results?.results)
+```
