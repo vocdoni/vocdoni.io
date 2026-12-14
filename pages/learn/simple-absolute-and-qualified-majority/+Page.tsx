@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import { ArticlePage, type ArticleContent } from '@/components/learn/ArticlePage'
 import { MajorityCalculator } from '@/components/learn/MajorityCalculator'
+import { MajorityQuickTable } from '@/components/learn/MajorityQuickTable'
 import { getLearnGuideValues } from '@/lib/learn-guides'
 
 export default function Page() {
@@ -19,6 +20,8 @@ export default function Page() {
       currentGuide='simple_absolute_and_qualified_majority'
       ctaHref='/solutions/associations'
       tool={<MajorityCalculator />}
+      // After the absolute majority section, the third one.
+      sectionExtras={{ 2: <MajorityQuickTable /> }}
     />
   )
 }

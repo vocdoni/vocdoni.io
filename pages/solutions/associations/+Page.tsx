@@ -137,6 +137,7 @@ export default function Page() {
       resourceLinks={[
         { href: CASE_STUDY_HREF },
         { href: '/learn/quorum-meaning-for-online-voting' },
+        { href: '/learn/simple-absolute-and-qualified-majority' },
         { href: '/learn/how-to-run-a-legally-valid-agm-online' },
         { href: '/learn/anonymous-voting-explained' },
         { href: '/learn/verifiable-voting-explained' },

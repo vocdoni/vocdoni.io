@@ -199,7 +199,7 @@ export const metaDefaults = {
   ),
   'meta.learn.simple_absolute_and_qualified_majority.description': t(
     'meta.learn.simple_absolute_and_qualified_majority.description',
-    'Simple majority: more votes for than against. Absolute majority: more than half of the votes or members. Supermajority: two thirds or more. With calculator.'
+    'Simple majority: more votes for than against. Absolute majority: more than half of the votes or members. Supermajority: two thirds ({{two_thirds_of_100}} of {{hundred}}) or more. Free calculator for member votes.'
   ),
   'meta.learn.gdpr_requirements_for_digital_voting.title': t(
     'meta.learn.gdpr_requirements_for_digital_voting.title',

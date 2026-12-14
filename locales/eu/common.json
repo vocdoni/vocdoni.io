@@ -750,7 +750,7 @@
           "heading": "Quoruma eta boto-gehiengoa ez dira gauza bera",
           "paragraphs": [
             "Quorumak taldeak jardun dezakeen zehazten du. Boto-atalaseak proposamen bat onartzen den zehazten du.",
-            "Baliteke quorumerako {{majority}} pertsona behar izatea eta mozio baterako botoen erdia baino gehiago. Estatutu-aldaketek gehiago eska dezakete. Proposamen batek behar duen gehiengoa lortzen duen egiaztatzeko, erabili [gehiengo-kalkulagailua](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
+            "Baliteke quorumerako {{majority}} pertsona behar izatea eta mozio baterako botoen erdia baino gehiago. Estatutu-aldaketek gehiago eska dezakete. Proposamen batek behar duen [gehiengo soila, osoa edo kualifikatua](/learn/simple-absolute-and-qualified-majority) lortzen duen egiaztatzeko, erabili gida horretako gehiengo-kalkulagailua."
           ]
         },
         {
@@ -856,69 +856,77 @@
     "simple_absolute_and_qualified_majority": {
       "eyebrow": "Gida",
       "title": "Gehiengo osoa, soila eta kualifikatua: kalkulagailua",
-      "intro": "Gehiengo soilak aldeko boto gehiago eskatzen ditu kontrakoak baino. Gehiengo osoak oinarri finko baten erdia baino gehiago eskatzen du, hala nola emandako botoena edo kide guztiena. Gehiengo kualifikatuak proportzio handiagoa eskatzen du, adibidez bi heren. Gida honek arau bakoitza azaltzen du, adibideekin eta kalkulagailu batekin.",
+      "intro": "Gehiengo soilak aldeko boto gehiago eskatzen ditu kontrakoak baino. Gehiengo osoak oinarri finko baten erdia baino gehiago eskatzen du, hala nola emandako botoena edo bazkide guztiena. Gehiengo kualifikatuak proportzio handiagoa eskatzen du, adibidez bi heren. Gida honek arau bakoitza azaltzen du, adibideekin, taula azkar batekin eta [gehiengo-kalkulagailu](#majority-calculator) batekin.",
       "sections": [
         {
           "heading": "Zer da gehiengoa",
           "paragraphs": [
             "Gehiengoa proposamen batek onartua izateko behar duen babesa da. Gehiengo-arau orok bi zati ditu: atalase bat, hala nola erdia baino gehiago edo bi heren, eta oinarri bat, hau da, atalase hori zein kopururen gainean kalkulatzen den. Gehiengoei buruzko zalantza gehienak oinarritik datoz, ez atalasetik.",
-            "Oinarria izan daiteke aldeko eta kontrako botoak, bertaratutako edo bozkatzen duten guztiak, abstentzioak barne, edo boto-eskubidea duten kide guztiak, etorri ez direnak barne. Zure estatutuek, araudiak edo erakundeari aplikatzen zaion legeak esaten dute zein oinarri den. \"Gehiengoz\" besterik ez badiote, normalean emandako botoen erdia baino gehiago ulertzen da, baina egiaztatu bozketa ireki aurretik."
+            "Oinarria izan daiteke aldeko eta kontrako botoak, bertaratutako edo bozkatzen duten guztiak, abstentzioak barne, edo boto-eskubidea duten bazkide guztiak, etorri ez direnak barne. Zure estatutuek, araudiak edo erakundeari aplikatzen zaion legeak esaten dute zein oinarri den. \"Gehiengoz\" besterik ez badiote, normalean emandako botoen erdia baino gehiago ulertzen da, baina egiaztatu bozketa ireki aurretik.",
+            "Terminoak ez dira berdinak leku guztietan: batzuek gehiengo soila eta erlatiboa sinonimotzat hartzen dituzte, eta gehiengo osoa emandako botoei, bertaratuei edo bazkide guztiei buruzkoa izan daiteke. Horregatik, gida honek beti adierazten du oinarria."
           ]
         },
         {
           "heading": "Gehiengo soila",
           "paragraphs": [
-            "Gehiengo soilak esan nahi du aldeko boto gehiago daudela kontrakoak baino. Abstentzioak eta boto zuriak ez dira inongo norabidetan zenbatzen, beraz proposamen bat onar daiteke bertaratuen erdiak baino gutxiagok babestuta ere.",
+            "Gehiengo soilak esan nahi du aldeko boto gehiago daudela kontrakoak baino. Abstentzioak eta boto zuriak ez dira alde ez kontra zenbatzen, beraz proposamen bat onar daiteke bertaratuen erdia baino gutxiagok babestuta ere.",
             "{{yes}} aldeko boto, {{no}} kontrako eta {{abstentions}} abstentziorekin, proposamena onartzen da: {{simple_required}} aldeko boto behar zituen, kontrako botoak baino bat gehiago. Askotan gehiengo soila emandako botoen gehiengo gisa ere deskribatzen da, eta emaitza bera da boto zuriak zenbatzen ez diren bitartean."
           ]
         },
         {
           "heading": "Gehiengo osoa",
           "paragraphs": [
-            "Gehiengo osoak esan nahi du oinarri finko baten erdia baino gehiago: oinarriaren erdia, beherantz biribilduta, gehi bat. Ez dago kontra zenbatek bozkatzen duten mende, arauak zenbat boto edo kide zenbatzen dituen baizik. Erdia zehazki ez da nahikoa: {{hundred}} botoren gehiengo osoa {{absolute_of_100}} da.",
-            "Oinarriak emaitza aldatzen du. Adibideko bozketan, emandako {{votes_cast}} botoen gehiengo osoa {{absolute_cast}} da, beraz proposamena onartzen da. Bertaratutako {{present}} pertsonen gainean, abstentzioak barne, {{absolute_present}} da, eta {{yes}} aldeko boto horiek ez dira iristen. {{members}} kide guztien gainean {{absolute_members}} da. Arau batek \"gehiengo osoa\" dioenean, begiratu zein oinarri aipatzen duen: emandako botoak, bertaratutako kideak edo boto-eskubidea duten kideak.",
-            "Parlamentuek eserleku guztiak zenbatu ohi dituzte. {{parliament_seats}} eserlekuko ganbera batean, gehiengo osoa {{parliament_absolute}} eserleku da, zenbatek bozkatzen duten kontuan hartu gabe."
+            "Gehiengo osoak esan nahi du oinarri finko baten erdia baino gehiago: oinarriaren erdia, beherantz biribilduta, gehi bat. Ez dago kontra zenbatek bozkatzen duten mende, arauak zenbat boto edo bazkide zenbatzen dituen baizik. Zehazki erdia ez da nahikoa: {{hundred}} botoren gehiengo osoa {{absolute_of_100}} da.",
+            "Oinarriak emaitza aldatzen du. Adibideko bozketan, emandako {{votes_cast}} botoen gehiengo osoa {{absolute_cast}} da, beraz proposamena onartzen da. Bertaratutako {{present}} pertsonen gainean, abstentzioak barne, {{absolute_present}} da, eta {{yes}} aldeko boto horiek ez dira nahikoa. {{members}} bazkide guztien gainean {{absolute_members}} da. Arau batek \"gehiengo osoa\" dioenean, begiratu zein oinarri aipatzen duen: emandako botoak, bertaratutako bazkideak edo boto-eskubidea duten bazkideak.",
+            "Konstituzio edo estatutu batek parlamentu bati gehiengo osoa eskatzen dionean, eserleku guztiak hartzen ditu normalean kontuan, ez bozkatzen dutenak bakarrik. Eusko Legebiltzarrak [{{parliament_seats}} legebiltzarkide](https://hauteskundeak.euskadi.eus/hauteskundeak-euskadin/webelec00-content/eu/) ditu, beraz gehiengo osoa {{parliament_absolute}} da, zenbatek bozkatzen duten kontuan hartu gabe."
           ]
         },
         {
           "heading": "Gehiengo kualifikatua",
           "paragraphs": [
             "Gehiengo kualifikatuak, gehiengo indartua ere deituak, gehiengo osoak baino gehiago eskatzen du: oinarri baten bi heren, hiru bosten edo hiru laurden, gutxienez. Desegiten zailak diren edo arauak berak aldatzen dituzten erabakietarako gordetzen da, hala nola estatutuak aldatzeko, erakundea desegiteko edo bat egiteko, edo zuzendaritza-batzordeko kide bat kargutik kentzeko.",
-            "Biribildu beti gorantz, boto oso batera: {{hundred}} botoren bi herenak {{two_thirds_of_100}} aldeko boto dira, hiru bostenak {{three_fifths_of_100}} eta hiru laurdenak {{three_quarters_of_100}}. Adibideko bozketan, emandako {{votes_cast}} botoen bi herenak {{two_thirds_cast}} dira, eta {{members}} kide guztien bi herenak {{two_thirds_members}}. Kontuz idazkerarekin: \"gutxienez bi heren\" bi heren zehatzekin betetzen da, \"bi heren baino gehiago\" ez. Euskadin, elkarteen batzar nagusiak gehiengoaren printzipioaren bidez hartzen ditu erabakiak, estatutuek ezarritakoaren arabera, eta estatutuak aldatzeko eta elkartea desegiteko erabakiak beti ezohiko bilkuran hartzen dira ([Euskadiko Elkarteei buruzko 7/2007 Legea, 16. artikulua](https://www.boe.es/buscar/act.php?id=BOE-A-2011-16287#a16))."
+            "Biribildu beti gorantz, boto oso batera: {{hundred}} botoren bi herenak {{two_thirds_of_100}} aldeko boto dira, hiru bostenak {{three_fifths_of_100}} eta hiru laurdenak {{three_quarters_of_100}}. Adibideko bozketan, emandako {{votes_cast}} botoen bi herenak {{two_thirds_cast}} dira, eta {{members}} bazkide guztien bi herenak {{two_thirds_members}}. Kontuz idazkerarekin: \"gutxienez bi heren\" bi heren zehatzekin betetzen da, \"bi heren baino gehiago\" ez."
+          ]
+        },
+        {
+          "heading": "Zer gehiengo behar du elkarte batek Euskadin?",
+          "paragraphs": [
+            "Euskadin, elkarteen batzar nagusiak gehiengoaren printzipioz hartzen ditu erabakiak, estatutuek ezarritakoaren arabera, eta estatutuak aldatzeko eta elkartea desegiteko erabakiak ezohiko bilkuran hartu behar dira ([Euskadiko Elkarteei buruzko 7/2007 Legea, 16. artikulua](https://www.boe.es/buscar/act.php?id=BOE-A-2011-16287#a16)).",
+            "Beraz, gehiengo zehatza eta haren oinarria estatutuek ezartzen dituzte. Irakurri biak bozketa ireki aurretik, batez ere estatutuak aldatzeko edo elkartea desegiteko."
           ]
         },
         {
           "heading": "Gehiengo erlatiboa",
           "paragraphs": [
-            "Bi aukera baino gehiago daudenean, hala nola hautagai bat baino gehiagoko hauteskunde batean, gehiengo erlatiboak esan nahi du boto gehien dituen aukerak irabazten duela, erdira iritsi ez arren. Hiru hautagaik {{plurality_first}}, {{plurality_second}} eta {{plurality_third}} boto badituzte, lehenak gehiengo erlatiboz irabazten du, baina ez du gehiengo osoa, horretarako {{absolute_of_100}} beharko lituzke eta.",
+            "Bi aukera baino gehiago daudenean, hala nola hautagai askoko hauteskunde batean, gehiengo erlatiboak esan nahi du boto gehien dituen aukerak irabazten duela, erdira iritsi ez arren. Hiru hautagaik {{plurality_first}}, {{plurality_second}} eta {{plurality_third}} boto badituzte, lehenak gehiengo erlatiboz irabazten du, baina ez du gehiengo osoa, horretarako {{absolute_of_100}} beharko lituzke eta.",
             "Hauteskundeetan gehiengo osoa eskatzen duten arauek askotan bigarren itzuli bat aurreikusten dute boto gehien dituzten bi hautagaien artean, edo lehentasun-ordenako bozketa bat. Aukeratu metodoa bozketa ireki aurretik eta adierazi deialdian."
           ]
         },
         {
           "heading": "Abstentzioak, boto zuriak eta baliogabeak",
           "paragraphs": [
-            "Abstentzioa aldeko zein kontrako botorik ez ematea erabakitzea da. Gehiengo soilarekin edo emandako botoen gehiengo osoarekin ez du inolako eraginik. Bertaratuen gehiengo osoarekin, edo kide guztienarekin, kontrako boto baten antzera jokatzen du, oinarria handitzen baitu aldeko botorik gehitu gabe.",
-            "Boto zuriak zure arauen araberakoak dira: batzuek emandako bototzat hartzen dituzte, eta horrek behar den kopurua igotzen du; beste batzuek abstentziotzat hartzen dituzte. Boto baliogabeak ez dira normalean zenbatzen. Erabaki bozketa aurretik nola tratatzen den bakoitza, eta jaso itzazu aktan bereizita."
+            "Abstentzioa aldeko zein kontrako botorik ez ematea erabakitzea da. Gehiengo soilarekin edo emandako botoen gehiengo osoarekin ez du inolako eraginik. Bertaratuen gehiengo osoarekin, edo bazkide guztienarekin, kontrako boto baten antzera jokatzen du, oinarria handitzen baitu aldeko botorik gehitu gabe.",
+            "Boto zuriak zure arauen araberakoak dira: batzuek emandako bototzat hartzen dituzte, eta horrek behar den kopurua igotzen du; beste batzuek abstentziotzat hartzen dituzte. Boto baliogabeak ez dira normalean zenbatzen. Erabaki bozketa baino lehen bakoitza nola tratatuko den, eta jaso aktan bereizita."
           ]
         },
         {
           "heading": "Berdinketak eta kalitatezko botoa",
           "paragraphs": [
-            "Berdinketa ez da gehiengoa. {{tie_votes}} aldeko eta {{tie_votes}} kontrako botorekin, proposamenak {{tie_required}} aldeko boto behar ditu, beraz ez da onartzen. Estatutu batzuek kalitatezko botoa ematen diote lehendakariari berdinketa hausteko, eta beste batzuek bozketa errepikatzea aurreikusten dute. Arauek ezer esaten ez badute, berdinketan geratutako proposamena baztertu egiten da."
+            "Berdinketa ez da gehiengoa. {{tie_votes}} aldeko eta {{tie_votes}} kontrako botorekin, proposamenak {{tie_required}} aldeko boto behar ditu, beraz ez da onartzen. Estatutu batzuek kalitatezko botoa ematen diote presidenteari berdinketa hausteko, eta beste batzuek bozketa errepikatzea aurreikusten dute. Arauek ezer esaten ez badute, oro har berdinketan geratutako proposamena baztertu egiten da, nahiz eta lege batzuek kalitatezko botoa ematen dioten presidenteari."
           ]
         },
         {
           "heading": "Gehiengoa eta quoruma bi proba desberdin dira",
           "paragraphs": [
             "Quoruma bilera batek erabakiak hartu ahal izateko behar duen gutxieneko asistentzia da. Gehiengoa proposamen batek onartua izateko behar duen babesa da, behin erabakiak hartu daitezkeenean. Erabaki batek biak behar ditu: gehiengo handiz bozkatutako proposamena ez da baliozkoa bilerak quorumik ez bazuen. Asistentzia aurrez egiaztatzeko, erabili gure quorumari buruzko gidako [quorum-kalkulagailua](/learn/quorum-meaning-for-online-voting#quorum-calculator).",
-            "Online bozketa batean, plataformak bi probak aplika ditzake zure ordez: badaki nork zuen boto-eskubidea, nork parte hartu duen eta aukera bakoitzak zenbat boto jaso dituen, inork zer bozkatu duen agerian utzi gabe. Araua zuk aukeratzen duzu, beraz jaso ezazu idatziz bozketa ireki aurretik. Gida honek informazio orokorra ematen du, ez lege-aholkularitza."
+            "Online bozketa batean, plataformak bi probak aplika ditzake zure ordez: badaki nork zuen boto-eskubidea, nork parte hartu duen eta aukera bakoitzak zenbat boto jaso dituen, inork zer bozkatu duen agerian utzi gabe. Araua zuk aukeratzen duzu, beraz jaso idatziz bozketa ireki aurretik. Gida honek informazio orokorra ematen du, ez lege-aholkularitza."
           ]
         }
       ],
       "takeaways_title": "Gako nagusiak",
       "takeaways": [
         "Gehiengo soilak esan nahi du aldeko boto gehiago kontrakoak baino.",
-        "Gehiengo osoak esan nahi du oinarri jakin baten erdia baino gehiago: emandako botoak, bertaratutako kideak edo kide guztiak.",
+        "Gehiengo osoak esan nahi du oinarri jakin baten erdia baino gehiago: emandako botoak, bertaratutako bazkideak edo bazkide guztiak.",
         "Gehiengo kualifikatuak proportzio handiagoa eskatzen du, bi heren adibidez, boto oso batera gorantz biribilduta.",
         "Abstentzioak proposamen baten kontra soilik zenbatzen dira oinarriak barne hartzen dituenean.",
         "Berdinketak ez du inoiz ezer onartzen, zure arauek norbaiti kalitatezko botoa ematen ez badiote."
@@ -927,23 +935,23 @@
       "faq": [
         {
           "question": "Zer da gehiengo osoa?",
-          "answer": "Gehiengo osoa oinarri finko baten erdia baino gehiago da: oinarriaren erdia, beherantz biribilduta, gehi bat. Boto-eskubidea duten {{members}} kiderekin, kideen gehiengo osoa {{absolute_members}} aldeko boto da, eta emandako {{votes_cast}} botoena {{absolute_cast}}. {{parliament_seats}} eserlekuko parlamentu batean {{parliament_absolute}} eserleku dira."
+          "answer": "Gehiengo osoa oinarri finko baten erdia baino gehiago da: oinarriaren erdia, beherantz biribilduta, gehi bat. Boto-eskubidea duten {{members}} bazkiderekin, bazkideen gehiengo osoa {{absolute_members}} aldeko boto da, eta emandako {{votes_cast}} botoena {{absolute_cast}}. Eusko Legebiltzarrean, {{parliament_seats}} legebiltzarkiderekin, {{parliament_absolute}} dira."
         },
         {
           "question": "Zer alde dago gehiengo soilaren eta gehiengo osoaren artean?",
-          "answer": "Gehiengo soilak aldeko boto gehiago besterik ez du eskatzen kontrakoak baino, beraz abstentzioek ez dute eraginik. Gehiengo osoak abstentzioak edo kide absenteak har ditzakeen oinarri baten erdia baino gehiago eskatzen du. {{yes}} aldeko, {{no}} kontrako eta {{abstentions}} abstentziorekin, gehiengo soila lortzen da, {{simple_required}} eskatzen baititu, baina bertaratutako {{present}} pertsonen gehiengo osoa ez, {{absolute_present}} eskatzen baititu."
+          "answer": "Gehiengo soilak aldeko boto gehiago besterik ez du eskatzen kontrakoak baino, beraz abstentzioek ez dute eraginik. Gehiengo osoak abstentzioak edo bazkide ez-bertaratuak har ditzakeen oinarri baten erdia baino gehiago eskatzen du. {{yes}} aldeko, {{no}} kontrako eta {{abstentions}} abstentziorekin, gehiengo soila lortzen da, {{simple_required}} eskatzen baititu, baina bertaratutako {{present}} pertsonen gehiengo osoa ez, {{absolute_present}} eskatzen baititu."
         },
         {
           "question": "Zer da gehiengo kualifikatua?",
-          "answer": "Gehiengo kualifikatua, edo indartua, gehiengo osoa baino atalase altuagoa da, normalean emandako botoen edo kideen bi heren, hiru bosten edo hiru laurden. Erabaki garrantzitsuetarako gordetzen da, hala nola estatutuak aldatzeko edo erakundea desegiteko. {{hundred}} bototik, bi herenak {{two_thirds_of_100}} aldeko boto dira eta hiru laurdenak {{three_quarters_of_100}}."
+          "answer": "Gehiengo kualifikatua, edo indartua, gehiengo osoa baino atalase altuagoa da, normalean emandako botoen edo bazkideen bi heren, hiru bosten edo hiru laurden. Erabaki garrantzitsuetarako gordetzen da, hala nola estatutuak aldatzeko edo erakundea desegiteko. {{hundred}} bototik, bi herenak {{two_thirds_of_100}} aldeko boto dira eta hiru laurdenak {{three_quarters_of_100}}."
         },
         {
           "question": "Zenbat boto dira {{hundred}}en bi herenak?",
-          "answer": "{{hundred}}en bi herenak ez dira zenbaki osoa, beraz {{hundred}} botoren bi hereneko gehiengoak {{two_thirds_of_100}} aldeko boto behar ditu: biribildu beti gorantz, hurrengo boto osora. {{members}} kiderekin, kideen bi herenak {{two_thirds_members}} dira."
+          "answer": "{{hundred}}en bi herenak {{two_thirds_of_100_decimal}} dira, beraz {{hundred}} botoren bi hereneko gehiengoak {{two_thirds_of_100}} aldeko boto behar ditu: biribildu beti gorantz, hurrengo boto osora. {{members}} bazkiderekin, bazkideen bi herenak {{two_thirds_members}} dira."
         },
         {
           "question": "Abstentzioak zenbatzen dira gehiengozko bozketa batean?",
-          "answer": "Oinarriaren araberakoa da. Gehiengo soilarekin edo emandako botoen gehiengoarekin, abstentzioak ez dira zenbatzen. Bertaratuen edo kide guztien gehiengoarekin, oinarrian sartzen dira eta kontrako botoen antzera jokatzen dute. {{yes}} aldeko, {{no}} kontrako eta {{abstentions}} abstentziorekin, emandako botoen gehiengoak {{absolute_cast}} eskatzen ditu eta bertaratuenak {{absolute_present}}."
+          "answer": "Oinarriaren araberakoa da. Gehiengo soilarekin edo emandako botoen gehiengoarekin, abstentzioak ez dira zenbatzen. Bertaratuen edo bazkide guztien gehiengoarekin, oinarrian sartzen dira eta kontrako botoen antzera jokatzen dute. {{yes}} aldeko, {{no}} kontrako eta {{abstentions}} abstentziorekin, emandako botoen gehiengoak {{absolute_cast}} eskatzen ditu eta bertaratuenak {{absolute_present}}."
         },
         {
           "question": "Zer da gehiengo erlatiboa?",
@@ -951,7 +959,11 @@
         },
         {
           "question": "Zer gertatzen da bozketa batean berdinketa badago?",
-          "answer": "Berdinketa ez da gehiengoa, beraz proposamena ez da onartzen zure arauek besterik esaten ez badute. Alde bakoitzean {{tie_votes}} botorekin, onartzeko {{tie_required}} behar dira. Estatutu batzuek kalitatezko botoa ematen diote lehendakariari edo bozketa errepikatzea aurreikusten dute, beraz berrikusi zureak bilera aurretik."
+          "answer": "Berdinketa ez da gehiengoa, beraz proposamena ez da onartzen zure arauek besterik esaten ez badute. Alde bakoitzean {{tie_votes}} botorekin, onartzeko {{tie_required}} behar dira. Estatutu batzuek kalitatezko botoa ematen diote presidenteari edo bozketa errepikatzea aurreikusten dute, beraz berrikusi zureak bilera aurretik."
+        },
+        {
+          "question": "Zer gehiengo behar du elkarte batek Euskadin?",
+          "answer": "Batzar nagusiak gehiengoaren printzipioz hartzen ditu erabakiak, estatutuek ezarritakoaren arabera, eta estatutuak aldatzeko eta elkartea desegiteko erabakiak ezohiko bilkuran hartu behar dira (7/2007 Legea, 16. artikulua). Gehiengo zehatza estatutuetan begiratu behar da."
         }
       ],
       "cta_title": "Prestatu bazkideen hurrengo bozketa",
@@ -961,37 +973,38 @@
     "majority_calculator": {
       "abstentions_label": "Abstentzioak",
       "base_label": "Oinarria",
-      "base_members": "Boto-eskubidea duten kide guztiak",
+      "base_members": "Boto-eskubidea duten bazkide guztiak",
       "base_present": "Bertaratuak edo bozkatzen dutenak, abstentzioekin",
       "base_votes_cast": "Emandako botoak, abstentziorik gabe",
       "blank_hint": "Zure arauek emandako bototzat hartzen badituzte bakarrik. Bestela, gehitu abstentzioei.",
       "blank_label": "Boto zuriak",
       "cta_button": "Sortu orain zure bozketa segurua",
       "cta_fallback": "Sortu bozketa Vocdonirekin eta emaitza automatikoki kalkulatzen da.",
-      "cta_text_one": "Proposamen honek aldeko boto {{required}} behar du. Sortu bozketa Vocdonirekin eta emaitza automatikoki kalkulatzen da.",
+      "cta_text_one": "Proposamen honek {{required}} aldeko boto behar du. Sortu bozketa Vocdonirekin eta emaitza automatikoki kalkulatzen da.",
       "cta_text_other": "Proposamen honek {{required}} aldeko boto behar ditu. Sortu bozketa Vocdonirekin eta emaitza automatikoki kalkulatzen da.",
       "disclaimer": "Tresna honek zuk aukeratutako araua aplikatzen du. Estatutuek eta aplikatu beharreko legeak erabakitzen dute gehiengoa eta zer zenbatzen den boto gisa. Hau ez da lege-aholkularitza.",
       "error_count": "Sartu boto kopuru oso bat, 0 edo gehiago.",
-      "error_members": "Sartu boto-eskubidea duten kideak: zenbaki oso bat, gutxienez botoen eta abstentzioen guztizkoa.",
+      "error_members": "Sartu boto-eskubidea duten bazkideak: zenbaki oso bat, gutxienez botoen eta abstentzioen guztizkoa.",
       "error_percent": "Sartu 50 baino handiagoa eta gehienez 100 den ehuneko bat.",
       "fraction_custom": "Beste ehuneko bat",
       "fraction_label": "Eskatutako proportzioa",
       "fraction_three_fifths": "Hiru bosten (3/5)",
       "fraction_three_quarters": "Hiru laurden (3/4)",
       "fraction_two_thirds": "Bi heren (2/3)",
-      "members_hint": "Kide guztien gainean kalkulatzeko bakarrik behar da.",
-      "members_label": "Boto-eskubidea duten kideak",
+      "members_hint": "Bazkide guztien gainean kalkulatzeko bakarrik behar da.",
+      "members_label": "Boto-eskubidea duten bazkideak",
       "no_label": "Kontrako botoak",
       "percent_label": "Eskatutako ehunekoa",
       "quick_absolute_term": "Gehiengo osoa",
-      "quick_absolute_text": "oinarri jakin baten erdia baino gehiago: emandako botoena, bertaratutako kideena edo boto-eskubidea duten kide guztiena.",
-      "quick_example": "Adibidea: {{members}} kide, {{present}} bertaratu, {{yes}} aldeko boto, {{no}} kontrako eta {{abstentions}} abstentzio. Bozketa bera onartzen da edo ez, arauaren arabera.",
+      "quick_absolute_text": "oinarri jakin baten erdia baino gehiago: emandako botoena, bertaratutako bazkideena edo boto-eskubidea duten bazkide guztiena.",
+      "quick_example": "Adibidea: {{members}} bazkide, {{present}} bertaratu, {{yes}} aldeko boto, {{no}} kontrako eta {{abstentions}} abstentzio. Bozketa bera onartzen da edo ez, arauaren arabera.",
       "quick_fails": "Baztertua",
+      "quick_note": "Gehiengo soilak eta emandako botoen gehiengo osoak emaitza bera ematen dute beti, boto zuriak emandako bototzat hartzen ez badira: {{simple_required}} kontrako {{no}} botoak baino bat gehiago da, eta {{absolute_cast}} {{votes_cast}} botoen erdia baino gehiago.",
       "quick_passes": "Onartua",
       "quick_qualified_term": "Gehiengo kualifikatua edo indartua",
-      "quick_qualified_text": "oinarri baten proportzio handiago bat gutxienez, normalean bi heren, hiru bosten edo hiru laurden.",
+      "quick_qualified_text": "oinarri baten proportzio handiago bat, normalean bi heren, hiru bosten edo hiru laurden.",
       "quick_row_absolute_cast": "Emandako {{votes_cast}} botoen gehiengo osoa",
-      "quick_row_absolute_members": "{{members}} kide guztien gehiengo osoa",
+      "quick_row_absolute_members": "{{members}} bazkide guztien gehiengo osoa",
       "quick_row_absolute_present": "Bertaratutako {{present}} pertsonen gehiengo osoa",
       "quick_row_simple": "Gehiengo soila",
       "quick_row_two_thirds_cast": "Emandako {{votes_cast}} botoen bi herenak",
@@ -1019,6 +1032,15 @@
       "subtitle": "Aukeratu zure estatutuen araua, sartu botoak eta ikusi proposamena onartzen den.",
       "title": "Gehiengo-kalkulagailua: onartzen da proposamena?",
       "yes_label": "Aldeko botoak"
+    },
+    "majority_quick_table": {
+      "absolute": "Gehiengo osoa",
+      "base": "Oinarria",
+      "intro": "Oinarri bakoitzean behar diren aldeko botoak: emandako botoak, bertaratutako bazkideak edo bazkide guztiak, zure arauek esaten dutena. Zatikiak gorantz biribiltzen dira, boto oso batera.",
+      "three_fifths": "Hiru bosten",
+      "three_quarters": "Hiru laurden",
+      "title": "Zenbat boto dira gehiengoa? Taula azkarra",
+      "two_thirds": "Bi heren"
     },
     "quorum_calculator": {
       "cta_button": "Sortu zure bozketa doan",
@@ -1473,6 +1495,11 @@
             "kind": "gida",
             "title": "Zer esan nahi duen quorumak lineako bozketa batean",
             "description": "Nola kalkulatzen eta jarraitzen den quoruma bazkideek urrunetik bozkatzen dutenean."
+          },
+          {
+            "kind": "gida",
+            "title": "Gehiengo soila, osoa eta kualifikatua",
+            "description": "Proposamen batek zer gehiengo behar duen, abstentzioak nola zenbatzen diren eta emaitza egiaztatzeko kalkulagailu bat."
           },
           {
             "kind": "gida",
@@ -4416,7 +4443,7 @@
         "title": "Quoruma: esanahia, ehunekoa eta kalkulagailua | Vocdoni"
       },
       "simple_absolute_and_qualified_majority": {
-        "description": "Gehiengo soila: aldeko boto gehiago kontrakoak baino. Osoa: botoen edo kideen erdia baino gehiago. Kualifikatua: bi heren edo gehiago. Kalkulagailuarekin.",
+        "description": "Gehiengo soila: aldeko boto gehiago kontrakoak baino. Osoa: botoen edo bazkideen erdia baino gehiago. Kualifikatua: bi heren edo gehiago. Kalkulagailuarekin.",
         "title": "Gehiengo osoa, soila eta kualifikatua: kalkulagailua | Vocdoni"
       },
       "verifiable_voting_explained": {

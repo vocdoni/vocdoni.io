@@ -750,7 +750,7 @@
           "heading": "Quorum und Abstimmungsmehrheit sind nicht dasselbe",
           "paragraphs": [
             "Das Quorum entscheidet, ob die Gruppe handeln darf. Die Abstimmungsschwelle entscheidet, ob ein Antrag angenommen wird. Dies sind zwei getrennte Prüfungen.",
-            "Ein Verband kann zum Beispiel {{majority}} anwesende Mitglieder für das Quorum benötigen. Danach können mehr als die Hälfte der abgegebenen Stimmen einen normalen Antrag beschließen. Für Satzungsänderungen kann eine höhere Schwelle gelten. Ob ein Antrag die nötige Mehrheit erreicht, zeigt dir der [Mehrheitsrechner](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
+            "Ein Verband kann zum Beispiel {{majority}} anwesende Mitglieder für das Quorum benötigen. Danach können mehr als die Hälfte der abgegebenen Stimmen einen normalen Antrag beschließen. Für Satzungsänderungen kann eine höhere Schwelle gelten. Ob ein Antrag die nötige [einfache, absolute oder qualifizierte Mehrheit](/learn/simple-absolute-and-qualified-majority) erreicht, zeigt dir der Mehrheitsrechner in diesem Leitfaden."
           ]
         },
         {
@@ -856,35 +856,43 @@
     "simple_absolute_and_qualified_majority": {
       "eyebrow": "Leitfaden",
       "title": "Absolute, einfache und qualifizierte Mehrheit: Rechner",
-      "intro": "Die einfache Mehrheit verlangt mehr Ja- als Nein-Stimmen. Die absolute Mehrheit verlangt mehr als die Hälfte einer festen Bezugsgröße, etwa der abgegebenen Stimmen oder aller Mitglieder. Die qualifizierte Mehrheit verlangt einen höheren Anteil, etwa zwei Drittel. Dieser Leitfaden erklärt jede Regel mit Beispielen und einem Rechner.",
+      "intro": "Die einfache Mehrheit verlangt mehr Ja- als Nein-Stimmen. Die absolute Mehrheit verlangt mehr als die Hälfte einer festen Bezugsgröße, etwa der abgegebenen Stimmen oder aller Mitglieder. Die qualifizierte Mehrheit verlangt einen höheren Anteil, etwa zwei Drittel. Dieser Leitfaden erklärt jede Regel mit Beispielen, einer Schnelltabelle und einem [Mehrheitsrechner](#majority-calculator).",
       "sections": [
         {
           "heading": "Was eine Mehrheit ist",
           "paragraphs": [
             "Eine Mehrheit ist die Zustimmung, die ein Antrag braucht, um angenommen zu werden. Jede Mehrheitsregel hat zwei Teile: eine Schwelle, etwa mehr als die Hälfte oder zwei Drittel, und eine Bezugsgröße, an der diese Schwelle gemessen wird. Die meisten Streitfragen zu Mehrheiten betreffen die Bezugsgröße, nicht die Schwelle.",
-            "Bezugsgröße können die abgegebenen Ja- und Nein-Stimmen sein, alle Anwesenden oder Abstimmenden einschließlich der Enthaltungen oder alle stimmberechtigten Mitglieder, auch die, die nicht gekommen sind. Satzung, Geschäftsordnung oder das für deine Organisation geltende Recht legen fest, welche Bezugsgröße gilt. Heißt es dort nur \"mit Mehrheit\", ist meist die Mehrheit der abgegebenen Stimmen gemeint, aber kläre das, bevor die Abstimmung beginnt."
+            "Bezugsgröße können die abgegebenen Ja- und Nein-Stimmen sein, alle Anwesenden oder Abstimmenden einschließlich der Enthaltungen oder alle stimmberechtigten Mitglieder, auch die, die nicht gekommen sind. Satzung, Geschäftsordnung oder das für deine Organisation geltende Recht legen fest, welche Bezugsgröße gilt. Heißt es dort nur \"mit Mehrheit\", ist meist die Mehrheit der abgegebenen Stimmen gemeint, aber kläre das, bevor die Abstimmung beginnt.",
+            "Die Begriffe sind nicht einheitlich: Das [Glossar der Bundeswahlleiterin](https://www.bundeswahlleiterin.de/service/glossar/m/mehrheiten.html) versteht unter absoluter Mehrheit mehr als die Hälfte aller Stimmberechtigten, während viele Regeln die abgegebenen Stimmen zugrunde legen. Deshalb nennt dieser Leitfaden immer die Bezugsgröße."
           ]
         },
         {
           "heading": "Einfache Mehrheit",
           "paragraphs": [
             "Die einfache Mehrheit bedeutet mehr Ja- als Nein-Stimmen. Enthaltungen und leere Stimmzettel zählen in keine Richtung, daher kann ein Antrag angenommen werden, auch wenn weniger als die Hälfte der Anwesenden zustimmt.",
-            "Bei {{yes}} Ja-Stimmen, {{no}} Nein-Stimmen und {{abstentions}} Enthaltungen ist der Antrag angenommen: Er brauchte {{simple_required}} Ja-Stimmen, eine mehr als Nein-Stimmen. Oft wird die einfache Mehrheit auch als Mehrheit der abgegebenen Stimmen beschrieben, was zum selben Ergebnis führt, solange leere Stimmzettel nicht mitzählen."
+            "Bei {{yes}} Ja-Stimmen, {{no}} Nein-Stimmen und {{abstentions}} Enthaltungen ist der Antrag angenommen: Er brauchte {{simple_required}} Ja-Stimmen, eine Stimme mehr als Nein-Stimmen. Oft wird die einfache Mehrheit auch als Mehrheit der abgegebenen Stimmen beschrieben, was zum selben Ergebnis führt, solange leere Stimmzettel nicht mitzählen."
           ]
         },
         {
           "heading": "Absolute Mehrheit",
           "paragraphs": [
-            "Die absolute Mehrheit bedeutet mehr als die Hälfte einer festen Bezugsgröße: die Hälfte, abgerundet, plus eins. Sie hängt nicht davon ab, wie viele mit Nein stimmen, sondern davon, wie viele Stimmen oder Mitglieder die Regel zählt. Genau die Hälfte reicht nicht: Die absolute Mehrheit von {{hundred}} Stimmen sind {{absolute_of_100}}.",
+            "Die absolute Mehrheit bedeutet mehr als die Hälfte einer festen Bezugsgröße: die Hälfte, abgerundet, plus eins. Sie hängt nicht davon ab, wie viele mit Nein stimmen, sondern davon, wie viele Stimmen oder Mitglieder die Regel zählt. Genau die Hälfte reicht nicht: Die absolute Mehrheit von {{hundred}} Stimmen beträgt {{absolute_of_100}}.",
             "Die Bezugsgröße verändert das Ergebnis. Im Beispiel liegt die absolute Mehrheit der {{votes_cast}} abgegebenen Stimmen bei {{absolute_cast}}, der Antrag ist also angenommen. Bezogen auf die {{present}} Anwesenden, Enthaltungen eingeschlossen, sind es {{absolute_present}}, und dieselben {{yes}} Ja-Stimmen reichen nicht. Bezogen auf alle {{members}} Mitglieder sind es {{absolute_members}}. Wenn eine Regel \"absolute Mehrheit\" verlangt, prüfe, welche Bezugsgröße sie nennt: abgegebene Stimmen, anwesende Mitglieder oder stimmberechtigte Mitglieder.",
-            "Parlamente zählen meist alle Sitze. In einem Parlament mit {{parliament_seats}} Sitzen liegt die absolute Mehrheit bei {{parliament_absolute}} Sitzen, egal wie viele Abgeordnete an der Abstimmung teilnehmen."
+            "Verlangt das Grundgesetz die Mehrheit der Mitglieder des Bundestages, etwa bei der Wahl des Bundeskanzlers ([Art. 63 GG](https://www.gesetze-im-internet.de/gg/art_63.html)), zählen alle Sitze, nicht nur die Abstimmenden. Der Bundestag hat [{{parliament_seats}} Sitze](https://www.gesetze-im-internet.de/bwahlg/__1.html), diese Kanzlermehrheit liegt also bei {{parliament_absolute}} Stimmen."
           ]
         },
         {
           "heading": "Qualifizierte Mehrheit",
           "paragraphs": [
             "Die qualifizierte Mehrheit verlangt mehr als die absolute: mindestens zwei Drittel, drei Fünftel oder drei Viertel einer Bezugsgröße. Sie ist Entscheidungen vorbehalten, die schwer rückgängig zu machen sind oder die Regeln selbst ändern, etwa Satzungsänderungen, die Auflösung oder Verschmelzung der Organisation oder die Abberufung eines Vorstandsmitglieds.",
-            "Runde immer auf eine ganze Stimme auf: Zwei Drittel von {{hundred}} Stimmen sind {{two_thirds_of_100}} Ja-Stimmen, drei Fünftel sind {{three_fifths_of_100}} und drei Viertel sind {{three_quarters_of_100}}. Im Beispiel sind zwei Drittel der {{votes_cast}} abgegebenen Stimmen {{two_thirds_cast}} und zwei Drittel aller {{members}} Mitglieder {{two_thirds_members}}. Achte auf den Wortlaut: \"mindestens zwei Drittel\" ist bei genau zwei Dritteln erfüllt, \"mehr als zwei Drittel\" nicht. In Deutschland entscheidet in der Mitgliederversammlung eines Vereins die Mehrheit der abgegebenen Stimmen ([§ 32 BGB](https://www.gesetze-im-internet.de/bgb/__32.html)), eine Satzungsänderung braucht drei Viertel der abgegebenen Stimmen ([§ 33 BGB](https://www.gesetze-im-internet.de/bgb/__33.html)), und die Satzung kann beides anders regeln ([§ 40 BGB](https://www.gesetze-im-internet.de/bgb/__40.html))."
+            "Runde immer auf eine ganze Stimme auf: Zwei Drittel von {{hundred}} Stimmen sind {{two_thirds_of_100}} Ja-Stimmen, drei Fünftel sind {{three_fifths_of_100}} und drei Viertel sind {{three_quarters_of_100}}. Im Beispiel sind zwei Drittel der {{votes_cast}} abgegebenen Stimmen {{two_thirds_cast}} und zwei Drittel aller {{members}} Mitglieder {{two_thirds_members}}. Achte auf den Wortlaut: \"mindestens zwei Drittel\" ist bei genau zwei Dritteln erfüllt, \"mehr als zwei Drittel\" nicht."
+          ]
+        },
+        {
+          "heading": "Welche Mehrheit braucht ein Verein in Deutschland?",
+          "paragraphs": [
+            "In der Mitgliederversammlung eines Vereins entscheidet die Mehrheit der abgegebenen Stimmen ([§ 32 BGB](https://www.gesetze-im-internet.de/bgb/__32.html)). Eine Satzungsänderung braucht drei Viertel der abgegebenen Stimmen, eine Änderung des Vereinszwecks die Zustimmung aller Mitglieder ([§ 33 BGB](https://www.gesetze-im-internet.de/bgb/__33.html)). Auch die Auflösung braucht drei Viertel der abgegebenen Stimmen ([§ 41 BGB](https://www.gesetze-im-internet.de/bgb/__41.html)).",
+            "Die Satzung kann diese Mehrheiten anders regeln ([§ 40 BGB](https://www.gesetze-im-internet.de/bgb/__40.html), § 41 BGB). Prüfe also zuerst deine Satzung, und zwar die Schwelle und die Bezugsgröße."
           ]
         },
         {
@@ -904,7 +912,7 @@
         {
           "heading": "Stimmengleichheit und Stichentscheid",
           "paragraphs": [
-            "Stimmengleichheit ist keine Mehrheit. Bei {{tie_votes}} Ja- und {{tie_votes}} Nein-Stimmen braucht ein Antrag {{tie_required}} Ja-Stimmen und ist daher abgelehnt. Manche Satzungen geben der Versammlungsleitung einen Stichentscheid, andere sehen eine neue Abstimmung vor. Schweigen die Regeln, gilt ein Antrag bei Stimmengleichheit als abgelehnt."
+            "Stimmengleichheit ist keine Mehrheit. Bei {{tie_votes}} Ja- und {{tie_votes}} Nein-Stimmen braucht ein Antrag {{tie_required}} Ja-Stimmen und ist daher abgelehnt. Manche Satzungen geben der Versammlungsleitung einen Stichentscheid, andere sehen eine neue Abstimmung vor. Schweigen die Regeln, gilt ein Antrag bei Stimmengleichheit in der Regel als abgelehnt, auch wenn manche Gesetze der Leitung einen Stichentscheid geben."
           ]
         },
         {
@@ -927,7 +935,7 @@
       "faq": [
         {
           "question": "Was ist eine absolute Mehrheit?",
-          "answer": "Die absolute Mehrheit ist mehr als die Hälfte einer festen Bezugsgröße: die Hälfte, abgerundet, plus eins. Bei {{members}} stimmberechtigten Mitgliedern liegt die absolute Mehrheit der Mitglieder bei {{absolute_members}} Ja-Stimmen, bei {{votes_cast}} abgegebenen Stimmen bei {{absolute_cast}}. In einem Parlament mit {{parliament_seats}} Sitzen sind es {{parliament_absolute}} Sitze."
+          "answer": "Die absolute Mehrheit ist mehr als die Hälfte einer festen Bezugsgröße: die Hälfte, abgerundet, plus eins. Bei {{members}} stimmberechtigten Mitgliedern liegt die absolute Mehrheit der Mitglieder bei {{absolute_members}} Ja-Stimmen, bei {{votes_cast}} abgegebenen Stimmen bei {{absolute_cast}}. Im Bundestag mit {{parliament_seats}} Sitzen sind es {{parliament_absolute}}, die Kanzlermehrheit."
         },
         {
           "question": "Was ist der Unterschied zwischen einfacher und absoluter Mehrheit?",
@@ -939,7 +947,7 @@
         },
         {
           "question": "Wie viele Stimmen sind zwei Drittel von {{hundred}}?",
-          "answer": "Zwei Drittel von {{hundred}} sind keine ganze Zahl, daher braucht eine Zweidrittelmehrheit bei {{hundred}} Stimmen {{two_thirds_of_100}} Ja-Stimmen: Runde immer auf die nächste ganze Stimme auf. Bei {{members}} Mitgliedern sind zwei Drittel der Mitglieder {{two_thirds_members}}."
+          "answer": "Zwei Drittel von {{hundred}} sind {{two_thirds_of_100_decimal}}, daher braucht eine Zweidrittelmehrheit bei {{hundred}} Stimmen {{two_thirds_of_100}} Ja-Stimmen: Runde immer auf die nächste ganze Stimme auf. Bei {{members}} Mitgliedern sind zwei Drittel der Mitglieder {{two_thirds_members}}."
         },
         {
           "question": "Zählen Enthaltungen bei einer Mehrheitsabstimmung?",
@@ -952,6 +960,10 @@
         {
           "question": "Was passiert bei Stimmengleichheit?",
           "answer": "Stimmengleichheit ist keine Mehrheit, der Antrag ist also abgelehnt, wenn deine Regeln nichts anderes sagen. Bei {{tie_votes}} Stimmen auf jeder Seite braucht die Annahme {{tie_required}}. Manche Satzungen geben der Versammlungsleitung einen Stichentscheid oder sehen eine neue Abstimmung vor, prüfe deine also vor der Versammlung."
+        },
+        {
+          "question": "Welche Mehrheit braucht ein Verein in Deutschland?",
+          "answer": "Ohne andere Satzungsregel entscheidet die Mitgliederversammlung mit der Mehrheit der abgegebenen Stimmen. Satzungsänderung und Auflösung brauchen drei Viertel der abgegebenen Stimmen, eine Zweckänderung die Zustimmung aller Mitglieder (§§ 32, 33 und 41 BGB). Die Satzung kann davon abweichen (§ 40 BGB)."
         }
       ],
       "cta_title": "Plane deine nächste Mitgliederabstimmung",
@@ -966,7 +978,7 @@
       "base_votes_cast": "Abgegebene Stimmen, ohne Enthaltungen",
       "blank_hint": "Nur wenn deine Regeln sie als abgegeben zählen. Sonst zu den Enthaltungen addieren.",
       "blank_label": "Leere Stimmzettel",
-      "cta_button": "Jetzt sichere Abstimmung erstellen",
+      "cta_button": "Jetzt deine sichere Abstimmung erstellen",
       "cta_fallback": "Erstelle die Abstimmung mit Vocdoni, dann wird das Ergebnis für dich ausgezählt.",
       "cta_text_one": "Dieser Antrag braucht {{required}} Ja-Stimme. Erstelle die Abstimmung mit Vocdoni, dann wird das Ergebnis für dich ausgezählt.",
       "cta_text_other": "Dieser Antrag braucht {{required}} Ja-Stimmen. Erstelle die Abstimmung mit Vocdoni, dann wird das Ergebnis für dich ausgezählt.",
@@ -987,9 +999,10 @@
       "quick_absolute_text": "mehr als die Hälfte einer festgelegten Bezugsgröße: der abgegebenen Stimmen, der anwesenden Mitglieder oder aller stimmberechtigten Mitglieder.",
       "quick_example": "Beispiel: {{members}} Mitglieder, {{present}} anwesend, {{yes}} Ja-Stimmen, {{no}} Nein-Stimmen und {{abstentions}} Enthaltungen. Dieselbe Abstimmung ist je nach Regel angenommen oder abgelehnt.",
       "quick_fails": "Abgelehnt",
+      "quick_note": "Einfache Mehrheit und absolute Mehrheit der abgegebenen Stimmen führen immer zum selben Ergebnis, außer leere Stimmzettel zählen als abgegeben: {{simple_required}} ist eine Stimme mehr als die {{no}} Nein-Stimmen, und {{absolute_cast}} ist mehr als die Hälfte von {{votes_cast}}.",
       "quick_passes": "Angenommen",
       "quick_qualified_term": "Qualifizierte Mehrheit",
-      "quick_qualified_text": "mindestens ein höherer Anteil einer Bezugsgröße, meist zwei Drittel, drei Fünftel oder drei Viertel.",
+      "quick_qualified_text": "ein höherer Anteil einer Bezugsgröße, meist zwei Drittel, drei Fünftel oder drei Viertel.",
       "quick_row_absolute_cast": "Absolute Mehrheit der {{votes_cast}} abgegebenen Stimmen",
       "quick_row_absolute_members": "Absolute Mehrheit aller {{members}} Mitglieder",
       "quick_row_absolute_present": "Absolute Mehrheit der {{present}} Anwesenden",
@@ -1014,11 +1027,20 @@
       "result_tie": "Stimmengleichheit ist keine Mehrheit: Der Antrag ist abgelehnt, außer deine Regeln geben jemandem einen Stichentscheid.",
       "rule_absolute": "Absolute Mehrheit (mehr als die Hälfte)",
       "rule_label": "Mehrheitsregel",
-      "rule_qualified": "Qualifizierte Mehrheit (zwei Drittel und andere)",
+      "rule_qualified": "Qualifizierte Mehrheit (zwei Drittel oder anderer Anteil)",
       "rule_simple": "Einfache Mehrheit (mehr Ja als Nein)",
       "subtitle": "Wähle die Regel deiner Satzung, gib die Stimmen ein und sieh, ob der Antrag angenommen ist.",
       "title": "Mehrheitsrechner: Ist der Antrag angenommen?",
       "yes_label": "Ja-Stimmen"
+    },
+    "majority_quick_table": {
+      "absolute": "Absolute Mehrheit",
+      "base": "Bezugsgröße",
+      "intro": "Nötige Ja-Stimmen je Bezugsgröße: abgegebene Stimmen, anwesende Mitglieder oder alle Mitglieder, je nachdem, was deine Regeln nennen. Brüche werden auf eine ganze Stimme aufgerundet.",
+      "three_fifths": "Drei Fünftel",
+      "three_quarters": "Drei Viertel",
+      "title": "Wie viele Stimmen sind eine Mehrheit? Schnelltabelle",
+      "two_thirds": "Zwei Drittel"
     },
     "quorum_calculator": {
       "cta_button": "Abstimmung kostenlos erstellen",
@@ -1473,6 +1495,11 @@
             "kind": "Leitfaden",
             "title": "Was Beschlussfähigkeit bei einer Onlineabstimmung bedeutet",
             "description": "Wie die Beschlussfähigkeit berechnet und verfolgt wird, wenn Mitglieder aus der Ferne abstimmen."
+          },
+          {
+            "kind": "Leitfaden",
+            "title": "Einfache, absolute und qualifizierte Mehrheit",
+            "description": "Welche Mehrheit ein Antrag braucht, wie Enthaltungen zählen und ein Rechner, der das Ergebnis prüft."
           },
           {
             "kind": "Leitfaden",
@@ -4396,7 +4423,7 @@
         "title": "Quorum: Bedeutung, Prozentsatz und Rechner | Vocdoni"
       },
       "simple_absolute_and_qualified_majority": {
-        "description": "Einfache Mehrheit: mehr Ja- als Nein-Stimmen. Absolute Mehrheit: über die Hälfte der Stimmen oder Mitglieder. Qualifiziert: zwei Drittel oder mehr. Mit Rechner.",
+        "description": "Einfache Mehrheit: mehr Ja- als Nein-Stimmen. Absolute Mehrheit: mehr als die Hälfte ({{parliament_absolute}} von {{parliament_seats}} Sitzen im Bundestag, oder deiner Versammlung). Qualifiziert: zwei Drittel oder mehr. Mit Rechner.",
         "title": "Absolute, einfache und qualifizierte Mehrheit: Rechner | Vocdoni"
       },
       "verifiable_voting_explained": {

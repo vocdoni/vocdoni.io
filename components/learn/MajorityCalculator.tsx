@@ -171,7 +171,7 @@ export function MajorityCalculator() {
       term: t('learn.majority_calculator.quick_qualified_term', 'Qualified majority or supermajority'),
       text: t(
         'learn.majority_calculator.quick_qualified_text',
-        'at least a higher share of a base, usually two thirds, three fifths or three quarters.'
+        'a higher share of a base, usually two thirds, three fifths or three quarters.'
       ),
     },
   ]
@@ -249,7 +249,10 @@ export function MajorityCalculator() {
     <div className='space-y-8'>
       <div className='space-y-4'>
         <h2 id='difference-between-simple-and-absolute-majority' className='scroll-mt-24 text-2xl sm:text-3xl'>
-          {t('learn.majority_calculator.quick_title', 'Simple, absolute and qualified majority: the difference')}
+          {t(
+            'learn.majority_calculator.quick_title',
+            'What is the difference between a simple and an absolute majority?'
+          )}
         </h2>
         <ul className='text-muted-foreground space-y-2 text-base leading-7'>
           {definitions.map((item) => (
@@ -293,13 +296,20 @@ export function MajorityCalculator() {
             ))}
           </TableBody>
         </Table>
+        <p className='text-muted-foreground text-sm'>
+          {t(
+            'learn.majority_calculator.quick_note',
+            'A simple majority and an absolute majority of the votes cast always agree unless blank votes count as cast: {{simple_required}} is one more than the {{no}} against, and {{absolute_cast}} is more than half of {{votes_cast}}.',
+            figures
+          )}
+        </p>
       </div>
 
       <Card className='bg-muted/40'>
         <CardContent className='space-y-6 p-6 sm:p-8'>
           <div className='space-y-1'>
             <h2 id='majority-calculator' className='scroll-mt-24 text-xl font-semibold sm:text-2xl'>
-              {t('learn.majority_calculator.title', 'Majority calculator: does the motion pass?')}
+              {t('learn.majority_calculator.title', 'Majority and two-thirds vote calculator: does the motion pass?')}
             </h2>
             <p className='text-muted-foreground text-sm'>
               {t(
