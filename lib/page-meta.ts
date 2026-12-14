@@ -187,7 +187,7 @@ export const metaDefaults = {
   ),
   'meta.learn.quorum_meaning_for_online_voting.title': t(
     'meta.learn.quorum_meaning_for_online_voting.title',
-    'What is a quorum? Meaning and how to calculate it | Vocdoni'
+    'Quorum: meaning, percentage and calculator | Vocdoni'
   ),
   'meta.learn.quorum_meaning_for_online_voting.description': t(
     'meta.learn.quorum_meaning_for_online_voting.description',

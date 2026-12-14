@@ -667,7 +667,7 @@
         {
           "heading": "Notice, agenda and quorum",
           "paragraphs": [
-            "Send proper notice with the agenda within the timeframe your rules require, and make sure the platform can verify attendance and quorum in real time. A digital AGM should make quorum easier to confirm, not harder - the system counts who is present and eligible automatically."
+            "Send proper notice with the agenda within the timeframe your rules require, and make sure the platform can verify attendance and quorum in real time. A digital AGM should make quorum easier to confirm, not harder - the system counts who is present and eligible automatically. To work out how many members you need before you send the notice, use our [quorum calculator](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
           ]
         },
         {
@@ -700,8 +700,12 @@
       "eyebrow": "Guide",
       "faq": [
         {
-          "answer": "There is no universal percentage. Common rules are more than half of the eligible members, or a share such as one third, and your bylaws, charter, meeting rules, or local law set the requirement. Try your own numbers in the quorum calculator above.",
+          "answer": "There is no single percentage. Most bylaws set quorum at more than half of the eligible members, and large membership bodies often use one third, one quarter, 10% or a fixed number. With {{eligible}} eligible members, more than half is {{majority}}, one third is {{third}}, one quarter is {{quarter}} and one fifth is {{fifth}}. Your bylaws, charter, meeting rules or local law set the requirement.",
           "question": "What percentage is a quorum?"
+        },
+        {
+          "question": "How do you calculate quorum?",
+          "answer": "Multiply the number of eligible members by the percentage in your rules and round up to a whole member: one third of {{eligible}} is {{third}}. For more than half, take half of the eligible members, round down and add one: with {{eligible}} eligible members that is {{majority}}, while 50% of {{eligible}} is {{half}}."
         },
         {
           "answer": "Only if the rules that govern your organization allow it. Check whether a proxy counts for attendance, voting, both, or neither before the meeting starts.",
@@ -716,6 +720,10 @@
           "question": "Do online participants count toward quorum?"
         },
         {
+          "question": "What does lack of quorum mean?",
+          "answer": "It means fewer eligible members are present or represented than your rules require, so the meeting cannot take valid decisions. With {{eligible}} eligible members and a more-than-half rule, {{half}} present is a lack of quorum and {{majority}} is enough."
+        },
+        {
           "answer": "Do not pass official decisions that require a quorum. Record the shortfall, follow your rules for adjournment or reconvening, and give any required new notice.",
           "question": "What happens if there is no quorum?"
         }
@@ -727,20 +735,28 @@
           "heading": "What quorum means",
           "paragraphs": [
             "Quorum means the minimum attendance required before a meeting can conduct official business. The rule protects the wider membership from decisions made by a group that is too small to represent it.",
-            "The exact requirement usually comes from an organization's bylaws, charter, meeting rules, or applicable law. It may use a fixed number, a percentage, or a majority. Always check the rule that governs your organization before issuing the meeting notice."
+            "The exact requirement usually comes from an organization's bylaws, charter, meeting rules, or applicable law. It may use a fixed number, a percentage, or a majority. Always check the rule that governs your organization before issuing the meeting notice. Where the bylaws say nothing, many organizations follow [Robert's Rules of Order](https://www.gutenberg.org/ebooks/9097), which is not law but sets the quorum at a majority of all the members unless a special rule says otherwise."
+          ]
+        },
+        {
+          "heading": "Types of quorum",
+          "paragraphs": [
+            "Quorum to open a meeting and quorum to take a decision are different tests. The first is the attendance a meeting needs before it can start. The second is the support a proposal needs to pass once the meeting is open, which many rules call a voting majority.",
+            "Decisions usually need one of three majorities. A simple majority means more votes in favor than against: with {{votes_for}} in favor, {{votes_against}} against and {{abstentions}} abstentions, the motion passes. An absolute majority means more than half of a fixed base, such as all eligible members: with {{eligible}} eligible members, that is {{majority}} votes in favor. A qualified majority is a higher share, often two thirds, kept for decisions such as amending the bylaws: two thirds of {{eligible}} is {{two_thirds}}.",
+            "Many bylaws also set a first and a second call. A second call is a fallback session, usually announced in the same notice for half an hour or an hour later, that can open with a lower quorum if the first one does not reach it. For example, a first call may need more than half of the members ({{majority}} of {{eligible}}) and a second call one fifth ({{fifth}}) or no minimum at all. It only applies when your rules provide for it."
           ]
         },
         {
           "heading": "Quorum is not the same as a voting majority",
           "paragraphs": [
             "Quorum decides whether the group may act. A voting threshold decides whether a proposal passes. These are separate tests.",
-            "For example, an association may need 60 members present to reach quorum. Its rules may then require more than half of the votes cast to approve an ordinary motion. A higher threshold may apply to changes such as amending bylaws."
+            "For example, an association may need {{majority}} members present to reach quorum. Its rules may then require more than half of the votes cast to approve an ordinary motion. A higher threshold may apply to changes such as amending bylaws."
           ]
         },
         {
           "heading": "How to calculate quorum",
           "paragraphs": [
-            "First, identify the eligible membership for that meeting. Then apply the fixed number or percentage stated in your rules. If 120 members are eligible and the quorum is 50 percent, at least 60 must attend.",
+            "First, identify the eligible membership for that meeting. Then apply the fixed number or percentage stated in your rules. If {{eligible}} members are eligible and the quorum is 50 percent, at least {{half}} must attend. 50% of {{eligible}} is {{half}}; more than half (50% + 1) is {{majority}}. Check which wording your bylaws use.",
             "Write down how you will handle fractions, vacancies, suspended memberships, and late arrivals. Do not improvise these choices during the meeting. If the rule is unclear, get qualified advice before the vote opens."
           ]
         },
@@ -775,7 +791,7 @@
         "Keep attendance evidence separate from secret ballot choices."
       ],
       "takeaways_title": "Key takeaways",
-      "title": "Quorum meaning: meetings, elections, and online voting"
+      "title": "Quorum: meaning, percentage and calculator"
     },
     "verifiable_voting_explained": {
       "cta_label": "Explore solutions",
@@ -838,7 +854,10 @@
       "title": "Verifiable voting explained"
     },
     "quorum_calculator": {
-      "cta": "Vocdoni checks quorum automatically",
+      "cta_button": "Create your vote for free",
+      "cta_fallback": "Create the vote with Vocdoni and quorum is checked automatically.",
+      "cta_text_one": "You need {{required}} member for quorum. Create the vote with Vocdoni and it is checked automatically.",
+      "cta_text_other": "You need {{required}} members for quorum. Create the vote with Vocdoni and it is checked automatically.",
       "disclaimer": "This tool applies the rule you enter. Your bylaws and local law decide the rule and who counts, and this is not legal advice.",
       "eligible_label": "Eligible members",
       "error_eligible": "Enter a whole number of eligible members, 1 or more.",
@@ -848,11 +867,20 @@
       "fixed_label": "Number of members required",
       "percent_label": "Percentage required",
       "present_label": "Members present or represented",
-      "quick_fixed": "A fixed number written into the bylaws, such as {{required}} members, whatever the size of the membership.",
-      "quick_majority": "More than half of the eligible members. With {{eligible}} eligible members, quorum is {{required}}.",
-      "quick_second_call": "A lower threshold on a second call, when the rules allow it. One fifth of {{eligible}} eligible members is {{required}}.",
-      "quick_share": "A share of the eligible members, such as one third or one quarter. With {{eligible}} eligible members, that is {{third}} or {{quarter}}.",
-      "quick_title": "Common quorum rules",
+      "quick_answer": "There is no single percentage: most bylaws set quorum at more than half of the eligible members, and large membership bodies often use one third, one quarter, 10% or a fixed number.",
+      "quick_fixed": "Some bylaws use a fixed number instead, for example {{required}} members, whatever the size of the membership.",
+      "quick_row_fifth": "One fifth, common on a second call",
+      "quick_row_fifth_formula": "Eligible members divided by 5, rounded up",
+      "quick_row_majority": "More than half",
+      "quick_row_majority_formula": "Half of the eligible members, rounded down, plus one",
+      "quick_row_quarter": "One quarter",
+      "quick_row_quarter_formula": "Eligible members divided by 4, rounded up",
+      "quick_row_third": "One third",
+      "quick_row_third_formula": "Eligible members divided by 3, rounded up",
+      "quick_table_formula": "Formula",
+      "quick_table_result": "With {{eligible}} eligible members",
+      "quick_table_rule": "Rule",
+      "quick_title": "What percentage is a quorum?",
       "result_invalid": "Check the highlighted fields to see the result.",
       "result_met": "Quorum reached. Present or represented: {{present}}.",
       "result_missing": "Quorum not reached. Members still needed: {{missing}}.",
@@ -863,7 +891,7 @@
       "rule_majority": "More than half (50% + 1)",
       "rule_percent": "A percentage",
       "subtitle": "Enter your numbers to see how many members you need.",
-      "title": "Quorum calculator"
+      "title": "Quorum calculator: how many members do you need?"
     }
   },
   "learn_index": {
@@ -914,7 +942,8 @@
     },
     "eyebrow": "Learn",
     "subtitle": "Plain-language guides for anyone who has to organize a trustworthy vote. No jargon, no hype - just how secure digital voting actually works.",
-    "title": "Guides to secure and verifiable online voting"
+    "title": "Guides to secure and verifiable online voting",
+    "updated": "Updated {{date}}"
   },
   "solutions": {
     "associations": {
@@ -1541,7 +1570,7 @@
             "question": "Can we apply weighted or proportional voting?"
           },
           {
-            "answer": "In most jurisdictions a remote or hybrid assembly is valid when your bylaws allow electronic participation, or do not prohibit it. Vocdoni provides a complete, verifiable record of the vote so the decision is defensible. Many cooperatives update their statutes to explicitly allow digital assemblies.",
+            "answer": "In most jurisdictions a remote or hybrid assembly is valid when your bylaws allow electronic participation, or do not prohibit it. Vocdoni provides a complete, verifiable record of the vote so the decision is defensible. Many cooperatives update their statutes to explicitly allow digital assemblies. Your statutes also set the quorum, and our [quorum calculator](/learn/quorum-meaning-for-online-voting#quorum-calculator) shows how many members you need.",
             "question": "Is a remote assembly legally valid for a cooperative?"
           },
           {
@@ -4183,7 +4212,7 @@
       },
       "quorum_meaning_for_online_voting": {
         "description": "A quorum is the minimum attendance a meeting needs to make valid decisions. How to calculate it, what percentage applies and who counts, also in online votes.",
-        "title": "What is a quorum? Meaning and how to calculate it | Vocdoni"
+        "title": "Quorum: meaning, percentage and calculator | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "What verifiable voting and end-to-end verifiability mean, why they matter, and how voters and observers can check an election result without trusting the platform.",

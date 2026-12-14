@@ -667,7 +667,7 @@
         {
           "heading": "Einladung, Tagesordnung und Beschlussfähigkeit",
           "paragraphs": [
-            "Versende eine ordnungsgemäße Einladung mit der Tagesordnung innerhalb der Frist, die deine Regeln vorgeben, und stelle sicher, dass die Plattform Anwesenheit und Beschlussfähigkeit in Echtzeit prüfen kann. Eine digitale Hauptversammlung sollte Beschlussfähigkeit leichter nachweisbar machen, nicht schwieriger - das System zählt automatisch, wer anwesend und stimmberechtigt ist."
+            "Versende eine ordnungsgemäße Einladung mit der Tagesordnung innerhalb der Frist, die deine Regeln vorgeben, und stelle sicher, dass die Plattform Anwesenheit und Beschlussfähigkeit in Echtzeit prüfen kann. Eine digitale Hauptversammlung sollte Beschlussfähigkeit leichter nachweisbar machen, nicht schwieriger - das System zählt automatisch, wer anwesend und stimmberechtigt ist. Wie viele Mitglieder du brauchst, rechnest du vor dem Versand der Einladung mit unserem [Quorum-Rechner](/learn/quorum-meaning-for-online-voting#quorum-calculator) aus."
           ]
         },
         {
@@ -700,8 +700,12 @@
       "eyebrow": "Leitfaden",
       "faq": [
         {
-          "answer": "Es gibt keinen allgemeingültigen Prozentsatz. Üblich sind mehr als die Hälfte der teilnahmeberechtigten Mitglieder oder ein Anteil wie ein Drittel, wobei Satzung, Geschäftsordnung oder örtliches Recht die Vorgabe festlegen. Probiere deine eigenen Zahlen im Quorum-Rechner oben aus.",
+          "answer": "Es gibt keinen einheitlichen Prozentsatz. Die meisten Satzungen legen das Quorum auf mehr als die Hälfte der teilnahmeberechtigten Mitglieder fest, große Mitgliederorganisationen nutzen oft ein Drittel, ein Viertel, 10 % oder eine feste Zahl. Bei {{eligible}} teilnahmeberechtigten Mitgliedern sind mehr als die Hälfte {{majority}}, ein Drittel {{third}}, ein Viertel {{quarter}} und ein Fünftel {{fifth}}. Satzung, Geschäftsordnung oder örtliches Recht legen die Vorgabe fest.",
           "question": "Wie hoch ist das Quorum in Prozent?"
+        },
+        {
+          "question": "Wie berechnet man das Quorum?",
+          "answer": "Multipliziere die Zahl der teilnahmeberechtigten Mitglieder mit dem Prozentsatz aus deinen Regeln und runde auf ein ganzes Mitglied auf: Ein Drittel von {{eligible}} sind {{third}}. Für mehr als die Hälfte nimmst du die Hälfte der teilnahmeberechtigten Mitglieder, rundest ab und zählst eins dazu: Bei {{eligible}} Mitgliedern sind das {{majority}}, während 50 % von {{eligible}} {{half}} sind."
         },
         {
           "answer": "Nur wenn die Regeln deiner Organisation dies erlauben. Prüfe vor der Sitzung, ob eine Vollmacht für die Anwesenheit, die Abstimmung, beides oder keines davon zählt.",
@@ -716,6 +720,10 @@
           "question": "Zählen Online-Teilnehmende zum Quorum?"
         },
         {
+          "question": "Was bedeutet fehlende Beschlussfähigkeit?",
+          "answer": "Es sind weniger teilnahmeberechtigte Mitglieder anwesend oder vertreten, als deine Regeln verlangen, daher kann die Versammlung keine gültigen Beschlüsse fassen. Bei {{eligible}} Mitgliedern und der Regel „mehr als die Hälfte“ reichen {{half}} Anwesende nicht, {{majority}} schon."
+        },
+        {
           "answer": "Fasse keine offiziellen Beschlüsse, die ein Quorum erfordern. Dokumentiere die Unterschreitung, befolge die Regeln für Vertagung oder erneute Einberufung und versende gegebenenfalls eine neue Einladung.",
           "question": "Was passiert ohne Quorum?"
         }
@@ -727,20 +735,28 @@
           "heading": "Was Quorum bedeutet",
           "paragraphs": [
             "Das Quorum bezeichnet die Mindestanwesenheit, bevor eine Versammlung offizielle Geschäfte behandeln darf. Die Regel schützt die gesamte Mitgliedschaft vor Entscheidungen einer zu kleinen, nicht repräsentativen Gruppe.",
-            "Die genaue Vorgabe steht meist in der Satzung, Geschäftsordnung oder im geltenden Recht. Sie kann eine feste Zahl, einen Prozentsatz oder eine Mehrheit verlangen. Prüfe vor der Einladung immer die für deine Organisation geltende Regel."
+            "Die genaue Vorgabe steht meist in der Satzung, Geschäftsordnung oder im geltenden Recht. Sie kann eine feste Zahl, einen Prozentsatz oder eine Mehrheit verlangen. Prüfe vor der Einladung immer die für deine Organisation geltende Regel. In Deutschland schreibt das BGB für die Mitgliederversammlung eines Vereins keine Mindestanwesenheit vor: Es entscheidet die Mehrheit der abgegebenen Stimmen ([§ 32 BGB](https://www.gesetze-im-internet.de/bgb/__32.html)), und die Satzung kann davon abweichen, etwa mit einem Quorum (§ 40 BGB)."
+          ]
+        },
+        {
+          "heading": "Arten von Quorum",
+          "paragraphs": [
+            "Das Quorum, mit dem eine Versammlung beginnen darf, und die Mehrheit, mit der sie einen Beschluss fasst, sind zwei verschiedene Prüfungen. Das Quorum ist die Mindestanwesenheit, ohne die die Versammlung nicht beschlussfähig ist. Die Mehrheit ist die Zustimmung, die ein Antrag nach Eröffnung der Versammlung braucht.",
+            "Beschlüsse brauchen meist eine von drei Mehrheiten. Die einfache Mehrheit verlangt mehr Ja- als Nein-Stimmen: Bei {{votes_for}} Ja-Stimmen, {{votes_against}} Nein-Stimmen und {{abstentions}} Enthaltungen ist der Antrag angenommen. Die absolute Mehrheit verlangt mehr als die Hälfte einer festen Bezugsgröße, etwa aller stimmberechtigten Mitglieder: Bei {{eligible}} Mitgliedern sind das {{majority}} Ja-Stimmen. Die qualifizierte Mehrheit ist ein höherer Anteil, oft zwei Drittel, etwa für Satzungsänderungen: Zwei Drittel von {{eligible}} sind {{two_thirds}}.",
+            "Viele Satzungen sehen außerdem eine erste und eine zweite Einberufung vor. Die zweite Einberufung ist eine Ersatzversammlung, die mit einem niedrigeren Quorum beginnen darf, wenn die erste nicht beschlussfähig war. Zum Beispiel kann die erste Einberufung mehr als die Hälfte der Mitglieder verlangen ({{majority}} von {{eligible}}) und die zweite ein Fünftel ({{fifth}}) oder gar kein Minimum. Das gilt nur, wenn deine Satzung es vorsieht."
           ]
         },
         {
           "heading": "Quorum und Abstimmungsmehrheit sind nicht dasselbe",
           "paragraphs": [
             "Das Quorum entscheidet, ob die Gruppe handeln darf. Die Abstimmungsschwelle entscheidet, ob ein Antrag angenommen wird. Dies sind zwei getrennte Prüfungen.",
-            "Ein Verband kann zum Beispiel 60 anwesende Mitglieder für das Quorum benötigen. Danach können mehr als die Hälfte der abgegebenen Stimmen einen normalen Antrag beschließen. Für Satzungsänderungen kann eine höhere Schwelle gelten."
+            "Ein Verband kann zum Beispiel {{majority}} anwesende Mitglieder für das Quorum benötigen. Danach können mehr als die Hälfte der abgegebenen Stimmen einen normalen Antrag beschließen. Für Satzungsänderungen kann eine höhere Schwelle gelten."
           ]
         },
         {
           "heading": "So berechnest du das Quorum",
           "paragraphs": [
-            "Ermittle zuerst alle für diese Sitzung teilnahmeberechtigten Mitglieder. Wende dann die feste Zahl oder den Prozentsatz aus deinen Regeln an. Bei 120 Berechtigten und einem Quorum von 50 Prozent müssen mindestens 60 teilnehmen.",
+            "Ermittle zuerst alle für diese Sitzung teilnahmeberechtigten Mitglieder. Wende dann die feste Zahl oder den Prozentsatz aus deinen Regeln an. Bei {{eligible}} Berechtigten und einem Quorum von 50 Prozent müssen mindestens {{half}} teilnehmen. 50 % von {{eligible}} sind {{half}}; mehr als die Hälfte (50 % + 1) sind {{majority}}. Prüfe, welche Formulierung deine Satzung verwendet.",
             "Lege den Umgang mit Bruchteilen, freien Sitzen, ruhenden Mitgliedschaften und verspäteter Teilnahme fest. Improvisiere diese Entscheidungen nicht während der Sitzung. Hole qualifizierten Rat ein, wenn die Regel vor Beginn unklar ist."
           ]
         },
@@ -775,7 +791,7 @@
         "Bewahre Anwesenheitsnachweise getrennt von geheimen Stimmabgaben auf."
       ],
       "takeaways_title": "Das Wichtigste",
-      "title": "Quorum: Bedeutung für Versammlungen, Wahlen und Online-Abstimmungen"
+      "title": "Quorum: Bedeutung, Prozentsatz und Rechner"
     },
     "verifiable_voting_explained": {
       "cta_label": "Lösungen entdecken",
@@ -838,7 +854,10 @@
       "title": "Verifizierbare Abstimmung erklärt"
     },
     "quorum_calculator": {
-      "cta": "Vocdoni prüft das Quorum automatisch",
+      "cta_button": "Abstimmung kostenlos erstellen",
+      "cta_fallback": "Erstelle die Abstimmung mit Vocdoni, dann wird das Quorum automatisch geprüft.",
+      "cta_text_one": "Du brauchst {{required}} Mitglied für das Quorum. Erstelle die Abstimmung mit Vocdoni, dann wird es automatisch geprüft.",
+      "cta_text_other": "Du brauchst {{required}} Mitglieder für das Quorum. Erstelle die Abstimmung mit Vocdoni, dann wird es automatisch geprüft.",
       "disclaimer": "Dieses Tool wendet die Regel an, die du eingibst. Satzung und örtliches Recht legen die Regel fest und bestimmen, wer zählt. Dies ist keine Rechtsberatung.",
       "eligible_label": "Teilnahmeberechtigte Mitglieder",
       "error_eligible": "Gib eine ganze Zahl teilnahmeberechtigter Mitglieder ein, mindestens 1.",
@@ -848,11 +867,20 @@
       "fixed_label": "Erforderliche Mitgliederzahl",
       "percent_label": "Erforderlicher Prozentsatz",
       "present_label": "Anwesende oder vertretene Mitglieder",
-      "quick_fixed": "Eine feste Zahl in der Satzung, zum Beispiel {{required}} Mitglieder, unabhängig von der Gesamtzahl der Mitglieder.",
-      "quick_majority": "Mehr als die Hälfte der teilnahmeberechtigten Mitglieder. Bei {{eligible}} teilnahmeberechtigten Mitgliedern liegt das Quorum bei {{required}}.",
-      "quick_second_call": "Eine niedrigere Schwelle bei einer zweiten Einberufung, wenn die Regeln das erlauben. Ein Fünftel von {{eligible}} teilnahmeberechtigten Mitgliedern sind {{required}}.",
-      "quick_share": "Ein Anteil der teilnahmeberechtigten Mitglieder, etwa ein Drittel oder ein Viertel. Bei {{eligible}} teilnahmeberechtigten Mitgliedern sind das {{third}} oder {{quarter}}.",
-      "quick_title": "Gängige Quorumsregeln",
+      "quick_answer": "Es gibt keinen einheitlichen Prozentsatz: Die meisten Satzungen legen das Quorum auf mehr als die Hälfte der teilnahmeberechtigten Mitglieder fest, große Mitgliederorganisationen nutzen oft ein Drittel, ein Viertel, 10 % oder eine feste Zahl.",
+      "quick_fixed": "Manche Satzungen legen stattdessen eine feste Zahl fest, zum Beispiel {{required}} Mitglieder, unabhängig von der Gesamtzahl der Mitglieder.",
+      "quick_row_fifth": "Ein Fünftel, häufig bei einer zweiten Einberufung",
+      "quick_row_fifth_formula": "Teilnahmeberechtigte Mitglieder geteilt durch 5, aufgerundet",
+      "quick_row_majority": "Mehr als die Hälfte",
+      "quick_row_majority_formula": "Die Hälfte der teilnahmeberechtigten Mitglieder, abgerundet, plus eins",
+      "quick_row_quarter": "Ein Viertel",
+      "quick_row_quarter_formula": "Teilnahmeberechtigte Mitglieder geteilt durch 4, aufgerundet",
+      "quick_row_third": "Ein Drittel",
+      "quick_row_third_formula": "Teilnahmeberechtigte Mitglieder geteilt durch 3, aufgerundet",
+      "quick_table_formula": "Berechnung",
+      "quick_table_result": "Bei {{eligible}} teilnahmeberechtigten Mitgliedern",
+      "quick_table_rule": "Regel",
+      "quick_title": "Wie viel Prozent sind ein Quorum?",
       "result_invalid": "Prüfe die markierten Felder, um das Ergebnis zu sehen.",
       "result_met": "Quorum erreicht. Anwesend oder vertreten: {{present}}.",
       "result_missing": "Quorum nicht erreicht. Noch fehlende Mitglieder: {{missing}}.",
@@ -863,7 +891,7 @@
       "rule_majority": "Mehr als die Hälfte (50 % + 1)",
       "rule_percent": "Ein Prozentsatz",
       "subtitle": "Gib deine Zahlen ein und sieh, wie viele Mitglieder du brauchst.",
-      "title": "Quorum-Rechner"
+      "title": "Quorum-Rechner: Wie viele Mitglieder brauchst du?"
     }
   },
   "learn_index": {
@@ -914,7 +942,8 @@
     },
     "eyebrow": "Mehr erfahren",
     "subtitle": "Verständliche Leitfäden für alle, die eine vertrauenswürdige Abstimmung organisieren müssen. Kein Fachjargon, kein Hype - nur, wie sichere digitale Abstimmungen tatsächlich funktionieren.",
-    "title": "Leitfäden für sichere und verifizierbare Online-Abstimmungen"
+    "title": "Leitfäden für sichere und verifizierbare Online-Abstimmungen",
+    "updated": "Aktualisiert am {{date}}"
   },
   "solutions": {
     "associations": {
@@ -1546,7 +1575,7 @@
             "question": "Können wir gewichtete oder proportionale Abstimmungen anwenden?"
           },
           {
-            "answer": "In den meisten Rechtsordnungen ist eine Online- oder Hybridversammlung gültig, wenn deine Satzung elektronische Teilnahme erlaubt oder nicht verbietet. Vocdoni liefert einen vollständigen, prüfbaren Nachweis der Abstimmung, sodass die Entscheidung rechtssicher ist. Viele Genossenschaften passen ihre Statuten an, um digitale Versammlungen ausdrücklich zu erlauben.",
+            "answer": "In den meisten Rechtsordnungen ist eine Online- oder Hybridversammlung gültig, wenn deine Satzung elektronische Teilnahme erlaubt oder nicht verbietet. Vocdoni liefert einen vollständigen, prüfbaren Nachweis der Abstimmung, sodass die Entscheidung rechtssicher ist. Viele Genossenschaften passen ihre Statuten an, um digitale Versammlungen ausdrücklich zu erlauben. Auch das Quorum legt deine Satzung fest, und unser [Quorum-Rechner](/learn/quorum-meaning-for-online-voting#quorum-calculator) zeigt dir, wie viele Mitglieder du brauchst.",
             "question": "Ist eine Online- oder Hybridversammlung für eine Genossenschaft rechtlich gültig?"
           },
           {
@@ -4192,7 +4221,7 @@
       },
       "quorum_meaning_for_online_voting": {
         "description": "Das Quorum ist die Mindestanwesenheit, die eine Versammlung für gültige Beschlüsse braucht. Wie du es berechnest, welcher Prozentsatz gilt und wer zählt, auch bei Online-Abstimmungen.",
-        "title": "Was ist ein Quorum? Bedeutung und Berechnung | Vocdoni"
+        "title": "Quorum: Bedeutung, Prozentsatz und Rechner | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Was überprüfbare Abstimmung und Ende-zu-Ende-Überprüfbarkeit bedeuten, warum sie wichtig sind und wie Wählende und Beobachtende das Ergebnis einer Abstimmung prüfen können, ohne der Plattform zu vertrauen.",

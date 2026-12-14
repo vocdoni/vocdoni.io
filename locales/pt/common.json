@@ -667,7 +667,7 @@
         {
           "heading": "Aviso, agenda e quórum",
           "paragraphs": [
-            "Envie o aviso adequado com a agenda dentro do prazo exigido pelas suas regras e garanta que a plataforma consegue verificar as presenças e o quórum em tempo real. Uma AGM digital deve tornar o quórum mais fácil de confirmar, não mais difícil: o sistema conta automaticamente quem está presente e é elegível."
+            "Envie o aviso adequado com a agenda dentro do prazo exigido pelas suas regras e garanta que a plataforma consegue verificar as presenças e o quórum em tempo real. Uma AGM digital deve tornar o quórum mais fácil de confirmar, não mais difícil: o sistema conta automaticamente quem está presente e é elegível. Para saber de quantos associados precisa antes de enviar o aviso, use a nossa [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
           ]
         },
         {
@@ -700,8 +700,12 @@
       "eyebrow": "Guia",
       "faq": [
         {
-          "answer": "Não existe uma percentagem universal. As regras habituais exigem mais de metade dos membros elegíveis ou uma parte como um terço, e são os estatutos, as regras da reunião ou a lei local que fixam o requisito. Experimente os seus números na calculadora de quórum acima.",
+          "answer": "Não existe uma percentagem única. A maioria dos estatutos fixa o quórum em mais de metade dos associados elegíveis, e as organizações com muitos associados usam muitas vezes um terço, um quarto, 10% ou um número fixo. Com {{eligible}} associados elegíveis, mais de metade são {{majority}}, um terço {{third}}, um quarto {{quarter}} e um quinto {{fifth}}. São os estatutos, as regras da reunião ou a lei local que fixam o requisito.",
           "question": "Que percentagem constitui quórum?"
+        },
+        {
+          "question": "Como se calcula o quórum?",
+          "answer": "Multiplique o número de associados elegíveis pela percentagem prevista nas suas regras e arredonde por excesso até um associado inteiro: um terço de {{eligible}} são {{third}}. Para mais de metade, tome metade dos associados elegíveis, arredonde por defeito e some um: com {{eligible}} associados elegíveis são {{majority}}, enquanto 50% de {{eligible}} são {{half}}."
         },
         {
           "answer": "Apenas se as regras o permitirem. Confirme se uma procuração conta para presença, voto, ambos ou nenhum.",
@@ -716,6 +720,10 @@
           "question": "Os participantes online contam para o quórum?"
         },
         {
+          "question": "O que significa falta de quórum?",
+          "answer": "Significa que estão presentes ou representados menos associados elegíveis do que as suas regras exigem, pelo que a reunião não pode tomar decisões válidas. Com {{eligible}} associados elegíveis e uma regra de mais de metade, {{half}} presentes é falta de quórum e {{majority}} chegam."
+        },
+        {
           "answer": "Não aprove decisões que exijam quórum. Registe a falta e siga as regras de adiamento ou nova convocatória.",
           "question": "O que acontece sem quórum?"
         }
@@ -727,20 +735,28 @@
           "heading": "O que significa quórum",
           "paragraphs": [
             "O quórum é a presença mínima necessária para tratar assuntos oficiais. Protege os associados de decisões tomadas por um grupo demasiado pequeno.",
-            "A regra vem normalmente dos estatutos, regulamento ou lei. Confirme-a antes de enviar a convocatória."
+            "A regra vem normalmente dos estatutos, regulamento ou lei. Confirme-a antes de enviar a convocatória. Em Portugal, o Código Civil determina que a assembleia geral de uma associação não pode deliberar, em primeira convocação, sem a presença de pelo menos metade dos associados ([artigo 175.º](https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=775A0175&nid=775&tabela=leis))."
+          ]
+        },
+        {
+          "heading": "Tipos de quórum",
+          "paragraphs": [
+            "O quórum constitutivo, para abrir a reunião, e o quórum deliberativo, para aprovar uma decisão, são verificações diferentes. O primeiro é a presença mínima para que a assembleia possa começar. O segundo é o apoio de que uma proposta precisa para ser aprovada depois de aberta a sessão.",
+            "As decisões exigem normalmente uma de três maiorias. A maioria simples pede mais votos a favor do que contra: com {{votes_for}} votos a favor, {{votes_against}} contra e {{abstentions}} abstenções, a proposta é aprovada. A maioria absoluta pede mais de metade de uma base definida, como todos os associados: com {{eligible}} associados, são {{majority}} votos a favor. A maioria qualificada é uma proporção mais alta, muitas vezes dois terços ou três quartos, reservada a decisões como a alteração dos estatutos: dois terços de {{eligible}} são {{two_thirds}}.",
+            "Muitos estatutos preveem também uma primeira e uma segunda convocatória. Se não houver quórum na primeira, a assembleia pode reunir em segunda convocatória, com um quórum mais baixo ou sem mínimo. Por exemplo, a primeira pode exigir mais de metade dos associados ({{majority}} de {{eligible}}) e a segunda um quinto ({{fifth}}). Só se aplica se as suas regras o previrem."
           ]
         },
         {
           "heading": "Quórum e maioria de votos são diferentes",
           "paragraphs": [
             "O quórum determina se o grupo pode agir. O limiar de votação determina se uma proposta passa.",
-            "Podem ser necessários 60 presentes para quórum e mais de metade dos votos para uma moção. Alterações aos estatutos podem exigir mais."
+            "Podem ser necessários {{majority}} presentes para quórum e mais de metade dos votos para uma moção. Alterações aos estatutos podem exigir mais."
           ]
         },
         {
           "heading": "Como calcular o quórum",
           "paragraphs": [
-            "Identifique os elegíveis e aplique o número ou percentagem prevista. Com 120 elegíveis e 50%, devem participar pelo menos 60.",
+            "Identifique os elegíveis e aplique o número ou percentagem prevista. Com {{eligible}} elegíveis e 50%, devem participar pelo menos {{half}}. 50% de {{eligible}} são {{half}}; mais de metade (50% + 1) são {{majority}}. Confirme qual a formulação dos seus estatutos.",
             "Defina frações, vagas, suspensões e atrasos. Não improvise. Obtenha aconselhamento qualificado se a regra não for clara."
           ]
         },
@@ -775,7 +791,7 @@
         "Separe a prova de presença das escolhas secretas."
       ],
       "takeaways_title": "Pontos principais",
-      "title": "Significado de quórum: reuniões, eleições e votações online"
+      "title": "O que é quórum? Significado e como calculá-lo"
     },
     "verifiable_voting_explained": {
       "cta_label": "Explore soluções",
@@ -838,32 +854,44 @@
       "title": "Explicação da votação verificável"
     },
     "quorum_calculator": {
-      "cta": "A Vocdoni verifica o quórum automaticamente",
+      "cta_button": "Crie a sua votação grátis",
+      "cta_fallback": "Crie a votação com a Vocdoni e o quórum é verificado automaticamente.",
+      "cta_text_one": "Precisa de {{required}} associado para o quórum. Crie a votação com a Vocdoni e o quórum é verificado automaticamente.",
+      "cta_text_other": "Precisa de {{required}} associados para o quórum. Crie a votação com a Vocdoni e o quórum é verificado automaticamente.",
       "disclaimer": "Esta ferramenta aplica a regra que introduzir. Os estatutos e a lei local decidem a regra e quem conta, e isto não é aconselhamento jurídico.",
-      "eligible_label": "Membros elegíveis",
-      "error_eligible": "Introduza um número inteiro de membros elegíveis, igual ou superior a 1.",
-      "error_fixed": "Introduza um número inteiro de membros, igual ou superior a 1.",
+      "eligible_label": "Associados elegíveis",
+      "error_eligible": "Introduza um número inteiro de associados elegíveis, igual ou superior a 1.",
+      "error_fixed": "Introduza um número inteiro de associados, igual ou superior a 1.",
       "error_percent": "Introduza uma percentagem entre 1 e 100.",
-      "error_present": "Introduza um número inteiro entre 0 e o total de membros elegíveis.",
-      "fixed_label": "Número de membros exigido",
+      "error_present": "Introduza um número inteiro entre 0 e o total de associados elegíveis.",
+      "fixed_label": "Número de associados exigido",
       "percent_label": "Percentagem exigida",
-      "present_label": "Membros presentes ou representados",
-      "quick_fixed": "Um número fixo previsto nos estatutos, como {{required}} membros, seja qual for o total de associados.",
-      "quick_majority": "Mais de metade dos membros elegíveis. Com {{eligible}} membros elegíveis, o quórum é {{required}}.",
-      "quick_second_call": "Um limiar mais baixo numa segunda convocatória, quando as regras o permitem. Um quinto de {{eligible}} membros elegíveis são {{required}}.",
-      "quick_share": "Uma parte dos membros elegíveis, como um terço ou um quarto. Com {{eligible}} membros elegíveis, são {{third}} ou {{quarter}}.",
-      "quick_title": "Regras de quórum habituais",
+      "present_label": "Associados presentes ou representados",
+      "quick_answer": "Não existe uma percentagem única: a maioria dos estatutos fixa o quórum em mais de metade dos associados elegíveis, e as organizações com muitos associados usam muitas vezes um terço, um quarto, 10% ou um número fixo.",
+      "quick_fixed": "Alguns estatutos usam antes um número fixo, como {{required}} associados, seja qual for o total de associados.",
+      "quick_row_fifth": "Um quinto, comum em segunda convocatória",
+      "quick_row_fifth_formula": "Associados elegíveis a dividir por 5, arredondado por excesso",
+      "quick_row_majority": "Mais de metade",
+      "quick_row_majority_formula": "Metade dos associados elegíveis, arredondada por defeito, mais um",
+      "quick_row_quarter": "Um quarto",
+      "quick_row_quarter_formula": "Associados elegíveis a dividir por 4, arredondado por excesso",
+      "quick_row_third": "Um terço",
+      "quick_row_third_formula": "Associados elegíveis a dividir por 3, arredondado por excesso",
+      "quick_table_formula": "Cálculo",
+      "quick_table_result": "Com {{eligible}} associados elegíveis",
+      "quick_table_rule": "Regra",
+      "quick_title": "Que percentagem é o quórum?",
       "result_invalid": "Verifique os campos assinalados para ver o resultado.",
       "result_met": "Quórum atingido. Presentes ou representados: {{present}}.",
-      "result_missing": "Quórum não atingido. Membros em falta: {{missing}}.",
+      "result_missing": "Quórum não atingido. Associados em falta: {{missing}}.",
       "result_required": "Quórum necessário: {{required}}",
-      "result_unreachable": "Esta regra exige mais membros do que o total de {{eligible}} elegíveis, por isso o quórum não pode ser atingido.",
+      "result_unreachable": "Esta regra exige mais associados do que o total de {{eligible}} elegíveis, por isso o quórum não pode ser atingido.",
       "rule_fixed": "Um número fixo",
       "rule_label": "Regra de quórum",
       "rule_majority": "Mais de metade (50% + 1)",
       "rule_percent": "Uma percentagem",
-      "subtitle": "Introduza os seus números para ver quantos membros são necessários.",
-      "title": "Calculadora de quórum"
+      "subtitle": "Introduza os seus números para ver quantos associados são necessários.",
+      "title": "Calculadora de quórum: de quantos associados precisa?"
     }
   },
   "learn_index": {
@@ -914,7 +942,8 @@
     },
     "eyebrow": "Aprender",
     "subtitle": "Guias em linguagem simples para quem tem de organizar uma votação fiável. Sem jargão, sem exageros - apenas como a votação digital segura funciona, na prática.",
-    "title": "Guias para uma votação online segura e verificável"
+    "title": "Guias para uma votação online segura e verificável",
+    "updated": "Atualizado a {{date}}"
   },
   "solutions": {
     "associations": {
@@ -1546,7 +1575,7 @@
             "question": "Podemos aplicar votação ponderada ou proporcional?"
           },
           {
-            "answer": "Na maioria das jurisdições, uma assembleia remota ou híbrida é válida quando os seus estatutos permitem participação eletrónica ou não a proíbem. A Vocdoni disponibiliza um registo completo e verificável da votação para que a decisão seja defendível. Muitas cooperativas atualizam os seus estatutos para permitir explicitamente assembleias digitais.",
+            "answer": "Na maioria das jurisdições, uma assembleia remota ou híbrida é válida quando os seus estatutos permitem participação eletrónica ou não a proíbem. A Vocdoni disponibiliza um registo completo e verificável da votação para que a decisão seja defendível. Muitas cooperativas atualizam os seus estatutos para permitir explicitamente assembleias digitais. Os estatutos também fixam o quórum, e a nossa [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator) mostra de quantos cooperadores precisa.",
             "question": "Uma assembleia remota é legalmente válida para uma cooperativa?"
           },
           {
@@ -4196,7 +4225,7 @@
         "title": "Como conduzir uma AGM online legalmente válida | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Quórum é a presença mínima de que uma reunião precisa para tomar decisões válidas. Como calculá-lo, que percentagem se aplica, quem conta e o que acontece sem quórum.",
+        "description": "Quórum é a presença mínima de que uma reunião precisa para tomar decisões válidas. Como calculá-lo, que percentagem se aplica e quem conta, também nas votações online.",
         "title": "O que é quórum? Significado e como calculá-lo | Vocdoni"
       },
       "verifiable_voting_explained": {
