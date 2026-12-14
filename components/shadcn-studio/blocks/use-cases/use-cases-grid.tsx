@@ -48,7 +48,7 @@ const UseCasesGrid = () => {
         { src: logoBisbal, alt: "Bisbal de l'Empordà" },
         { src: logoBcn, alt: 'Barcelona' },
       ] as LogoEntry[],
-      caseStudy: { href: 'https://blog.vocdoni.io/referendum-bellpuig/' },
+      caseStudy: { href: '/blog/referendum-bellpuig' },
       title: t('use_cases_page.grid.items.city_councils.title'),
       description: t('use_cases_page.grid.items.city_councils.description'),
       features: t('use_cases_page.grid.items.city_councils.features', { returnObjects: true }) as string[],
@@ -98,7 +98,7 @@ const UseCasesGrid = () => {
         { src: logoAti, alt: 'Associazione Termotecnica Italiana' },
       ] as LogoEntry[],
       caseStudy: {
-        href: 'https://blog.vocdoni.io/how-coib-a-professional-body-of-nurses-ran-its-2025-annual-general-meeting-vote-online-securely-and-with-instant-results/',
+        href: '/blog/how-coib-a-professional-body-of-nurses-ran-its-2025-annual-general-meeting-vote-online-securely-and-with-instant-results',
       },
       title: t('use_cases_page.grid.items.professional_bodies.title'),
       description: t('use_cases_page.grid.items.professional_bodies.description'),
@@ -116,7 +116,7 @@ const UseCasesGrid = () => {
         { src: logoAlhora, alt: 'Alhora' },
       ] as LogoEntry[],
       caseStudy: {
-        href: 'https://blog.vocdoni.io/esquerra-republicana-political-party-membership-vote-with-vocdoni-77-12-turnout-in-a-decisive-political-decision/',
+        href: '/blog/esquerra-republicana-political-party-membership-vote-with-vocdoni-77-12-turnout-in-a-decisive-political-decision',
       },
       title: t('use_cases_page.grid.items.political_parties.title'),
       description: t('use_cases_page.grid.items.political_parties.description'),
