@@ -37,7 +37,7 @@ export const DEVELOPERS_SKILLS_URL = 'https://github.com/vocdoni/skills'
 export const DEVELOPERS_SDK_DOCS_URL = 'https://vocdoni.io/en/developers'
 export const DEVELOPERS_GITHUB_URL = 'https://github.com/vocdoni'
 export const DEVELOPERS_PROTOCOL_URL = 'https://davinci.vote'
-export const DEVELOPERS_SWAGGER_URL = 'https://vocdoni.github.io/saas-backend/swagger.yaml'
+export const DEVELOPERS_SWAGGER_URL = 'https://docs.api.vocdoni.io/swagger.yaml'
 export const DEVELOPERS_STATUS_URL = 'https://status.vocdoni.io'
 
 // True when the given logical path (locale stripped) lives in the developers section.
