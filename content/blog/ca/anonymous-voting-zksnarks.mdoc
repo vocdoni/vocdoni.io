@@ -65,7 +65,7 @@ Sense revelar la `secretKey` ni la _prova de Merkle del cens_, aquest circuit é
 2. La `zkCensusKey` del votant està inclosa a l'arbre de Merkle del cens.
 3. El `nullifier` que aporta el votant correspon de manera única a la seva `secretKey` i a l'`election ID` d'un procés de votació concret.
 
-Tot i que el càlcul és intensiu en CPU i memòria, les ZKP es poden generar des del client de l'usuari, en maquinari modest. Al protocol de [Vocdoni](https://vocdoni.app), la prova la validen els nodes de la [Vochain](https://vocdoni.io/ca/developers/), els miners i qualsevol tercer que monitori el procés.
+Tot i que el càlcul és intensiu en CPU i memòria, les ZKP es poden generar des del client de l'usuari, en maquinari modest. Al protocol de [Vocdoni](https://app.vocdoni.io/ca), la prova la validen els nodes de la [Vochain](https://vocdoni.io/ca/developers/), els miners i qualsevol tercer que monitori el procés.
 
 El circuit està minimitzat i optimitzat fins als seus requisits mínims per fer-lo accessible a qualsevol tipus de maquinari de client. Aquesta és la raó per la qual no fem servir verificació de signatura sinó un enfocament basat en secretKey.
 
@@ -108,7 +108,7 @@ Tots els paràmetres són `string` o `[]string` que representen `bigInt` o `[]bi
 - Pots trobar més detalls a l'[especificació de l'arbre de Merkle](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf).
 - Per poder introduir aquests siblings al circuit, el paràmetre `nLevels` del circuit és fix, així que `siblings.length` també ha de ser fix.
 - La `siblings.length` dependrà del zk-Circuit que es faci servir, concretament del paràmetre `nLevels` del circuit
-- La lògica que cal implementar al costat de l'usuari es pot trobar aquí (go), línies 67-70, i aquí (js), línia 23: `while (siblings.length < this.levels) siblings.push(BigInt(0));`
+- La lògica que cal implementar al costat de l'usuari es pot trobar [aquí](https://github.com/vocdoni/zk-franchise-proof-circuit) (go), línies 67-70, i [aquí](https://github.com/vocdoni/zk-franchise-proof-circuit) (js), línia 23: `while (siblings.length < this.levels) siblings.push(BigInt(0));`
 - `index`: el determina la Vochain en afegir la `zkCensusKey` de l'usuari a l'arbre del cens
 - `secretKey`: la genera l'usuari
 - `voteValue`: valor amb hash del vot de l'usuari, format per dos enters grans.
@@ -133,7 +133,7 @@ Per respondre la pregunta «com es pot fer servir aquesta tecnologia per a les v
 
 - Actualment, la criptografia interna d'Ethereum, les seves estructures de dades i el seu arbre de merkle no són compatibles amb zk-SNARKs, així que les opcions són limitades (de moment).
 - Vocdoni suporta actualment el [vot amb proves d'emmagatzematge d'Ethereum](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21), que ara mateix és la manera més segura i sense confiança d'executar votacions offchain sense gas (implementat al frontend de Aragon Voice)
-- Tot i que Vocdoni encara no ofereix execució vinculant offchain completa (votar dins d'Ethereum requereix un enfocament optimista), hem fet proves de concepte en aquest àmbit i seguim investigant per assolir totes les propietats (aviat arribaran nous dissenys i proves de concepte).
+- Tot i que Vocdoni encara no ofereix execució vinculant offchain completa (votar dins d'Ethereum requereix un enfocament optimista), hem fet [proves de concepte en aquest àmbit](/blog/binding-execution-zkrollups) i seguim investigant per assolir totes les propietats (aviat arribaran nous dissenys i proves de concepte).
 
 La manera com Vocdoni pot suportar actualment el vot anònim en DAOs és seguint aquests passos:
 

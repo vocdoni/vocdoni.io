@@ -97,7 +97,7 @@ Binding Execution on Ethereum with zkSNARKs - proposal
 
 ### **Voting Smart Contract**
 
-- Registers the voting process, including: the ERC20 smart contract address, the slot index of the ERC20 address→balance mapping, the state root hash for the voting process start block, and the process parameters for computing the vote tally (see the Vocdoni [Ballot Protocol](https://vocdoni.io/en/developers/)).
+- Registers the voting process, including: the ERC20 smart contract address, the slot index of the ERC20 address→balance mapping, the state root hash for the voting process start block, and the process parameters for computing the vote tally (see the Vocdoni [Ballot Protocol](/blog/vocdoni-ballot-protocol)).
 - Listens for the registration of new votes via zk-Rollup, a SNARK that proves:
 - The result calculation.
 - The vote signature is made by a BabyJubJub key.
@@ -145,7 +145,7 @@ The inputs of the smart contract function call for uploading the coordinator res
 
 ## **Proof of Concept Implementation**
 
-We have implemented the minimum viable smart contracts and circuits to check the costs and viability of the solution here. This PoC only includes the user registry, vote aggregation, and fraud proofs verification.
+We have implemented the minimum viable smart contracts and circuits to check the costs and viability of the [solution here](https://web.archive.org/web/20251113160129/https://github.com/vocdoni/voterollup). This PoC only includes the user registry, vote aggregation, and fraud proofs verification.
 
 Our testing incurred the following gas costs:
 

@@ -97,7 +97,7 @@ Verbindliche Ausführung auf Ethereum mit zkSNARKs – Vorschlag
 
 ### **Voting-Smart-Contract**
 
-- Registriert den Abstimmungsprozess, darunter: die Adresse des ERC20-Smart-Contracts, den Slot-Index des Mappings ERC20-Adresse→Guthaben, den State Root Hash zum Startblock des Abstimmungsprozesses sowie die Prozessparameter für die Auszählung (siehe das Vocdoni-[Ballot-Protokoll](https://vocdoni.io/de/developers/)).
+- Registriert den Abstimmungsprozess, darunter: die Adresse des ERC20-Smart-Contracts, den Slot-Index des Mappings ERC20-Adresse→Guthaben, den State Root Hash zum Startblock des Abstimmungsprozesses sowie die Prozessparameter für die Auszählung (siehe das Vocdoni-[Ballot-Protokoll](/blog/vocdoni-ballot-protocol)).
 - Wartet auf die Registrierung neuer Stimmen per zk-Rollup – ein SNARK, der Folgendes beweist:
 - Die Ergebnisberechnung.
 - Die Stimmsignatur stammt von einem BabyJubJub-Schlüssel.
@@ -145,7 +145,7 @@ Die Eingaben des Smart-Contract-Funktionsaufrufs zum Hochladen der Koordinator-E
 
 ## **Proof-of-Concept-Implementierung**
 
-Wir haben die minimal notwendigen Smart Contracts und Circuits implementiert, um Kosten und Machbarkeit der Lösung zu prüfen – hier. Dieser PoC umfasst nur die Nutzerregistrierung, die Stimmenaggregation und die Verifikation von Fraud Proofs.
+Wir haben die minimal notwendigen Smart Contracts und Circuits implementiert, um Kosten und Machbarkeit der Lösung zu prüfen – [hier](https://web.archive.org/web/20251113160129/https://github.com/vocdoni/voterollup). Dieser PoC umfasst nur die Nutzerregistrierung, die Stimmenaggregation und die Verifikation von Fraud Proofs.
 
 Unsere Tests ergaben folgende Gas-Kosten:
 

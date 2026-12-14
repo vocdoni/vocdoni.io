@@ -97,7 +97,7 @@ Execució vinculant a Ethereum amb zkSNARKs - proposta
 
 ### **Contracte intel·ligent de votació**
 
-- Registra el procés de votació, incloent-hi: l'adreça del contracte intel·ligent ERC20, l'índex de slot del mapatge adreça→saldo de l'ERC20, el hash de l'arrel d'estat del bloc d'inici del procés de votació i els paràmetres del procés per computar el recompte de vots (vegeu el [Ballot Protocol](https://vocdoni.io/ca/developers/) de Vocdoni).
+- Registra el procés de votació, incloent-hi: l'adreça del contracte intel·ligent ERC20, l'índex de slot del mapatge adreça→saldo de l'ERC20, el hash de l'arrel d'estat del bloc d'inici del procés de votació i els paràmetres del procés per computar el recompte de vots (vegeu el [Ballot Protocol](/blog/vocdoni-ballot-protocol) de Vocdoni).
 - Escolta el registre de vots nous via zk-Rollup, un SNARK que demostra:
 - El càlcul del resultat.
 - Que la signatura del vot està feta amb una clau BabyJubJub.
@@ -145,7 +145,7 @@ Les entrades de la crida a la funció del contracte intel·ligent per pujar els 
 
 ## **Implementació de la prova de concepte**
 
-Hem implementat els contractes intel·ligents i circuits mínims viables per comprovar els costos i la viabilitat de la solució aquí. Aquesta PoC només inclou el registre d'usuaris, l'agregació de vots i la verificació de proves de frau.
+Hem implementat els contractes intel·ligents i circuits mínims viables per comprovar els costos i la viabilitat de la solució [aquí](https://web.archive.org/web/20251113160129/https://github.com/vocdoni/voterollup). Aquesta PoC només inclou el registre d'usuaris, l'agregació de vots i la verificació de proves de frau.
 
 Les nostres proves van donar els costos de gas següents:
 

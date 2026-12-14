@@ -65,7 +65,7 @@ Zirkuituaren sorkuntza [konfiantzazko ezarpen-zeremonia](https://medium.com/qed-
 2. Hauteslearen `zkCensusKey`-a erroldaren Merkle zuhaitzean sartuta dagoela.
 3. Hauteslearen `nullifier`-a modu bakarrean dagokiela haren `secretKey`-ari eta bozketa-prozesu jakin baten `election ID`-ari.
 
-Kalkulua PUZ eta memoria aldetik intentsiboa bada ere, ZKPak erabiltzailearen bezeroan sor daitezke, hardware apalean exekutatuta. [Vocdoni](https://vocdoni.app) protokoloan, froga [Vochain](https://vocdoni.io/eu/developers/) nodoek, meatzariek eta prozesua behatzen duen edozein hirugarrenek balidatzen dute.
+Kalkulua PUZ eta memoria aldetik intentsiboa bada ere, ZKPak erabiltzailearen bezeroan sor daitezke, hardware apalean exekutatuta. [Vocdoni](https://app.vocdoni.io/eu) protokoloan, froga [Vochain](https://vocdoni.io/eu/developers/) nodoek, meatzariek eta prozesua behatzen duen edozein hirugarrenek balidatzen dute.
 
 Zirkuitua bere gutxieneko eskakizunetaraino minimizatu eta optimizatu da, edozein bezero-hardwarerentzat eskuragarri izan dadin. Horregatik ez da sinadura-egiaztapenik erabiltzen, secretKey bidezko planteamendua baizik.
 
@@ -108,7 +108,7 @@ Parametro guztiak `string` edo `[]string` dira, eta `bigInt` edo `[]bigInt` adie
 - Xehetasun gehiago [Merkle zuhaitzaren zehaztapenean](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf) aurki daitezke.
 - Sibling horiek zirkuituan sartzeko, zirkuituaren `nLevels` finkoa da; beraz, `siblings.length` ere finkoa izan behar da.
 - `siblings.length` erabilitako zk-Circuit-aren araberakoa izango da, zehazki zirkuituaren `nLevels` parametroaren araberakoa
-- Erabiltzailearen aldean inplementatu beharreko logika hemen (go), 67-70 lerroak eta hemen (js), 23. lerroa aurki daiteke: `while (siblings.length < this.levels) siblings.push(BigInt(0));`
+- Erabiltzailearen aldean inplementatu beharreko logika [hemen](https://github.com/vocdoni/zk-franchise-proof-circuit) (go), 67-70 lerroak eta [hemen](https://github.com/vocdoni/zk-franchise-proof-circuit) (js), 23. lerroa aurki daiteke: `while (siblings.length < this.levels) siblings.push(BigInt(0));`
 - `index`: Vochain-ek zehazten du, erabiltzailearen `zkCensusKey`-a errolda-zuhaitzean gehitzean
 - `secretKey`: erabiltzaileak sortzen du
 - `voteValue`: erabiltzailearen botoaren hash balioa, bi osoko handiz osatua.
@@ -133,7 +133,7 @@ Eta zirkuiturako `voteValue`-ren json sarrera hau litzateke: `"voteValue": [b1, 
 
 - Gaur egun, Ethereumen barne-kriptografia, datu-egiturak eta merkle zuhaitza ez dira zk-SNARKekin bateragarriak; beraz, aukerak mugatuak dira (oraingoz).
 - Vocdonik gaur egun [Ethereumeko biltegiratze-froga bidezko bozketa](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21) onartzen du; hori da, gaur-gaurkoz, kateaz kanpoko gasik gabeko bozketak exekutatzeko modurik seguru eta konfiantza-beharrik gabekoena (Aragon Voice frontend-ean inplementatua)
-- Vocdonik oraindik ez du eskaintzen kateaz kanpoko exekuzio lotesle osoa (Ethereumen barruan bozkatzeak planteamendu optimista bat eskatzen du), baina kontzeptu-proba batzuk egin ditugu esparru honetan, eta ikertzen jarraitzen dugu propietate osoak lortzeko (diseinu eta kontzeptu-proba berriak iritsiko dira laster).
+- Vocdonik oraindik ez du eskaintzen kateaz kanpoko exekuzio lotesle osoa (Ethereumen barruan bozkatzeak planteamendu optimista bat eskatzen du), baina [kontzeptu-proba batzuk](/blog/binding-execution-zkrollups) egin ditugu esparru honetan, eta ikertzen jarraitzen dugu propietate osoak lortzeko (diseinu eta kontzeptu-proba berriak iritsiko dira laster).
 
 Vocdonik gaur egun urrats hauen bidez onar dezake DAOetan modu anonimoan bozkatzea:
 

@@ -97,7 +97,7 @@ Exécution contraignante sur Ethereum avec les zk-SNARKs : proposition.
 
 ### **Contrat intelligent de vote**
 
-- Enregistre le processus de vote, avec notamment : l'adresse du contrat ERC20, l'index du slot du mapping adresse→solde de l'ERC20, le hash de la racine d'état (state root) au bloc de départ du vote, et les paramètres du processus pour le calcul du dépouillement (voir le [protocole de bulletin](https://vocdoni.io/fr/developers/) de Vocdoni).
+- Enregistre le processus de vote, avec notamment : l'adresse du contrat ERC20, l'index du slot du mapping adresse→solde de l'ERC20, le hash de la racine d'état (state root) au bloc de départ du vote, et les paramètres du processus pour le calcul du dépouillement (voir le [protocole de bulletin](/blog/vocdoni-ballot-protocol) de Vocdoni).
 - Écoute l'enregistrement de nouveaux votes via zk-rollup, un SNARK qui prouve :
 - le calcul du résultat ;
 - que la signature du vote est produite par une clé BabyJubJub.
@@ -145,7 +145,7 @@ Les entrées de l'appel à la fonction du contrat intelligent pour publier les r
 
 ## **Implémentation de la preuve de concept**
 
-Nous avons implémenté les contrats intelligents et les circuits minimaux pour évaluer les coûts et la viabilité de la solution, disponibles ici. Cette preuve de concept ne couvre que le registre des utilisateurs, l'agrégation des votes et la vérification des preuves de fraude.
+Nous avons implémenté les contrats intelligents et les circuits minimaux pour évaluer les coûts et la viabilité de la solution, disponibles [ici](https://web.archive.org/web/20251113160129/https://github.com/vocdoni/voterollup). Cette preuve de concept ne couvre que le registre des utilisateurs, l'agrégation des votes et la vérification des preuves de fraude.
 
 Nos tests ont donné les coûts en gas suivants :
 

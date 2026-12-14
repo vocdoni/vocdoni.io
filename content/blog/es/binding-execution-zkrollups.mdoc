@@ -97,7 +97,7 @@ Ejecución vinculante en Ethereum con zkSNARKs: propuesta
 
 ### **Contrato inteligente de votación**
 
-- Registra el proceso de votación, que incluye: la dirección del contrato inteligente ERC20, el índice del slot del mapeo dirección→saldo del ERC20, el hash de la raíz de estado del bloque de inicio del proceso y los parámetros del proceso para computar el escrutinio (véase el [protocolo de papeleta](https://vocdoni.io/es/developers/) de Vocdoni).
+- Registra el proceso de votación, que incluye: la dirección del contrato inteligente ERC20, el índice del slot del mapeo dirección→saldo del ERC20, el hash de la raíz de estado del bloque de inicio del proceso y los parámetros del proceso para computar el escrutinio (véase el [protocolo de papeleta](/blog/vocdoni-ballot-protocol) de Vocdoni).
 - Escucha el registro de nuevos votos vía zk-Rollup, un SNARK que demuestra:
 - El cálculo del resultado.
 - Que la firma del voto se ha hecho con una clave BabyJubJub.
@@ -145,7 +145,7 @@ Las entradas de la llamada a la función del contrato inteligente para subir los
 
 ## **Implementación de la prueba de concepto**
 
-Hemos implementado los contratos inteligentes y circuitos mínimos viables para comprobar los costes y la viabilidad de la solución aquí. Esta PoC solo incluye el registro de usuarios, la agregación de votos y la verificación de pruebas de fraude.
+Hemos implementado los contratos inteligentes y circuitos mínimos viables para comprobar los costes y la viabilidad de la solución [aquí](https://web.archive.org/web/20251113160129/https://github.com/vocdoni/voterollup). Esta PoC solo incluye el registro de usuarios, la agregación de votos y la verificación de pruebas de fraude.
 
 Nuestras pruebas arrojaron los siguientes costes de gas:
 
