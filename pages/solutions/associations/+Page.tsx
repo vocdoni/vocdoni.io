@@ -135,6 +135,7 @@ export default function Page() {
           <MemberJourneyMockup copy={content?.mockups} figures={FIGURES} label={content?.how?.steps_media_caption} />
         ),
       }}
+      featureLinks={{ 3: WEIGHTED_VOTING_HREF }}
       resourceLinks={[
         { href: CASE_STUDY_HREF },
         { href: '/learn/quorum-meaning-for-online-voting' },
