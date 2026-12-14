@@ -101,7 +101,7 @@ Hi ha un avantatge afegit que ens agrada molt. El circuit embolcall PLONK el def
 
 ## Hem aportat un precompilat de BabyJubJub a ZisK
 
-DAVINCI xifra les paperetes amb ElGamal sobre BabyJubJub, la corba de circomlib. És l'opció natural a la banda del navegador: el cos base de BabyJubJub és el cos dels escalars de BN254, de manera que el xifratge és aritmètica nativa dins d'un circuit Circom.
+DAVINCI xifra les paperetes amb ElGamal sobre BabyJubJub, la corba de circomlib. És l'opció natural a la banda del navegador: el cos base de BabyJubJub és el cos dels escalars de BN254, de manera que el xifratge és aritmètica nativa dins d'un circuit Circom. Cap d'aquestes corbes és postquàntica; consulta [com Vocdoni passa a la criptografia postquàntica](/blog/vocdoni-post-quantum-cryptography).
 
 El sequencer ha de fer molta més aritmètica de BabyJubJub que el votant. Tornar a xifrar una papereta és una multiplicació escalar per cada text xifrat, és a dir, una llarga cadena de sumes de punts, i el recompte xifrat és una gran suma acumulada de textos xifrats. **Provar tot això com a instruccions RISC-V normals era el coll d'ampolla.**
 

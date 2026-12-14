@@ -101,7 +101,7 @@ Ein Bonus gefällt uns besonders. Der Schaltkreis des PLONK-Wrappers ist durch Z
 
 ## Wir haben ein BabyJubJub-Precompile zu ZisK beigesteuert
 
-DAVINCI verschlüsselt Stimmzettel mit ElGamal auf BabyJubJub, der Kurve aus circomlib. Auf der Browserseite ist das die naheliegende Wahl: Der Basiskörper von BabyJubJub ist der Skalarkörper von BN254, sodass die Verschlüsselung in einem Circom-Schaltkreis native Arithmetik ist.
+DAVINCI verschlüsselt Stimmzettel mit ElGamal auf BabyJubJub, der Kurve aus circomlib. Auf der Browserseite ist das die naheliegende Wahl: Der Basiskörper von BabyJubJub ist der Skalarkörper von BN254, sodass die Verschlüsselung in einem Circom-Schaltkreis native Arithmetik ist. Keine dieser Kurven ist post-quantensicher; lies, [wie Vocdoni zu Post-Quanten-Kryptografie wechselt](/blog/vocdoni-post-quantum-cryptography).
 
 Der Sequencer muss sehr viel mehr BabyJubJub-Arithmetik ausführen als eine wählende Person. Einen Stimmzettel umzuverschlüsseln kostet eine Skalarmultiplikation pro Chiffretext, also eine lange Kette von Punktadditionen, und die verschlüsselte Auszählung ist eine große laufende Summe von Chiffretexten. **All das als gewöhnliche RISC-V-Instruktionen zu beweisen, war der Engpass.**
 

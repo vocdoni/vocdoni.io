@@ -101,7 +101,7 @@ C'è un vantaggio in più che ci piace molto. Il circuito di incapsulamento PLON
 
 ## Abbiamo contribuito a ZisK con un precompile per BabyJubJub
 
-DAVINCI cifra le schede con ElGamal su BabyJubJub, la curva di circomlib. Lato browser è la scelta naturale: il campo base di BabyJubJub è il campo scalare di BN254, quindi la cifratura è aritmetica nativa dentro un circuito Circom.
+DAVINCI cifra le schede con ElGamal su BabyJubJub, la curva di circomlib. Lato browser è la scelta naturale: il campo base di BabyJubJub è il campo scalare di BN254, quindi la cifratura è aritmetica nativa dentro un circuito Circom. Nessuna di queste curve è post-quantistica; leggi [come Vocdoni passa alla crittografia post-quantistica](/blog/vocdoni-post-quantum-cryptography).
 
 Il sequencer deve fare molta più aritmetica su BabyJubJub del votante. Ri-cifrare una scheda richiede una moltiplicazione scalare per ogni testo cifrato, cioè una lunga catena di addizioni di punti, e il conteggio cifrato è un'unica grande somma progressiva di testi cifrati. **Dimostrare tutto questo come normali istruzioni RISC-V era il collo di bottiglia.**
 

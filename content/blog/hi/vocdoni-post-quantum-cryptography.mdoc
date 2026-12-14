@@ -33,6 +33,8 @@ seo:
 
 ## हमारे प्रोटोकॉल आज कहाँ खड़े हैं
 
+यदि आप पहले बुनियादी बातें जानना चाहते हैं, तो [सुरक्षित ऑनलाइन वोटिंग कैसे काम करती है](/learn/how-secure-online-voting-works) और [अनाम वोटिंग कैसे काम करती है](/learn/anonymous-voting-explained) पढ़ें.
+
 [DAVINCI](/blog/davinci-universal-voting-protocol) मतपत्रों को BabyJubJub इलिप्टिक कर्व पर ElGamal से एन्क्रिप्ट करता है और BN254 कर्व पर Groth16 zk-SNARKs से उन्हें साबित करता है, जैसा हमने [DAVINCI के पिछले अपडेट](/blog/davinci-paper-zisk-sequencer) में बताया था। [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), यानी आज Vocdoni App के पीछे का प्रोटोकॉल, secp256k1 हस्ताक्षर और curve25519 पर NaCl एन्क्रिप्शन इस्तेमाल करता है।
 
 Shor का एल्गोरिदम, पर्याप्त बड़े क्वांटम कंप्यूटर पर चलाया जाए तो, इन सबको तोड़ देता है। मतदान प्रणाली के लिए इसके दो मतलब हैं। आज एन्क्रिप्ट हुए वोट जमा करके सालों बाद डिक्रिप्ट किए जा सकते हैं, इस हमले को ["harvest now, decrypt later"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography) यानी "अभी जमा करो, बाद में डिक्रिप्ट करो" कहा जाता है। और जब ऐसा कंप्यूटर बन जाएगा, तब प्रमाण और हस्ताक्षर जाली बनाए जा सकेंगे।

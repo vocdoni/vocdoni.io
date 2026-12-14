@@ -101,7 +101,7 @@ Hay una ventaja añadida que nos gusta mucho. El circuito del envoltorio PLONK l
 
 ## Hemos aportado un precompilado de BabyJubJub a ZisK
 
-DAVINCI cifra las papeletas con ElGamal sobre BabyJubJub, la curva de circomlib. Es la elección natural en el lado del navegador: el cuerpo base de BabyJubJub es el cuerpo escalar de BN254, así que el cifrado es aritmética nativa dentro de un circuito Circom.
+DAVINCI cifra las papeletas con ElGamal sobre BabyJubJub, la curva de circomlib. Es la elección natural en el lado del navegador: el cuerpo base de BabyJubJub es el cuerpo escalar de BN254, así que el cifrado es aritmética nativa dentro de un circuito Circom. Ninguna de estas curvas es poscuántica; consulta [cómo Vocdoni se está pasando a la criptografía poscuántica](/blog/vocdoni-post-quantum-cryptography).
 
 El secuenciador tiene que hacer muchas más operaciones con BabyJubJub que el votante. Volver a cifrar una papeleta supone una multiplicación escalar por cada texto cifrado, lo que equivale a una larga cadena de sumas de puntos, y el escrutinio cifrado es una gran suma acumulada de textos cifrados. **Demostrar todo eso como instrucciones RISC-V corrientes era el cuello de botella.**
 

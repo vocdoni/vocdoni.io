@@ -101,7 +101,7 @@ Il y a un bonus que nous apprécions beaucoup. Le circuit d'enveloppe PLONK est 
 
 ## Nous avons apporté un précompilé BabyJubJub à ZisK
 
-DAVINCI chiffre les bulletins avec ElGamal sur BabyJubJub, la courbe de circomlib. C'est le choix naturel côté navigateur : le corps de base de BabyJubJub est le corps des scalaires de BN254, si bien que le chiffrement se fait en arithmétique native dans un circuit Circom.
+DAVINCI chiffre les bulletins avec ElGamal sur BabyJubJub, la courbe de circomlib. C'est le choix naturel côté navigateur : le corps de base de BabyJubJub est le corps des scalaires de BN254, si bien que le chiffrement se fait en arithmétique native dans un circuit Circom. Aucune de ces courbes n'est post-quantique ; voyez [comment Vocdoni passe à la cryptographie post-quantique](/blog/vocdoni-post-quantum-cryptography).
 
 Le séquenceur doit effectuer bien plus d'arithmétique BabyJubJub que le votant. Re-chiffrer un bulletin demande une multiplication scalaire par texte chiffré, soit une longue chaîne d'additions de points, et le dépouillement chiffré est une grande somme cumulée de textes chiffrés. **Prouver tout cela sous forme d'instructions RISC-V ordinaires constituait le goulot d'étranglement.**
 
