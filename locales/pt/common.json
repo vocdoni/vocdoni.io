@@ -4101,7 +4101,11 @@
     },
     "app": {
       "description": "Comece grátis, importe a sua lista de associados e publique resultados que os seus membros podem verificar. Sem cartão de crédito, configuração em minutos.",
-      "title": "Software de voto online gratuito para organizações | Vocdoni"
+      "title": "Software de voto online gratuito para organizações | Vocdoni",
+      "weighted_voting": {
+        "description": "A Vocdoni suporta o voto ponderado: o voto de cada membro conta segundo as ações, a permilagem ou o tipo de sócio. Anónimo, verificável e incluído.",
+        "title": "Votação online com voto ponderado | Vocdoni"
+      }
     },
     "blog_index": {
       "description": "Novidades de produto, análises técnicas e casos de sucesso de organizações que realizam votações online seguras e verificáveis com a Vocdoni.",
@@ -5007,6 +5011,172 @@
         }
       },
       "title": "Porquê Vocdoni?"
+    }
+  },
+  "weighted_voting": {
+    "closing": {
+      "text": "Defina uma vez o peso de voto de cada membro e use-o em todas as votações ponderadas. As votações até 25 pessoas são gratuitas.",
+      "title": "Organize online a sua próxima votação ponderada"
+    },
+    "comparison": {
+      "criterion": "O que muda",
+      "equal": "Uma pessoa, um voto",
+      "eyebrow": "Voto ponderado ou igualitário",
+      "lede": "Ambos usam a mesma lista de membros e as mesmas garantias. O que muda é quanto conta cada boletim.",
+      "rows": {
+        "anonymous": {
+          "criterion": "Voto anónimo",
+          "equal": "Disponível",
+          "weighted": "Disponível"
+        },
+        "cost": {
+          "criterion": "Custo",
+          "equal": "Incluído em cada votação",
+          "weighted": "Incluído em cada votação"
+        },
+        "counts": {
+          "criterion": "Quanto conta um boletim",
+          "equal": "Uma vez, igual para todos",
+          "weighted": "Tanto quanto o peso de voto de quem vota"
+        },
+        "result": {
+          "criterion": "O que mostra o resultado",
+          "equal": "Os votos de cada resposta",
+          "weighted": "Os votos ponderados de cada resposta"
+        },
+        "setup": {
+          "criterion": "O que prepara",
+          "equal": "A sua lista de membros",
+          "weighted": "A sua lista de membros, com um peso de voto para cada um"
+        },
+        "uses": {
+          "criterion": "Usos habituais",
+          "equal": "Eleições da direção, associações, sindicatos e clubes",
+          "weighted": "Assembleias de acionistas, federações, condomínios"
+        }
+      },
+      "title": "Voto ponderado ou uma pessoa, um voto?",
+      "weighted": "Voto ponderado"
+    },
+    "cta_primary": "Crie a sua votação ponderada",
+    "example": {
+      "answer": "Resposta",
+      "equal_title": "Uma pessoa, um voto",
+      "eyebrow": "Exemplo prático",
+      "lede": "Três membros de uma federação, cada um com o peso de voto que os estatutos lhe dão, votam uma proposta.",
+      "member": "Membro {{letter}}",
+      "member_column": "Membro",
+      "no": "Não",
+      "outcome": "Resultado: {{choice}}",
+      "power_column": "Peso de voto",
+      "share": "Percentagem",
+      "takeaway": "Contando uma pessoa, um voto, os dois membros mais pequenos vencem o maior. Com voto ponderado, decide o membro que detém a maior parte do peso de voto. Por isso os pesos têm de ser exatamente os que os seus estatutos ou regulamento definem.",
+      "tie": "Resultado: empate",
+      "title": "Os mesmos boletins, dois resultados diferentes",
+      "vote_column": "Voto",
+      "votes_column": "Votos",
+      "weighted_title": "Ponderado pelo peso de voto",
+      "weighted_votes_column": "Votos ponderados",
+      "yes": "Sim"
+    },
+    "eyebrow": "Vocdoni App",
+    "faq": {
+      "eyebrow": "Perguntas frequentes",
+      "items": [
+        {
+          "question": "O que é o voto ponderado?",
+          "answer": "O voto ponderado é uma votação em que cada boletim conta segundo o peso de quem vota, em vez de contar uma vez. O peso vem normalmente dos seus estatutos ou regulamento: as ações de um acionista, a permilagem de uma fração num condomínio ou os sócios que uma organização membro representa. Ganha a resposta com mais peso de voto, que nem sempre é a que tem mais votantes."
+        },
+        {
+          "question": "O voto ponderado pode ser anónimo?",
+          "answer": "Sim. O voto ponderado e o voto anónimo são definições independentes, e pode ativar ambas na mesma votação. A Vocdoni verifica que a pessoa tem direito a votar e quanto peso de voto tem, e depois autoriza o seu boletim com uma assinatura cega: o boletim conta com o peso certo e ninguém, nem a sua organização nem a Vocdoni, o consegue ligar a quem vota. Como em qualquer contagem ponderada, numa votação muito pequena um peso que só um membro tem pode ser reconhecível nos totais."
+        },
+        {
+          "question": "Como carrego os pesos?",
+          "answer": "Acrescente-os à sua lista de membros, onde cada membro tem um campo peso de voto. Escreva o número de cada membro, ou importe um ficheiro CSV, XLSX, XLS ou ODS e associe a coluna dos pesos ao peso de voto. O peso de voto é um número inteiro, e um membro sem valor conta como 1. Depois, escolha o voto ponderado ao criar a votação."
+        },
+        {
+          "question": "Uma votação pode misturar voto ponderado e igualitário?",
+          "answer": "Cada votação é ponderada ou de uma pessoa, um voto, e escolhe isso ao criá-la. Como os pesos estão na sua lista de membros, os mesmos membros podem participar numa votação ponderada e numa igualitária, por exemplo uma deliberação contada por ações e a eleição da direção contada por pessoas."
+        },
+        {
+          "question": "A Vocdoni serve para o voto ponderado em cooperativas e assembleias de acionistas?",
+          "answer": "Sim. Defina o peso de voto de cada membro tal como o fixam os seus estatutos ou regulamento, como as ações numa assembleia de acionistas ou o peso de cada entidade numa cooperativa de grau superior ou numa federação, e a Vocdoni aplica-o a cada boletim. Se uma decisão pode ser tomada por voto ponderado depende dos seus estatutos e da lei que lhe é aplicável, por isso confirme-os antes de começar."
+        },
+        {
+          "question": "Como são mostrados os resultados ponderados?",
+          "answer": "Cada resposta mostra os seus votos ponderados, ou seja, a soma do peso de voto de todos os que a escolheram, e a sua percentagem do total. O relatório de resultados assinado, um extra opcional, regista também o peso de voto total dos eleitores, o peso de voto utilizado e a participação ponderada."
+        },
+        {
+          "question": "O voto ponderado custa mais?",
+          "answer": "Não. O voto ponderado está incluído em cada votação, sem custos adicionais. Paga uma vez por votação, conforme o número de pessoas que podem votar, e as votações até 25 pessoas são gratuitas."
+        }
+      ],
+      "title": "Voto ponderado: perguntas frequentes"
+    },
+    "hero": {
+      "answer": "A Vocdoni suporta o voto ponderado: o voto de cada membro conta segundo um peso que define, como as suas ações, a permilagem da sua fração ou o seu tipo de sócio, em vez de uma pessoa, um voto. Funciona com o voto anónimo, por isso ninguém consegue ligar um boletim à pessoa que o emitiu, e o resultado continua verificável.",
+      "note": "O voto ponderado está incluído em cada votação, sem custos adicionais."
+    },
+    "how": {
+      "eyebrow": "Como funciona",
+      "lede": "Define o peso de voto de cada membro uma única vez, na sua lista de membros, e usa-o em todas as votações ponderadas.",
+      "notes_title": "Bom saber",
+      "notes": {
+        "defaults": "Um membro sem peso de voto definido conta como 1, e um membro com 0 não pode votar numa votação ponderada.",
+        "report": "O relatório de resultados assinado, um extra opcional, regista também o peso de voto total dos eleitores e a participação ponderada.",
+        "whole_numbers": "O peso de voto é um número inteiro. Para usar um coeficiente como 4,25%, aplique a mesma escala a todos os membros e introduza 425."
+      },
+      "steps": {
+        "power": {
+          "description": "Escreva-o para cada membro, ou importe a sua lista de membros a partir de um ficheiro CSV, XLSX, XLS ou ODS e associe a coluna dos pesos ao campo peso de voto.",
+          "title": "Dê a cada membro um peso de voto"
+        },
+        "result": {
+          "description": "Cada resposta mostra os seus votos ponderados, ou seja, a soma do peso de voto de todos os que a escolheram, e a sua percentagem do total.",
+          "title": "Consulte o resultado ponderado"
+        },
+        "setting": {
+          "description": "Ao criar a votação, escolha o peso de voto ponderado em vez de uma pessoa, um voto. O voto anónimo é outro interruptor nas mesmas definições.",
+          "title": "Escolha o voto ponderado"
+        },
+        "vote": {
+          "description": "Quem vota entra com as credenciais que escolheu e vê quanto conta o seu voto antes de o emitir.",
+          "title": "Os membros votam como sempre"
+        }
+      },
+      "title": "Da sua lista de membros a um resultado ponderado"
+    },
+    "uses": {
+      "eyebrow": "Usos habituais",
+      "items": {
+        "agm": {
+          "description": "Cada acionista vota na proporção das ações que detém.",
+          "title": "Assembleias gerais de empresas"
+        },
+        "cooperatives": {
+          "description": "Cooperativas de grau superior e qualquer cooperativa cujos estatutos ponderem o voto.",
+          "title": "Cooperativas"
+        },
+        "federations": {
+          "description": "As organizações membro votam com um peso que reflete, por exemplo, quantos sócios representam.",
+          "title": "Federações e entidades de segundo grau"
+        },
+        "owners": {
+          "description": "Cada condómino vota com a permilagem da sua fração.",
+          "title": "Condomínios"
+        },
+        "professional": {
+          "description": "Cada categoria de membros tem o peso de voto que as suas regras lhe atribuem.",
+          "title": "Ordens profissionais"
+        },
+        "proxies": {
+          "description": "Um representante vota com a soma do peso de voto dos membros que nele delegaram.",
+          "title": "Votos por representação"
+        }
+      },
+      "lede": "Sempre que os seus estatutos ou regulamento dão a alguns membros mais peso do que a outros.",
+      "title": "Onde faz sentido o voto ponderado"
     }
   }
 }

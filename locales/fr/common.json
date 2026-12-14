@@ -4101,7 +4101,11 @@
     },
     "app": {
       "description": "Commencez gratuitement, importez votre liste de membres et publiez des résultats que vos membres peuvent vérifier. Sans carte bancaire, en quelques minutes.",
-      "title": "Logiciel de vote en ligne gratuit pour organisations | Vocdoni"
+      "title": "Logiciel de vote en ligne gratuit pour organisations | Vocdoni",
+      "weighted_voting": {
+        "description": "Vocdoni prend en charge le vote pondéré : chaque voix compte selon les parts, les tantièmes ou le type de membre. Anonyme, vérifiable et inclus.",
+        "title": "Vote pondéré en ligne | Vocdoni"
+      }
     },
     "blog_index": {
       "description": "Nouveautés produit, analyses techniques et témoignages d'organisations qui organisent des votes en ligne sûrs et vérifiables avec Vocdoni.",
@@ -5007,6 +5011,172 @@
         }
       },
       "title": "Pourquoi Vocdoni ?"
+    }
+  },
+  "weighted_voting": {
+    "closing": {
+      "text": "Définissez une seule fois le poids du vote de chaque membre et utilisez-le dans tous vos votes pondérés. Les votes jusqu'à 25 personnes sont gratuits.",
+      "title": "Organisez en ligne votre prochain vote pondéré"
+    },
+    "comparison": {
+      "criterion": "Ce qui change",
+      "equal": "Une personne, une voix",
+      "eyebrow": "Vote pondéré ou égalitaire",
+      "lede": "Les deux utilisent la même liste de membres et les mêmes garanties. Ce qui change, c'est le poids de chaque bulletin.",
+      "rows": {
+        "anonymous": {
+          "criterion": "Vote anonyme",
+          "equal": "Disponible",
+          "weighted": "Disponible"
+        },
+        "cost": {
+          "criterion": "Coût",
+          "equal": "Inclus dans chaque vote",
+          "weighted": "Inclus dans chaque vote"
+        },
+        "counts": {
+          "criterion": "Ce que compte un bulletin",
+          "equal": "Une fois, pareil pour tout le monde",
+          "weighted": "Autant que le poids du vote de l'électeur"
+        },
+        "result": {
+          "criterion": "Ce que montre le résultat",
+          "equal": "Les voix de chaque réponse",
+          "weighted": "Les voix pondérées de chaque réponse"
+        },
+        "setup": {
+          "criterion": "Ce que vous préparez",
+          "equal": "Votre liste de membres",
+          "weighted": "Votre liste de membres, avec un poids du vote pour chacun"
+        },
+        "uses": {
+          "criterion": "Usages courants",
+          "equal": "Élections du conseil, associations, syndicats et clubs",
+          "weighted": "Assemblées d'actionnaires, fédérations, copropriétés"
+        }
+      },
+      "title": "Vote pondéré ou une personne, une voix ?",
+      "weighted": "Vote pondéré"
+    },
+    "cta_primary": "Créez votre vote pondéré",
+    "example": {
+      "answer": "Réponse",
+      "equal_title": "Une personne, une voix",
+      "eyebrow": "Exemple chiffré",
+      "lede": "Trois membres d'une fédération, chacun avec le poids du vote que lui donnent les statuts, votent sur une proposition.",
+      "member": "Membre {{letter}}",
+      "member_column": "Membre",
+      "no": "Non",
+      "outcome": "Résultat : {{choice}}",
+      "power_column": "Poids du vote",
+      "share": "Part",
+      "takeaway": "En comptant une personne, une voix, les deux petits membres l'emportent sur le grand. En vote pondéré, c'est le membre qui détient la plus grande part du poids du vote qui décide. C'est pourquoi les poids doivent être exactement ceux que fixent vos statuts ou votre règlement.",
+      "tie": "Résultat : égalité",
+      "title": "Les mêmes bulletins, deux résultats différents",
+      "vote_column": "Choix",
+      "votes_column": "Voix",
+      "weighted_title": "Pondéré par le poids du vote",
+      "weighted_votes_column": "Voix pondérées",
+      "yes": "Oui"
+    },
+    "eyebrow": "Vocdoni App",
+    "faq": {
+      "eyebrow": "Questions fréquentes",
+      "items": [
+        {
+          "question": "Qu'est-ce que le vote pondéré ?",
+          "answer": "Le vote pondéré est un vote dans lequel chaque bulletin compte selon le poids de l'électeur, au lieu de compter une seule fois. Ce poids vient en général de vos statuts ou de votre règlement : les actions d'un actionnaire, les tantièmes d'un lot en copropriété ou le nombre de membres que représente une organisation membre. La réponse qui l'emporte est celle qui réunit le plus de poids, ce qui n'est pas toujours celle qui réunit le plus d'électeurs."
+        },
+        {
+          "question": "Un vote pondéré peut-il être anonyme ?",
+          "answer": "Oui. Le vote pondéré et le vote anonyme sont deux réglages distincts, et vous pouvez activer les deux dans le même vote. Vocdoni vérifie que la personne a le droit de voter et quel est son poids du vote, puis autorise son bulletin avec une signature aveugle : le bulletin compte avec le bon poids, et personne, ni votre organisation ni Vocdoni, ne peut le relier à l'électeur. Comme dans tout décompte pondéré, dans un très petit vote un poids détenu par un seul membre peut se reconnaître dans les totaux."
+        },
+        {
+          "question": "Comment importer les poids ?",
+          "answer": "Ajoutez-les à votre liste de membres, où chaque membre a un champ poids du vote. Saisissez le nombre pour chaque membre, ou importez un fichier CSV, XLSX, XLS ou ODS et associez la colonne des poids au poids du vote. Le poids du vote est un nombre entier, et un membre sans valeur compte pour 1. Choisissez ensuite le vote pondéré en créant le vote."
+        },
+        {
+          "question": "Peut-on mélanger vote pondéré et vote égalitaire dans un même vote ?",
+          "answer": "Chaque vote est soit pondéré, soit à une personne, une voix, et vous le choisissez en le créant. Comme les poids sont dans votre liste de membres, les mêmes membres peuvent participer à un vote pondéré et à un vote égalitaire, par exemple une résolution décomptée par actions et l'élection du conseil décomptée par tête."
+        },
+        {
+          "question": "Vocdoni convient-il au vote pondéré des coopératives et des assemblées d'actionnaires ?",
+          "answer": "Oui. Définissez le poids du vote de chaque membre comme le prévoient vos statuts ou votre règlement, par exemple les actions pour une assemblée d'actionnaires ou le poids de chaque organisation dans une union de coopératives ou une fédération, et Vocdoni l'applique à chaque bulletin. La possibilité de prendre une décision par vote pondéré dépend de vos statuts et du droit qui vous est applicable : vérifiez-les avant de commencer."
+        },
+        {
+          "question": "Comment les résultats pondérés sont-ils affichés ?",
+          "answer": "Chaque réponse affiche ses voix pondérées, c'est-à-dire la somme des poids du vote de tous ceux qui l'ont choisie, et sa part du total. Le rapport de résultats signé, une option payante, indique aussi le poids total des votants inscrits, le poids utilisé et la participation pondérée."
+        },
+        {
+          "question": "Le vote pondéré coûte-t-il plus cher ?",
+          "answer": "Non. Le vote pondéré est inclus dans chaque vote, sans frais supplémentaires. Vous payez une fois par vote, selon le nombre de personnes qui peuvent voter, et les votes jusqu'à 25 personnes sont gratuits."
+        }
+      ],
+      "title": "Vote pondéré : questions fréquentes"
+    },
+    "hero": {
+      "answer": "Vocdoni prend en charge le vote pondéré : la voix de chaque membre compte selon un poids que vous définissez, comme ses parts, ses tantièmes ou son type de membre, au lieu d'une personne, une voix. Il fonctionne avec le vote anonyme, si bien que personne ne peut relier un bulletin à la personne qui l'a déposé, et le résultat reste vérifiable.",
+      "note": "Le vote pondéré est inclus dans chaque vote, sans frais supplémentaires."
+    },
+    "how": {
+      "eyebrow": "Comment ça marche",
+      "lede": "Vous définissez une seule fois le poids du vote de chaque membre, dans votre liste de membres, et vous l'utilisez dans tous vos votes pondérés.",
+      "notes_title": "Bon à savoir",
+      "notes": {
+        "defaults": "Un membre sans poids du vote défini compte pour 1, et un membre à 0 ne peut pas voter dans un vote pondéré.",
+        "report": "Le rapport de résultats signé, une option payante, indique aussi le poids total des votants inscrits et la participation pondérée.",
+        "whole_numbers": "Le poids du vote est un nombre entier. Pour un coefficient comme 4,25 %, appliquez la même échelle à tous les membres et saisissez 425."
+      },
+      "steps": {
+        "power": {
+          "description": "Saisissez-le pour chaque membre, ou importez votre liste de membres depuis un fichier CSV, XLSX, XLS ou ODS et associez la colonne des poids au champ poids du vote.",
+          "title": "Donnez un poids du vote à chaque membre"
+        },
+        "result": {
+          "description": "Chaque réponse affiche ses voix pondérées, c'est-à-dire la somme des poids du vote de tous ceux qui l'ont choisie, et sa part du total.",
+          "title": "Lisez le résultat pondéré"
+        },
+        "setting": {
+          "description": "En créant le vote, choisissez un poids du vote pondéré au lieu d'une personne, une voix. Le vote anonyme est un interrupteur distinct dans les mêmes réglages.",
+          "title": "Choisissez le vote pondéré"
+        },
+        "vote": {
+          "description": "Les électeurs se connectent avec les identifiants que vous avez choisis et voient combien compte leur voix avant de voter.",
+          "title": "Les membres votent comme d'habitude"
+        }
+      },
+      "title": "De votre liste de membres à un résultat pondéré"
+    },
+    "uses": {
+      "eyebrow": "Usages courants",
+      "items": {
+        "agm": {
+          "description": "Chaque actionnaire vote en proportion des actions qu'il détient.",
+          "title": "Assemblées générales d'entreprises"
+        },
+        "cooperatives": {
+          "description": "Unions de coopératives et toute coopérative dont les statuts pondèrent les voix.",
+          "title": "Coopératives"
+        },
+        "federations": {
+          "description": "Les organisations membres votent avec un poids qui reflète, par exemple, le nombre de membres qu'elles représentent.",
+          "title": "Fédérations et organisations de second niveau"
+        },
+        "owners": {
+          "description": "Chaque copropriétaire vote avec les tantièmes de son lot.",
+          "title": "Copropriétés"
+        },
+        "professional": {
+          "description": "Chaque catégorie de membres a le poids du vote que vos règles lui attribuent.",
+          "title": "Ordres professionnels"
+        },
+        "proxies": {
+          "description": "Un mandataire vote avec la somme des poids du vote des membres qui lui ont donné procuration.",
+          "title": "Votes par procuration"
+        }
+      },
+      "lede": "Partout où vos statuts ou votre règlement donnent plus de poids à certains membres qu'à d'autres.",
+      "title": "Où le vote pondéré a sa place"
     }
   }
 }

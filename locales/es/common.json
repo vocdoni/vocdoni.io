@@ -4101,7 +4101,11 @@
     },
     "app": {
       "description": "Empieza gratis, importa tu lista de socios y publica resultados que tus miembros pueden verificar. Sin tarjeta de crédito, configura en minutos.",
-      "title": "Software de voto en línea gratuito para organizaciones | Vocdoni"
+      "title": "Software de voto en línea gratuito para organizaciones | Vocdoni",
+      "weighted_voting": {
+        "description": "Vocdoni permite el voto ponderado: el voto de cada miembro cuenta según sus acciones, su coeficiente o su tipo de socio. Anónimo, verificable e incluido.",
+        "title": "Votación online con voto ponderado | Vocdoni"
+      }
     },
     "blog_index": {
       "description": "Novedades de producto, análisis técnicos e historias de éxito de organizaciones que celebran votaciones en línea seguras y verificables con Vocdoni.",
@@ -5007,6 +5011,172 @@
         }
       },
       "title": "¿Por qué Vocdoni?"
+    }
+  },
+  "weighted_voting": {
+    "closing": {
+      "text": "Define una vez el poder de voto de cada miembro y úsalo en todas tus votaciones ponderadas. Las votaciones de hasta 25 personas son gratuitas.",
+      "title": "Organiza online tu próxima votación ponderada"
+    },
+    "comparison": {
+      "criterion": "Qué cambia",
+      "equal": "Una persona, un voto",
+      "eyebrow": "Voto ponderado o igualitario",
+      "lede": "Las dos usan la misma lista de miembros y las mismas garantías. Lo que cambia es cuánto cuenta cada papeleta.",
+      "rows": {
+        "anonymous": {
+          "criterion": "Voto anónimo",
+          "equal": "Disponible",
+          "weighted": "Disponible"
+        },
+        "cost": {
+          "criterion": "Coste",
+          "equal": "Incluido en cada votación",
+          "weighted": "Incluido en cada votación"
+        },
+        "counts": {
+          "criterion": "Cuánto cuenta una papeleta",
+          "equal": "Una vez, igual para todo el mundo",
+          "weighted": "Tanto como el poder de voto de quien vota"
+        },
+        "result": {
+          "criterion": "Qué muestra el resultado",
+          "equal": "Los votos de cada respuesta",
+          "weighted": "Los votos ponderados de cada respuesta"
+        },
+        "setup": {
+          "criterion": "Qué preparas",
+          "equal": "Tu lista de miembros",
+          "weighted": "Tu lista de miembros, con un poder de voto para cada uno"
+        },
+        "uses": {
+          "criterion": "Usos habituales",
+          "equal": "Elecciones de junta, asociaciones, sindicatos y clubes",
+          "weighted": "Juntas de accionistas, federaciones, comunidades de propietarios"
+        }
+      },
+      "title": "¿Voto ponderado o una persona, un voto?",
+      "weighted": "Voto ponderado"
+    },
+    "cta_primary": "Crea tu votación ponderada",
+    "example": {
+      "answer": "Respuesta",
+      "equal_title": "Una persona, un voto",
+      "eyebrow": "Ejemplo práctico",
+      "lede": "Tres miembros de una federación, cada uno con el poder de voto que le dan los estatutos, votan una propuesta.",
+      "member": "Miembro {{letter}}",
+      "member_column": "Miembro",
+      "no": "No",
+      "outcome": "Resultado: {{choice}}",
+      "power_column": "Poder de voto",
+      "share": "Porcentaje",
+      "takeaway": "Contando una persona, un voto, los dos miembros pequeños superan al grande. Con voto ponderado, decide el miembro que tiene la mayor parte del poder de voto. Por eso los pesos deben ser exactamente los que fijan tus estatutos o reglamento.",
+      "tie": "Resultado: empate",
+      "title": "Las mismas papeletas, dos resultados distintos",
+      "vote_column": "Voto",
+      "votes_column": "Votos",
+      "weighted_title": "Ponderado por poder de voto",
+      "weighted_votes_column": "Votos ponderados",
+      "yes": "Sí"
+    },
+    "eyebrow": "Vocdoni App",
+    "faq": {
+      "eyebrow": "Preguntas frecuentes",
+      "items": [
+        {
+          "question": "¿Qué es el voto ponderado?",
+          "answer": "El voto ponderado es una votación en la que cada papeleta cuenta según el peso de quien vota, en lugar de contar una vez. El peso suele venir de tus estatutos o reglamento: las acciones de cada accionista, el coeficiente de un inmueble en una comunidad de propietarios o los socios que representa una entidad miembro. Gana la respuesta con más poder de voto detrás, que no siempre es la que tiene más votantes."
+        },
+        {
+          "question": "¿Puede ser anónimo el voto ponderado?",
+          "answer": "Sí. El voto ponderado y el voto anónimo son ajustes independientes, y puedes activar los dos en la misma votación. Vocdoni comprueba que la persona tiene derecho a votar y cuánto poder de voto tiene, y después autoriza su papeleta con una firma ciega: la papeleta cuenta con el peso correcto y nadie, ni tu organización ni Vocdoni, puede vincularla con quien vota. Como en cualquier recuento ponderado, en una votación muy pequeña un peso que solo tiene un miembro puede reconocerse en los totales."
+        },
+        {
+          "question": "¿Cómo subo los pesos?",
+          "answer": "Añádelos a tu lista de miembros, donde cada miembro tiene un campo de poder de voto. Escribe el número de cada miembro, o importa un archivo CSV, XLSX, XLS u ODS y asigna la columna de los pesos al poder de voto. El poder de voto es un número entero, y un miembro sin valor cuenta como 1. Después, elige el voto ponderado al crear la votación."
+        },
+        {
+          "question": "¿Se puede mezclar voto ponderado e igualitario en una votación?",
+          "answer": "Cada votación es ponderada o de una persona, un voto, y lo eliges al crearla. Como los pesos están en tu lista de miembros, los mismos miembros pueden participar en una votación ponderada y en una igualitaria, por ejemplo un acuerdo por acciones y la elección de la junta por personas."
+        },
+        {
+          "question": "¿Sirve Vocdoni para el voto ponderado en cooperativas y juntas de accionistas?",
+          "answer": "Sí. Define el poder de voto de cada miembro tal como lo fijan tus estatutos o reglamento, como las acciones en una junta de accionistas o el peso de cada entidad en una cooperativa de segundo grado o una federación, y Vocdoni lo aplica a cada papeleta. Que una decisión pueda tomarse por voto ponderado depende de tus estatutos y de la ley que te aplica, así que revísalos antes de empezar."
+        },
+        {
+          "question": "¿Cómo se muestran los resultados ponderados?",
+          "answer": "Cada respuesta muestra sus votos ponderados, la suma del poder de voto de todas las personas que la eligieron, y su porcentaje del total. El informe firmado de resultados, un complemento opcional, recoge también el poder de voto total con derecho a voto, el poder de voto utilizado y la participación ponderada."
+        },
+        {
+          "question": "¿El voto ponderado cuesta más?",
+          "answer": "No. El voto ponderado está incluido en cada votación, sin coste adicional. Pagas una vez por votación, según cuántas personas pueden votar, y las votaciones de hasta 25 personas son gratuitas."
+        }
+      ],
+      "title": "Voto ponderado: preguntas frecuentes"
+    },
+    "hero": {
+      "answer": "Vocdoni permite el voto ponderado: el voto de cada miembro cuenta según un peso que tú defines, como sus acciones, un coeficiente de propiedad o su tipo de socio, en lugar de una persona, un voto. Funciona con el voto anónimo, así que nadie puede vincular una papeleta con la persona que la emitió, y el resultado sigue siendo verificable.",
+      "note": "El voto ponderado está incluido en cada votación, sin coste adicional."
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "lede": "Defines el poder de voto de cada miembro una sola vez, en tu lista de miembros, y lo usas en todas las votaciones ponderadas.",
+      "notes_title": "Conviene saber",
+      "notes": {
+        "defaults": "Un miembro sin poder de voto definido cuenta como 1, y un miembro con 0 no puede votar en una votación ponderada.",
+        "report": "El informe firmado de resultados, un complemento opcional, recoge también el poder de voto total con derecho a voto y la participación ponderada.",
+        "whole_numbers": "El poder de voto es un número entero. Para usar un coeficiente como 4,25 %, escala igual a todos los miembros e introduce 425."
+      },
+      "steps": {
+        "power": {
+          "description": "Escríbelo para cada miembro, o importa tu lista de miembros desde un archivo CSV, XLSX, XLS u ODS y asigna la columna de los pesos al campo de poder de voto.",
+          "title": "Da a cada miembro un poder de voto"
+        },
+        "result": {
+          "description": "Cada respuesta muestra sus votos ponderados, la suma del poder de voto de todas las personas que la eligieron, y su porcentaje del total.",
+          "title": "Consulta el resultado ponderado"
+        },
+        "setting": {
+          "description": "Al crear la votación, elige el poder de voto ponderado en lugar de una persona, un voto. El voto anónimo es otro interruptor en los mismos ajustes.",
+          "title": "Elige el voto ponderado para la votación"
+        },
+        "vote": {
+          "description": "Quien vota accede con las credenciales que hayas elegido y ve cuánto cuenta su voto antes de emitirlo.",
+          "title": "Los miembros votan como siempre"
+        }
+      },
+      "title": "De tu lista de miembros a un resultado ponderado"
+    },
+    "uses": {
+      "eyebrow": "Usos habituales",
+      "items": {
+        "agm": {
+          "description": "Cada accionista vota en proporción a las acciones que tiene.",
+          "title": "Juntas generales de empresas"
+        },
+        "cooperatives": {
+          "description": "Cooperativas de segundo grado y cualquier cooperativa cuyos estatutos ponderen el voto.",
+          "title": "Cooperativas"
+        },
+        "federations": {
+          "description": "Las entidades miembro votan con un peso que refleja, por ejemplo, cuántos socios representan.",
+          "title": "Federaciones y entidades de segundo grado"
+        },
+        "owners": {
+          "description": "Cada propietario vota con el coeficiente de participación de su inmueble.",
+          "title": "Comunidades de propietarios"
+        },
+        "professional": {
+          "description": "Cada categoría de colegiado tiene el poder de voto que le asignan tus normas.",
+          "title": "Colegios profesionales"
+        },
+        "proxies": {
+          "description": "Un representante vota con la suma del poder de voto de los miembros que le han delegado.",
+          "title": "Votos delegados"
+        }
+      },
+      "lede": "Allí donde tus estatutos o reglamento dan a unos miembros más peso que a otros.",
+      "title": "Dónde encaja el voto ponderado"
     }
   }
 }

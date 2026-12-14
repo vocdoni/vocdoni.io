@@ -148,6 +148,7 @@ const buildBreadcrumbSchema = (siteUrl: string, locale: string, urlLogical: stri
 const getFaqItemsKey = (urlLogical: string) => {
   if (urlLogical === '/app') return 'app_landing.faq.items'
   if (urlLogical === '/pricing') return 'pricing.faq.items'
+  if (urlLogical === '/app/weighted-voting') return 'weighted_voting.faq.items'
   const toKey = (slug: string) => slug.replace(/-/g, '_')
   if (urlLogical.startsWith('/solutions/')) {
     const slug = urlLogical.split('/')[2]

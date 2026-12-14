@@ -4102,7 +4102,11 @@
     },
     "app": {
       "description": "Start free, import your member list, and publish results your members can verify. No credit card, set up in minutes.",
-      "title": "Free online voting software for organizations | Vocdoni"
+      "title": "Free online voting software for organizations | Vocdoni",
+      "weighted_voting": {
+        "description": "Vocdoni supports weighted voting: each member's vote counts by shares, coefficient or membership type. Anonymous, verifiable, included in every vote.",
+        "title": "Weighted voting software for organizations | Vocdoni"
+      }
     },
     "blog_index": {
       "description": "Product updates, technical deep-dives and success stories from organizations running secure, verifiable online voting with Vocdoni.",
@@ -5008,6 +5012,172 @@
         }
       },
       "title": "Why Vocdoni?"
+    }
+  },
+  "weighted_voting": {
+    "closing": {
+      "text": "Set each member's voting power once and use it in every weighted vote. Votes with up to 25 people are free.",
+      "title": "Run your next weighted vote online"
+    },
+    "comparison": {
+      "criterion": "What changes",
+      "equal": "One person, one vote",
+      "eyebrow": "Weighted vs equal voting",
+      "lede": "Both use the same member list and the same guarantees. What changes is how much each ballot counts.",
+      "rows": {
+        "anonymous": {
+          "criterion": "Anonymous voting",
+          "equal": "Available",
+          "weighted": "Available"
+        },
+        "cost": {
+          "criterion": "Cost",
+          "equal": "Included in every vote",
+          "weighted": "Included in every vote"
+        },
+        "counts": {
+          "criterion": "How a ballot counts",
+          "equal": "Once, the same for everyone",
+          "weighted": "As much as the voter's voting power"
+        },
+        "result": {
+          "criterion": "What the result shows",
+          "equal": "Votes for each answer",
+          "weighted": "Weighted votes for each answer"
+        },
+        "setup": {
+          "criterion": "What you prepare",
+          "equal": "Your member list",
+          "weighted": "Your member list, with a voting power for each member"
+        },
+        "uses": {
+          "criterion": "Typical uses",
+          "equal": "Board elections, associations, unions and clubs",
+          "weighted": "AGMs by shares, federations, owners' communities"
+        }
+      },
+      "title": "Weighted or one person, one vote?",
+      "weighted": "Weighted voting"
+    },
+    "cta_primary": "Create your weighted vote",
+    "example": {
+      "answer": "Answer",
+      "equal_title": "One person, one vote",
+      "eyebrow": "Worked example",
+      "lede": "Three members of a federation, each with the voting power its statutes give it, vote on one proposal.",
+      "member": "Member {{letter}}",
+      "member_column": "Member",
+      "no": "No",
+      "outcome": "Result: {{choice}}",
+      "power_column": "Voting power",
+      "share": "Share",
+      "takeaway": "Counted one person, one vote, the two smaller members outvote the larger one. Weighted, the member that holds most of the voting power decides. That is why the weights must be exactly the ones your statutes or bylaws define.",
+      "tie": "Result: tie",
+      "title": "The same ballots, two different results",
+      "vote_column": "Vote",
+      "votes_column": "Votes",
+      "weighted_title": "Weighted by voting power",
+      "weighted_votes_column": "Weighted votes",
+      "yes": "Yes"
+    },
+    "eyebrow": "Vocdoni App",
+    "faq": {
+      "eyebrow": "FAQ",
+      "items": [
+        {
+          "question": "What is weighted voting?",
+          "answer": "Weighted voting is a vote in which each ballot counts according to the voter's weight instead of counting once. The weight usually comes from your statutes or bylaws: the shares a shareholder holds, the coefficient of a property in an owners' community, or the members a member organization represents. The answer with the most voting power behind it wins, which is not always the one with the most voters."
+        },
+        {
+          "question": "Can weighted votes be anonymous?",
+          "answer": "Yes. Weighted voting and anonymous voting are separate settings, and you can turn both on for the same vote. Vocdoni checks that the person is eligible and how much voting power they hold, then authorizes their ballot with a blind signature: the ballot counts with the right weight, and nobody, neither your organization nor Vocdoni, can link it to the voter. As in any weighted count, in a very small vote a weight that only one member holds can be recognizable in the totals."
+        },
+        {
+          "question": "How do I upload the weights?",
+          "answer": "Add them to your member list, where every member has a voting power field. Type the number for each member, or import a CSV, XLSX, XLS or ODS file and match the column that holds the weights to voting power. Voting power is a whole number, and a member with none set counts as 1. Then choose weighted voting when you create the vote."
+        },
+        {
+          "question": "Can one vote mix weighted and equal voting?",
+          "answer": "Each vote is either weighted or one person, one vote, and you choose when you create it. Because the weights live in your member list, the same members can take part in a weighted vote and in an equal one, for example a resolution counted by shares and a board election counted by headcount."
+        },
+        {
+          "question": "Does Vocdoni support weighted voting for cooperatives and AGMs?",
+          "answer": "Yes. Set each member's voting power as your statutes or bylaws define it, such as shares for a company AGM or the weight of each member organization in a second-level cooperative or a federation, and Vocdoni applies it to every ballot. Whether a decision can be taken by weighted vote depends on your statutes and the law that applies to you, so check them before you start."
+        },
+        {
+          "question": "How are weighted results shown?",
+          "answer": "Each answer shows its weighted votes, the sum of the voting power of everyone who chose it, and its share of the total. The signed results report, an optional add-on, also records the total eligible voting power, the voting power used and the weighted participation."
+        },
+        {
+          "question": "Does weighted voting cost extra?",
+          "answer": "No. Weighted voting is included in every vote at no extra cost. You pay once per vote, priced on how many people can vote, and votes with up to 25 people are free."
+        }
+      ],
+      "title": "Weighted voting: frequently asked questions"
+    },
+    "hero": {
+      "answer": "Vocdoni supports weighted voting: each member's vote counts according to a weight you set, such as their shares, an ownership coefficient or their membership type, instead of one person, one vote. It works with anonymous voting, so nobody can link a ballot to the person who cast it, and the result stays verifiable.",
+      "note": "Weighted voting is included in every vote at no extra cost."
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "lede": "You set each member's voting power once, in your member list, and use it in every weighted vote.",
+      "notes_title": "Good to know",
+      "notes": {
+        "defaults": "A member with no voting power set counts as 1, and a member with 0 cannot vote in a weighted vote.",
+        "report": "The signed results report, an optional add-on, also records the total eligible voting power and the weighted participation.",
+        "whole_numbers": "Voting power is a whole number. To use a coefficient such as 4.25%, scale every member the same way and enter 425."
+      },
+      "steps": {
+        "power": {
+          "description": "Type it in for each member, or import your member list from a CSV, XLSX, XLS or ODS file and match the column that holds the weights to the voting power field.",
+          "title": "Give each member a voting power"
+        },
+        "result": {
+          "description": "Each answer shows its weighted votes, the sum of the voting power of everyone who chose it, and its share of the total.",
+          "title": "Read the weighted result"
+        },
+        "setting": {
+          "description": "When you create the vote, set voting power to weighted instead of one person, one vote. Anonymous voting is a separate switch in the same settings.",
+          "title": "Choose weighted voting for the vote"
+        },
+        "vote": {
+          "description": "Voters sign in with the credentials you chose and see how much their vote counts before they cast it.",
+          "title": "Members vote as usual"
+        }
+      },
+      "title": "From your member list to a weighted result"
+    },
+    "uses": {
+      "eyebrow": "Typical uses",
+      "items": {
+        "agm": {
+          "description": "Shareholders vote in proportion to the shares they hold.",
+          "title": "Company AGMs"
+        },
+        "cooperatives": {
+          "description": "Second-level cooperatives and any cooperative whose statutes weight the vote.",
+          "title": "Cooperatives"
+        },
+        "federations": {
+          "description": "Member organizations vote with a weight that reflects, for example, how many members they represent.",
+          "title": "Federations and second-level bodies"
+        },
+        "owners": {
+          "description": "Each owner votes with the ownership coefficient of their property.",
+          "title": "Owners' communities"
+        },
+        "professional": {
+          "description": "Each membership category carries the voting power your rules assign it.",
+          "title": "Professional bodies"
+        },
+        "proxies": {
+          "description": "A representative votes with the combined voting power of the members who delegated to them.",
+          "title": "Proxy votes"
+        }
+      },
+      "lede": "Wherever your statutes or bylaws give some members more say than others.",
+      "title": "Where weighted voting fits"
     }
   }
 }
