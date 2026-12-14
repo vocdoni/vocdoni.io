@@ -667,7 +667,7 @@
         {
           "heading": "Convocatòria, ordre del dia i quòrum",
           "paragraphs": [
-            "Envieu la convocatòria amb l'ordre del dia en el termini que exigeixin les vostres regles, i assegureu-vos que la plataforma pugui verificar l'assistència i el quòrum en temps real. Una junta digital hauria de facilitar la confirmació del quòrum, no dificultar-la: el sistema compta automàticament qui és present i elegible. Per saber quants membres necessiteu abans d'enviar la convocatòria, feu servir la nostra [calculadora de quòrum](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
+            "Envieu la convocatòria amb l'ordre del dia en el termini que exigeixin les vostres regles, i assegureu-vos que la plataforma pugui verificar l'assistència i el quòrum en temps real. Una junta digital hauria de facilitar la confirmació del quòrum, no dificultar-la: el sistema compta automàticament qui és present i elegible. Per saber quants membres necessiteu abans d'enviar la convocatòria, feu servir la nostra [calculadora de quòrum](/learn/quorum-meaning-for-online-voting#quorum-calculator). Per comprovar quina majoria necessita cada acord i si s'ha aprovat, feu servir la [calculadora de majories](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -750,7 +750,7 @@
           "heading": "El quòrum no és el mateix que la majoria de vot",
           "paragraphs": [
             "El quòrum decideix si el grup pot actuar. El llindar de vot decideix si una proposta s'aprova. Són dues proves diferents.",
-            "Per exemple, una associació pot necessitar {{majority}} membres presents per assolir el quòrum. Després, les normes poden exigir més de la meitat dels vots emesos per aprovar una moció ordinària. Canvis com modificar els estatuts poden requerir un llindar superior."
+            "Per exemple, una associació pot necessitar {{majority}} membres presents per assolir el quòrum. Després, les normes poden exigir més de la meitat dels vots emesos per aprovar una moció ordinària. Canvis com modificar els estatuts poden requerir un llindar superior. Per comprovar si una proposta assoleix la [majoria simple, absoluta o qualificada](/learn/simple-absolute-and-qualified-majority) que necessita, feu servir la calculadora de majories d'aquesta guia."
           ]
         },
         {
@@ -853,6 +853,195 @@
       "takeaways_title": "Punts clau",
       "title": "El vot verificable, explicat"
     },
+    "simple_absolute_and_qualified_majority": {
+      "eyebrow": "Guia",
+      "title": "Majoria absoluta, simple i qualificada: calculadora",
+      "intro": "La majoria simple exigeix més vots a favor que en contra. La majoria absoluta exigeix més de la meitat d'una base fixa, com els vots emesos o tots els membres. La majoria qualificada demana una proporció més alta, com dos terços. Aquesta guia explica cada regla amb exemples, una taula ràpida i una [calculadora de majories](#majority-calculator).",
+      "sections": [
+        {
+          "heading": "Què és una majoria",
+          "paragraphs": [
+            "Una majoria és el suport que necessita una proposta per aprovar-se. Tota regla de majoria té dues parts: un llindar, com més de la meitat o dos terços, i una base, el nombre sobre el qual es mesura aquest llindar. Gairebé tots els dubtes sobre majories vénen de la base, no del llindar.",
+            "La base poden ser els vots emesos a favor i en contra, totes les persones presents o que voten, abstencions incloses, o tots els membres amb dret a vot, també els que no hi són. Els vostres estatuts, el vostre reglament o la llei que s'aplica a la vostra organització diuen quina base val. Si només diuen \"per majoria\", el més habitual és entendre més de la meitat dels vots emesos, però confirmeu-ho abans d'obrir la votació.",
+            "Els termes no són uniformes: alguns textos fan servir majoria simple com a sinònim de majoria relativa, i majoria absoluta pot referir-se als vots emesos, als presents o a tots els membres. Per això aquesta guia indica sempre la base."
+          ]
+        },
+        {
+          "heading": "Majoria simple",
+          "paragraphs": [
+            "La majoria simple vol dir més vots a favor que en contra. Les abstencions i els vots en blanc no compten en cap sentit, de manera que una proposta es pot aprovar encara que hi doni suport menys de la meitat dels presents.",
+            "Amb {{yes}} vots a favor, {{no}} en contra i {{abstentions}} abstencions, la proposta s'aprova: necessitava {{simple_required}} vots a favor, un més que els vots en contra. Sovint es fa servir com a sinònim de majoria relativa."
+          ]
+        },
+        {
+          "heading": "Majoria absoluta",
+          "paragraphs": [
+            "La majoria absoluta vol dir més de la meitat d'una base fixa: la meitat de la base, arrodonida cap avall, més u. No depèn de quants voten en contra, sinó de quants vots o membres compta la regla. No n'hi ha prou amb exactament la meitat: la majoria absoluta de {{hundred}} vots és {{absolute_of_100}}.",
+            "La base canvia el resultat. A la votació d'exemple, la majoria absoluta dels {{votes_cast}} vots emesos és {{absolute_cast}}, així que la proposta s'aprova. Sobre els {{present}} presents, abstencions incloses, és {{absolute_present}}, i els mateixos {{yes}} vots a favor no hi arriben. Sobre els {{members}} membres és {{absolute_members}}. Quan una norma digui \"majoria absoluta\", mireu quina base anomena: vots emesos, membres presents o membres amb dret a vot.",
+            "Quan una constitució o un estatut demana majoria absoluta a un parlament, sol referir-se a tots els escons, no als que voten. El Parlament de Catalunya té [{{parliament_seats}} diputats](https://www.parlament.cat/web/composicio/resultats-electorals/escons/index.html), així que la majoria absoluta són {{parliament_absolute}}, votin els que votin."
+          ]
+        },
+        {
+          "heading": "Majoria qualificada o reforçada",
+          "paragraphs": [
+            "La majoria qualificada, també anomenada reforçada, demana més que l'absoluta: almenys dos terços, tres cinquens o tres quarts d'una base. Es reserva per a decisions difícils de desfer o que canvien les mateixes regles, com modificar els estatuts, dissoldre o fusionar l'organització o destituir un membre de la junta directiva.",
+            "Arrodoniu sempre cap amunt fins a un vot sencer: dos terços de {{hundred}} vots són {{two_thirds_of_100}} a favor, tres cinquens són {{three_fifths_of_100}} i tres quarts són {{three_quarters_of_100}}. A la votació d'exemple, dos terços dels {{votes_cast}} vots emesos són {{two_thirds_cast}} i dos terços dels {{members}} membres són {{two_thirds_members}}. Fixeu-vos en la redacció: \"almenys dos terços\" es compleix amb dos terços exactes, \"més de dos terços\" no."
+          ]
+        },
+        {
+          "heading": "Quina majoria necessita una associació a Catalunya?",
+          "paragraphs": [
+            "Els acords de l'assemblea general d'una associació s'adopten per majoria simple dels associats assistents o representats vàlidament a la reunió, i els estatuts poden exigir un vot favorable més qualificat per a qüestions determinades ([Codi civil de Catalunya, article 322-8](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3228)).",
+            "Per tant, les majories reforçades, com les que se solen demanar per modificar els estatuts o dissoldre l'associació, les fixen els vostres estatuts. Llegiu-hi el llindar i també la base abans d'obrir la votació."
+          ]
+        },
+        {
+          "heading": "Majoria relativa",
+          "paragraphs": [
+            "Quan hi ha més de dues opcions, com en una elecció amb diverses candidatures, la majoria relativa vol dir que guanya l'opció amb més vots, encara que no arribi a la meitat. Amb {{plurality_first}}, {{plurality_second}} i {{plurality_third}} vots per a tres candidatures, la primera guanya per majoria relativa però no té majoria absoluta, que serien {{absolute_of_100}}.",
+            "Les normes que exigeixen majoria absoluta en una elecció solen preveure una segona volta entre les dues opcions més votades, o un vot per ordre de preferència. Trieu el mètode abans d'obrir la votació i anuncieu-lo a la convocatòria."
+          ]
+        },
+        {
+          "heading": "Abstencions, vots en blanc i nuls",
+          "paragraphs": [
+            "Abstenir-se és decidir no votar ni a favor ni en contra. Amb majoria simple o amb majoria absoluta dels vots emesos no té cap efecte. Amb majoria absoluta dels presents, o de tots els membres, funciona com un vot en contra, perquè suma a la base sense sumar cap vot a favor.",
+            "Els vots en blanc depenen de les vostres normes: unes els compten com a vots emesos, cosa que apuja el nombre necessari, i d'altres els tracten com a abstencions. Els vots nuls no solen comptar. Decidiu com es tracta cadascun abans de votar i anoteu-los per separat a l'acta."
+          ]
+        },
+        {
+          "heading": "Empats i vot de qualitat",
+          "paragraphs": [
+            "Un empat no és una majoria. Amb {{tie_votes}} vots a favor i {{tie_votes}} en contra, la proposta necessita {{tie_required}} vots a favor, així que no s'aprova. Alguns estatuts donen a la presidència un vot de qualitat per desfer l'empat, i d'altres preveuen repetir la votació. Si les normes no diuen res, en general la proposta empatada es rebutja, tot i que algunes lleis donen a la presidència un vot de qualitat."
+          ]
+        },
+        {
+          "heading": "Majoria i quòrum són proves diferents",
+          "paragraphs": [
+            "El quòrum és l'assistència mínima que necessita una reunió per poder decidir. La majoria és el suport que necessita una proposta per aprovar-se un cop es pot decidir. Una decisió necessita totes dues: una proposta amb una gran majoria no val si la reunió no tenia quòrum. Per comprovar abans l'assistència, feu servir la [calculadora de quòrum](/learn/quorum-meaning-for-online-voting#quorum-calculator) de la nostra guia sobre el quòrum.",
+            "En una votació en línia, la plataforma pot aplicar totes dues proves per vosaltres: sap qui tenia dret a vot, qui hi ha participat i quants vots ha rebut cada opció, sense revelar què ha votat cada persona. La regla la trieu vosaltres, així que deixeu-la per escrit abans d'obrir la votació. Aquesta guia ofereix informació general, no assessorament jurídic."
+          ]
+        }
+      ],
+      "takeaways_title": "Punts clau",
+      "takeaways": [
+        "La majoria simple vol dir més vots a favor que en contra.",
+        "La majoria absoluta vol dir més de la meitat d'una base concreta: vots emesos, membres presents o tots els membres.",
+        "La majoria qualificada demana una proporció més alta, com dos terços, arrodonida cap amunt fins a un vot sencer.",
+        "Les abstencions només compten en contra quan la base les inclou.",
+        "Un empat mai no aprova res, tret que les vostres normes donin a algú un vot de qualitat."
+      ],
+      "faq_title": "Preguntes freqüents",
+      "faq": [
+        {
+          "question": "Què és la majoria absoluta?",
+          "answer": "La majoria absoluta és més de la meitat d'una base fixa: la meitat de la base, arrodonida cap avall, més u. Amb {{members}} membres amb dret a vot, la majoria absoluta dels membres són {{absolute_members}} vots a favor, i la de {{votes_cast}} vots emesos, {{absolute_cast}}. Al Parlament de Catalunya, amb {{parliament_seats}} diputats, són {{parliament_absolute}}."
+        },
+        {
+          "question": "Quina diferència hi ha entre majoria simple i majoria absoluta?",
+          "answer": "La majoria simple només exigeix més vots a favor que en contra, així que les abstencions no hi influeixen. La majoria absoluta exigeix més de la meitat d'una base que pot incloure abstencions o membres absents. Amb {{yes}} a favor, {{no}} en contra i {{abstentions}} abstencions, la majoria simple s'assoleix perquè en demana {{simple_required}}, però la majoria absoluta dels {{present}} presents no, perquè en demana {{absolute_present}}."
+        },
+        {
+          "question": "Què és la majoria qualificada?",
+          "answer": "La majoria qualificada, o reforçada, és un llindar superior a més de la meitat, normalment dos terços, tres cinquens o tres quarts dels vots emesos o dels membres. Es reserva per a decisions importants, com modificar els estatuts o dissoldre l'organització. De {{hundred}} vots, dos terços són {{two_thirds_of_100}} a favor i tres quarts, {{three_quarters_of_100}}."
+        },
+        {
+          "question": "Quants vots són dos terços de {{hundred}}?",
+          "answer": "Dos terços de {{hundred}} són {{two_thirds_of_100_decimal}}, així que una majoria de dos terços sobre {{hundred}} vots necessita {{two_thirds_of_100}} vots a favor: arrodoniu sempre cap amunt fins al vot sencer següent. Amb {{members}} membres, dos terços dels membres són {{two_thirds_members}}."
+        },
+        {
+          "question": "Compten les abstencions en una votació per majoria?",
+          "answer": "Depèn de la base. Amb majoria simple o majoria dels vots emesos, les abstencions no compten. Amb majoria dels presents o de tots els membres, entren a la base i funcionen com a vots en contra. Amb {{yes}} a favor, {{no}} en contra i {{abstentions}} abstencions, la majoria dels vots emesos en demana {{absolute_cast}} i la dels presents, {{absolute_present}}."
+        },
+        {
+          "question": "Què és la majoria relativa?",
+          "answer": "La majoria relativa és el nombre més alt de vots entre diverses opcions, encara que no arribi a la meitat. Amb {{plurality_first}}, {{plurality_second}} i {{plurality_third}} vots per a tres candidatures, la primera guanya per majoria relativa però no té majoria absoluta, que serien {{absolute_of_100}}."
+        },
+        {
+          "question": "Què passa si hi ha un empat en una votació?",
+          "answer": "Un empat no és una majoria, així que la proposta no s'aprova tret que les vostres normes diguin una altra cosa. Amb {{tie_votes}} vots a cada costat, aprovar-la exigeix {{tie_required}}. Alguns estatuts donen a la presidència un vot de qualitat o preveuen repetir la votació, així que reviseu els vostres abans de la reunió."
+        },
+        {
+          "question": "Quina majoria necessita una associació a Catalunya?",
+          "answer": "L'assemblea general adopta els acords per majoria simple dels associats assistents o representats vàlidament, i els estatuts poden exigir un vot favorable més qualificat per a qüestions determinades (Codi civil de Catalunya, article 322-8). Les majories per modificar els estatuts o dissoldre l'associació, doncs, les fixen els estatuts."
+        }
+      ],
+      "cta_title": "Prepareu la propera votació de socis",
+      "cta_text": "Descobriu com les associacions voten en línia amb vot secret i un resultat que tothom pot comprovar.",
+      "cta_label": "Veure la votació per a associacions"
+    },
+    "majority_calculator": {
+      "abstentions_label": "Abstencions",
+      "base_label": "Calculada sobre",
+      "base_members": "Tots els membres amb dret a vot",
+      "base_present": "Membres presents o que voten, amb abstencions",
+      "base_votes_cast": "Vots emesos, sense abstencions",
+      "blank_hint": "Només si les vostres normes els compten com a emesos. Si no, sumeu-los a les abstencions.",
+      "blank_label": "Vots en blanc",
+      "cta_button": "Creeu ara la vostra votació segura",
+      "cta_fallback": "Creeu la votació amb Vocdoni i el resultat es calcula sol.",
+      "cta_text_one": "Aquesta proposta necessita {{required}} vot a favor. Creeu la votació amb Vocdoni i el resultat es calcula sol.",
+      "cta_text_other": "Aquesta proposta necessita {{required}} vots a favor. Creeu la votació amb Vocdoni i el resultat es calcula sol.",
+      "disclaimer": "Aquesta eina aplica la regla que trieu. Els vostres estatuts i la llei aplicable decideixen la majoria i què compta com a vot, i això no és assessorament jurídic.",
+      "error_count": "Introduïu un nombre sencer de vots, 0 o més.",
+      "error_members": "Introduïu els membres amb dret a vot: un nombre sencer, com a mínim el total de vots i abstencions.",
+      "error_percent": "Introduïu un percentatge més gran que 50 i fins a 100.",
+      "fraction_custom": "Un altre percentatge",
+      "fraction_label": "Proporció exigida",
+      "fraction_three_fifths": "Tres cinquens (3/5)",
+      "fraction_three_quarters": "Tres quarts (3/4)",
+      "fraction_two_thirds": "Dos terços (2/3)",
+      "members_hint": "Només cal per calcular sobre tots els membres.",
+      "members_label": "Membres amb dret a vot",
+      "no_label": "Vots en contra",
+      "percent_label": "Percentatge exigit",
+      "quick_absolute_term": "Majoria absoluta",
+      "quick_absolute_text": "més de la meitat d'una base concreta: els vots emesos, els membres presents o tots els membres amb dret a vot.",
+      "quick_example": "Exemple: {{members}} membres, {{present}} presents, {{yes}} vots a favor, {{no}} en contra i {{abstentions}} abstencions. La mateixa votació s'aprova o no segons la regla.",
+      "quick_fails": "No s'aprova",
+      "quick_note": "La majoria simple i la majoria absoluta dels vots emesos sempre donen el mateix resultat, tret que els vots en blanc comptin com a emesos: {{simple_required}} és un més que els {{no}} en contra, i {{absolute_cast}} és més de la meitat de {{votes_cast}}.",
+      "quick_passes": "S'aprova",
+      "quick_qualified_term": "Majoria qualificada o reforçada",
+      "quick_qualified_text": "una proporció més alta d'una base, normalment dos terços, tres cinquens o tres quarts.",
+      "quick_row_absolute_cast": "Majoria absoluta dels {{votes_cast}} vots emesos",
+      "quick_row_absolute_members": "Majoria absoluta dels {{members}} membres",
+      "quick_row_absolute_present": "Majoria absoluta dels {{present}} presents",
+      "quick_row_simple": "Majoria simple",
+      "quick_row_two_thirds_cast": "Dos terços dels {{votes_cast}} vots emesos",
+      "quick_separator": ": ",
+      "quick_simple_term": "Majoria simple",
+      "quick_simple_text": "més vots a favor que en contra. Les abstencions i els vots en blanc no compten.",
+      "quick_table_required": "Vots a favor necessaris",
+      "quick_table_result": "Amb {{yes}} a favor",
+      "quick_table_rule": "Regla",
+      "quick_title": "Quina diferència hi ha entre majoria simple i majoria absoluta?",
+      "result_detail": "Vots a favor necessaris: {{required}}. Vots a favor: {{yes}}.",
+      "result_exact": "Just els vots necessaris.",
+      "result_fails": "La proposta no s'aprova.",
+      "result_invalid": "Reviseu els camps marcats per veure el resultat.",
+      "result_passes": "La proposta s'aprova.",
+      "result_short_one": "Falta {{short}} vot.",
+      "result_short_other": "Falten {{short}} vots.",
+      "result_spare_one": "{{margin}} vot per sobre del mínim.",
+      "result_spare_other": "{{margin}} vots per sobre del mínim.",
+      "result_tie": "Un empat no és una majoria: la proposta no s'aprova tret que les vostres normes donin a algú un vot de qualitat.",
+      "rule_absolute": "Majoria absoluta (més de la meitat)",
+      "rule_label": "Regla de majoria",
+      "rule_qualified": "Majoria qualificada (dos terços o altres)",
+      "rule_simple": "Majoria simple (més a favor que en contra)",
+      "subtitle": "Trieu la regla dels vostres estatuts, introduïu els vots i comproveu si la proposta s'aprova.",
+      "title": "Calculadora de majories: s'aprova la proposta?",
+      "yes_label": "Vots a favor"
+    },
+    "majority_quick_table": {
+      "absolute": "Majoria absoluta",
+      "base": "Base",
+      "intro": "Vots a favor necessaris sobre cada base: els vots emesos, els membres presents o tots els membres, la que diguin les vostres normes. Les fraccions s'arrodoneixen cap amunt fins a un vot sencer.",
+      "three_fifths": "Tres cinquens",
+      "three_quarters": "Tres quarts",
+      "title": "Quants vots són majoria? Taula ràpida",
+      "two_thirds": "Dos terços"
+    },
     "quorum_calculator": {
       "cta_button": "Creeu la vostra votació gratis",
       "cta_fallback": "Creeu la votació amb Vocdoni i el quòrum es comprova automàticament.",
@@ -938,6 +1127,11 @@
         "category": "Explicació",
         "description": "Per què la verificabilitat d'extrem a extrem permet a qualsevol comprovar un resultat sense confiar en la plataforma.",
         "title": "El vot verificable, explicat"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "category": "Guia",
+        "title": "Majoria simple, absoluta i qualificada",
+        "description": "La diferència entre majoria simple, absoluta i qualificada, amb exemples i una calculadora per saber si una proposta s'aprova."
       }
     },
     "eyebrow": "Aprenentatge",
@@ -1301,6 +1495,11 @@
             "kind": "guia",
             "title": "Què significa el quòrum en una votació en línia",
             "description": "Com es calcula i se segueix el quòrum quan els socis voten en remot."
+          },
+          {
+            "kind": "guia",
+            "title": "Majoria simple, absoluta i qualificada",
+            "description": "Quina majoria necessita una proposta, com compten les abstencions i una calculadora per comprovar el resultat."
           },
           {
             "kind": "guia",
@@ -4227,6 +4426,10 @@
       "quorum_meaning_for_online_voting": {
         "description": "El quòrum és l'assistència mínima que necessita una reunió per prendre decisions vàlides. Com calcular-lo, quin percentatge s'aplica i qui compta, també en votacions en línia.",
         "title": "Quòrum: significat, percentatge i calculadora | Vocdoni"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "description": "Majoria simple: més vots a favor que en contra. Majoria absoluta: més de la meitat dels vots o membres. Qualificada: dos terços o més. Amb calculadora.",
+        "title": "Majoria absoluta, simple i qualificada: calculadora | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Què signifiquen el vot verificable i la verificabilitat d'extrem a extrem, per què importen i com votants i observadors poden comprovar un resultat sense confiar en la plataforma.",

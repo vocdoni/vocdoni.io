@@ -193,6 +193,14 @@ export const metaDefaults = {
     'meta.learn.quorum_meaning_for_online_voting.description',
     'A quorum is the minimum attendance a meeting needs to make valid decisions. How to calculate it, what percentage applies and who counts, also in online votes.'
   ),
+  'meta.learn.simple_absolute_and_qualified_majority.title': t(
+    'meta.learn.simple_absolute_and_qualified_majority.title',
+    'Simple majority vs absolute majority: calculator | Vocdoni'
+  ),
+  'meta.learn.simple_absolute_and_qualified_majority.description': t(
+    'meta.learn.simple_absolute_and_qualified_majority.description',
+    'Simple majority: more votes for than against. Absolute majority: more than half of the votes or members. Supermajority: two thirds ({{two_thirds_of_100}} of {{hundred}}) or more. Free calculator for member votes.'
+  ),
   'meta.learn.gdpr_requirements_for_digital_voting.title': t(
     'meta.learn.gdpr_requirements_for_digital_voting.title',
     'GDPR requirements for digital voting | Vocdoni'

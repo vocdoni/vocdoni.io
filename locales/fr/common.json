@@ -667,7 +667,7 @@
         {
           "heading": "Avis, ordre du jour et quorum",
           "paragraphs": [
-            "Envoyez un avis approprié avec l'ordre du jour dans le délai requis par vos règles, et assurez-vous que la plateforme peut vérifier la présence et le quorum en temps réel. Une assemblée générale numérique devrait faciliter la vérification du quorum, non la compliquer - le système compte automatiquement qui est présent et éligible. Pour savoir combien de membres il vous faut avant d'envoyer l'avis, utilisez notre [calculateur de quorum](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
+            "Envoyez un avis approprié avec l'ordre du jour dans le délai requis par vos règles, et assurez-vous que la plateforme peut vérifier la présence et le quorum en temps réel. Une assemblée générale numérique devrait faciliter la vérification du quorum, non la compliquer - le système compte automatiquement qui est présent et éligible. Pour savoir combien de membres il vous faut avant d'envoyer l'avis, utilisez notre [calculateur de quorum](/learn/quorum-meaning-for-online-voting#quorum-calculator). Pour vérifier la majorité requise pour chaque résolution et savoir si elle est adoptée, utilisez le [calculateur de majorité](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -750,7 +750,7 @@
           "heading": "Quorum et majorité sont différents",
           "paragraphs": [
             "Le quorum détermine si le groupe peut agir. Le seuil de vote détermine si une proposition est adoptée.",
-            "Une association peut exiger {{majority}} présents, puis plus de la moitié des suffrages exprimés. Une modification statutaire peut exiger davantage."
+            "Une association peut exiger {{majority}} présents, puis plus de la moitié des suffrages exprimés. Une modification statutaire peut exiger davantage. Pour vérifier si une résolution atteint la [majorité simple, absolue ou qualifiée](/learn/simple-absolute-and-qualified-majority) requise, utilisez le calculateur de majorité de ce guide."
           ]
         },
         {
@@ -853,6 +853,195 @@
       "takeaways_title": "À retenir",
       "title": "Le vote vérifiable expliqué"
     },
+    "simple_absolute_and_qualified_majority": {
+      "eyebrow": "Mode d’emploi",
+      "title": "Majorité absolue, relative (simple) et qualifiée : calculateur",
+      "intro": "La majorité simple, ou relative, exige plus de voix pour que de voix contre. La majorité absolue exige plus de la moitié d'une base fixe, comme les suffrages exprimés ou l'ensemble des membres. La majorité qualifiée demande une proportion plus élevée, comme les deux tiers. Ce guide explique chaque règle avec des exemples, un tableau rapide et un [calculateur de majorité](#majority-calculator).",
+      "sections": [
+        {
+          "heading": "Qu'est-ce qu'une majorité ?",
+          "paragraphs": [
+            "Une majorité est le soutien dont une résolution a besoin pour être adoptée. Toute règle de majorité a deux éléments : un seuil, comme plus de la moitié ou les deux tiers, et une base, le nombre sur lequel ce seuil se calcule. La plupart des litiges sur les majorités portent sur la base, pas sur le seuil.",
+            "La base peut être les suffrages exprimés pour et contre, toutes les personnes présentes ou votantes, abstentions comprises, ou tous les membres ayant droit de vote, y compris les absents. Vos statuts, votre règlement intérieur ou la loi applicable à votre organisation indiquent quelle base s'applique. S'ils disent seulement \"à la majorité\", on comprend en général plus de la moitié des suffrages exprimés, mais vérifiez-le avant d'ouvrir le vote.",
+            "Les termes varient d'un texte à l'autre. En copropriété, par exemple, la majorité simple de l'article 24 se calcule sur les voix exprimées des copropriétaires présents, représentés ou votant par correspondance, et la majorité absolue de l'article 25 sur les voix de tous les copropriétaires, absents compris ([Service-Public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F2137)). C'est pourquoi ce guide indique toujours la base."
+          ]
+        },
+        {
+          "heading": "Majorité simple",
+          "paragraphs": [
+            "La majorité simple signifie plus de voix pour que de voix contre. Les abstentions et les votes blancs ne comptent ni dans un sens ni dans l'autre : une résolution peut donc être adoptée même si moins de la moitié des présents la soutient.",
+            "Avec {{yes}} voix pour, {{no}} contre et {{abstentions}} abstentions, la résolution est adoptée : il lui fallait {{simple_required}} voix pour, une de plus que les voix contre. On parle aussi de majorité des suffrages exprimés, ce qui revient au même tant que les votes blancs ne sont pas comptés."
+          ]
+        },
+        {
+          "heading": "Majorité absolue",
+          "paragraphs": [
+            "La majorité absolue signifie plus de la moitié d'une base fixe : la moitié de la base, arrondie à l'entier inférieur, plus un. Elle ne dépend pas du nombre de voix contre, mais du nombre de voix ou de membres que la règle prend en compte. La moitié exacte ne suffit pas : la majorité absolue de {{hundred}} voix est de {{absolute_of_100}}.",
+            "La base change le résultat. Dans le vote d'exemple, la majorité absolue des {{votes_cast}} suffrages exprimés est de {{absolute_cast}}, donc la résolution est adoptée. Sur les {{present}} présents, abstentions comprises, elle est de {{absolute_present}}, et les mêmes {{yes}} voix pour ne suffisent pas. Sur l'ensemble des {{members}} membres, elle est de {{absolute_members}}. Quand une règle parle de \"majorité absolue\", regardez quelle base elle vise : suffrages exprimés, membres présents ou membres ayant droit de vote.",
+            "Quand une constitution exige d'un parlement la majorité absolue, elle vise en général tous les sièges, pas seulement les votants. L'Assemblée nationale compte [{{parliament_seats}} députés](https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/l-election-des-deputes) : la majorité absolue de ses membres est donc de {{parliament_absolute}}."
+          ]
+        },
+        {
+          "heading": "Majorité qualifiée ou renforcée",
+          "paragraphs": [
+            "La majorité qualifiée, aussi dite renforcée, demande plus que la majorité absolue : au moins les deux tiers, les trois cinquièmes ou les trois quarts d'une base. Elle est réservée aux décisions difficiles à défaire ou qui changent les règles elles-mêmes, comme la modification des statuts, la dissolution ou la fusion de l'organisation, ou la révocation d'un administrateur.",
+            "Arrondissez toujours au nombre de voix entier supérieur : les deux tiers de {{hundred}} voix font {{two_thirds_of_100}} voix pour, les trois cinquièmes {{three_fifths_of_100}} et les trois quarts {{three_quarters_of_100}}. Dans le vote d'exemple, les deux tiers des {{votes_cast}} suffrages exprimés font {{two_thirds_cast}} et les deux tiers des {{members}} membres font {{two_thirds_members}}. Attention à la formulation : \"au moins les deux tiers\" est atteint avec deux tiers exacts, \"plus de deux tiers\" ne l'est pas."
+          ]
+        },
+        {
+          "heading": "Quelle majorité pour une association en France ?",
+          "paragraphs": [
+            "La loi du 1er juillet 1901 ne fixe aucune majorité : elle ne dit rien sur les organes de l'association, et ce sont les statuts, éventuellement complétés par le règlement intérieur, qui fixent les conditions de convocation, de vote et de quorum de l'assemblée générale ([Service-Public.fr](https://www.service-public.gouv.fr/associations/vosdroits/F1121)). Si vos statuts disent seulement \"à la majorité\", précisez la base avant le vote.",
+            "En Alsace-Moselle, le droit local fixe une règle par défaut : l'assemblée des membres décide à la majorité des membres présents, et la modification des statuts demande les trois quarts des membres présents, sauf si les statuts en disposent autrement (même source)."
+          ]
+        },
+        {
+          "heading": "Majorité relative",
+          "paragraphs": [
+            "Lorsqu'il y a plus de deux options, comme dans une élection à plusieurs candidats, la majorité relative signifie que l'option qui obtient le plus de voix l'emporte, même sans atteindre la moitié. Avec {{plurality_first}}, {{plurality_second}} et {{plurality_third}} voix pour trois candidats, le premier l'emporte à la majorité relative mais n'a pas la majorité absolue, qui serait de {{absolute_of_100}}.",
+            "Les règles qui exigent la majorité absolue dans une élection prévoient souvent un second tour entre les deux candidats arrivés en tête, ou un vote par ordre de préférence. Choisissez la méthode avant d'ouvrir le vote et indiquez-la dans la convocation."
+          ]
+        },
+        {
+          "heading": "Abstentions, votes blancs et nuls",
+          "paragraphs": [
+            "S'abstenir, c'est choisir de ne voter ni pour ni contre. Avec la majorité simple ou la majorité absolue des suffrages exprimés, l'abstention n'a aucun effet. Avec la majorité absolue des présents, ou de tous les membres, elle agit comme une voix contre, car elle s'ajoute à la base sans ajouter de voix pour.",
+            "Les votes blancs dépendent de vos règles : certaines les comptent comme suffrages exprimés, ce qui relève le nombre nécessaire, d'autres les traitent comme des abstentions. Les votes nuls ne sont généralement pas comptés. Décidez avant le vote comment chacun est traité et consignez-les séparément dans le procès-verbal."
+          ]
+        },
+        {
+          "heading": "Égalité des voix et voix prépondérante",
+          "paragraphs": [
+            "L'égalité des voix n'est pas une majorité. Avec {{tie_votes}} voix pour et {{tie_votes}} contre, une résolution a besoin de {{tie_required}} voix pour, elle est donc rejetée. Certains statuts donnent au président une voix prépondérante pour départager, d'autres prévoient un nouveau vote. Si les règles ne disent rien, une résolution à égalité est en général rejetée, même si certains textes donnent au président une voix prépondérante."
+          ]
+        },
+        {
+          "heading": "Majorité et quorum sont deux contrôles différents",
+          "paragraphs": [
+            "Le quorum est la présence minimale dont une réunion a besoin pour pouvoir décider. La majorité est le soutien dont une résolution a besoin pour être adoptée une fois que la réunion peut décider. Une décision a besoin des deux : une résolution votée à une large majorité n'est pas valable si le quorum n'était pas atteint. Pour vérifier d'abord la présence, utilisez le [calculateur de quorum](/learn/quorum-meaning-for-online-voting#quorum-calculator) de notre guide sur le quorum.",
+            "Lors d'un vote en ligne, la plateforme peut appliquer les deux contrôles pour vous : elle sait qui avait le droit de vote, qui a participé et combien de voix chaque option a reçues, sans révéler le vote de chacun. C'est vous qui choisissez la règle, alors mettez-la par écrit avant d'ouvrir le vote. Ce guide donne des informations générales et ne constitue pas un conseil juridique."
+          ]
+        }
+      ],
+      "takeaways_title": "Points clés",
+      "takeaways": [
+        "La majorité simple signifie plus de voix pour que de voix contre.",
+        "La majorité absolue signifie plus de la moitié d'une base précise : suffrages exprimés, membres présents ou ensemble des membres.",
+        "La majorité qualifiée demande une proportion plus élevée, comme les deux tiers, arrondie au nombre de voix entier supérieur.",
+        "Les abstentions ne jouent contre une résolution que si la base les inclut.",
+        "L'égalité des voix ne suffit jamais, sauf si vos règles donnent à quelqu'un une voix prépondérante."
+      ],
+      "faq_title": "Questions fréquentes",
+      "faq": [
+        {
+          "question": "Qu'est-ce que la majorité absolue ?",
+          "answer": "La majorité absolue est plus de la moitié d'une base fixe : la moitié de la base, arrondie à l'entier inférieur, plus un. Avec {{members}} membres ayant droit de vote, la majorité absolue des membres est de {{absolute_members}} voix pour, et celle de {{votes_cast}} suffrages exprimés de {{absolute_cast}}. À l'Assemblée nationale, qui compte {{parliament_seats}} députés, elle est de {{parliament_absolute}}."
+        },
+        {
+          "question": "Quelle est la différence entre majorité simple et majorité absolue ?",
+          "answer": "La majorité simple exige seulement plus de voix pour que de voix contre, donc les abstentions ne comptent pas. La majorité absolue exige plus de la moitié d'une base qui peut inclure les abstentions ou les membres absents. Avec {{yes}} voix pour, {{no}} contre et {{abstentions}} abstentions, la majorité simple est atteinte car elle demande {{simple_required}}, mais pas la majorité absolue des {{present}} présents, qui demande {{absolute_present}}."
+        },
+        {
+          "question": "Qu'est-ce que la majorité qualifiée ?",
+          "answer": "La majorité qualifiée, ou renforcée, est un seuil supérieur à la majorité absolue, en général les deux tiers, les trois cinquièmes ou les trois quarts des suffrages exprimés ou des membres. Elle est réservée aux décisions importantes, comme la modification des statuts ou la dissolution de l'organisation. Sur {{hundred}} voix, les deux tiers font {{two_thirds_of_100}} voix pour et les trois quarts {{three_quarters_of_100}}."
+        },
+        {
+          "question": "Combien de voix font les deux tiers de {{hundred}} ?",
+          "answer": "Les deux tiers de {{hundred}} font {{two_thirds_of_100_decimal}}, donc une majorité des deux tiers sur {{hundred}} voix demande {{two_thirds_of_100}} voix pour : arrondissez toujours au nombre de voix entier supérieur. Avec {{members}} membres, les deux tiers des membres font {{two_thirds_members}}."
+        },
+        {
+          "question": "Les abstentions comptent-elles dans un vote à la majorité ?",
+          "answer": "Cela dépend de la base. Avec la majorité simple ou la majorité des suffrages exprimés, les abstentions ne comptent pas. Avec la majorité des présents ou de tous les membres, elles entrent dans la base et agissent comme des voix contre. Avec {{yes}} voix pour, {{no}} contre et {{abstentions}} abstentions, la majorité des suffrages exprimés demande {{absolute_cast}} et celle des présents {{absolute_present}}."
+        },
+        {
+          "question": "Qu'est-ce que la majorité relative ?",
+          "answer": "La majorité relative est le plus grand nombre de voix parmi plusieurs options, même s'il est inférieur à la moitié. Avec {{plurality_first}}, {{plurality_second}} et {{plurality_third}} voix pour trois candidats, le premier l'emporte à la majorité relative mais n'a pas la majorité absolue, qui serait de {{absolute_of_100}}."
+        },
+        {
+          "question": "Que se passe-t-il en cas d'égalité des voix ?",
+          "answer": "L'égalité des voix n'est pas une majorité, donc la résolution est rejetée sauf si vos règles en disposent autrement. Avec {{tie_votes}} voix de chaque côté, l'adoption demande {{tie_required}} voix. Certains statuts donnent au président une voix prépondérante ou prévoient un nouveau vote : vérifiez les vôtres avant la réunion."
+        },
+        {
+          "question": "Quelle majorité pour une association en France ?",
+          "answer": "La loi de 1901 ne fixe aucune majorité : les statuts et le règlement intérieur fixent les conditions de vote et de quorum de l'assemblée générale. En Alsace-Moselle, à défaut de clause, l'assemblée décide à la majorité des membres présents et la modification des statuts demande les trois quarts des membres présents."
+        }
+      ],
+      "cta_title": "Préparez votre prochain vote des membres",
+      "cta_text": "Découvrez comment les associations votent en ligne, à bulletin secret et avec un résultat vérifiable par tous.",
+      "cta_label": "Découvrir le vote pour les associations"
+    },
+    "majority_calculator": {
+      "abstentions_label": "Abstentions",
+      "base_label": "Calculée sur",
+      "base_members": "Tous les membres ayant droit de vote",
+      "base_present": "Membres présents ou votants, avec abstentions",
+      "base_votes_cast": "Suffrages exprimés, sans abstentions",
+      "blank_hint": "Seulement si vos règles les comptent comme exprimés. Sinon, ajoutez-les aux abstentions.",
+      "blank_label": "Votes blancs",
+      "cta_button": "Créez votre vote sécurisé maintenant",
+      "cta_fallback": "Créez le vote avec Vocdoni et le résultat est calculé pour vous.",
+      "cta_text_one": "Cette résolution a besoin de {{required}} voix pour. Créez le vote avec Vocdoni et le résultat est calculé pour vous.",
+      "cta_text_other": "Cette résolution a besoin de {{required}} voix pour. Créez le vote avec Vocdoni et le résultat est calculé pour vous.",
+      "disclaimer": "Cet outil applique la règle que vous choisissez. Vos statuts et la loi applicable fixent la majorité et ce qui compte comme voix ; ceci ne constitue pas un conseil juridique.",
+      "error_count": "Saisissez un nombre entier de voix, 0 ou plus.",
+      "error_members": "Saisissez les membres ayant droit de vote : un nombre entier, au moins égal au total des voix et des abstentions.",
+      "error_percent": "Saisissez un pourcentage supérieur à 50 et jusqu'à 100.",
+      "fraction_custom": "Autre pourcentage",
+      "fraction_label": "Proportion exigée",
+      "fraction_three_fifths": "Trois cinquièmes (3/5)",
+      "fraction_three_quarters": "Trois quarts (3/4)",
+      "fraction_two_thirds": "Deux tiers (2/3)",
+      "members_hint": "Nécessaire seulement pour calculer sur tous les membres.",
+      "members_label": "Membres ayant droit de vote",
+      "no_label": "Voix contre",
+      "percent_label": "Pourcentage exigé",
+      "quick_absolute_term": "Majorité absolue",
+      "quick_absolute_text": "plus de la moitié d'une base précise : les suffrages exprimés, les membres présents ou tous les membres ayant droit de vote.",
+      "quick_example": "Exemple : {{members}} membres, {{present}} présents, {{yes}} voix pour, {{no}} contre et {{abstentions}} abstentions. Le même vote est adopté ou rejeté selon la règle.",
+      "quick_fails": "Rejetée",
+      "quick_note": "La majorité simple et la majorité absolue des suffrages exprimés donnent toujours le même résultat, sauf si les votes blancs comptent comme exprimés : {{simple_required}} est une voix de plus que les {{no}} contre, et {{absolute_cast}} est plus de la moitié de {{votes_cast}}.",
+      "quick_passes": "Adoptée",
+      "quick_qualified_term": "Majorité qualifiée ou renforcée",
+      "quick_qualified_text": "une proportion plus élevée d'une base, en général les deux tiers, les trois cinquièmes ou les trois quarts.",
+      "quick_row_absolute_cast": "Majorité absolue des {{votes_cast}} suffrages exprimés",
+      "quick_row_absolute_members": "Majorité absolue des {{members}} membres",
+      "quick_row_absolute_present": "Majorité absolue des {{present}} présents",
+      "quick_row_simple": "Majorité simple",
+      "quick_row_two_thirds_cast": "Deux tiers des {{votes_cast}} suffrages exprimés",
+      "quick_separator": " : ",
+      "quick_simple_term": "Majorité simple",
+      "quick_simple_text": "plus de voix pour que de voix contre. Les abstentions et les votes blancs ne comptent pas.",
+      "quick_table_required": "Voix pour nécessaires",
+      "quick_table_result": "Avec {{yes}} voix pour",
+      "quick_table_rule": "Règle",
+      "quick_title": "Quelle est la différence entre majorité simple et majorité absolue ?",
+      "result_detail": "Voix pour nécessaires : {{required}}. Voix pour : {{yes}}.",
+      "result_exact": "Exactement les voix nécessaires.",
+      "result_fails": "La résolution est rejetée.",
+      "result_invalid": "Vérifiez les champs signalés pour voir le résultat.",
+      "result_passes": "La résolution est adoptée.",
+      "result_short_one": "Il manque {{short}} voix.",
+      "result_short_other": "Il manque {{short}} voix.",
+      "result_spare_one": "{{margin}} voix au-dessus du minimum.",
+      "result_spare_other": "{{margin}} voix au-dessus du minimum.",
+      "result_tie": "L'égalité des voix n'est pas une majorité : la résolution est rejetée sauf si vos règles donnent à quelqu'un une voix prépondérante.",
+      "rule_absolute": "Majorité absolue (plus de la moitié)",
+      "rule_label": "Règle de majorité",
+      "rule_qualified": "Majorité qualifiée (deux tiers ou autre)",
+      "rule_simple": "Majorité simple (plus de voix pour que contre)",
+      "subtitle": "Choisissez la règle de vos statuts, saisissez les voix et voyez si la résolution est adoptée.",
+      "title": "Calculateur de majorité : la résolution est-elle adoptée ?",
+      "yes_label": "Voix pour"
+    },
+    "majority_quick_table": {
+      "absolute": "Majorité absolue",
+      "base": "Base",
+      "intro": "Voix pour nécessaires sur chaque base : suffrages exprimés, membres présents ou ensemble des membres, selon ce que disent vos règles. Les fractions sont arrondies au nombre de voix entier supérieur.",
+      "three_fifths": "Trois cinquièmes",
+      "three_quarters": "Trois quarts",
+      "title": "Combien de voix pour la majorité ? Tableau rapide",
+      "two_thirds": "Deux tiers"
+    },
     "quorum_calculator": {
       "cta_button": "Créez votre vote gratuitement",
       "cta_fallback": "Créez le vote avec Vocdoni et le quorum est vérifié automatiquement.",
@@ -938,6 +1127,11 @@
         "category": "Explication",
         "description": "Pourquoi la vérifiabilité de bout en bout permet à quiconque de vérifier un résultat sans faire confiance à la plateforme.",
         "title": "Le vote vérifiable expliqué"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "category": "Mode d’emploi",
+        "title": "Majorité simple, absolue et qualifiée",
+        "description": "La différence entre majorité simple, absolue et qualifiée, avec des exemples et un calculateur pour savoir si une résolution est adoptée."
       }
     },
     "eyebrow": "Apprendre",
@@ -1301,6 +1495,11 @@
             "kind": "guide",
             "title": "Ce que le quorum signifie pour un vote en ligne",
             "description": "Comment le quorum se calcule et se suit quand les adhérents votent à distance."
+          },
+          {
+            "kind": "guide",
+            "title": "Majorité absolue, relative et qualifiée",
+            "description": "Quelle majorité une résolution exige, comment comptent les abstentions, et un calculateur pour vérifier le résultat."
           },
           {
             "kind": "guide",
@@ -4222,6 +4421,10 @@
       "quorum_meaning_for_online_voting": {
         "description": "Le quorum est la présence minimale dont une réunion a besoin pour prendre des décisions valables. Comment le calculer, quel pourcentage s'applique et qui compte, y compris pour les votes en ligne.",
         "title": "Quorum : définition, pourcentage et calculateur | Vocdoni"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "description": "Majorité relative (simple) : plus de voix pour que contre. Majorité absolue : plus de la moitié ({{parliament_absolute}} sièges sur {{parliament_seats}} à l'Assemblée nationale). Qualifiée : deux tiers ou plus. Avec calculateur.",
+        "title": "Majorité absolue, relative (simple) et qualifiée : calculateur | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Ce que signifient le vote vérifiable et la vérifiabilité de bout en bout, pourquoi c'est important, et comment les électeurs et les observateurs peuvent vérifier un résultat d'élection sans faire confiance à la plateforme.",

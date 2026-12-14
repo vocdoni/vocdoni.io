@@ -17,12 +17,31 @@ describe('learn guides', () => {
     expect(getLearnGuideDates('unknown')).toBeUndefined()
   })
 
-  it('gives the quorum guide its figures and other guides none', () => {
+  it('gives the quorum and majority guides their figures and other guides none', () => {
     expect(getLearnGuideValues('quorum-meaning-for-online-voting', 'en')).toMatchObject({
       eligible: '120',
       majority: '61',
     })
+    expect(getLearnGuideValues('simple-absolute-and-qualified-majority', 'en')).toMatchObject({
+      absolute_present: '56',
+      two_thirds_of_100: '67',
+    })
+    expect(getLearnGuideDates('simple-absolute-and-qualified-majority')).toEqual({
+      published: '2026-12-14',
+      modified: '2026-12-14',
+    })
     expect(getLearnGuideValues('anonymous-voting-explained', 'en')).toEqual({})
+  })
+
+  it('gives the majority guide each locale parliament and number format', () => {
+    expect(getLearnGuideValues('simple-absolute-and-qualified-majority', 'de')).toMatchObject({
+      parliament_seats: '630',
+      parliament_absolute: '316',
+    })
+    expect(getLearnGuideValues('simple-absolute-and-qualified-majority', 'es')).toMatchObject({
+      two_thirds_of_100_decimal: '66,67',
+    })
+    expect(getLearnGuideValues('quorum-meaning-for-online-voting', 'de')).toMatchObject({ eligible: '120' })
   })
 
   it('interpolates known placeholders and leaves unknown ones', () => {
