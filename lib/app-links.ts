@@ -23,6 +23,12 @@ interface AppAuthUrlOptions {
   type?: string
 }
 
+/** The app home in the visitor's language, the final URL (the bare app root 302s to `/en`). */
+export function getAppHomeUrl(locale: Locale | string | undefined) {
+  const prefix = locale && APP_LANGUAGES.includes(locale) ? `/${locale}` : ''
+  return `${APP_URL}${prefix}`
+}
+
 export function getAppAuthUrl(page: AppAuthPage, locale: Locale | string | undefined, options: AppAuthUrlOptions = {}) {
   const prefix = locale && APP_LANGUAGES.includes(locale) ? `/${locale}` : ''
   const url = `${APP_URL}${prefix}/account/${page}`
