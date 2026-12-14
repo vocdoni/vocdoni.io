@@ -1264,6 +1264,11 @@
             "kind": "guide",
             "title": "GDPR requirements for digital voting",
             "description": "What data protection law expects when you take a vote digital."
+          },
+          {
+            "kind": "product",
+            "title": "Weighted voting",
+            "description": "How member organizations vote with the weight your statutes give them, and how the result is counted."
           }
         ]
       },
@@ -1414,7 +1419,8 @@
         "items": [
           {
             "answer": "Yes. Vocdoni applies share-based weighting and proxy delegation automatically, so even complex shareholder structures are tallied correctly without manual work.",
-            "question": "Does it support weighted and proxy voting?"
+            "question": "Does it support weighted and proxy voting?",
+            "link_label": "How weighted voting works"
           },
           {
             "answer": "In most jurisdictions a digital or hybrid AGM is valid when company bylaws and applicable law allow electronic participation. Vocdoni provides the complete, verifiable record needed to make the result defensible.",
@@ -1523,7 +1529,8 @@
         "items": [
           {
             "answer": "Yes. Vocdoni supports one member one vote, weighted votes based on shares or participation, and proportional rules. The weighting is applied automatically when results are tallied, so there is no manual calculation and no room for error.",
-            "question": "Can we apply weighted or proportional voting?"
+            "question": "Can we apply weighted or proportional voting?",
+            "link_label": "How weighted voting works"
           },
           {
             "answer": "In most jurisdictions a remote or hybrid assembly is valid when your bylaws allow electronic participation, or do not prohibit it. Vocdoni provides a complete, verifiable record of the vote so the decision is defensible. Many cooperatives update their statutes to explicitly allow digital assemblies.",
@@ -3503,7 +3510,8 @@
       "items": [
         {
           "description": "Run single choice, multiple choice, weighted, approval, score, and multi-question ballots from the same app.",
-          "title": "Flexible voting methods"
+          "title": "Flexible voting methods",
+          "link_label": "How weighted voting works"
         },
         {
           "description": "Choose the right level of voter authentication for each election.",

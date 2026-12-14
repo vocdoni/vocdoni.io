@@ -1264,6 +1264,11 @@
             "kind": "guide",
             "title": "Les exigences du RGPD pour le vote numérique",
             "description": "Ce que la réglementation sur la protection des données attend quand vous passez un vote au numérique."
+          },
+          {
+            "kind": "produit",
+            "title": "Vote pondéré",
+            "description": "Comment les organisations membres votent avec le poids que leur donnent vos statuts, et comment le résultat est décompté."
           }
         ]
       },
@@ -1414,7 +1419,8 @@
         "items": [
           {
             "answer": "Oui. Vocdoni applique automatiquement la pondération par actions et la délégation par procuration, de sorte que même les structures d'actionnaires complexes sont correctement comptabilisées sans travail manuel.",
-            "question": "Supporte-t-il le vote pondéré et le vote par procuration ?"
+            "question": "Supporte-t-il le vote pondéré et le vote par procuration ?",
+            "link_label": "Comment fonctionne le vote pondéré"
           },
           {
             "answer": "Dans la plupart des juridictions, une assemblée générale numérique ou hybride est valide si les statuts de la société et la loi applicable permettent la participation électronique. Vocdoni fournit l'enregistrement complet et vérifiable nécessaire pour rendre le résultat incontestable.",
@@ -1523,7 +1529,8 @@
         "items": [
           {
             "answer": "Oui. Vocdoni prend en charge le vote à un membre une voix, les votes pondérés basés sur les parts ou la participation, et les règles proportionnelles. La pondération s'applique automatiquement lors du dépouillement, sans calcul manuel et sans marge d'erreur.",
-            "question": "Pouvons-nous utiliser un vote pondéré ou proportionnel ?"
+            "question": "Pouvons-nous utiliser un vote pondéré ou proportionnel ?",
+            "link_label": "Comment fonctionne le vote pondéré"
           },
           {
             "answer": "Dans la plupart des juridictions, une assemblée à distance ou hybride est valide si vos statuts autorisent la participation électronique ou ne l'interdisent pas. Vocdoni fournit un enregistrement complet et vérifiable du vote, rendant la décision incontestable. De nombreuses coopératives mettent à jour leurs statuts pour autoriser explicitement les assemblées numériques.",
@@ -3502,7 +3509,8 @@
       "items": [
         {
           "description": "Organisez des bulletins à choix unique, à choix multiple, pondérés, par approbation, par notation et à plusieurs questions depuis la même application.",
-          "title": "Méthodes de vote flexibles"
+          "title": "Méthodes de vote flexibles",
+          "link_label": "Comment fonctionne le vote pondéré"
         },
         {
           "description": "Choisissez le niveau d'authentification adapté à chaque élection.",

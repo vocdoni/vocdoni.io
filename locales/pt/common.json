@@ -1264,6 +1264,11 @@
             "kind": "guia",
             "title": "Requisitos do RGPD no voto digital",
             "description": "O que a legislação de proteção de dados espera quando levam uma votação para o digital."
+          },
+          {
+            "kind": "produto",
+            "title": "Voto ponderado",
+            "description": "Como as organizações membro votam com o peso que os seus estatutos lhes dão e como se conta o resultado."
           }
         ]
       },
@@ -1414,7 +1419,8 @@
         "items": [
           {
             "answer": "Sim. A Vocdoni aplica automaticamente a ponderação baseada em ações e a delegação por procuração, para que até estruturas acionistas complexas sejam contabilizadas corretamente sem trabalho manual.",
-            "question": "Suporta votação ponderada e por procuração?"
+            "question": "Suporta votação ponderada e por procuração?",
+            "link_label": "Como funciona o voto ponderado"
           },
           {
             "answer": "Na maioria das jurisdições, uma AGM digital ou híbrida é válida quando os estatutos da empresa e a legislação aplicável permitem participação eletrónica. A Vocdoni disponibiliza o registo completo e verificável necessário para que o resultado seja defensável.",
@@ -1523,7 +1529,8 @@
         "items": [
           {
             "answer": "Sim. A Vocdoni apoia um membro, um voto, votações ponderadas com base nas quotas ou na participação e regras proporcionais. A ponderação é aplicada automaticamente quando os resultados são apurados, por isso não há cálculos manuais nem margem para erros.",
-            "question": "Podemos aplicar votação ponderada ou proporcional?"
+            "question": "Podemos aplicar votação ponderada ou proporcional?",
+            "link_label": "Como funciona o voto ponderado"
           },
           {
             "answer": "Na maioria das jurisdições, uma assembleia remota ou híbrida é válida quando os seus estatutos permitem participação eletrónica ou não a proíbem. A Vocdoni disponibiliza um registo completo e verificável da votação para que a decisão seja defendível. Muitas cooperativas atualizam os seus estatutos para permitir explicitamente assembleias digitais.",
@@ -3502,7 +3509,8 @@
       "items": [
         {
           "description": "Realize boletins de escolha única, escolha múltipla, ponderada, por aprovação, por pontuação e com várias perguntas a partir da mesma app.",
-          "title": "Métodos de votação flexíveis"
+          "title": "Métodos de votação flexíveis",
+          "link_label": "Como funciona o voto ponderado"
         },
         {
           "description": "Escolha o nível de autenticação adequado para cada eleição.",

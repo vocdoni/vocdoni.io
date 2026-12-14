@@ -1,15 +1,30 @@
-import { BadgeCheckIcon, ClipboardListIcon, MailCheckIcon, RefreshCcwDotIcon, UsersIcon, VoteIcon } from 'lucide-react'
+import {
+  ArrowRightIcon,
+  BadgeCheckIcon,
+  ClipboardListIcon,
+  MailCheckIcon,
+  RefreshCcwDotIcon,
+  UsersIcon,
+  VoteIcon,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Container } from '@/components/Container'
+import { Link } from '@/components/Link'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { WEIGHTED_VOTING_HREF } from '@/lib/weighted-voting'
 
 type Feature = {
   title: string
   description: string
+  /** Set on a feature that has its own page: the label of the link to it. */
+  link_label?: string
 }
 
 const icons = [VoteIcon, MailCheckIcon, UsersIcon, RefreshCcwDotIcon, ClipboardListIcon, BadgeCheckIcon]
+
+/** Pages that go deeper into a feature, by item index; the item's `link_label` names the link. */
+const ITEM_LINKS: Record<number, string> = { 0: WEIGHTED_VOTING_HREF }
 
 export default function Features() {
   const { t } = useTranslation()
@@ -46,6 +61,16 @@ export default function Features() {
                 </CardHeader>
                 <CardContent>
                   <p className='leading-7 text-muted-foreground'>{item.description}</p>
+                  {item.link_label && ITEM_LINKS[index] && (
+                    <Link
+                      href={ITEM_LINKS[index]}
+                      variant='inlineIcon'
+                      className='mt-3 text-sm font-medium text-primary hover:underline'
+                    >
+                      {item.link_label}
+                      <ArrowRightIcon className='size-4' aria-hidden='true' />
+                    </Link>
+                  )}
                 </CardContent>
               </Card>
             )

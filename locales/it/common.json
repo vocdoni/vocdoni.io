@@ -1264,6 +1264,11 @@
             "kind": "guida",
             "title": "Requisiti del GDPR per il voto digitale",
             "description": "Cosa si aspetta la normativa sulla protezione dei dati quando portate una votazione in digitale."
+          },
+          {
+            "kind": "prodotto",
+            "title": "Voto ponderato",
+            "description": "Come le organizzazioni aderenti votano con il peso che dà loro il tuo statuto e come si conta il risultato."
           }
         ]
       },
@@ -1414,7 +1419,8 @@
         "items": [
           {
             "answer": "Sì. Vocdoni applica automaticamente la ponderazione basata sulle azioni e la delega per procura, così anche le strutture azionarie complesse vengono conteggiate correttamente senza alcun lavoro manuale.",
-            "question": "Supporta il voto ponderato e per procura?"
+            "question": "Supporta il voto ponderato e per procura?",
+            "link_label": "Come funziona il voto ponderato"
           },
           {
             "answer": "Nella maggior parte delle giurisdizioni un'assemblea digitale o ibrida è valida quando lo statuto dell'azienda e la normativa applicabile consentono la partecipazione elettronica. Vocdoni fornisce il registro completo e verificabile necessario a rendere difendibile il risultato.",
@@ -1523,7 +1529,8 @@
         "items": [
           {
             "answer": "Sì. Vocdoni supporta il principio uno a uno (un membro, un voto), i voti ponderati in base a quote o partecipazione e le regole proporzionali. Il peso del voto viene applicato automaticamente quando i risultati vengono conteggiati, così non c'è alcun calcolo manuale e non c'è margine di errore.",
-            "question": "Possiamo applicare il voto ponderato o proporzionale?"
+            "question": "Possiamo applicare il voto ponderato o proporzionale?",
+            "link_label": "Come funziona il voto ponderato"
           },
           {
             "answer": "Nella maggior parte delle giurisdizioni un'assemblea remota o ibrida è valida quando lo statuto consente la partecipazione elettronica o non la vieta. Vocdoni fornisce un registro completo e verificabile del voto, così la decisione è difendibile. Molte cooperative aggiornano i propri statuti per consentire esplicitamente le assemblee digitali.",
@@ -3502,7 +3509,8 @@
       "items": [
         {
           "description": "Gestisci schede a scelta singola, a scelta multipla, ponderate, per approvazione, a punteggio e con più domande dalla stessa app.",
-          "title": "Metodi di voto flessibili"
+          "title": "Metodi di voto flessibili",
+          "link_label": "Come funziona il voto ponderato"
         },
         {
           "description": "Scegli il livello di autenticazione adatto a ogni elezione.",

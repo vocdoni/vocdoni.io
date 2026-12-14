@@ -1264,6 +1264,11 @@
             "kind": "guía",
             "title": "Requisitos del RGPD en el voto digital",
             "description": "Qué espera la normativa de protección de datos cuando llevas una votación a formato digital."
+          },
+          {
+            "kind": "producto",
+            "title": "Voto ponderado",
+            "description": "Cómo votan las entidades miembro con el peso que les dan tus estatutos y cómo se cuenta el resultado."
           }
         ]
       },
@@ -1414,7 +1419,8 @@
         "items": [
           {
             "answer": "Sí. Vocdoni aplica la ponderación por acciones y la delegación de voto de forma automática, así que incluso estructuras de accionariado complejas se cuentan correctamente sin trabajo manual.",
-            "question": "¿Admite voto ponderado y por delegación?"
+            "question": "¿Admite voto ponderado y por delegación?",
+            "link_label": "Cómo funciona el voto ponderado"
           },
           {
             "answer": "En la mayoría de los marcos legales, una junta digital o híbrida es válida cuando los estatutos de la empresa y la ley aplicable permiten la participación electrónica. Vocdoni aporta el registro completo y verificable necesario para que el resultado sea defendible.",
@@ -1523,7 +1529,8 @@
         "items": [
           {
             "answer": "Sí. Vocdoni admite un socio un voto, voto ponderado por participación y reglas proporcionales. La ponderación se aplica de forma automática al hacer el recuento, sin cálculos manuales y sin margen de error.",
-            "question": "¿Podemos aplicar voto ponderado o proporcional?"
+            "question": "¿Podemos aplicar voto ponderado o proporcional?",
+            "link_label": "Cómo funciona el voto ponderado"
           },
           {
             "answer": "En la mayoría de los marcos legales, una asamblea remota o híbrida es válida cuando tus estatutos permiten la participación electrónica, o no la prohíben. Vocdoni aporta un registro verificable del voto para que la decisión sea defendible. Muchas cooperativas actualizan sus estatutos para permitir asambleas digitales.",
@@ -3502,7 +3509,8 @@
       "items": [
         {
           "description": "Organiza votaciones de opción única, múltiple, ponderada, por aprobación, por puntuación y con varias preguntas desde la misma app.",
-          "title": "Métodos de votación flexibles"
+          "title": "Métodos de votación flexibles",
+          "link_label": "Cómo funciona el voto ponderado"
         },
         {
           "description": "Elige el nivel de autenticación adecuado para cada elección.",

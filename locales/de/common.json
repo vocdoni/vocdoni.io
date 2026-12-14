@@ -1264,6 +1264,11 @@
             "kind": "Leitfaden",
             "title": "DSGVO-Anforderungen an digitale Abstimmungen",
             "description": "Was das Datenschutzrecht erwartet, wenn Sie eine Abstimmung digital durchführen."
+          },
+          {
+            "kind": "Produkt",
+            "title": "Gewichtete Abstimmung",
+            "description": "Wie Mitgliedsorganisationen mit dem Gewicht abstimmen, das deine Satzung ihnen gibt, und wie das Ergebnis gezählt wird."
           }
         ]
       },
@@ -1414,7 +1419,8 @@
         "items": [
           {
             "answer": "Ja. Vocdoni wendet aktienbasierte Gewichtung und Stimmrechtsvertretung automatisch an, sodass auch komplexe Aktionärsstrukturen ohne manuelle Arbeit korrekt ausgezählt werden.",
-            "question": "Unterstützt gewichtete Abstimmung und Stimmrechtsvertretung?"
+            "question": "Unterstützt gewichtete Abstimmung und Stimmrechtsvertretung?",
+            "link_label": "So funktioniert die gewichtete Abstimmung"
           },
           {
             "answer": "In den meisten Rechtsordnungen ist eine digitale oder hybride Hauptversammlung gültig, wenn die Satzung des Unternehmens und das geltende Recht die elektronische Teilnahme erlauben. Vocdoni liefert die vollständige, überprüfbare Dokumentation, die du brauchst, um das Ergebnis rechtssicher zu belegen.",
@@ -1523,7 +1529,8 @@
         "items": [
           {
             "answer": "Ja. Vocdoni unterstützt eine Stimme pro Mitglied, gewichtete Stimmen nach Anteilen oder Beteiligung sowie proportionale Regeln. Die Gewichtung wird beim Auszählen automatisch angewendet, es gibt also keine manuelle Berechnung und keinen Spielraum für Fehler.",
-            "question": "Können wir gewichtete oder proportionale Abstimmungen anwenden?"
+            "question": "Können wir gewichtete oder proportionale Abstimmungen anwenden?",
+            "link_label": "So funktioniert die gewichtete Abstimmung"
           },
           {
             "answer": "In den meisten Rechtsordnungen ist eine Online- oder Hybridversammlung gültig, wenn deine Satzung elektronische Teilnahme erlaubt oder nicht verbietet. Vocdoni liefert einen vollständigen, prüfbaren Nachweis der Abstimmung, sodass die Entscheidung rechtssicher ist. Viele Genossenschaften passen ihre Statuten an, um digitale Versammlungen ausdrücklich zu erlauben.",
@@ -3502,7 +3509,8 @@
       "items": [
         {
           "description": "Erstelle Stimmzettel mit Einzelauswahl, Mehrfachauswahl, Gewichtung, Zustimmung, Punktebewertung und mehreren Fragen in derselben App.",
-          "title": "Flexible Wahlmethoden"
+          "title": "Flexible Wahlmethoden",
+          "link_label": "So funktioniert die gewichtete Abstimmung"
         },
         {
           "description": "Wähle für jede Wahl die passende Stufe der Wähler-Authentifizierung.",

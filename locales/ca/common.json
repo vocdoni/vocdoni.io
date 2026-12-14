@@ -1264,6 +1264,11 @@
             "kind": "guia",
             "title": "Requisits del RGPD en el vot digital",
             "description": "Què espera la normativa de protecció de dades quan portes una votació al format digital."
+          },
+          {
+            "kind": "producte",
+            "title": "Vot ponderat",
+            "description": "Com voten les entitats membres amb el pes que els donen els vostres estatuts i com es compta el resultat."
           }
         ]
       },
@@ -1414,7 +1419,8 @@
         "items": [
           {
             "answer": "Sí. Vocdoni aplica la ponderació per accions i la delegació de vot de manera automàtica, així que fins i tot estructures d'accionariat complexes es compten correctament sense feina manual.",
-            "question": "Admet vot ponderat i per delegació?"
+            "question": "Admet vot ponderat i per delegació?",
+            "link_label": "Com funciona el vot ponderat"
           },
           {
             "answer": "En la majoria dels marcs legals, una junta digital o híbrida és vàlida quan els estatuts de l'empresa i la llei aplicable permeten la participació electrònica. Vocdoni aporta el registre complet i verificable necessari perquè el resultat sigui defensable.",
@@ -1523,7 +1529,8 @@
         "items": [
           {
             "answer": "Sí. Vocdoni admet un soci un vot, vot ponderat per participació i regles proporcionals. La ponderació s'aplica de manera automàtica en fer el recompte, sense càlculs manuals i sense marge d'error.",
-            "question": "Podem aplicar vot ponderat o proporcional?"
+            "question": "Podem aplicar vot ponderat o proporcional?",
+            "link_label": "Com funciona el vot ponderat"
           },
           {
             "answer": "En la majoria dels marcs legals, una assemblea remota o híbrida és vàlida quan els vostres estatuts permeten la participació electrònica, o no la prohibeixen. Vocdoni aporta un registre verificable del vot perquè la decisió sigui defensable. Moltes cooperatives actualitzen els estatuts per permetre assemblees digitals.",
@@ -3502,7 +3509,8 @@
       "items": [
         {
           "description": "Organitzeu votacions d'opció única, múltiple, ponderada, per aprovació, per puntuació i amb diverses preguntes des de la mateixa app.",
-          "title": "Mètodes de votació flexibles"
+          "title": "Mètodes de votació flexibles",
+          "link_label": "Com funciona el vot ponderat"
         },
         {
           "description": "Trieu el nivell d'autenticació adequat per a cada elecció.",

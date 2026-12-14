@@ -1264,6 +1264,11 @@
             "kind": "gida",
             "title": "DBEOren betekizunak boto digitalean",
             "description": "Zer espero duen datuen babeserako araudiak bozketa bat digitalera eramaten duzuenean."
+          },
+          {
+            "kind": "produktua",
+            "title": "Boto haztatua",
+            "description": "Nola bozkatzen duten kide diren erakundeek zure estatutuek ematen dieten pisuarekin, eta nola zenbatzen den emaitza."
           }
         ]
       },
@@ -1414,7 +1419,8 @@
         "items": [
           {
             "answer": "Bai. Vocdoni-k akzioetan oinarritutako haztapena eta ordezkaritzak automatikoki kudeatzen ditu, beraz akziodunen egitura konplexuak ere eskuzko lanik gabe behar bezala zenbatzen dira.",
-            "question": "Ponderatutako botazioa eta ordezkaritza bidezko botoa onartzen al ditu?"
+            "question": "Ponderatutako botazioa eta ordezkaritza bidezko botoa onartzen al ditu?",
+            "link_label": "Nola dabilen boto haztatua"
           },
           {
             "answer": "Jurisdikzio gehienetan, AGM digitala edo hibridoa legez baliozkoa da, enpresaren estatutuek eta lege aplikagarriak parte-hartze elektronikoa baimentzen dutenean. Vocdoni-k emaitza defendagarria izateko behar den erregistro oso eta egiaztagarria eskaintzen du.",
@@ -1523,7 +1529,8 @@
         "items": [
           {
             "answer": "Bai. Vocdonik kide bakoitzeko boto bat, akzioetan edo parte-hartzean oinarritutako boto pisudunak eta arau proportzionalak onartzen ditu. Pisuak automatikoki aplikatzen dira emaitzak zenbatzean, beraz ez dago eskuz kalkulatu beharrik eta ez dago akatsik egiteko aukerarik.",
-            "question": "Ponderatutako edo proportzional botazioa ezar dezakegu?"
+            "question": "Ponderatutako edo proportzional botazioa ezar dezakegu?",
+            "link_label": "Nola dabilen boto haztatua"
           },
           {
             "answer": "Kasu gehienetan, urruneko edo hibridozko batzarra baliozkoa da zure estatutuek parte-hartze elektronikoa baimentzen badute, edo debekatzen ez badute. Vocdonik botoaren erregistro oso eta egiaztagarria eskaintzen du, erabakia defendagarria izan dadin. Kooperatiba askok beren estatutuak eguneratzen dituzte batzar digitalak esplizituki baimentzeko.",
@@ -3502,7 +3509,8 @@
       "items": [
         {
           "description": "Abiarazi boto-orri mota hauek aplikazio berean: aukera bakarra, aukera anitz, ponderatutako botazioa, onarpenzko botazioa, puntuazioa eta galdera anitz.",
-          "title": "Boto-emateko metodo malguak"
+          "title": "Boto-emateko metodo malguak",
+          "link_label": "Nola dabilen boto haztatua"
         },
         {
           "description": "Aukeratu hauteskunde bakoitzerako botogilearen autentifikazio-maila egokia.",
