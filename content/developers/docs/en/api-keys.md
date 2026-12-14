@@ -34,7 +34,7 @@ import { VocdoniApiClient } from '@vocdoni/api-client'
 
 // The SDK sends the key as the bearer token on every request.
 const client = new VocdoniApiClient({ apiUrl: '{{API_BASE_URL}}', authToken: 'vsk_your_api_key' })
-const { limits, usage } = await client.organizations.getIntegratorInfo() // needs quota:read
+const { enabled, usage } = await client.organizations.getIntegratorInfo() // needs quota:read
 ```
 :::
 
@@ -47,11 +47,11 @@ with exactly what the integration needs.
 
 | Scope | Grants |
 | --- | --- |
-| `managed:write` | Create and delete managed organizations (`POST` / `DELETE /integrator/organizations`). |
+| `managed:write` | Create and delete managed organizations (`POST` / `DELETE /integrator/organizations`) and set their spend caps (`PUT /integrator/organizations/{orgAddress}`). |
 | `managed:read` | List managed organizations (`GET /integrator/organizations`). |
-| `quota:read` | Read integrator quota and usage (`GET /integrator`). |
+| `quota:read` | Read your integrator status and usage (`GET /integrator`) and your organization's wallet (`GET /organizations/{addr}/wallet`). |
 | `members:write` | Manage members and groups inside a managed org (`/organizations/{addr}/members` and `/groups`). |
-| `voting:write` | Author and publish processes, read them, and relay votes (`/processes`, `/vote`). |
+| `voting:write` | Author, price and publish processes, read them, buy census room, and relay votes (`/processes`, `/vote`). |
 
 The election lifecycle inside a managed org is split across `members:write` (members and groups) and
 `voting:write` (processes and vote relay), so an integration that runs a vote end to end

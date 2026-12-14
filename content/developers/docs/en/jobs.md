@@ -106,6 +106,27 @@ accepted:
       { "processId": "c015...", "nullifier": "33fa...", "status": "failed", "error": "vote already exists" } ] } }
 ```
 
+## Publish jobs
+
+A `publish_voting_process` job can stay `pending` for a long time. The server retries transient
+failures itself (the chain not answering or confirming, a full transaction queue) up to 5 times, about
+2.5 minutes apart, so on a stalled chain a one-question publish can take about 15 minutes, and hours
+with many questions. Keep polling until it is `completed` or `failed`. A failed job's `errors` say why,
+for example `chain rejected the election for question ...`.
+
+What a failure costs depends on whether anything reached the chain:
+
+- Nothing submitted: the price is credited back to the wallet (a `creditBack` row) and publishing again
+  charges again.
+- Elections submitted: the draft stays paid. Publishing again charges nothing and resumes it, adopting
+  any election that was mined instead of creating a second one.
+- `publish claim lost`: the job's hold on the process went stale and was released or reclaimed, so it
+  stopped. The same rule applies: credited back only if it had submitted nothing.
+
+After a service restart, a publish interrupted mid-way holds the process for up to 15 minutes:
+publishing again, and member or census changes that reach it, answer `409` (error code `40903`) until
+then.
+
 ## Census-update jobs
 
 A `set_process_census` job raises the on-chain `maxCensusSize` of live elections that need more room

@@ -24,11 +24,12 @@ browser by the SDK. The Quickstart proves the full server-side path up to readin
 > key *is* your integrator identity, so the integrator endpoints take no address in the path. The key is
 > shown only once - store it safely.
 
-> [!NOTE] One managed organization on the free tier
-> Staging enforces no integrator quota, so you can rerun the Quickstart there freely. In production the
-> free tier allows **one managed organization**: delete it (see
-> [Managed organizations](/developers/docs/managed-organizations)) or request more quota to run the
-> Quickstart repeatedly.
+> [!NOTE] One managed organization until you top up
+> Processes are paid from your integrator wallet, but this one has a single voter and no paid add-ons,
+> so publishing it is free. Until your wallet keeps a top-up you can create only **one** managed
+> organization, and deleting it does not free the slot: to rerun the Quickstart, reuse its address
+> instead of creating another, or top up first. See
+> [Billing and limits](/developers/docs/quotas-and-subscriptions).
 
 :::steps
 
