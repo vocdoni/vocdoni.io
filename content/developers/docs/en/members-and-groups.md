@@ -110,7 +110,8 @@ Member imports are **bulk**. Add `?async=true` (`{ async: true }` in the SDK) to
 call returns a `jobId`, and you poll a members-job until it reports `progress: 100`. Without it the call
 imports synchronously and answers `{ "added": N }` with no `jobId` - unless the members carry more than
 150 phones and passwords between them, which are slow to hash: then the import runs as a job anyway and
-answers with a `jobId`, so always check for one.
+answers with a `jobId`, so always check for one. The memberbase holds at most 50 000 members; an
+import past it is refused (error code `40145`).
 
 - **POST** `/organizations/{address}/members`
 
@@ -299,7 +300,13 @@ consequences for these endpoints:
   permanently blocked. The same guard applies to removing such a member from a group a live census
   was built from.
 - **Additions propagate.** A new member, or a member added to a group, joins the live censuses built
-  from that group and can vote; creations are gated by your plan's census quota.
+  from that group and can vote. A draft never blocks them: its census growth is charged when it
+  publishes. An addition that would grow a published process that still takes votes past the census
+  it paid for is refused with `402` and writes nothing. A member upsert (`PUT`) or group update sent
+  with `"charge": {}` debits the growth from the wallet instead (see
+  [Growing the census](/developers/docs/voting-processes#growing-the-census)). While a process built
+  on that census is being published, these writes answer `409` (error code `40903`) until its publish
+  job ends (after a service restart, up to 15 minutes later).
 
 Malformed or unknown ids in the delete body are ignored rather than failing the request.
 
