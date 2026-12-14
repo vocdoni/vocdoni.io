@@ -1,0 +1,99 @@
+---
+title: "Vocdoni kriptografia post-kuantikora igaroko da"
+publishedDate: '2026-12-14'
+excerpt: "Gure ikerketa-taldeak botoak sekretu mantentzeko eskema post-kuantiko bat argitaratu du, bere muina formalki egiaztatuta. 2027ko lehen hiruhilekoan hasteko asmoa dugu, Vocdoni Appekin hasita."
+coverImage: /blog/images/2026/12/header_vocdoni_post_quantum.webp
+coverAlt: "Vocdoni kriptografia post-kuantikora igaroko da"
+authors:
+  - pau
+categories:
+  - technology
+  - announcements
+featured: false
+draft: false
+seo:
+  metaTitle: "Vocdoni kriptografia post-kuantikora igaroko da | Vocdoni"
+  metaDescription: "Botoak sekretu mantentzeko modu post-kuantiko bat: Shamir zatiak, ML-KEM, STARK frogak eta ML-DSA sinadurak. Vocdoni App lehena, 2027ko 1. hiruhilekotik."
+---
+
+Aurten behera egiten jarraitu dute gaur egungo gako publikoko kriptografia haustea lortzeko ordenagailu kuantiko batek behar duenaren estimazioek. Martxoan, [Google Quantum AI-k estimatu zuen](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) blockchain gehienek erabiltzen dituzten 256 biteko kurba eliptikoak 500.000 kubit fisiko baino gutxiagorekin hauts zitezkeela, lehen uste baino 20 aldiz gutxiago. Urrian, [Alice & Bobek zifra](https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/) 30.000 kubit baino gutxiagotan eta ordubete inguruan jarri zuen bere ekipamendu-diseinurako. Paperean egindako estimazioak dira, inork eraiki ez dituen makinentzat.
+
+Gero, azaroan, Ethereum Foundation-ek [idatzi zuen](https://blog.ethereum.org/2026/11/23/pqai-0) adimen artifizialak arrisku urgenteagoa bihurtu dela ordenagailu kuantikoak baino: ereduek ekoizpeneko softwarean akatsak aurkitzen dituzte jendeak berrikusten dituen baino azkarrago, eta hamarkada askotako algoritmoak hobetzen hasi dira. Ethereumen komunitateak **PQAI** deitzen dio arazo konbinatuari, post-quantum eta post-AI hitzetatik. Fundazioaren erantzuna hipotesirik kontserbadoreenetan oinarritzea da, batez ere hash funtzioetan, eta oinarrizko osagaiak formalki egiaztatzea.
+
+Eztabaida hau hurbiletik jarraitu dugu, eta **azken hilabeteotan Vocdoniren epe luzerako irtenbide batean aritu gara lanean**. Honi buruzko serie baten lehen sarrera da hau.
+
+## Laburbilduz
+
+- Vocdoniren bozketa segurua da gaur egun, baina etorkizunean ordenagailu kuantiko handi batek hauts dezakeen kriptografian oinarritzen da. Halakorik ez dago oraindik, eta orain ari gara prestatzen.
+- Gure ikerketa-taldeak [artikulu bat](https://eprint.iacr.org/2026/3202) argitaratu du botoak sekretu mantentzeko modu berri baten inguruan, ordenagailu kuantikoen aurrean ere eusten diona. **Bere muina ordenagailuz egiaztatutako frogekin frogatu da zuzena dela.** Laburbilduz:
+  - Boto bakoitza zatitan banatzen da, alderdi independenteen eskuetan uzteko, eta horrela inork ezin du irakurri, Vocdonik ere ez. Azken emaitza bakarrik agertzen da.
+  - Boto bakoitzak, gainera, frogatzen du hauteskundearen arauak betetzen dituela, botoa ezagutarazi gabe. Mahai gaineko ordenagailu batean segundo baten zati bat behar da sortzeko.
+- Sistema berriak prototipo gisa badabil dagoeneko. **2027ko lehen hiruhilekoan hastea aurreikusten dugu, Vocdoni Appekin hasita.**
+- DAVINCI protokoloa ondoren joango da. Hor, arazo ireki nagusia da boto post-kuantikoek leku askoz gehiago hartzen dutela.
+
+## Gure protokoloak gaur egun
+
+[DAVINCIk](/blog/davinci-universal-voting-protocol) boto-txartelak ElGamalekin zifratzen ditu BabyJubJub kurba eliptikoan, eta BN254 kurbaren gaineko Groth16 zk-SNARKekin frogatzen ditu, [DAVINCIri buruzko azken eguneraketan](/blog/davinci-paper-zisk-sequencer) azaldu genuen bezala. [Vochainek](/blog/from-blockchain-voting-to-cryptographic-voting), gaur egun Vocdoni Apparen atzean dagoen protokoloak, secp256k1 sinadurak eta curve25519 gaineko NaCl zifratzea erabiltzen ditu.
+
+Shor-en algoritmoak, nahikoa handia den ordenagailu kuantiko batean exekutatuta, horiek guztiak hausten ditu. Bozketa-sistema batentzat, horrek bi gauza esan nahi du. Gaur zifratutako botoak gorde eta urte batzuk geroago deszifra litezke, ["harvest now, decrypt later"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography) izenez ezagutzen den erasoa. Eta halako ordenagailu bat sortzen denean, frogak eta sinadurak faltsifika litezke.
+
+Beraz, aurkari kuantiko baten aurrean, DAVINCI eta Vochain hauts litezke, edo gutxienez ez dira espero genukeen bezain seguruak. Gaur egun ez dago hori egiteko gai den ordenagailu kuantikorik, eta noiz agertuko den galdetuta, NISTen beraren erantzuna «Inork ez daki» da. Baina boto-txartel batek sekretua izaten jarraitu behar du hauteskundea amaitu eta urte askotara ere, eta horregatik hasi ginen boto-txartelen sekretutasunarekin.
+
+## Boto-txartelen sekretutasun post-kuantikoari buruzko artikulu bat
+
+Gure ikerketa-taldeak oinarrizko pieza IACR Cryptology ePrint Archive-n argitaratu du: [Threshold Tallying from Masked Shamir Shares](https://eprint.iacr.org/2026/3202). Eskemak honela funtzionatzen du:
+
+- Hautesle baten gailuak botoa Shamir zati izeneko zatitan banatzen du, gako-zaintzaile independente bakoitzarentzat bat. Gako-zaintzaile horiei **zaindari** deitzen diegu.
+- Zaindari kopuru jakin bat baino gutxiagok, atalasea, ez dute ezer jakingo boto bati buruz, elkarrekin lan egin arren. Zaindari zintzoek ez dituzte inoiz boto-txartel bakar baten zatiak konbinatzen: batuketak bakarrik argitaratzen dituzte. Atalasea adinako kopuru batek konplotatuko balu, boto-txartelak irakur litzakete, eta horregatik zaindariak alderdi independenteek kudeatu behar dituzte.
+- Zatiak batu egiten dira. Zaindari bakoitzak boto-txartel guztien bere zatiak batzen ditu, eta batura partzial bakar bat argitaratzen du. Atalasea adinako batura partzialek emaitza ematen dute, eta **ez da boto-txartel bakar bat ere deszifratzen**.
+- Zati bakoitza aldi bakarreko maskara baten azpian ezkutatuta bidaiatzen da. Maskara hori hautesleak zaindari horri [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) bidez bidaltzen dion gako batetik ateratzen da; ML-KEM gakoak trukatzeko NIST estandar post-kuantikoa da.
+
+![Hautesle baten gailuak botoa Shamir zatitan banatzen du, zaindari bakoitzarentzat bat; zaindari bakoitzak boto-txartel guztien bere zatiak batzen ditu eta batura partzial bat argitaratzen du; atalasea adinako batura partzialek emaitza ematen dute.](/blog/images/2026/12/post-quantum-shamir-shares.webp)
+
+Ez dago hauteskundea deszifratzeko gakorik, ez eta gakoak sortzeko zeremoniarik ere.
+
+### Zergatik den post-kuantikoa
+
+Eskemak ez du kurba eliptikorik ezta faktorizaziorik ere erabiltzen. Zatiketa informazio-teorikoa da, hau da, bere sekretutasunak eusten dio erasotzaileak edozein kalkulu-potentzia duela ere. Gainerakoa ML-KEM eta hash funtzioak dira. Sinadurak [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)ra igarotzen dira, NIST sinadura post-kuantikoen estandarrera: gure inplementazioan, hautesleak boto-txartel bakoitza ML-DSA gako batekin sinatzen du, bere gailuan bertan.
+
+### Zer dagoen formalki egiaztatuta
+
+Eskemaren oinarrizko enuntziatuak [Lean 4](https://lean-lang.org/)-n egiaztatu dira makinaz, Mathlibekin: Shamir zatiak batu egiten direla, maskaratutako agregazioak guztizko zuzena ematen duela, eta atalasetik beherako zaindarien koalizio baten aurrean pribatua izaten jarraitzen duela.
+
+Lean ereduak mugak ditu. Probabilitate-korolarioak, gako-trukea, hash konpromisoak, ezagutza zeroko frogak eta kexa-prozedura ereduaz kanpo daude.
+
+## STARKak frogetarako
+
+Ezkutuko zatiek iruzurra ezkuta lezakete, esaterako mila aldiz zenbatzen den boto-txartel bat. Horregatik, hautesle baten gailuak ezagutza zeroko froga bat ere sortzen du: boto-txartela baliozkoa dela erakusten du (hauteskundearen arauak betetzen ditu, hautesleak duen pisua erabiltzen du eta behar bezala zatituta dago), eta beste ezer ez du agerian uzten.
+
+STARKak erabiltzen ditugu froga-sistema gisa. Hash funtzioetan bakarrik oinarritzen dira, beraz ez dago ordenagailu kuantiko batek hauts dezakeen kurba eliptikoko edo pairing-eko hipotesirik. Gainera, ez dute konfiantzazko ezarpenik behar, eta azkar frogatzen dira.
+
+Prezioa tamaina da: STARK frogak handiak dira. Gureak [Plonky3](https://github.com/Plonky3/Plonky3)rekin eraikitzen ditugu, Goldilocks gorputzaren gainean. Gure prototipoan, boto-txartel bat frogatzeak 0,3 segundo inguru behar ditu WebAssemblyn mahai gaineko ordenagailu batean, eta froga 0,4 MB ingurukoa da. Oraindik ez ditugu telefonoak neurtu.
+
+![Gaur egungo kurba eliptikoko piezak haien ordezko post-kuantikoen ondoan: ElGamal eta NaCl zifratzeak Shamir zatiei, ML-KEMi eta hash funtzioei uzten diete lekua, Groth16 zk-SNARKak STARKei, eta secp256k1 sinadurak ML-DSAri.](/blog/images/2026/12/post-quantum-primitives.webp)
+
+## Artikulutik kodera
+
+Ahalik eta azkarren igaroko gara kriptografia post-kuantikora, eta **bozketa-sistema berriaren oinarrizko bertsio funtzional bat inplementatu dugu dagoeneko**.
+
+Bertsio horrek artikuluko eskema hartzen du oinarri, eta ordutik eboluzionatu du. Adibidez, zati bakoitza sare-konpromiso batean zigilatzen du, edukia batu daitekeen gutun-azal zigilatu moduko batean, eta horrela edonork egiazta dezake zaindari bakoitzaren batura. Muturretik muturrera exekutatzen da probetan, benetako frogekin. Oraindik ez dago nabigatzailean integratuta, eta ez dago ekoizpenerako gogortuta.
+
+### Vocdoni Appek egingo du lehen urratsa
+
+Migrazioa **2027ko lehen hiruhilekoan** hastea aurreikusten dugu. Migratuko den lehen produktua [Vocdoni App](/blog/announcing-vocdoni-app-making-secure-online-voting-accessible-to-every-organization) izango da, [app.vocdoni.io](https://app.vocdoni.io/) helbideko gure SaaS-a, gure erabiltzaile gehienak hor baitaude.
+
+## Eta DAVINCI?
+
+Aldi berean, DAVINCIrako arkitektura post-kuantiko bat ikertzen ari gara, [DAVINCIren artikuluan](https://eprint.iacr.org/2026/2282) deskribatu genuen protokoloarentzat. DAVINCI konplexuagoa da, baina arazo gehienak konponduta daude dagoeneko.
+
+Oztopo nagusia datuen tamaina da. DAVINCIk bere hauteskunde-datuak Ethereumen blob-etan argitaratzen ditu, eta boto-txartel post-kuantikoak gaur egungoak baino askoz handiagoak dira. Blob batek [128 KB](https://eips.ethereum.org/EIPS/eip-4844) ditu, eta 2026ko urtarriletik Ethereumek [blokeko 14 blob ditu helburu eta gehienez 21 onartzen ditu](https://blog.ethereum.org/2026/01/20/checkpoint-8). Gaur egun, bi eremuko 256 DAVINCI boto-txarteleko sorta bat [blob bakar batean sartzen da](/blog/davinci-paper-zisk-sequencer). Gure uneko boto-txartel post-kuantikoaren frogak bakarrik 0,4 MB inguru ditu, hau da, hiru blob gutxi gorabehera.
+
+![Tamaina-konparazioa: bi eremuko 256 DAVINCI boto-txarteleko sorta bat 128 KBko blob bakar batean sartzen da gaur egun, eta 0,4 MB inguruko boto-txartel post-kuantiko baten froga bakarrak hiru blob inguru behar ditu.](/blog/images/2026/12/post-quantum-blob-size.webp)
+
+Hori sartzeko moduan lanean ari gara, eta serie honetan itzuliko gara gaira.
+
+## Hurrengo urratsa
+
+Hurrengo sarrerek diseinuan, STARK frogetan eta migrazioan sakonduko dute.
+
+Ordura arte, artikulua [eprint.iacr.org/2026/3202](https://eprint.iacr.org/2026/3202) helbidean dago. Laguntzeko gogoa baduzu, garapenaren, ideien, berrikuspenaren edo finantzaketaren bidez, [jarri gurekin harremanetan](/contact).

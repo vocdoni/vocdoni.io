@@ -1,0 +1,99 @@
+---
+title: "Vocdoni is moving to post-quantum cryptography"
+publishedDate: '2026-12-14'
+excerpt: "Our research team has published a post-quantum scheme to keep votes secret, with its core formally verified. We plan to start moving to it in Q1 2027, beginning with the Vocdoni App."
+coverImage: /blog/images/2026/12/header_vocdoni_post_quantum.webp
+coverAlt: "Vocdoni is moving to post-quantum cryptography"
+authors:
+  - pau
+categories:
+  - technology
+  - announcements
+featured: false
+draft: false
+seo:
+  metaTitle: "Vocdoni is moving to post-quantum cryptography | Vocdoni"
+  metaDescription: "A post-quantum way to keep votes secret: Shamir shares, ML-KEM, STARK proofs and ML-DSA signatures. The Vocdoni App moves first, from Q1 2027."
+---
+
+The estimates of what a quantum computer needs to break today's public-key cryptography kept falling this year. In March, [Google Quantum AI estimated](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) that the 256-bit elliptic curves used by most blockchains could be broken with fewer than 500,000 physical qubits, about 20 times fewer than previously thought. In October, [Alice & Bob put the figure](https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/) for its own hardware design at under 30,000 qubits and about an hour. These are estimates on paper, for machines nobody has built.
+
+Then in November the Ethereum Foundation [wrote](https://blog.ethereum.org/2026/11/23/pqai-0) that AI has become a more urgent risk than quantum computers: models already find bugs in production software faster than people can review them, and they are starting to improve on decades-old algorithms. The Ethereum community calls the combined problem **PQAI**, for post-quantum and post-AI. The Foundation's answer is to rely on the most conservative assumptions, mainly hash functions, and to formally verify the core components.
+
+We have followed this debate closely, and **for the last few months we have been working on a long-term solution for Vocdoni**. This is the first post of a series about it.
+
+## TL;DR
+
+- Vocdoni voting is secure today, but it relies on cryptography that a large quantum computer could break in the future. No such computer exists yet, and we are preparing now.
+- Our research team has published [a paper](https://eprint.iacr.org/2026/3202) on a new way to keep votes secret that also holds against quantum computers. **Its core has been proven correct with computer-checked proofs.** In short:
+  - Each vote is split into pieces held by independent parties, so no single party, Vocdoni included, can read it. Only the final result is revealed.
+  - Every vote also carries a proof that it follows the election rules, without revealing the vote. On a desktop computer it takes a fraction of a second to make.
+- The new system already works as a prototype. **We plan to start moving to it in Q1 2027, beginning with the Vocdoni App.**
+- Our DAVINCI protocol will follow. The main open problem there is that post-quantum votes take much more space.
+
+## Where our protocols stand today
+
+[DAVINCI](/blog/davinci-universal-voting-protocol) encrypts ballots with ElGamal on the BabyJubJub elliptic curve and proves them with Groth16 zk-SNARKs over the BN254 curve, as we described in [our last DAVINCI update](/blog/davinci-paper-zisk-sequencer). [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), the protocol behind the Vocdoni App today, uses secp256k1 signatures and NaCl encryption on curve25519.
+
+Shor's algorithm, run on a large enough quantum computer, breaks all of these. For a voting system that means two things. Votes encrypted today could be stored and decrypted years from now, an attack known as ["harvest now, decrypt later"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography). And once such a computer exists, proofs and signatures could be forged.
+
+So against a quantum adversary, DAVINCI and Vochain could be broken, or at least are not as safe as we would expect. No quantum computer able to do this exists today, and NIST's own answer to when one will appear is "No one knows". But a ballot has to stay secret long after the election ends, which is why we started with ballot secrecy.
+
+## A paper on post-quantum ballot secrecy
+
+Our research team has published the core piece on the IACR Cryptology ePrint Archive: [Threshold Tallying from Masked Shamir Shares](https://eprint.iacr.org/2026/3202). The scheme works like this:
+
+- The voter's device splits the vote into pieces called Shamir shares, one for each independent key holder. We call these key holders **wardens**.
+- Fewer than a set number of wardens, the threshold, learn nothing about a vote, even if they work together. Honest wardens never combine shares of a single ballot: they only publish sums. If a threshold of them colluded they could read ballots, which is why the wardens must be run by independent parties.
+- Shares add up. Each warden sums its shares of all ballots and publishes one partial sum. A threshold of partial sums gives the result, and **no single ballot is ever decrypted**.
+- Each share travels hidden under a one-time mask. The mask comes from a key that the voter sends to that warden with [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), the NIST post-quantum standard for exchanging keys.
+
+![A voter's device splits the vote into Shamir shares, one per warden; each warden sums its shares of all ballots and publishes a partial sum; a threshold of partial sums gives the result.](/blog/images/2026/12/post-quantum-shamir-shares.webp)
+
+There is no election decryption key and no key-generation ceremony.
+
+### Why it is post-quantum
+
+The scheme uses no elliptic curves and no factoring. The sharing is information-theoretic, meaning its secrecy holds whatever computing power the attacker has. The rest is ML-KEM and hash functions. Signatures move to [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final), the NIST post-quantum signature standard: in our implementation the voter signs every ballot with an ML-DSA key on their own device.
+
+### What is formally verified
+
+The main statements of the scheme are machine-checked in [Lean 4](https://lean-lang.org/) with Mathlib: that Shamir shares add up, that masked aggregation gives the correct total, and that it stays private against a coalition of wardens below the threshold.
+
+The Lean model has limits. The probability corollaries, the key exchange, the hash commitments, the zero-knowledge proofs and the complaint procedure are outside it.
+
+## STARKs for the proofs
+
+Hidden shares could hide a cheat, such as a ballot that counts a thousand times. So the voter's device also produces a zero-knowledge proof: it shows that the ballot is valid (it follows the election rules, uses the voter's weight and is shared correctly) and reveals nothing else.
+
+We use STARKs as the proof system. They rely only on hash functions, so there is no elliptic-curve or pairing assumption for a quantum computer to break. They also need no trusted setup, and they are fast to prove.
+
+The price is size: STARK proofs are large. We build ours with [Plonky3](https://github.com/Plonky3/Plonky3) over the Goldilocks field. In our prototype, proving a ballot takes about 0.3 seconds in WebAssembly on a desktop, and the proof is about 0.4 MB. We have not measured phones yet.
+
+![Today's elliptic-curve pieces next to their post-quantum replacements: ElGamal and NaCl encryption give way to Shamir shares with ML-KEM and hash functions, Groth16 zk-SNARKs give way to STARKs, and secp256k1 signatures give way to ML-DSA.](/blog/images/2026/12/post-quantum-primitives.webp)
+
+## From paper to code
+
+We will move to post-quantum cryptography as soon as possible, and **we have already implemented an MVP of the new voting system**.
+
+The MVP builds on the paper's scheme and has evolved since. For example, it seals each share in a lattice commitment, a kind of sealed envelope whose contents can be added up, so anyone can check each warden's sum. It runs end to end in tests with real proofs. It is not integrated in the browser yet and it is not hardened for production.
+
+### The Vocdoni App goes first
+
+We plan to start the migration in **Q1 2027**. The first product to move will be the [Vocdoni App](/blog/announcing-vocdoni-app-making-secure-online-voting-accessible-to-every-organization), our SaaS at [app.vocdoni.io](https://app.vocdoni.io/), which is where most of our users are.
+
+## What about DAVINCI?
+
+In parallel, we are researching a post-quantum architecture for DAVINCI, the protocol we described in [our DAVINCI paper](https://eprint.iacr.org/2026/2282). DAVINCI is more complex, but most of the issues are already solved.
+
+The main blocker is data size. DAVINCI publishes its election data in Ethereum blobs, and post-quantum ballots are much larger than today's. A blob holds [128 KB](https://eips.ethereum.org/EIPS/eip-4844), and since January 2026 Ethereum [targets 14 blobs per block and allows a maximum of 21](https://blog.ethereum.org/2026/01/20/checkpoint-8). Today a batch of 256 two-field DAVINCI ballots [fits in one blob](/blog/davinci-paper-zisk-sequencer). Our current post-quantum ballot proof alone is about 0.4 MB, roughly three blobs.
+
+![Size comparison: a batch of 256 two-field DAVINCI ballots fits in one 128 KB blob today, while one post-quantum ballot proof of about 0.4 MB is roughly three blobs.](/blog/images/2026/12/post-quantum-blob-size.webp)
+
+We are working on how to make that fit, and we will come back to it in this series.
+
+## What comes next
+
+The next posts will go deeper into the design, the STARK proofs and the migration.
+
+Until then, the paper is at [eprint.iacr.org/2026/3202](https://eprint.iacr.org/2026/3202). If you'd like to contribute, through development, ideas, review or funding, [reach out to us](/contact).

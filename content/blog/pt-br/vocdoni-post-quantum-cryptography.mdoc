@@ -1,0 +1,99 @@
+---
+title: "A Vocdoni está migrando para a criptografia pós-quântica"
+publishedDate: '2026-12-14'
+excerpt: "Nossa equipe de pesquisa publicou um esquema pós-quântico para manter os votos secretos, com o núcleo verificado formalmente. Planejamos começar a migração no primeiro trimestre de 2027, pelo Vocdoni App."
+coverImage: /blog/images/2026/12/header_vocdoni_post_quantum.webp
+coverAlt: "A Vocdoni está migrando para a criptografia pós-quântica"
+authors:
+  - pau
+categories:
+  - technology
+  - announcements
+featured: false
+draft: false
+seo:
+  metaTitle: "A Vocdoni migra para a criptografia pós-quântica | Vocdoni"
+  metaDescription: "Votos secretos à prova de computadores quânticos: fragmentos de Shamir, ML-KEM, provas STARK e ML-DSA. O Vocdoni App migra primeiro, no 1º tri de 2027."
+---
+
+As estimativas do que um computador quântico precisa para quebrar a criptografia de chave pública de hoje continuaram caindo este ano. Em março, o [Google Quantum AI estimou](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) que as curvas elípticas de 256 bits usadas pela maioria das blockchains poderiam ser quebradas com menos de 500.000 qubits físicos, cerca de 20 vezes menos do que se pensava. Em outubro, a [Alice & Bob estimou](https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/) para o seu próprio projeto de hardware menos de 30.000 qubits e cerca de uma hora. São estimativas no papel, para máquinas que ninguém construiu.
+
+Em novembro, a Ethereum Foundation [escreveu](https://blog.ethereum.org/2026/11/23/pqai-0) que a IA se tornou um risco mais urgente do que os computadores quânticos: os modelos já encontram bugs em software de produção mais rápido do que as pessoas conseguem revisar e começam a melhorar algoritmos de décadas. A comunidade do Ethereum chama o problema combinado de **PQAI**, de pós-quântico e pós-IA. A resposta da Foundation é apoiar-se nas premissas mais conservadoras, principalmente funções hash, e verificar formalmente os componentes centrais.
+
+Acompanhamos esse debate de perto e **nos últimos meses estamos trabalhando em uma solução de longo prazo para a Vocdoni**. Este é o primeiro post de uma série sobre o assunto.
+
+## Em resumo
+
+- A votação da Vocdoni é segura hoje, mas depende de criptografia que um grande computador quântico poderia quebrar no futuro. Esse computador ainda não existe, e estamos nos preparando desde já.
+- Nossa equipe de pesquisa publicou [um artigo](https://eprint.iacr.org/2026/3202) sobre uma nova forma de manter os votos secretos que também resiste a computadores quânticos. **Seu núcleo foi provado correto com provas verificadas por computador.** Resumindo:
+  - Cada voto é dividido em fragmentos guardados por partes independentes, de modo que nenhuma delas, a Vocdoni incluída, consegue lê-lo. Só o resultado final é revelado.
+  - Cada voto também leva uma prova de que segue as regras da eleição, sem revelar o voto. Em um computador de mesa, leva uma fração de segundo para ser gerada.
+- O novo sistema já funciona como protótipo. **Planejamos começar a migração no primeiro trimestre de 2027, pelo Vocdoni App.**
+- O nosso protocolo DAVINCI virá depois. O principal problema em aberto é que os votos pós-quânticos ocupam muito mais espaço.
+
+## Onde estão nossos protocolos hoje
+
+O [DAVINCI](/blog/davinci-universal-voting-protocol) criptografa as cédulas com ElGamal sobre a curva elíptica BabyJubJub e as prova com zk-SNARKs Groth16 sobre a curva BN254, como descrevemos na [nossa última atualização do DAVINCI](/blog/davinci-paper-zisk-sequencer). A [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), o protocolo por trás do Vocdoni App hoje, usa assinaturas secp256k1 e criptografia NaCl sobre curve25519.
+
+O algoritmo de Shor, executado em um computador quântico grande o bastante, quebra tudo isso. Para um sistema de votação, isso significa duas coisas. Votos criptografados hoje poderiam ser armazenados e decifrados daqui a anos, um ataque conhecido como ["colher agora, decifrar depois"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography). E, quando esse computador existir, provas e assinaturas poderiam ser forjadas.
+
+Portanto, diante de um adversário quântico, o DAVINCI e a Vochain poderiam ser quebrados ou, no mínimo, não são tão seguros quanto esperaríamos. Não existe hoje nenhum computador quântico capaz disso, e a resposta do próprio NIST sobre quando ele vai surgir é "Ninguém sabe". Mas uma cédula precisa continuar secreta muito depois do fim da eleição, e por isso começamos pelo sigilo das cédulas.
+
+## Um artigo sobre sigilo de cédulas pós-quântico
+
+Nossa equipe de pesquisa publicou a peça central no IACR Cryptology ePrint Archive: [Threshold Tallying from Masked Shamir Shares](https://eprint.iacr.org/2026/3202). O esquema funciona assim:
+
+- O dispositivo do eleitor divide o voto em partes chamadas fragmentos de Shamir, uma para cada detentor de chave independente. Chamamos esses detentores de chave de **guardiões**.
+- Menos guardiões do que um número definido, o limiar, não aprendem nada sobre um voto, mesmo que trabalhem juntos. Guardiões honestos nunca combinam fragmentos de uma mesma cédula: só publicam somas. Se um limiar deles conspirasse, poderia ler as cédulas, e é por isso que os guardiões precisam ser operados por partes independentes.
+- Os fragmentos se somam. Cada guardião soma seus fragmentos de todas as cédulas e publica uma soma parcial. Um limiar de somas parciais dá o resultado, e **nenhuma cédula individual jamais é decifrada**.
+- Cada fragmento viaja escondido sob uma máscara de uso único. A máscara vem de uma chave que o eleitor envia a esse guardião com [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), o padrão pós-quântico do NIST para troca de chaves.
+
+![O dispositivo do eleitor divide o voto em fragmentos de Shamir, um por guardião; cada guardião soma seus fragmentos de todas as cédulas e publica uma soma parcial; um limiar de somas parciais dá o resultado.](/blog/images/2026/12/post-quantum-shamir-shares.webp)
+
+Não há chave de decifração da eleição nem cerimônia de geração de chaves.
+
+### Por que é pós-quântico
+
+O esquema não usa curvas elípticas nem fatoração. A divisão em fragmentos é teórico-informacional, ou seja, seu sigilo vale seja qual for o poder de computação do atacante. O resto é ML-KEM e funções hash. As assinaturas passam para o [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final), o padrão pós-quântico de assinaturas do NIST: na nossa implementação, o eleitor assina cada cédula com uma chave ML-DSA no próprio dispositivo.
+
+### O que está verificado formalmente
+
+As principais afirmações do esquema são verificadas por máquina em [Lean 4](https://lean-lang.org/) com Mathlib: que os fragmentos de Shamir se somam, que a agregação mascarada dá o total correto e que ela continua privada diante de uma coalizão de guardiões abaixo do limiar.
+
+O modelo em Lean tem limites. Os corolários de probabilidade, a troca de chaves, os compromissos de hash, as provas de conhecimento zero e o procedimento de reclamação ficam fora dele.
+
+## STARKs para as provas
+
+Fragmentos ocultos poderiam esconder uma fraude, como uma cédula que conta mil vezes. Por isso o dispositivo do eleitor também gera uma prova de conhecimento zero: ela mostra que a cédula é válida (segue as regras da eleição, usa o peso do eleitor e foi dividida corretamente) e não revela mais nada.
+
+Usamos STARKs como sistema de provas. Eles dependem apenas de funções hash, então não há nenhuma premissa de curva elíptica ou de emparelhamento para um computador quântico quebrar. Também não exigem setup confiável e são rápidos de provar.
+
+O preço é o tamanho: as provas STARK são grandes. Construímos as nossas com [Plonky3](https://github.com/Plonky3/Plonky3) sobre o corpo Goldilocks. No nosso protótipo, provar uma cédula leva cerca de 0,3 segundo em WebAssembly em um computador de mesa, e a prova tem cerca de 0,4 MB. Ainda não medimos em celulares.
+
+![As peças de curva elíptica de hoje ao lado de suas substitutas pós-quânticas: a criptografia ElGamal e NaCl cede lugar a fragmentos de Shamir com ML-KEM e funções hash, os zk-SNARKs Groth16 cedem lugar a STARKs e as assinaturas secp256k1 cedem lugar ao ML-DSA.](/blog/images/2026/12/post-quantum-primitives.webp)
+
+## Do artigo ao código
+
+Vamos migrar para a criptografia pós-quântica o mais rápido possível, e **já implementamos um MVP do novo sistema de votação**.
+
+O MVP parte do esquema do artigo e evoluiu desde então. Por exemplo, ele guarda cada fragmento em um compromisso de reticulado, uma espécie de envelope lacrado cujo conteúdo pode ser somado, de modo que qualquer pessoa pode conferir a soma de cada guardião. Ele roda de ponta a ponta nos testes, com provas reais. Ainda não está integrado ao navegador e não foi endurecido para produção.
+
+### O Vocdoni App vai primeiro
+
+Planejamos iniciar a migração no **primeiro trimestre de 2027**. O primeiro produto a migrar será o [Vocdoni App](/blog/announcing-vocdoni-app-making-secure-online-voting-accessible-to-every-organization), nosso SaaS em [app.vocdoni.io](https://app.vocdoni.io/), onde está a maior parte dos nossos usuários.
+
+## E o DAVINCI?
+
+Em paralelo, estamos pesquisando uma arquitetura pós-quântica para o DAVINCI, o protocolo que descrevemos no [nosso artigo do DAVINCI](https://eprint.iacr.org/2026/2282). O DAVINCI é mais complexo, mas a maioria dos problemas já está resolvida.
+
+O principal obstáculo é o tamanho dos dados. O DAVINCI publica os dados da eleição em blobs do Ethereum, e as cédulas pós-quânticas são muito maiores do que as de hoje. Um blob comporta [128 KB](https://eips.ethereum.org/EIPS/eip-4844) e, desde janeiro de 2026, o Ethereum [tem como meta 14 blobs por bloco e permite no máximo 21](https://blog.ethereum.org/2026/01/20/checkpoint-8). Hoje um lote de 256 cédulas de dois campos do DAVINCI [cabe em um blob](/blog/davinci-paper-zisk-sequencer). Só a prova da nossa cédula pós-quântica atual tem cerca de 0,4 MB, aproximadamente três blobs.
+
+![Comparação de tamanho: um lote de 256 cédulas de dois campos do DAVINCI cabe hoje em um blob de 128 KB, enquanto a prova de uma cédula pós-quântica, de cerca de 0,4 MB, ocupa aproximadamente três blobs.](/blog/images/2026/12/post-quantum-blob-size.webp)
+
+Estamos trabalhando para fazer isso caber, e voltaremos ao assunto nesta série.
+
+## O que vem a seguir
+
+Os próximos posts vão aprofundar o design, as provas STARK e a migração.
+
+Até lá, o artigo está em [eprint.iacr.org/2026/3202](https://eprint.iacr.org/2026/3202). Se quiser contribuir, com desenvolvimento, ideias, revisão ou financiamento, [fale com a gente](/contact).

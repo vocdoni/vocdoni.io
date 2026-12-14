@@ -1,0 +1,99 @@
+---
+title: "Vocdoni passa alla crittografia post-quantistica"
+publishedDate: '2026-12-14'
+excerpt: "Il nostro team di ricerca ha pubblicato uno schema post-quantistico per mantenere segreti i voti, con il nucleo verificato formalmente. Prevediamo di iniziare la migrazione nel primo trimestre del 2027, partendo dalla Vocdoni App."
+coverImage: /blog/images/2026/12/header_vocdoni_post_quantum.webp
+coverAlt: "Vocdoni passa alla crittografia post-quantistica"
+authors:
+  - pau
+categories:
+  - technology
+  - announcements
+featured: false
+draft: false
+seo:
+  metaTitle: "Vocdoni passa alla crittografia post-quantistica | Vocdoni"
+  metaDescription: "Voti segreti post-quantistici: quote di Shamir, ML-KEM, prove STARK e firme ML-DSA. La Vocdoni App parte per prima, dal primo trimestre del 2027."
+---
+
+Quest'anno le stime di ciò che serve a un computer quantistico per rompere la crittografia a chiave pubblica di oggi sono continuate a scendere. A marzo [Google Quantum AI ha stimato](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) che le curve ellittiche a 256 bit usate dalla maggior parte delle blockchain potrebbero essere rotte con meno di 500.000 qubit fisici, circa 20 volte meno di quanto si pensasse. A ottobre [Alice & Bob ha indicato una cifra](https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/) per il proprio progetto hardware: meno di 30.000 qubit e circa un'ora. Sono stime sulla carta, per macchine che nessuno ha costruito.
+
+Poi a novembre la Ethereum Foundation [ha scritto](https://blog.ethereum.org/2026/11/23/pqai-0) che l'IA è diventata un rischio più urgente dei computer quantistici: i modelli trovano già bug nel software in produzione più in fretta di quanto le persone riescano a revisionarli, e iniziano a migliorare algoritmi vecchi di decenni. La comunità di Ethereum chiama il problema combinato **PQAI**, da post-quantum e post-AI. La risposta della Foundation è affidarsi alle ipotesi più conservative, soprattutto le funzioni hash, e verificare formalmente i componenti centrali.
+
+Seguiamo questo dibattito da vicino e **da qualche mese lavoriamo a una soluzione a lungo termine per Vocdoni**. Questo è il primo post di una serie dedicata.
+
+## In breve
+
+- Il voto con Vocdoni oggi è sicuro, ma si basa su una crittografia che un grande computer quantistico potrebbe rompere in futuro. Un computer così non esiste ancora, e ci stiamo preparando fin da ora.
+- Il nostro team di ricerca ha pubblicato [un paper](https://eprint.iacr.org/2026/3202) su un nuovo modo di mantenere segreti i voti, che regge anche contro i computer quantistici. **Il suo nucleo è stato dimostrato corretto con prove verificate al computer.** In sintesi:
+  - Ogni voto viene diviso in parti custodite da soggetti indipendenti, così nessuno di loro, Vocdoni compresa, può leggerlo. Viene rivelato solo il risultato finale.
+  - Ogni voto porta anche una prova che rispetta le regole dell'elezione, senza rivelare il voto. Su un computer desktop si genera in una frazione di secondo.
+- Il nuovo sistema funziona già come prototipo. **Prevediamo di iniziare la migrazione nel primo trimestre del 2027, partendo dalla Vocdoni App.**
+- Seguirà il nostro protocollo DAVINCI. Qui il principale problema aperto è che i voti post-quantistici occupano molto più spazio.
+
+## A che punto sono oggi i nostri protocolli
+
+[DAVINCI](/blog/davinci-universal-voting-protocol) cifra le schede con ElGamal sulla curva ellittica BabyJubJub e le dimostra con zk-SNARK Groth16 sulla curva BN254, come abbiamo descritto nel [nostro ultimo aggiornamento su DAVINCI](/blog/davinci-paper-zisk-sequencer). [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), il protocollo che oggi sta dietro la Vocdoni App, usa firme secp256k1 e cifratura NaCl su curve25519.
+
+L'algoritmo di Shor, eseguito su un computer quantistico abbastanza grande, rompe tutto questo. Per un sistema di voto significa due cose. I voti cifrati oggi potrebbero essere conservati e decifrati fra anni, un attacco noto come ["raccogli ora, decifra dopo"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography). E una volta che esiste un computer del genere, prove e firme potrebbero essere falsificate.
+
+Quindi, contro un avversario quantistico, DAVINCI e Vochain potrebbero essere rotti, o comunque non sono sicuri quanto vorremmo. Oggi non esiste alcun computer quantistico in grado di farlo, e alla domanda su quando arriverà la risposta del NIST stesso è "Nessuno lo sa". Ma una scheda deve restare segreta molto dopo la fine dell'elezione, ed è per questo che siamo partiti dalla segretezza delle schede.
+
+## Un paper sulla segretezza post-quantistica delle schede
+
+Il nostro team di ricerca ha pubblicato il pezzo centrale sull'IACR Cryptology ePrint Archive: [Threshold Tallying from Masked Shamir Shares](https://eprint.iacr.org/2026/3202). Lo schema funziona così:
+
+- Il dispositivo del votante divide il voto in parti chiamate quote di Shamir, una per ciascun detentore di chiavi indipendente. Chiamiamo questi detentori **custodi**.
+- Meno di un certo numero di custodi, la soglia, non impara nulla su un voto, nemmeno se collaborano. I custodi onesti non combinano mai le quote di una singola scheda: pubblicano solo somme. Se una soglia di loro si mettesse d'accordo potrebbe leggere le schede, ed è per questo che i custodi devono essere gestiti da soggetti indipendenti.
+- Le quote si sommano. Ogni custode somma le proprie quote di tutte le schede e pubblica una somma parziale. Una soglia di somme parziali dà il risultato, e **nessuna scheda viene mai decifrata singolarmente**.
+- Ogni quota viaggia nascosta sotto una maschera monouso. La maschera deriva da una chiave che il votante invia a quel custode con [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), lo standard post-quantistico del NIST per lo scambio di chiavi.
+
+![Il dispositivo del votante divide il voto in quote di Shamir, una per custode; ogni custode somma le proprie quote di tutte le schede e pubblica una somma parziale; una soglia di somme parziali dà il risultato.](/blog/images/2026/12/post-quantum-shamir-shares.webp)
+
+Non c'è alcuna chiave di decifrazione dell'elezione e non serve nessuna cerimonia di generazione delle chiavi.
+
+### Perché è post-quantistico
+
+Lo schema non usa curve ellittiche né fattorizzazione. La condivisione è teorica dell'informazione, cioè la sua segretezza vale qualunque sia la potenza di calcolo dell'attaccante. Il resto è ML-KEM e funzioni hash. Le firme passano a [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final), lo standard post-quantistico del NIST per le firme: nella nostra implementazione il votante firma ogni scheda con una chiave ML-DSA sul proprio dispositivo.
+
+### Cosa è verificato formalmente
+
+Gli enunciati principali dello schema sono verificati da macchina in [Lean 4](https://lean-lang.org/) con Mathlib: che le quote di Shamir si sommano, che l'aggregazione mascherata dà il totale corretto e che resta privata contro una coalizione di custodi sotto la soglia.
+
+Il modello in Lean ha dei limiti. I corollari probabilistici, lo scambio di chiavi, gli impegni basati su hash, le prove a conoscenza zero e la procedura di reclamo ne restano fuori.
+
+## STARK per le prove
+
+Le quote nascoste potrebbero nascondere un imbroglio, come una scheda che conta mille volte. Per questo il dispositivo del votante produce anche una prova a conoscenza zero: dimostra che la scheda è valida (rispetta le regole dell'elezione, usa il peso del votante ed è condivisa correttamente) e non rivela nient'altro.
+
+Come sistema di prova usiamo gli STARK. Si basano solo su funzioni hash, quindi non c'è nessuna ipotesi su curve ellittiche o pairing che un computer quantistico possa rompere. Inoltre non richiedono un trusted setup e sono veloci da generare.
+
+Il prezzo è la dimensione: le prove STARK sono grandi. Le costruiamo con [Plonky3](https://github.com/Plonky3/Plonky3) sul campo Goldilocks. Nel nostro prototipo, generare la prova di una scheda richiede circa 0,3 secondi in WebAssembly su un desktop, e la prova pesa circa 0,4 MB. Sui telefoni non abbiamo ancora misurato.
+
+![I pezzi a curva ellittica di oggi accanto ai loro sostituti post-quantistici: la cifratura ElGamal e NaCl lascia il posto alle quote di Shamir con ML-KEM e funzioni hash, gli zk-SNARK Groth16 lasciano il posto agli STARK e le firme secp256k1 lasciano il posto a ML-DSA.](/blog/images/2026/12/post-quantum-primitives.webp)
+
+## Dal paper al codice
+
+Passeremo alla crittografia post-quantistica il prima possibile, e **abbiamo già implementato un MVP del nuovo sistema di voto**.
+
+L'MVP parte dallo schema del paper e da allora si è evoluto. Per esempio, sigilla ogni quota in un impegno su reticolo, una specie di busta sigillata il cui contenuto si può sommare, così chiunque può verificare la somma di ciascun custode. Funziona end to end nei test con prove reali. Non è ancora integrato nel browser e non è pronto per la produzione.
+
+### La Vocdoni App va per prima
+
+Prevediamo di iniziare la migrazione nel **primo trimestre del 2027**. Il primo prodotto a passare sarà la [Vocdoni App](/blog/announcing-vocdoni-app-making-secure-online-voting-accessible-to-every-organization), il nostro SaaS su [app.vocdoni.io](https://app.vocdoni.io/), dove si trova la maggior parte dei nostri utenti.
+
+## E DAVINCI?
+
+In parallelo stiamo studiando un'architettura post-quantistica per DAVINCI, il protocollo che abbiamo descritto nel [nostro paper su DAVINCI](https://eprint.iacr.org/2026/2282). DAVINCI è più complesso, ma la maggior parte dei problemi è già risolta.
+
+Il principale ostacolo è la dimensione dei dati. DAVINCI pubblica i dati delle elezioni nei blob di Ethereum, e le schede post-quantistiche sono molto più grandi di quelle di oggi. Un blob contiene [128 KB](https://eips.ethereum.org/EIPS/eip-4844), e da gennaio 2026 Ethereum [punta a 14 blob per blocco e ne consente al massimo 21](https://blog.ethereum.org/2026/01/20/checkpoint-8). Oggi un batch di 256 schede DAVINCI a due campi [sta in un solo blob](/blog/davinci-paper-zisk-sequencer). La sola prova della nostra attuale scheda post-quantistica pesa circa 0,4 MB, circa tre blob.
+
+![Confronto di dimensioni: oggi un batch di 256 schede DAVINCI a due campi sta in un blob da 128 KB, mentre la prova di una scheda post-quantistica, di circa 0,4 MB, occupa circa tre blob.](/blog/images/2026/12/post-quantum-blob-size.webp)
+
+Stiamo lavorando per farla rientrare, e ne riparleremo in questa serie.
+
+## Cosa succede dopo
+
+I prossimi post approfondiranno il design, le prove STARK e la migrazione.
+
+Fino ad allora, il paper è su [eprint.iacr.org/2026/3202](https://eprint.iacr.org/2026/3202). Se vuoi contribuire, con sviluppo, idee, revisione o finanziamento, [contattaci](/contact).
