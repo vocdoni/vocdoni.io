@@ -1380,19 +1380,11 @@
         "questions": [
           {
             "title": "Aprovació dels comptes anuals 2025",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstenció"
-            ]
+            "choices": ["Sí", "No", "Abstenció"]
           },
           {
             "title": "Renovació de la junta: presidència",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Vot en blanc"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Vot en blanc"]
           }
         ],
         "participants": [
@@ -1602,12 +1594,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Decisions que els vostres socis acceptaran"
       },
-      "trust_badges": [
-        "Compleix el RGPD",
-        "Verificable d'extrem a extrem",
-        "Un soci, un vot",
-        "Codi obert"
-      ],
+      "trust_badges": ["Compleix el RGPD", "Verificable d'extrem a extrem", "Un soci, un vot", "Codi obert"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -1827,12 +1814,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Decisions en què confiarà la vostra comunitat"
       },
-      "trust_badges": [
-        "Verificable d'extrem a extrem",
-        "Vot secret",
-        "Compleix el RGPD",
-        "Codi obert"
-      ],
+      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Compleix el RGPD", "Codi obert"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -1939,12 +1921,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Un procés que sobreviu al resultat més ajustat"
       },
-      "trust_badges": [
-        "Verificable d'extrem a extrem",
-        "Vot secret",
-        "Resistent a la coacció",
-        "Codi obert"
-      ],
+      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Resistent a la coacció", "Codi obert"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2455,19 +2432,11 @@
         "questions": [
           {
             "title": "Degà o degana del col·legi, mandat 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Vot en blanc"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Vot en blanc"]
           },
           {
             "title": "Modificació del reglament electoral",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstenció"
-            ]
+            "choices": ["Sí", "No", "Abstenció"]
           }
         ],
         "participants": [
@@ -2675,12 +2644,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Un mandat que ningú pot qüestionar de manera creïble"
       },
-      "trust_badges": [
-        "Vot secret",
-        "Resistent a la coacció",
-        "Verificable d'extrem a extrem",
-        "Compleix el RGPD"
-      ],
+      "trust_badges": ["Vot secret", "Resistent a la coacció", "Verificable d'extrem a extrem", "Compleix el RGPD"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2784,12 +2748,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Una netedat que els estudiants poden verificar"
       },
-      "trust_badges": [
-        "Verificable d'extrem a extrem",
-        "Vot secret",
-        "Accessible (WCAG)",
-        "Compleix el RGPD"
-      ],
+      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Accessible (WCAG)", "Compleix el RGPD"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2821,20 +2780,12 @@
         "eyebrow": "Soci oficial de Decidim",
         "title": "El mòdul que Decidim recomana per a votacions que necessiten garanties reals",
         "description": "A les notes de la versió 0.31, l'equip de Decidim va explicar que el seu component d'eleccions funciona sense capa criptogràfica, i que les organitzacions que necessitin garanties més fortes s'haurien de fixar en el mòdul comunitari construït sobre el protocol de Vocdoni. És el cas de la majoria de votacions vinculants que fan cooperatives, ajuntaments, partits polítics, associacions i federacions, que han de complir la normativa estatal i autonòmica a més dels seus propis estatuts. Decidim Secure Elections és aquest mòdul.",
-        "points": [
-          "Programari lliure sota AGPL-3.0",
-          "Fet per a Decidim 0.33",
-          "Mantingut per Vocdoni"
-        ],
+        "points": ["Programari lliure sota AGPL-3.0", "Fet per a Decidim 0.33", "Mantingut per Vocdoni"],
         "cta": "Llegiu les notes de la versió 0.31 de Decidim"
       },
       "trust": {
         "logos_label": "organitzacions que ja voten amb la infraestructura de Vocdoni",
-        "badges": [
-          "programari de codi obert",
-          "vot verificable de punta a punta",
-          "fet per a Decidim 0.33"
-        ]
+        "badges": ["programari de codi obert", "vot verificable de punta a punta", "fet per a Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "el que hi afegeix el mòdul",
@@ -3161,19 +3112,11 @@
         "questions": [
           {
             "title": "Consell rector, mandat 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Vot en blanc"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Vot en blanc"]
           },
           {
             "title": "Aprovació dels comptes anuals del 2025",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstenció"
-            ]
+            "choices": ["Sí", "No", "Abstenció"]
           }
         ]
       }
@@ -4754,11 +4697,7 @@
       "items": {
         "associations": {
           "description": "Celebreu eleccions de junta, esmenes als estatuts i assemblees estatutàries d'acord amb les normes de la vostra organització. Cada membre rep un enllaç per verificar que el seu vot ha estat comptat, sense revelar què ha votat.",
-          "features": [
-            "Eleccions de membres de junta",
-            "Esmenes als estatuts",
-            "Aprovació d'iniciatives importants"
-          ],
+          "features": ["Eleccions de membres de junta", "Esmenes als estatuts", "Aprovació d'iniciatives importants"],
           "title": "Associacions i organitzacions de membres"
         },
         "city_councils": {
@@ -5032,86 +4971,9 @@
     }
   },
   "weighted_voting": {
-    "checklist": {
-      "anonymity_link": "Com funciona el vot anònim",
-      "answer": "Vocdoni",
-      "cost_link": "Vegeu els preus",
-      "criterion": "Què cal comprovar",
-      "eyebrow": "Abans de triar",
-      "lede": "Sis preguntes que val la pena fer a qualsevol proveïdor, amb la resposta de Vocdoni a cadascuna.",
-      "rows": {
-        "anonymity": {
-          "answer": "Sí. El vot anònim és un ajust a part, i el podeu activar en una votació ponderada.",
-          "question": "Una votació ponderada pot ser anònima?"
-        },
-        "cost": {
-          "answer": "No. Està inclòs en cada votació, també en les votacions gratuïtes de fins a 25 persones.",
-          "question": "Ponderar el vot costa més?"
-        },
-        "decimals": {
-          "answer": "No, els pesos són nombres enters. Apliqueu la mateixa escala als coeficients de tots els membres, de manera que 4,25 % passa a ser 425.",
-          "question": "Els pesos poden tenir decimals?"
-        },
-        "import": {
-          "answer": "Sí, des d'un fitxer CSV, XLSX, XLS o ODS, assignant una columna al camp de poder de votació.",
-          "question": "Es poden importar els pesos des d'un full de càlcul?"
-        },
-        "participation": {
-          "answer": "La participació durant la votació compta persones. L'informe signat de resultats hi afegeix la participació ponderada.",
-          "question": "Es pot comprovar la participació i el quòrum per pes?"
-        },
-        "proxies": {
-          "answer": "Sí. Sumeu el poder de votació delegat al del representant, i la seva papereta compta per totes les persones que representa.",
-          "question": "Admet vots delegats?"
-        }
-      },
-      "title": "Què cal comprovar en qualsevol eina de vot ponderat"
-    },
     "closing": {
-      "price_example": "Per exemple, una votació amb {{people}} persones costa {{price}}, i l'informe signat de resultats hi afegeix {{report}}, IVA a part en tots dos casos.",
-      "price_link": "Vegeu tots els preus",
       "text": "Definiu una sola vegada el poder de votació de cada membre i feu-lo servir en totes les votacions ponderades. Les votacions de fins a 25 persones són gratuïtes.",
       "title": "Organitzeu en línia la vostra propera votació ponderada"
-    },
-    "comparison": {
-      "criterion": "Què canvia",
-      "equal": "Una persona, un vot",
-      "eyebrow": "Vot ponderat o igualitari",
-      "lede": "Totes dues fan servir la mateixa llista de membres i les mateixes garanties. El que canvia és quant compta cada papereta.",
-      "rows": {
-        "anonymous": {
-          "criterion": "Vot anònim",
-          "equal": "Disponible",
-          "weighted": "Disponible"
-        },
-        "cost": {
-          "criterion": "Cost",
-          "equal": "Inclòs en cada votació",
-          "weighted": "Inclòs en cada votació"
-        },
-        "counts": {
-          "criterion": "Quant compta una papereta",
-          "equal": "Una vegada, igual per a tothom",
-          "weighted": "Tant com el poder de votació de qui vota"
-        },
-        "result": {
-          "criterion": "Què mostra el resultat",
-          "equal": "Els vots de cada resposta",
-          "weighted": "Els vots ponderats de cada resposta"
-        },
-        "setup": {
-          "criterion": "Què prepareu",
-          "equal": "La vostra llista de membres",
-          "weighted": "La vostra llista de membres, amb un poder de votació per a cadascun"
-        },
-        "uses": {
-          "criterion": "Usos habituals",
-          "equal": "Eleccions de junta, associacions, sindicats i clubs",
-          "weighted": "Juntes d'accionistes, federacions, comunitats de propietaris"
-        }
-      },
-      "title": "Vot ponderat o una persona, un vot?",
-      "weighted": "Vot ponderat"
     },
     "cta_primary": "Creeu la vostra votació ponderada",
     "example": {
@@ -5148,7 +5010,7 @@
         },
         {
           "question": "Com pujo els pesos?",
-          "answer": "Afegiu-los a la vostra llista de membres, on cada membre té un camp de poder de votació. Escriviu el nombre de cada membre, o importeu un fitxer CSV, XLSX, XLS o ODS i assigneu la columna dels pesos al poder de votació. El poder de votació és un nombre enter, i un membre sense valor compta com a 1. Després, trieu el vot ponderat en crear la votació."
+          "answer": "Afegiu-los a la vostra llista de membres, on cada membre té un camp de poder de votació. Escriviu el nombre de cada membre, o importeu un fitxer CSV, XLSX, XLS o ODS i assigneu la columna dels pesos al poder de votació. Després, trieu el vot ponderat en crear la votació."
         },
         {
           "question": "Es pot barrejar vot ponderat i igualitari en una votació?",
@@ -5157,10 +5019,6 @@
         {
           "question": "Vocdoni serveix per al vot ponderat en cooperatives i juntes d'accionistes?",
           "answer": "Sí. Definiu el poder de votació de cada membre tal com el fixen els vostres estatuts o reglament, com les accions en una junta d'accionistes o el pes de cada entitat en una cooperativa de segon grau o una federació, i Vocdoni l'aplica a cada papereta. Que una decisió es pugui prendre per vot ponderat depèn dels vostres estatuts i de la llei que us és aplicable, així que reviseu-los abans de començar."
-        },
-        {
-          "question": "Com es mostren els resultats ponderats?",
-          "answer": "Cada resposta mostra els seus vots ponderats, la suma del poder de votació de totes les persones que l'han triada, i el seu percentatge del total, i la votació mostra quantes persones han votat. Els resultats no compten quantes persones han triat cada resposta. L'informe signat de resultats, un complement opcional, també recull el poder de votació total de qui té dret a vot, el poder de votació utilitzat i la participació ponderada."
         },
         {
           "question": "El vot ponderat costa més?",
@@ -5208,25 +5066,13 @@
           "label": "Membres sense pes",
           "text": "Un membre sense poder de votació definit compta com a 1. Un membre amb 0 no pot votar en una votació ponderada."
         },
-        "participation": {
-          "label": "Participació i quòrum",
-          "text": "La participació durant la votació compta persones. L'informe signat de resultats, un complement opcional, també recull el poder de votació total de qui té dret a vot, el poder de votació utilitzat i la participació ponderada, perquè pugueu comprovar un quòrum per pes."
-        },
         "questions": {
           "label": "Tipus de pregunta",
           "text": "Els pesos funcionen amb preguntes d'opció única i d'opció múltiple."
         },
         "results": {
           "label": "Resultats",
-          "text": "Cada resposta mostra els seus vots ponderats i el seu percentatge del total, i la votació mostra quantes persones han votat. Els resultats no compten quantes persones han triat cada resposta."
-        },
-        "scope": {
-          "label": "Un pes per membre",
-          "text": "El poder de votació d'un membre s'aplica a totes les preguntes de la votació. Els pesos no poden canviar d'una pregunta a una altra."
-        },
-        "weights": {
-          "label": "Pesos",
-          "text": "Només nombres enters. Per fer servir un coeficient com 4,25 %, apliqueu la mateixa escala a tots els membres i introduïu 425."
+          "text": "Cada resposta mostra els seus vots ponderats i el seu percentatge del total, i la votació mostra quantes persones han votat."
         }
       },
       "title": "Límits i regles d'un cop d'ull"
@@ -5255,7 +5101,7 @@
           "title": "Col·legis professionals"
         },
         "proxies": {
-          "description": "Sumeu el poder de votació dels membres que deleguen al del seu representant i deixeu aquests membres fora de la votació, així una sola papereta compta per totes les persones representades.",
+          "description": "Si els vostres estatuts permeten les delegacions de vot, la papereta d'un representant pot comptar pels membres que representa.",
           "title": "Vots delegats"
         }
       },

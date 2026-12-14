@@ -1380,19 +1380,11 @@
         "questions": [
           {
             "title": "Aprovação das contas anuais de 2025",
-            "choices": [
-              "Sim",
-              "Não",
-              "Abstenção"
-            ]
+            "choices": ["Sim", "Não", "Abstenção"]
           },
           {
             "title": "Renovação da diretoria: presidência",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Voto em branco"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Voto em branco"]
           }
         ],
         "participants": [
@@ -1827,12 +1819,7 @@
         "intro": "Privacidade, auditabilidade e defesa legal não são complementos. Elas são a base de cada voto que você realiza com o Vocdoni.",
         "title": "Decisões que sua comunidade vai confiar"
       },
-      "trust_badges": [
-        "Verificável do início ao fim",
-        "Voto secreto",
-        "Em conformidade com o GDPR",
-        "Código aberto"
-      ],
+      "trust_badges": ["Verificável do início ao fim", "Voto secreto", "Em conformidade com o GDPR", "Código aberto"],
       "trust_points": [
         {
           "description": "Cada eleitor(a) pode verificar que seu voto foi contado, e qualquer pessoa pode conferir a apuração final. A confiança vem da evidência, não apenas da nossa palavra.",
@@ -1939,12 +1926,7 @@
         "intro": "Privacidade, auditabilidade e defesa jurídica não são complementos. Elas são a base de cada voto que você realiza com a Vocdoni.",
         "title": "Um processo que resiste ao resultado mais apertado"
       },
-      "trust_badges": [
-        "Verificável de ponta a ponta",
-        "Voto secreto",
-        "Resistente à coerção",
-        "Código aberto"
-      ],
+      "trust_badges": ["Verificável de ponta a ponta", "Voto secreto", "Resistente à coerção", "Código aberto"],
       "trust_points": [
         {
           "description": "Cada eleitor pode verificar que seu voto foi contabilizado, e qualquer pessoa pode conferir a contagem final. A confiança vem da prova, não da nossa palavra.",
@@ -2455,19 +2437,11 @@
         "questions": [
           {
             "title": "Presidente do conselho, mandato 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Voto em branco"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Voto em branco"]
           },
           {
             "title": "Alteração do regulamento eleitoral",
-            "choices": [
-              "Sim",
-              "Não",
-              "Abstenção"
-            ]
+            "choices": ["Sim", "Não", "Abstenção"]
           }
         ],
         "participants": [
@@ -2784,12 +2758,7 @@
         "intro": "Privacidade, auditabilidade e defesa jurídica não são recursos extras. Elas são a base de cada voto que você realiza com a Vocdoni.",
         "title": "Justiça que os estudantes conseguem verificar"
       },
-      "trust_badges": [
-        "Verificável ponta a ponta",
-        "Voto secreto",
-        "Acessível (WCAG)",
-        "Em conformidade com o GDPR"
-      ],
+      "trust_badges": ["Verificável ponta a ponta", "Voto secreto", "Acessível (WCAG)", "Em conformidade com o GDPR"],
       "trust_points": [
         {
           "description": "Cada eleitor(a) pode verificar que seu voto foi contabilizado, e qualquer pessoa pode conferir a contagem final. A confiança vem de provas, não da nossa palavra.",
@@ -2821,20 +2790,12 @@
         "eyebrow": "Parceira oficial do Decidim",
         "title": "O módulo que o Decidim recomenda para votações que precisam de garantias reais",
         "description": "Nas notas da versão 0.31, o time do Decidim explicou que seu próprio componente de eleições funciona sem uma camada criptográfica, e que as organizações que precisam de garantias mais fortes deveriam olhar o módulo da comunidade construído sobre o protocolo Vocdoni. É o caso da maioria das votações vinculantes conduzidas por cooperativas, municípios, partidos políticos, associações e federações, que precisam atender à regulação nacional e regional e também aos próprios estatutos. O Decidim Secure Elections é esse módulo.",
-        "points": [
-          "Software livre sob AGPL-3.0",
-          "Feito para o Decidim 0.33",
-          "Mantido pela Vocdoni"
-        ],
+        "points": ["Software livre sob AGPL-3.0", "Feito para o Decidim 0.33", "Mantido pela Vocdoni"],
         "cta": "Ler as notas da versão 0.31 do Decidim"
       },
       "trust": {
         "logos_label": "organizações que já votam na infraestrutura da Vocdoni",
-        "badges": [
-          "software de código aberto",
-          "votação verificável ponta a ponta",
-          "feito para o Decidim 0.33"
-        ]
+        "badges": ["software de código aberto", "votação verificável ponta a ponta", "feito para o Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "o que o módulo acrescenta",
@@ -3161,19 +3122,11 @@
         "questions": [
           {
             "title": "Conselho diretor, mandato 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Voto em branco"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Voto em branco"]
           },
           {
             "title": "Aprovação das contas anuais de 2025",
-            "choices": [
-              "Sim",
-              "Não",
-              "Abstenção"
-            ]
+            "choices": ["Sim", "Não", "Abstenção"]
           }
         ]
       }
@@ -4763,11 +4716,7 @@
         },
         "city_councils": {
           "description": "Realize referendos vinculantes, orçamentos participativos e consultas cidadãs que qualquer morador possa verificar. Os resultados são publicados em um registro público à prova de adulteração - nenhuma parte, incluindo a Vocdoni, pode alterá-los.",
-          "features": [
-            "Referendos locais e consultas vinculantes",
-            "Orçamento participativo",
-            "Consultas cidadãs"
-          ],
+          "features": ["Referendos locais e consultas vinculantes", "Orçamento participativo", "Consultas cidadãs"],
           "title": "Prefeituras e governança municipal"
         },
         "integrators": {
@@ -5032,86 +4981,9 @@
     }
   },
   "weighted_voting": {
-    "checklist": {
-      "anonymity_link": "Como funciona o voto anônimo",
-      "answer": "Vocdoni",
-      "cost_link": "Ver preços",
-      "criterion": "O que verificar",
-      "eyebrow": "Antes de escolher",
-      "lede": "Seis perguntas para fazer a qualquer fornecedor, com a resposta da Vocdoni para cada uma.",
-      "rows": {
-        "anonymity": {
-          "answer": "Sim. O voto anônimo é uma configuração separada, e você pode ativá-lo em uma votação ponderada.",
-          "question": "Uma votação ponderada pode ser anônima?"
-        },
-        "cost": {
-          "answer": "Não. Ela está incluída em toda votação, inclusive nas votações gratuitas com até 25 pessoas.",
-          "question": "A ponderação custa mais?"
-        },
-        "decimals": {
-          "answer": "Não, os pesos são números inteiros. Aplique a mesma escala aos coeficientes de todos os membros, e 4,25% vira 425.",
-          "question": "Os pesos podem ter casas decimais?"
-        },
-        "import": {
-          "answer": "Sim, de um arquivo CSV, XLSX, XLS ou ODS, associando uma coluna ao campo poder de voto.",
-          "question": "Dá para importar os pesos de uma planilha?"
-        },
-        "participation": {
-          "answer": "A participação durante a votação conta pessoas. O relatório de resultados assinado acrescenta a participação ponderada.",
-          "question": "Dá para conferir a participação e o quórum por peso?"
-        },
-        "proxies": {
-          "answer": "Sim. Some o poder de voto delegado ao do representante, e a cédula dele conta por todas as pessoas que ele representa.",
-          "question": "Aceita votos por procuração?"
-        }
-      },
-      "title": "O que verificar em qualquer ferramenta de voto ponderado"
-    },
     "closing": {
-      "price_example": "Por exemplo, uma votação com {{people}} pessoas custa {{price}}, e o relatório de resultados assinado acrescenta {{report}}, sem IVA incluído.",
-      "price_link": "Ver todos os preços",
       "text": "Defina uma vez o poder de voto de cada membro e use-o em todas as votações ponderadas. Votações com até 25 pessoas são gratuitas.",
       "title": "Faça sua próxima votação ponderada online"
-    },
-    "comparison": {
-      "criterion": "O que muda",
-      "equal": "Uma pessoa, um voto",
-      "eyebrow": "Voto ponderado ou igualitário",
-      "lede": "Os dois usam a mesma lista de membros e as mesmas garantias. O que muda é quanto vale cada cédula.",
-      "rows": {
-        "anonymous": {
-          "criterion": "Voto anônimo",
-          "equal": "Disponível",
-          "weighted": "Disponível"
-        },
-        "cost": {
-          "criterion": "Custo",
-          "equal": "Incluído em toda votação",
-          "weighted": "Incluído em toda votação"
-        },
-        "counts": {
-          "criterion": "Quanto vale uma cédula",
-          "equal": "Uma vez, igual para todos",
-          "weighted": "O mesmo que o poder de voto de quem vota"
-        },
-        "result": {
-          "criterion": "O que o resultado mostra",
-          "equal": "Os votos de cada resposta",
-          "weighted": "Os votos ponderados de cada resposta"
-        },
-        "setup": {
-          "criterion": "O que você prepara",
-          "equal": "Sua lista de membros",
-          "weighted": "Sua lista de membros, com um poder de voto para cada um"
-        },
-        "uses": {
-          "criterion": "Usos comuns",
-          "equal": "Eleições de diretoria, associações, sindicatos e clubes",
-          "weighted": "Assembleias de acionistas, federações, condomínios"
-        }
-      },
-      "title": "Voto ponderado ou uma pessoa, um voto?",
-      "weighted": "Voto ponderado"
     },
     "cta_primary": "Crie sua votação ponderada",
     "example": {
@@ -5148,7 +5020,7 @@
         },
         {
           "question": "Como envio os pesos?",
-          "answer": "Adicione os pesos à sua lista de membros, onde cada membro tem um campo poder de voto. Digite o número de cada membro, ou importe um arquivo CSV, XLSX, XLS ou ODS e associe a coluna dos pesos ao poder de voto. O poder de voto é um número inteiro, e um membro sem valor conta como 1. Depois, escolha o voto ponderado ao criar a votação."
+          "answer": "Adicione os pesos à sua lista de membros, onde cada membro tem um campo poder de voto. Digite o número de cada membro, ou importe um arquivo CSV, XLSX, XLS ou ODS e associe a coluna dos pesos ao poder de voto. Depois, escolha o voto ponderado ao criar a votação."
         },
         {
           "question": "Uma votação pode misturar voto ponderado e igualitário?",
@@ -5157,10 +5029,6 @@
         {
           "question": "A Vocdoni serve para voto ponderado em cooperativas e assembleias de acionistas?",
           "answer": "Sim. Defina o poder de voto de cada membro como seu estatuto ou regimento estabelece, como as ações em uma assembleia de acionistas ou o peso de cada entidade em uma cooperativa central ou em uma federação, e a Vocdoni aplica esse peso a cada cédula. Se uma decisão pode ser tomada por voto ponderado depende do seu estatuto e da lei que se aplica a você, então confira antes de começar."
-        },
-        {
-          "question": "Como os resultados ponderados são mostrados?",
-          "answer": "Cada resposta mostra seus votos ponderados, ou seja, a soma do poder de voto de todos que a escolheram, e sua porcentagem do total, e a votação mostra quantas pessoas votaram. Os resultados não contam quantas pessoas escolheram cada resposta. O relatório de resultados assinado, um adicional opcional, também registra o poder de voto total de quem tem direito a voto, o poder de voto usado e a participação ponderada."
         },
         {
           "question": "O voto ponderado custa mais?",
@@ -5208,25 +5076,13 @@
           "label": "Membros sem peso",
           "text": "Um membro sem poder de voto definido conta como 1. Um membro com 0 não pode votar em uma votação ponderada."
         },
-        "participation": {
-          "label": "Participação e quórum",
-          "text": "A participação durante a votação conta pessoas. O relatório de resultados assinado, um adicional opcional, também registra o poder de voto total de quem tem direito a voto, o poder de voto usado e a participação ponderada, para você conferir um quórum por peso."
-        },
         "questions": {
           "label": "Tipos de pergunta",
           "text": "Os pesos funcionam com perguntas de escolha única e de múltipla escolha."
         },
         "results": {
           "label": "Resultados",
-          "text": "Cada resposta mostra seus votos ponderados e sua porcentagem do total, e a votação mostra quantas pessoas votaram. Os resultados não contam quantas pessoas escolheram cada resposta."
-        },
-        "scope": {
-          "label": "Um peso por membro",
-          "text": "O poder de voto de um membro vale para todas as perguntas da votação. Os pesos não podem mudar de uma pergunta para outra."
-        },
-        "weights": {
-          "label": "Pesos",
-          "text": "Somente números inteiros. Para usar um coeficiente como 4,25%, aplique a mesma escala a todos os membros e digite 425."
+          "text": "Cada resposta mostra seus votos ponderados e sua porcentagem do total, e a votação mostra quantas pessoas votaram."
         }
       },
       "title": "Limites e regras em resumo"
@@ -5255,7 +5111,7 @@
           "title": "Conselhos profissionais"
         },
         "proxies": {
-          "description": "Some o poder de voto dos membros que delegam ao do representante e deixe esses membros fora da votação: assim uma única cédula conta por todas as pessoas representadas.",
+          "description": "Se o seu estatuto permitir procurações, a cédula de um representante pode contar pelos membros que ele representa.",
           "title": "Votos por procuração"
         }
       },

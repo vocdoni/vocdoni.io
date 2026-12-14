@@ -1,25 +1,5 @@
-import type { PricingQuote } from '@/lib/pricing/api'
-import { estimateFromQuote } from '@/lib/pricing/compute'
-
 /** The weighted voting product page, linked from the solution pages and the app landing. */
 export const WEIGHTED_VOTING_HREF = '/app/weighted-voting'
-
-/** The vote size the page quotes as its price example, the same one the pricing calculator starts on. */
-export const PRICE_EXAMPLE_VOTERS = 200
-
-/** One priced vote, as GET /pricing answers it: the vote itself and the signed results report add-on. */
-export type PriceExample = { voters: number; voteCents: number; reportCents: number }
-
-/**
- * Reads the example out of a GET /pricing answer asked with the signed results report. Null unless the vote
- * has a public, paid price and the report line came back, so the page never prints "free" or a partial figure.
- */
-export function priceExampleFromQuote(voters: number, quote: PricingQuote): PriceExample | null {
-  const estimate = estimateFromQuote(voters, quote)
-  const report = estimate.addons.find((line) => line.key === 'certificate')
-  if (estimate.zone !== 'standard' || !report) return null
-  return { voters, voteCents: estimate.voterPriceCents, reportCents: report.subtotalCents }
-}
 
 /** One cast ballot: the answer chosen and the voting power of the member who cast it. */
 export type WeightedBallot = { weight: number; choice: string }

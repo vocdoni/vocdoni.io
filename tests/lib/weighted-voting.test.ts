@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { priceExampleFromQuote, tallyBallots, type WeightedBallot } from '@/lib/weighted-voting'
-
-import { QUOTE_ONLY, makeQuote } from './pricing-fixtures'
+import { tallyBallots, type WeightedBallot } from '@/lib/weighted-voting'
 
 const ballots: WeightedBallot[] = [
   { weight: 60, choice: 'yes' },
@@ -49,21 +47,5 @@ describe('tallyBallots', () => {
     expect(empty.total).toBe(0)
     expect(empty.winner).toBeUndefined()
     expect(empty.rows.every((row) => row.share === 0)).toBe(true)
-  })
-})
-
-describe('priceExampleFromQuote', () => {
-  it('reads the vote and the signed results report from a priced answer', () => {
-    expect(priceExampleFromQuote(200, makeQuote({ base: 10900, signedCertificate: 3900 }))).toEqual({
-      voters: 200,
-      voteCents: 10900,
-      reportCents: 3900,
-    })
-  })
-
-  it('gives no example for a free vote, a vote priced on request or an answer without the report', () => {
-    expect(priceExampleFromQuote(20, makeQuote({ base: 0, signedCertificate: 3900 }))).toBeNull()
-    expect(priceExampleFromQuote(60000, QUOTE_ONLY)).toBeNull()
-    expect(priceExampleFromQuote(200, makeQuote({ base: 10900 }))).toBeNull()
   })
 })
