@@ -33,6 +33,17 @@ describe('learn guides', () => {
     expect(getLearnGuideValues('anonymous-voting-explained', 'en')).toEqual({})
   })
 
+  it('gives the majority guide each locale parliament and number format', () => {
+    expect(getLearnGuideValues('simple-absolute-and-qualified-majority', 'de')).toMatchObject({
+      parliament_seats: '630',
+      parliament_absolute: '316',
+    })
+    expect(getLearnGuideValues('simple-absolute-and-qualified-majority', 'es')).toMatchObject({
+      two_thirds_of_100_decimal: '66,67',
+    })
+    expect(getLearnGuideValues('quorum-meaning-for-online-voting', 'de')).toMatchObject({ eligible: '120' })
+  })
+
   it('interpolates known placeholders and leaves unknown ones', () => {
     expect(interpolate('{{half}} of {{ eligible }} and {{other}}', { half: '60', eligible: '120' })).toBe(
       '60 of 120 and {{other}}'

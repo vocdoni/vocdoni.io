@@ -124,11 +124,57 @@ const requiredFor = (input: Omit<MajorityInput, 'yes' | 'no'> & { yes?: number; 
   evaluateMajority({ ...MAJORITY_EXAMPLE, ...input }).required ?? 0
 
 /**
- * Every figure the majority guide quotes, so its copy interpolates numbers instead of hardcoding them.
- * The `*_cast`, `*_present` and `*_members` figures apply each rule to the example vote.
+ * Seats in the chamber each locale's guide names as its parliament example, checked against an official source on
+ * 2026-12-14: UK House of Commons (Parliamentary Constituencies Act 1986, sch. 2), Congreso de los Diputados (LOREG
+ * art. 162), Parlament de Catalunya (parlament.cat), Bundestag (BWahlG § 1), Assemblée nationale
+ * (assemblee-nationale.fr), Camera dei deputati (Costituzione art. 56), Assembleia da República (parlamento.pt),
+ * Eusko Legebiltzarra (euskadi.eus) and Lok Sabha (ECI). A locale without an entry keeps a generic chamber.
  */
-export function majorityExampleFigures() {
+export const PARLIAMENT_SEATS: Readonly<Record<string, number>> = {
+  en: 650,
+  es: 350,
+  ca: 135,
+  de: 630,
+  fr: 577,
+  it: 400,
+  pt: 230,
+  eu: 75,
+  hi: 543,
+}
+
+/** The unnamed chamber of the locales whose seat count could not be checked against an official source. */
+export const GENERIC_PARLIAMENT_SEATS = 350
+
+/** The bases of the guide's quick table: how many votes in favor each rule needs out of this many. */
+export const QUICK_TABLE_BASES = [10, 15, 20, 25, 30, 50, 75, 100, 150, 200, 500] as const
+
+export interface MajorityQuickTableRow {
+  base: number
+  absolute: number
+  three_fifths: number
+  two_thirds: number
+  three_quarters: number
+}
+
+/** Votes in favor an absolute majority and each common qualified majority need, for every quick table base. */
+export function majorityQuickTable(): MajorityQuickTableRow[] {
+  return QUICK_TABLE_BASES.map((base) => ({
+    base,
+    absolute: absoluteRequired(base),
+    three_fifths: qualifiedRequired(base, QUALIFIED_FRACTIONS.three_fifths),
+    two_thirds: qualifiedRequired(base, QUALIFIED_FRACTIONS.two_thirds),
+    three_quarters: qualifiedRequired(base, QUALIFIED_FRACTIONS.three_quarters),
+  }))
+}
+
+/**
+ * Every figure the majority guide quotes, so its copy interpolates numbers instead of hardcoding them.
+ * The `*_cast`, `*_present` and `*_members` figures apply each rule to the example vote; the parliament figures
+ * follow the locale's own chamber (`PARLIAMENT_SEATS`).
+ */
+export function majorityExampleFigures(locale?: string) {
   const { members, yes, no, abstentions } = MAJORITY_EXAMPLE
+  const parliamentSeats = (locale && PARLIAMENT_SEATS[locale]) || GENERIC_PARLIAMENT_SEATS
   return {
     members,
     yes,
@@ -144,11 +190,14 @@ export function majorityExampleFigures() {
     two_thirds_members: requiredFor({ rule: 'qualified', base: 'members', fraction: 'two_thirds' }),
     three_fifths_cast: requiredFor({ rule: 'qualified', base: 'votes_cast', fraction: 'three_fifths' }),
     three_quarters_cast: requiredFor({ rule: 'qualified', base: 'votes_cast', fraction: 'three_quarters' }),
+    three_quarters_members: requiredFor({ rule: 'qualified', base: 'members', fraction: 'three_quarters' }),
     // Standalone examples the guide and FAQ answer with.
-    parliament_seats: 350,
-    parliament_absolute: absoluteRequired(350),
+    parliament_seats: parliamentSeats,
+    parliament_absolute: absoluteRequired(parliamentSeats),
     hundred: 100,
     two_thirds_of_100: qualifiedRequired(100, QUALIFIED_FRACTIONS.two_thirds),
+    // Two thirds of 100 to two decimals (66.67), the fraction the rounding up starts from.
+    two_thirds_of_100_decimal: Math.round(100 * QUALIFIED_FRACTIONS.two_thirds * 100) / 100,
     three_fifths_of_100: qualifiedRequired(100, QUALIFIED_FRACTIONS.three_fifths),
     three_quarters_of_100: qualifiedRequired(100, QUALIFIED_FRACTIONS.three_quarters),
     absolute_of_100: absoluteRequired(100),

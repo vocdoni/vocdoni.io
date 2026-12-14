@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { evaluateMajority, majorityExampleFigures, type MajorityInput } from '@/lib/majority'
+import {
+  GENERIC_PARLIAMENT_SEATS,
+  PARLIAMENT_SEATS,
+  evaluateMajority,
+  majorityExampleFigures,
+  majorityQuickTable,
+  type MajorityInput,
+} from '@/lib/majority'
 
 const evaluate = (input: MajorityInput) => evaluateMajority(input)
 const required = (input: MajorityInput) => evaluateMajority(input).required
@@ -168,10 +175,12 @@ describe('majorityExampleFigures', () => {
       two_thirds_members: 80,
       three_fifths_cast: 57,
       three_quarters_cast: 72,
+      three_quarters_members: 90,
       parliament_seats: 350,
       parliament_absolute: 176,
       hundred: 100,
       two_thirds_of_100: 67,
+      two_thirds_of_100_decimal: 66.67,
       three_fifths_of_100: 60,
       three_quarters_of_100: 75,
       absolute_of_100: 51,
@@ -196,5 +205,56 @@ describe('majorityExampleFigures', () => {
     expect(plurality_first + plurality_second + plurality_third).toBe(hundred)
     expect(plurality_first).toBeGreaterThan(plurality_second)
     expect(plurality_first).toBeLessThan(absolute_of_100)
+  })
+})
+
+describe('majorityExampleFigures: parliament example per locale', () => {
+  it('uses the chamber each locale names and the generic one elsewhere', () => {
+    expect(majorityExampleFigures('es')).toMatchObject({ parliament_seats: 350, parliament_absolute: 176 })
+    expect(majorityExampleFigures('de')).toMatchObject({ parliament_seats: 630, parliament_absolute: 316 })
+    expect(majorityExampleFigures('en')).toMatchObject({ parliament_seats: 650, parliament_absolute: 326 })
+    expect(majorityExampleFigures('fr')).toMatchObject({ parliament_seats: 577, parliament_absolute: 289 })
+    expect(majorityExampleFigures('it')).toMatchObject({ parliament_seats: 400, parliament_absolute: 201 })
+    expect(majorityExampleFigures('pt')).toMatchObject({ parliament_seats: 230, parliament_absolute: 116 })
+    expect(majorityExampleFigures('ca')).toMatchObject({ parliament_seats: 135, parliament_absolute: 68 })
+    expect(majorityExampleFigures('eu')).toMatchObject({ parliament_seats: 75, parliament_absolute: 38 })
+    expect(majorityExampleFigures('hi')).toMatchObject({ parliament_seats: 543, parliament_absolute: 272 })
+    for (const locale of ['pt-br', 'el', 'xx', undefined]) {
+      expect(majorityExampleFigures(locale).parliament_seats).toBe(GENERIC_PARLIAMENT_SEATS)
+    }
+    expect(Object.keys(PARLIAMENT_SEATS)).not.toContain('pt-br')
+  })
+})
+
+describe('majorityQuickTable', () => {
+  it('gives the votes in favor each rule needs for every base, rounding fractions up', () => {
+    expect(majorityQuickTable()).toEqual([
+      { base: 10, absolute: 6, three_fifths: 6, two_thirds: 7, three_quarters: 8 },
+      { base: 15, absolute: 8, three_fifths: 9, two_thirds: 10, three_quarters: 12 },
+      { base: 20, absolute: 11, three_fifths: 12, two_thirds: 14, three_quarters: 15 },
+      { base: 25, absolute: 13, three_fifths: 15, two_thirds: 17, three_quarters: 19 },
+      { base: 30, absolute: 16, three_fifths: 18, two_thirds: 20, three_quarters: 23 },
+      { base: 50, absolute: 26, three_fifths: 30, two_thirds: 34, three_quarters: 38 },
+      { base: 75, absolute: 38, three_fifths: 45, two_thirds: 50, three_quarters: 57 },
+      { base: 100, absolute: 51, three_fifths: 60, two_thirds: 67, three_quarters: 75 },
+      { base: 150, absolute: 76, three_fifths: 90, two_thirds: 100, three_quarters: 113 },
+      { base: 200, absolute: 101, three_fifths: 120, two_thirds: 134, three_quarters: 150 },
+      { base: 500, absolute: 251, three_fifths: 300, two_thirds: 334, three_quarters: 375 },
+    ])
+  })
+
+  it('agrees with evaluateMajority on every row', () => {
+    for (const row of majorityQuickTable()) {
+      const at = (fraction: 'three_fifths' | 'two_thirds' | 'three_quarters') =>
+        evaluateMajority({ rule: 'qualified', fraction, base: 'members', members: row.base, yes: 0, no: 0 }).required
+      expect(evaluateMajority({ rule: 'absolute', base: 'members', members: row.base, yes: 0, no: 0 }).required).toBe(
+        row.absolute
+      )
+      expect([at('three_fifths'), at('two_thirds'), at('three_quarters')]).toEqual([
+        row.three_fifths,
+        row.two_thirds,
+        row.three_quarters,
+      ])
+    }
   })
 })
