@@ -393,14 +393,14 @@
         {
           "heading": "Anonimat sense perdre verificabilitat",
           "paragraphs": [
-            "El temor habitual és que el secret faci impossible comprovar un resultat. Amb la criptografia moderna passa el contrari: les paperetes poden ser anònimes i el total continuar sent verificable públicament. Obteniu privadesa i prova alhora."
+            "El temor habitual és que el secret faci impossible comprovar un resultat. Amb la criptografia moderna passa el contrari: les paperetes poden ser anònimes i el total continuar sent verificable públicament. Obtens privadesa i prova alhora."
           ]
         }
       ],
       "takeaways": [
         "El secret del vot protegeix els votants de coacció, suborn i represàlies.",
         "El pseudonimat no és anonimat: el vincle amb la identitat es pot revertir.",
-        "Primer es comprova l'elegibilitat i després una signatura cega autoritza la papereta, de manera que ningú no la pot vincular amb el votant.",
+        "Primer es comprova que la persona pot votar i després una signatura cega autoritza la papereta, de manera que ningú no la pot vincular amb el votant.",
         "Les paperetes anònimes es poden comptar i verificar igualment.",
         "La resistència a la coacció depèn d'un anonimat real i irreversible."
       ],
@@ -595,7 +595,7 @@
       "faq": [
         {
           "answer": "No quan es fa bé. Un sistema digital verificable pot demostrar que el seu resultat és correcte, una cosa que els recomptes en paper normalment no poden. Els riscos són similars; la diferència és que la verificabilitat fa detectable la manipulació.",
-          "question": "No és més fàcil amanyagar el vot en línia que el paper?"
+          "question": "No és més fàcil trucar el vot en línia que el paper?"
         },
         {
           "answer": "Els votants s'autentiquen contra el cens d'elegibilitat i el sistema aplica una sola papereta per votant, així que el doble vot s'evita de manera automàtica.",
@@ -607,14 +607,14 @@
         },
         {
           "question": "Quins són els principals tipus de frau electoral en la votació en línia?",
-          "answer": "N'hi ha cinc: votants no habilitats, vot doble, paperetes alterades o perdudes, recompte manipulat i coacció als votants. Cadascun necessita la seva pròpia defensa, i aquesta guia explica com es cobreix cadascuna."
+          "answer": "N'hi ha cinc: votants no habilitats, vot doble, paperetes alterades o perdudes, recompte manipulat i coacció als votants. Cadascun necessita la seva pròpia defensa, i aquesta guia explica com es cobreix cada cas."
         }
       ],
       "faq_title": "Preguntes freqüents",
       "intro": "La por al frau és la principal raó per la qual les organitzacions dubten a votar en línia. La bona notícia: els mateixos riscos existeixen en paper, i un sistema digital ben dissenyat els aborda de manera més transparent. Així és com.",
       "sections": [
         {
-          "heading": "Coneixeu els riscos reals",
+          "heading": "Coneix els riscos reals",
           "paragraphs": [
             "El frau electoral no és una sola cosa. Els principals riscos són: que votin persones no elegibles, que algú voti més d'un cop, que s'alterin o perdin paperetes, que es manipuli el recompte i que es coaccioni els votants. Un sistema seriós té una defensa específica per a cadascun, en lloc d'una vaga promesa de ser 'segur'."
           ]
@@ -4229,7 +4229,7 @@
         "title": "Com funciona el vot en línia segur | Vocdoni"
       },
       "how_to_prevent_election_fraud_online": {
-        "description": "Votants no habilitats, vot doble, paperetes alterades, recompte manipulat i coacció: els cinc riscos de frau electoral del vot en línia i la defensa per a cadascun.",
+        "description": "Votants sense dret de vot, vot doble, paperetes alterades, recompte manipulat i coacció: els cinc riscos de frau electoral del vot en línia i la defensa per a cadascun.",
         "title": "Frau electoral en el vot en línia: 5 riscos i com evitar-los | Vocdoni"
       },
       "how_to_run_a_legally_valid_agm_online": {

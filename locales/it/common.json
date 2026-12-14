@@ -352,7 +352,7 @@
           "answer": "Nelle elezioni pubbliche si registra chi ha votato, ma non come ha votato. Nel voto online di un'organizzazione dipende dal sistema: alcuni conservano le schede con un identificativo riconducibile a una persona, mentre un sistema davvero anonimo, come il voto anonimo di Vocdoni, rende quel collegamento impossibile per tutti, organizzatore compreso."
         },
         {
-          "answer": "In un sistema correttamente anonimo, no. Vocdoni verifica prima che la persona sia autorizzata a votare, poi autorizza la sua scheda con una firma cieca, in modo che nessun amministratore, né Vocdoni stesso, possa collegare una scheda a un votante.",
+          "answer": "In un sistema correttamente anonimo, no. Vocdoni verifica prima che la persona abbia diritto di voto, poi autorizza la sua scheda con una firma cieca, in modo che nessun amministratore, né Vocdoni stesso, possa collegare una scheda a un votante.",
           "question": "Gli amministratori possono vedere come ha votato qualcuno?"
         },
         {
@@ -386,7 +386,7 @@
         {
           "heading": "Come Vocdoni mantiene anonime le schede",
           "paragraphs": [
-            "Votare in modo anonimo e votare una sola volta sembrano due esigenze opposte: il sistema deve sapere chi sei per verificare che tu possa votare, ma non deve sapere quale scheda è la tua. Vocdoni lo risolve in due passaggi. Prima verifica che tu sia un votante autorizzato che non ha ancora votato. Poi autorizza la tua scheda con una firma cieca.",
+            "Votare in modo anonimo e votare una sola volta sembrano due esigenze opposte: il sistema deve sapere chi sei per verificare che tu possa votare, ma non deve sapere quale scheda è la tua. Vocdoni lo risolve in due passaggi. Prima verifica che tu abbia diritto di voto e non abbia ancora votato. Poi autorizza la tua scheda con una firma cieca.",
             "È come timbrare una busta chiusa senza guardare dentro: il sistema convalida la scheda senza sapere di chi sia, quindi nessuno, né l'organizzatore né Vocdoni, può collegarla a te. Le schede restano cifrate fino alla chiusura del voto e il risultato resta verificabile. DAVINCI, il prossimo protocollo di Vocdoni, estende questo approccio."
           ]
         },
@@ -399,8 +399,8 @@
       ],
       "takeaways": [
         "La segretezza del voto protegge i votanti da coercizione, corruzione e rappresaglia.",
-        "Il pseudonimato non è anonimato: il collegamento all'identità può essere invertito.",
-        "Si verifica prima l'idoneità, poi una firma cieca autorizza la scheda, così nessuno può collegarla al votante.",
+        "Lo pseudonimato non è anonimato: il collegamento all'identità può essere invertito.",
+        "Si verifica prima il diritto di voto, poi una firma cieca autorizza la scheda, così nessuno può collegarla al votante.",
         "I voti anonimi possono comunque essere conteggiati e verificati.",
         "La resistenza alla coercizione dipende da un anonimato reale e irreversibile."
       ],

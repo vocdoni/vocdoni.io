@@ -352,16 +352,16 @@
           "answer": "Bei öffentlichen Wahlen wird erfasst, wer abgestimmt hat, aber nicht, wie. Bei der Online-Abstimmung einer Organisation hängt es vom System ab: Manche speichern Stimmzettel unter einer Kennung, die sich auf eine Person zurückführen lässt, während ein wirklich anonymes System wie die anonyme Abstimmung von Vocdoni diese Verknüpfung für alle unmöglich macht, auch für den Veranstalter."
         },
         {
-          "answer": "In einem korrekt geheimen System nicht. Vocdoni prüft zuerst, ob die Person wahlberechtigt ist, und genehmigt den Stimmzettel dann mit einer blinden Signatur, sodass weder ein Administrator noch Vocdoni selbst einen Stimmzettel einer wählenden Person zuordnen kann.",
+          "answer": "In einem wirklich anonymen System nicht. Vocdoni prüft zuerst, ob die Person wahlberechtigt ist, und genehmigt den Stimmzettel dann mit einer blinden Signatur, sodass weder ein Administrator noch Vocdoni selbst einen Stimmzettel einer wählenden Person zuordnen kann.",
           "question": "Kann der Admin sehen, wie jemand abgestimmt hat?"
         },
         {
           "answer": "Wenn niemand beweisen kann, wie er abgestimmt hat, kann eine Stimme nicht zuverlässig gekauft oder erzwungen werden, weil der Käufer keine Möglichkeit hat, den 'Kauf' zu bestätigen.",
-          "question": "Wie verhindert Geheimhaltung Stimmenkauf?"
+          "question": "Wie verhindert Anonymität Stimmenkauf?"
         },
         {
           "answer": "Ja, und es unterstützt die Einhaltung. Personenbezogene Daten zu minimieren und nicht verknüpfbar zu machen, ist genau die Art von Datenschutz durch Technikgestaltung, die die DSGVO fördert.",
-          "question": "Ist geheime Abstimmung mit der DSGVO vereinbar?"
+          "question": "Ist anonyme Abstimmung mit der DSGVO vereinbar?"
         },
         {
           "question": "Was ist der Unterschied zwischen geheimer Wahl und anonymer Abstimmung?",
@@ -369,7 +369,7 @@
         }
       ],
       "faq_title": "Häufig gestellte Fragen",
-      "intro": "Geheime Abstimmung bedeutet, dass niemand eine Stimmabgabe mit der Person verknüpfen kann, die sie abgegeben hat - während das Ergebnis vollständig zählbar und verifizierbar bleibt. Hier erfährst du, wie das möglich ist und warum es Wählende schützt.",
+      "intro": "Anonyme Abstimmung bedeutet, dass niemand eine Stimmabgabe mit der Person verknüpfen kann, die sie abgegeben hat - während das Ergebnis vollständig zählbar und verifizierbar bleibt. Hier erfährst du, wie das möglich ist und warum es Wählende schützt.",
       "sections": [
         {
           "heading": "Warum Stimmgeheimnis wichtig ist",
@@ -401,11 +401,11 @@
         "Das Stimmgeheimnis schützt Wählende vor Zwang, Bestechung und Vergeltung.",
         "Pseudonymität ist keine Anonymität - die Verbindung zur Identität kann rückgängig gemacht werden.",
         "Zuerst wird die Berechtigung geprüft, dann genehmigt eine blinde Signatur den Stimmzettel, sodass ihn niemand der wählenden Person zuordnen kann.",
-        "Geheime Stimmen können trotzdem gezählt und verifiziert werden.",
+        "Anonyme Stimmen können trotzdem gezählt und überprüft werden.",
         "Widerstand gegen Druck hängt von echter, unwiderruflicher Anonymität ab."
       ],
       "takeaways_title": "Kernaussagen",
-      "title": "Geheime Abstimmung: Bedeutung und Funktionsweise"
+      "title": "Anonyme Abstimmung: Bedeutung und Unterschied zur geheimen Wahl"
     },
     "blockchain_voting_myths_vs_reality": {
       "cta_label": "Lösungen entdecken",
@@ -607,7 +607,7 @@
         },
         {
           "question": "Welche Hauptarten von Wahlbetrug gibt es bei Online-Abstimmungen?",
-          "answer": "Es gibt fünf: nicht wahlberechtigte Personen, die abstimmen, doppelte Stimmabgabe, veränderte oder verlorene Stimmzettel, manipulierte Auszählung und Nötigung der Wählenden. Jedes Risiko braucht eine eigene Abwehr, und dieser Leitfaden zeigt, wie jede aussieht."
+          "answer": "Es gibt fünf: nicht wahlberechtigte Personen, die abstimmen, doppelte Stimmabgabe, veränderte oder verlorene Stimmzettel, manipulierte Auszählung und Nötigung der Wählenden. Jedes davon braucht eine eigene Abwehr, und dieser Leitfaden zeigt, wie sie jeweils aussieht."
         }
       ],
       "faq_title": "Häufig gestellte Fragen",
@@ -4213,8 +4213,8 @@
     },
     "learn": {
       "anonymous_voting_explained": {
-        "description": "Was geheime Abstimmung bedeutet: Niemand, auch nicht der Veranstalter, kann einen Stimmzettel einer Person zuordnen, und jeder kann das Ergebnis überprüfen.",
-        "title": "Geheime Abstimmung: Bedeutung und Funktionsweise | Vocdoni"
+        "description": "Was anonyme Abstimmung bedeutet: Niemand, auch nicht der Veranstalter, kann einen Stimmzettel einer Person zuordnen, und jeder kann das Ergebnis überprüfen.",
+        "title": "Anonyme Abstimmung: Bedeutung und Unterschied zur geheimen Wahl | Vocdoni"
       },
       "blockchain_voting_myths_vs_reality": {
         "description": "Ein nüchterner Blick auf Blockchain-Abstimmungen: was Blockchain für Abstimmungen löst und was nicht, typische Mythen, echte Risiken und wo sie wirklich Mehrwert bringt.",
@@ -4229,7 +4229,7 @@
         "title": "So funktioniert sichere Online-Abstimmung | Vocdoni"
       },
       "how_to_prevent_election_fraud_online": {
-        "description": "Nicht Wahlberechtigte, doppelte Stimmabgabe, veränderte Stimmzettel, manipulierte Auszählung, Nötigung: die fünf Risiken für Wahlbetrug online und die Abwehr.",
+        "description": "Nicht Wahlberechtigte, doppelte Stimmabgabe, veränderte Stimmzettel, manipulierte Auszählung, Nötigung: die fünf Betrugsrisiken bei Online-Abstimmungen und wie du jedes abwehrst.",
         "title": "Wahlbetrug online: 5 Risiken und wie du sie verhinderst | Vocdoni"
       },
       "how_to_run_a_legally_valid_agm_online": {
