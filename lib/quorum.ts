@@ -59,6 +59,34 @@ export function quorumRequired({ eligible, rule, percent, fixed }: QuorumInput):
   return { valid: true, required: fixed as number, errors: [] }
 }
 
+/** The membership size the quorum guide uses for every worked example. */
+export const QUORUM_EXAMPLE_ELIGIBLE = 120
+
+const requiredFor = (eligible: number, input: { rule: QuorumRule; percent?: number; fixed?: number }) =>
+  quorumRequired({ eligible, ...input }).required ?? 0
+
+/**
+ * Every figure the quorum guide quotes, so its copy interpolates numbers instead of hardcoding them.
+ * The vote counts illustrate a simple majority; everything else is derived from `eligible`.
+ */
+export function quorumExampleFigures(eligible: number = QUORUM_EXAMPLE_ELIGIBLE) {
+  return {
+    eligible,
+    half: requiredFor(eligible, { rule: 'percent', percent: 50 }),
+    majority: requiredFor(eligible, { rule: 'majority' }),
+    third: requiredFor(eligible, { rule: 'percent', percent: 100 / 3 }),
+    quarter: requiredFor(eligible, { rule: 'percent', percent: 25 }),
+    fifth: requiredFor(eligible, { rule: 'percent', percent: 20 }),
+    two_thirds: requiredFor(eligible, { rule: 'percent', percent: 200 / 3 }),
+    fixed: requiredFor(eligible, { rule: 'fixed', fixed: 30 }),
+    votes_for: 40,
+    votes_against: 35,
+    abstentions: 15,
+  }
+}
+
+export type QuorumExampleFigures = ReturnType<typeof quorumExampleFigures>
+
 /**
  * Compares the members present or represented with the required number. `present` above `eligible`
  * is reported as invalid: nobody outside the eligible total can count.

@@ -1,4 +1,4 @@
-import { quorumRequired, quorumStatus } from '@/lib/quorum'
+import { quorumExampleFigures, quorumRequired, quorumStatus } from '@/lib/quorum'
 import { describe, expect, it } from 'vitest'
 
 const required = (input: Parameters<typeof quorumRequired>[0]) => quorumRequired(input).required
@@ -67,5 +67,24 @@ describe('quorumStatus', () => {
     expect(quorumStatus(61, 1.5, 120).valid).toBe(false)
     expect(quorumStatus(61, 121, 120).valid).toBe(false)
     expect(quorumStatus(61, Number.NaN, 120).valid).toBe(false)
+  })
+})
+
+describe('quorumExampleFigures', () => {
+  it('derives the worked examples of the quorum guide from the rules', () => {
+    expect(quorumExampleFigures(120)).toMatchObject({
+      eligible: 120,
+      half: 60,
+      majority: 61,
+      third: 40,
+      quarter: 30,
+      fifth: 24,
+      two_thirds: 80,
+    })
+  })
+
+  it('keeps the simple majority example a pass: more votes in favor than against', () => {
+    const { votes_for, votes_against } = quorumExampleFigures()
+    expect(votes_for).toBeGreaterThan(votes_against)
   })
 })
