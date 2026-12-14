@@ -1380,11 +1380,19 @@
         "questions": [
           {
             "title": "Aprovació dels comptes anuals 2025",
-            "choices": ["Sí", "No", "Abstenció"]
+            "choices": [
+              "Sí",
+              "No",
+              "Abstenció"
+            ]
           },
           {
             "title": "Renovació de la junta: presidència",
-            "choices": ["Laia Soler Grau", "Marc Puig Font", "Vot en blanc"]
+            "choices": [
+              "Laia Soler Grau",
+              "Marc Puig Font",
+              "Vot en blanc"
+            ]
           }
         ],
         "participants": [
@@ -1594,7 +1602,12 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Decisions que els vostres socis acceptaran"
       },
-      "trust_badges": ["Compleix el RGPD", "Verificable d'extrem a extrem", "Un soci, un vot", "Codi obert"],
+      "trust_badges": [
+        "Compleix el RGPD",
+        "Verificable d'extrem a extrem",
+        "Un soci, un vot",
+        "Codi obert"
+      ],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -1814,7 +1827,12 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Decisions en què confiarà la vostra comunitat"
       },
-      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Compleix el RGPD", "Codi obert"],
+      "trust_badges": [
+        "Verificable d'extrem a extrem",
+        "Vot secret",
+        "Compleix el RGPD",
+        "Codi obert"
+      ],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -1921,7 +1939,12 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Un procés que sobreviu al resultat més ajustat"
       },
-      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Resistent a la coacció", "Codi obert"],
+      "trust_badges": [
+        "Verificable d'extrem a extrem",
+        "Vot secret",
+        "Resistent a la coacció",
+        "Codi obert"
+      ],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2432,11 +2455,19 @@
         "questions": [
           {
             "title": "Degà o degana del col·legi, mandat 2026-2030",
-            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Vot en blanc"]
+            "choices": [
+              "Marta Vidal Puig",
+              "Jordi Serra Camps",
+              "Vot en blanc"
+            ]
           },
           {
             "title": "Modificació del reglament electoral",
-            "choices": ["Sí", "No", "Abstenció"]
+            "choices": [
+              "Sí",
+              "No",
+              "Abstenció"
+            ]
           }
         ],
         "participants": [
@@ -2644,7 +2675,12 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Un mandat que ningú pot qüestionar de manera creïble"
       },
-      "trust_badges": ["Vot secret", "Resistent a la coacció", "Verificable d'extrem a extrem", "Compleix el RGPD"],
+      "trust_badges": [
+        "Vot secret",
+        "Resistent a la coacció",
+        "Verificable d'extrem a extrem",
+        "Compleix el RGPD"
+      ],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2748,7 +2784,12 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Una netedat que els estudiants poden verificar"
       },
-      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Accessible (WCAG)", "Compleix el RGPD"],
+      "trust_badges": [
+        "Verificable d'extrem a extrem",
+        "Vot secret",
+        "Accessible (WCAG)",
+        "Compleix el RGPD"
+      ],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2780,12 +2821,20 @@
         "eyebrow": "Soci oficial de Decidim",
         "title": "El mòdul que Decidim recomana per a votacions que necessiten garanties reals",
         "description": "A les notes de la versió 0.31, l'equip de Decidim va explicar que el seu component d'eleccions funciona sense capa criptogràfica, i que les organitzacions que necessitin garanties més fortes s'haurien de fixar en el mòdul comunitari construït sobre el protocol de Vocdoni. És el cas de la majoria de votacions vinculants que fan cooperatives, ajuntaments, partits polítics, associacions i federacions, que han de complir la normativa estatal i autonòmica a més dels seus propis estatuts. Decidim Secure Elections és aquest mòdul.",
-        "points": ["Programari lliure sota AGPL-3.0", "Fet per a Decidim 0.33", "Mantingut per Vocdoni"],
+        "points": [
+          "Programari lliure sota AGPL-3.0",
+          "Fet per a Decidim 0.33",
+          "Mantingut per Vocdoni"
+        ],
         "cta": "Llegiu les notes de la versió 0.31 de Decidim"
       },
       "trust": {
         "logos_label": "organitzacions que ja voten amb la infraestructura de Vocdoni",
-        "badges": ["programari de codi obert", "vot verificable de punta a punta", "fet per a Decidim 0.33"]
+        "badges": [
+          "programari de codi obert",
+          "vot verificable de punta a punta",
+          "fet per a Decidim 0.33"
+        ]
       },
       "guarantees": {
         "eyebrow": "el que hi afegeix el mòdul",
@@ -3112,11 +3161,19 @@
         "questions": [
           {
             "title": "Consell rector, mandat 2026-2030",
-            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Vot en blanc"]
+            "choices": [
+              "Laia Bosch Vila",
+              "Oriol Mas Puig",
+              "Vot en blanc"
+            ]
           },
           {
             "title": "Aprovació dels comptes anuals del 2025",
-            "choices": ["Sí", "No", "Abstenció"]
+            "choices": [
+              "Sí",
+              "No",
+              "Abstenció"
+            ]
           }
         ]
       }
@@ -4697,7 +4754,11 @@
       "items": {
         "associations": {
           "description": "Celebreu eleccions de junta, esmenes als estatuts i assemblees estatutàries d'acord amb les normes de la vostra organització. Cada membre rep un enllaç per verificar que el seu vot ha estat comptat, sense revelar què ha votat.",
-          "features": ["Eleccions de membres de junta", "Esmenes als estatuts", "Aprovació d'iniciatives importants"],
+          "features": [
+            "Eleccions de membres de junta",
+            "Esmenes als estatuts",
+            "Aprovació d'iniciatives importants"
+          ],
           "title": "Associacions i organitzacions de membres"
         },
         "city_councils": {

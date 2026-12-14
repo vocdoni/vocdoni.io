@@ -1380,11 +1380,19 @@
         "questions": [
           {
             "title": "Approbation des comptes annuels 2025",
-            "choices": ["Oui", "Non", "Abstention"]
+            "choices": [
+              "Oui",
+              "Non",
+              "Abstention"
+            ]
           },
           {
             "title": "Renouvellement du bureau : présidence",
-            "choices": ["Laia Soler Grau", "Marc Puig Font", "Vote blanc"]
+            "choices": [
+              "Laia Soler Grau",
+              "Marc Puig Font",
+              "Vote blanc"
+            ]
           }
         ],
         "participants": [
@@ -1594,7 +1602,12 @@
         "intro": "La confidentialité, l'auditabilité et la solidité juridique ne sont pas des options. Elles sont le fondement de chaque vote que vous organisez avec Vocdoni.",
         "title": "Des décisions que vos membres accepteront"
       },
-      "trust_badges": ["Conforme au RGPD", "Vérifiable de bout en bout", "Une personne, une voix", "Open source"],
+      "trust_badges": [
+        "Conforme au RGPD",
+        "Vérifiable de bout en bout",
+        "Une personne, une voix",
+        "Open source"
+      ],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été comptabilisé, et quiconque peut vérifier le décompte final. La confiance vient de la preuve, pas de notre parole.",
@@ -1701,7 +1714,12 @@
         "intro": "La confidentialité, l'auditabilité et la défense légale ne sont pas des options. Elles constituent le fondement de chaque élection que vous organisez avec Vocdoni.",
         "title": "L'intégrité que les citoyens peuvent vérifier eux-mêmes"
       },
-      "trust_badges": ["Auditable publiquement", "Conforme au RGPD", "Accessible (WCAG)", "Vérifiable de bout en bout"],
+      "trust_badges": [
+        "Auditable publiquement",
+        "Conforme au RGPD",
+        "Accessible (WCAG)",
+        "Vérifiable de bout en bout"
+      ],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et quiconque peut vérifier le résultat final. La confiance provient de la preuve, non de notre parole.",
@@ -1809,7 +1827,12 @@
         "intro": "La confidentialité, l'auditabilité et la défendabilité juridique ne sont pas des compléments. Ils sont le fondement de chaque vote que vous organisez avec Vocdoni.",
         "title": "Décisions que votre communauté approuvera"
       },
-      "trust_badges": ["Vérifiable de bout en bout", "Scrutin secret", "Conforme au RGPD", "Open source"],
+      "trust_badges": [
+        "Vérifiable de bout en bout",
+        "Scrutin secret",
+        "Conforme au RGPD",
+        "Open source"
+      ],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et n'importe qui peut vérifier le total final. La confiance vient de la preuve, pas de notre parole.",
@@ -1916,7 +1939,12 @@
         "intro": "La confidentialité, l'auditabilité et la solidité juridique ne sont pas des options. Ce sont le fondement de chaque élection que vous organisez avec Vocdoni.",
         "title": "Un processus qui survit au résultat le plus serré"
       },
-      "trust_badges": ["Vérifiable de bout en bout", "Scrutin secret", "Résistant à la coercition", "Open source"],
+      "trust_badges": [
+        "Vérifiable de bout en bout",
+        "Scrutin secret",
+        "Résistant à la coercition",
+        "Open source"
+      ],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et toute personne peut vérifier le décompte final. La confiance vient de la preuve, pas de notre parole.",
@@ -2427,11 +2455,19 @@
         "questions": [
           {
             "title": "Doyenne ou doyen de l'ordre, mandat 2026-2030",
-            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Vote blanc"]
+            "choices": [
+              "Marta Vidal Puig",
+              "Jordi Serra Camps",
+              "Vote blanc"
+            ]
           },
           {
             "title": "Modification du règlement électoral",
-            "choices": ["Oui", "Non", "Abstention"]
+            "choices": [
+              "Oui",
+              "Non",
+              "Abstention"
+            ]
           }
         ],
         "participants": [
@@ -2639,7 +2675,12 @@
         "intro": "La confidentialité, l'auditabilité et la défendabilité juridique ne sont pas des options supplémentaires. Elles sont le fondement de chaque scrutin que vous organisez avec Vocdoni.",
         "title": "Un mandat que personne ne peut raisonnablement contester"
       },
-      "trust_badges": ["Scrutin secret", "Résistant à la coercition", "Vérifiable de bout en bout", "Conforme au RGPD"],
+      "trust_badges": [
+        "Scrutin secret",
+        "Résistant à la coercition",
+        "Vérifiable de bout en bout",
+        "Conforme au RGPD"
+      ],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et tout le monde peut vérifier le total final. La confiance vient de la preuve, pas de notre parole.",
@@ -2743,7 +2784,12 @@
         "intro": "La vie privée, l'auditabilité et la robustesse juridique ne sont pas des options. Elles constituent le fondement de chaque élection que vous organisez avec Vocdoni.",
         "title": "L'équité que les étudiants peuvent vérifier"
       },
-      "trust_badges": ["Vérifiable de bout en bout", "Scrutin secret", "Accessible (WCAG)", "Conforme au RGPD"],
+      "trust_badges": [
+        "Vérifiable de bout en bout",
+        "Scrutin secret",
+        "Accessible (WCAG)",
+        "Conforme au RGPD"
+      ],
       "trust_points": [
         {
           "description": "Chaque électeur peut vérifier que son vote a été compté, et n'importe qui peut vérifier le dépouillement final. La confiance vient de la preuve, pas de notre parole.",
@@ -2775,12 +2821,20 @@
         "eyebrow": "Partenaire officiel de Decidim",
         "title": "Le module que Decidim recommande pour les votes qui exigent de vraies garanties",
         "description": "Dans ses notes de version 0.31, l'équipe de Decidim a expliqué que son propre composant d'élections fonctionne sans couche cryptographique, et que les organisations ayant besoin de garanties plus solides devraient regarder le module communautaire bâti sur le protocole Vocdoni. C'est le cas de la plupart des votes contraignants organisés par des coopératives, des communes, des partis politiques, des associations et des fédérations, qui doivent respecter la réglementation nationale et régionale autant que leurs propres statuts. Decidim Secure Elections est ce module.",
-        "points": ["Logiciel libre sous AGPL-3.0", "Conçu pour Decidim 0.33", "Maintenu par Vocdoni"],
+        "points": [
+          "Logiciel libre sous AGPL-3.0",
+          "Conçu pour Decidim 0.33",
+          "Maintenu par Vocdoni"
+        ],
         "cta": "Lire les notes de version 0.31 de Decidim"
       },
       "trust": {
         "logos_label": "organisations qui votent déjà sur l'infrastructure Vocdoni",
-        "badges": ["logiciel open source", "vote vérifiable de bout en bout", "conçu pour Decidim 0.33"]
+        "badges": [
+          "logiciel open source",
+          "vote vérifiable de bout en bout",
+          "conçu pour Decidim 0.33"
+        ]
       },
       "guarantees": {
         "eyebrow": "ce que le module apporte",
@@ -3107,11 +3161,19 @@
         "questions": [
           {
             "title": "Conseil d'administration, mandat 2026-2030",
-            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Vote blanc"]
+            "choices": [
+              "Laia Bosch Vila",
+              "Oriol Mas Puig",
+              "Vote blanc"
+            ]
           },
           {
             "title": "Approbation des comptes annuels 2025",
-            "choices": ["Oui", "Non", "Abstention"]
+            "choices": [
+              "Oui",
+              "Non",
+              "Abstention"
+            ]
           }
         ]
       }
