@@ -185,7 +185,8 @@ await client.elections.update(processId, draft) // draft: the same shape you pas
 ```
 :::
 
-Delete a draft you no longer need (allowed only while unpublished):
+Delete a draft you no longer need (allowed only while unpublished). A draft that already paid (its
+publish failed after the debit) is credited back to the wallet that paid it first, never to a card:
 
 - **DELETE** `/processes/{processId}`
 
@@ -321,7 +322,7 @@ published through `/processes`. The SDK types do not carry the `legacy` flag yet
 ## Checking readiness
 
 Before publishing, dry-run the publish preconditions. It changes nothing and lists what is still
-missing (dates, choices, a resolvable census, ballot params within your plan).
+missing (dates, choices, a resolvable census, valid ballot params).
 
 - **GET** `/processes/{processId}/validation`
 
@@ -338,6 +339,38 @@ const { valid, errors } = await client.elections.validate(processId)
 ```jsonc
 { "valid": true, "errors": [] }
 ```
+
+## Price and add-ons
+
+Every process is paid when it is published (see [Billing and limits](/developers/docs/quotas-and-subscriptions)).
+The price comes from the census size and the add-ons: the 2FA channels in the census `twoFaFields`,
+and the `addOns` object on the create or update body (`signedCertificate`, `customUrl`, `branding`,
+each a boolean). Read a draft's server-side price before publishing; quoting never charges anything.
+Requires the `voting:write` scope.
+
+- **GET** `/processes/{processId}/price`
+
+:::code-tabs
+
+```bash
+curl "${auth[@]}" "$B/processes/$PROCESS/price"
+```
+```ts
+const { totalCents, quoteRequired } = await client.elections.getPrice(processId)
+```
+:::
+
+```jsonc
+{ "currency": "eur", "totalCents": 7460, "quoteRecommended": false, "quoteRequired": false,
+  "lines": [ { "kind": "base", "description": "voting process (120 eligible voters)", "amountCents": 7460 } ] }
+```
+
+A `totalCents` of `0` publishes for free, unless `quoteRequired` is true: the census is above
+50 000 voters, there is no self-service price, and publishing answers `422` (error code `40176`).
+Branding and custom URL are charged **once per organization**: they are not priced again once the
+organization paid them. While another draft's payment holds one that this draft selects, the price
+names that draft in `addOnsHeldBy` and publishing answers `409` (error code `40177`) until that payment
+completes or is cancelled.
 
 ## Publishing on-chain
 
@@ -371,6 +404,30 @@ await client.elections.publishAndWait(processId, { timeoutMs: 5 * 60_000 })
 On success each question gains its `upstreamId` and a `status` of `READY` (or `PAUSED`, see below),
 and the process flips to `published: true`. Re-read the process to get the `upstreamId`s that voters
 sign against.
+
+### Paying at publish
+
+Publishing debits the price from the payer's wallet: the organization's own, or your integrator wallet
+for a managed organization. Nothing is charged when it is refused:
+
+- `402` (error code `40175`) - your integrator wallet does not cover a managed organization's price
+  (`data`: `requiredCents`, `availableCents`). Top up and publish again.
+- `402` (error code `40183`) - the price would take the managed organization past its
+  [spend cap](/developers/docs/managed-organizations#spend-caps).
+- `402` (error code `40178`) - a standard organization's wallet does not cover the price (`data`: the
+  quote, `balanceCents` and `shortfallCents`). An admin can pay the shortfall with
+  `POST /processes/{processId}/checkout` from a user session; once Stripe confirms the payment the
+  process publishes on its own, never charging more than the checkout amount. If the price went up
+  meanwhile, the credit stays in the wallet and the process has to be published by hand.
+- `409` (error code `40177`) - a checkout opened for the draft is still open, or another draft holds an
+  add-on this one selects.
+- `422` (error code `40176`) - the census is above 50 000 voters.
+
+The server retries transient failures, so the publish job can stay `pending` for a while. If it
+finally fails before submitting anything to the chain, its price is credited back to the wallet (a
+`creditBack` row) and publishing again charges again. If it failed after submitting elections, the
+draft stays paid, and publishing again charges nothing and resumes it. See
+[Publish jobs](/developers/docs/jobs#publish-jobs).
 
 ### Publishing paused
 
@@ -438,6 +495,30 @@ if (jobId) await client.jobs.waitFor(jobId) // the on-chain resize
 { "added": 2, "jobId": "e5f6a7..." }   // 202 - resize enqueued, poll /jobs/{jobId}
 { "added": 2 }                          // 200 - no election to grow, nothing to poll
 ```
+
+A process paid for the census it was published with. Growing it past that size, while it still takes
+votes, is refused with `402` and writes nothing: error code `40178`, or for a managed organization
+`40183` past its spend cap and `40175` when your wallet falls short. The `40178` data is a quote whose
+`processId` and `censusSize` say what to buy. Buy the room with `POST /processes/{processId}/census/checkout` (`{"censusSize": N}`, which debits the
+difference from the wallet at once when it covers it) and send the growth again, or send it with
+`"charge": {}` in the body to debit the growth in the same call (`chargedCents` in the response).
+Charging a growth that is due needs an admin and, for an API key, the `voting:write` scope. The same
+`402` and `charge` apply to member and group writes that grow a published census (see
+[Members and groups](/developers/docs/members-and-groups#updating-and-deleting-members)).
+
+:::code-tabs[buy census room]
+
+```bash
+curl "${auth[@]}" -X POST "$B/processes/$PROCESS/census/checkout" -d '{"censusSize":150}'
+# or grow and pay in one call
+curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/census" -d '{"memberIds":["<id1>"],"charge":{}}'
+```
+```ts
+// returnURL is required by the SDK types but unused when the wallet covers it, as it must for an API key
+await client.elections.censusCheckout(processId, { censusSize: 150, returnURL: 'https://example.org' })
+await client.elections.addCensusMembers(processId, ['<id1>'])
+```
+:::
 
 ### Removing members from the census
 
@@ -577,8 +658,7 @@ curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/endDate" -d '{"endDate":"2027-07
 
 - the new end is at least **5 minutes after the current end** (sending the current end again is an
   accepted no-op);
-- it is at most the plan's maximum process duration (`organization.maxDaysDuration` in the plan)
-  after the process's `startDate`. For a managed organization the integrator's plan sets the limit;
+- it is at most **90 days** after the process's `startDate`;
 - it arrives at least **5 minutes plus 1 minute per open question** before the current end. The one
   exception is a repair: an `endDate` that an open question already ends at on chain, left behind by
   a partially failed job, is accepted even later.
