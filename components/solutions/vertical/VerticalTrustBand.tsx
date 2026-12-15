@@ -1,6 +1,7 @@
 import { CheckCircle2Icon } from 'lucide-react'
 
 import { Container } from '@/components/Container'
+import { Iso27001Badge } from '@/components/Iso27001Badge'
 import {
   asArray,
   type VerticalContent,
@@ -63,6 +64,10 @@ export function VerticalTrustBand({ trust, logos }: VerticalTrustBandProps) {
                 {badge}
               </li>
             ))}
+            {/* Company-wide, so it is added here rather than repeated in every vertical's badge list. */}
+            <li>
+              <Iso27001Badge variant='inline' emblemClassName='size-4' />
+            </li>
           </ul>
         )}
 
