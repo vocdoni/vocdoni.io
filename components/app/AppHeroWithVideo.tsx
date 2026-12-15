@@ -5,6 +5,7 @@ import { PricingLink } from '@/components/app/pricing/PricingLink'
 
 import CleanYoutubePlayer from '@/components/app/CleanYoutubePlayer'
 import { Container } from '@/components/Container'
+import { Iso27001Emblem } from '@/components/Iso27001Badge'
 import { Link } from '@/components/Link'
 import { useAppAuthUrl } from '@/hooks/useAppAuthUrl'
 import { Button } from '@/components/ui/button'
@@ -102,6 +103,13 @@ export default function AppHeroWithVideo() {
                 <ScaleIcon className='size-5' />
                 <span className='text-xs font-semibold tracking-wide uppercase'>
                   {t('vocdoni_app.app_hero.trust_legal', 'Legal evidence')}
+                </span>
+              </div>
+              <div className='hidden sm:block w-1 h-1 rounded-full bg-border' />
+              <div className='flex items-center gap-2'>
+                <Iso27001Emblem className='size-5' />
+                <span className='text-xs font-semibold tracking-wide uppercase'>
+                  {t('vocdoni_app.app_hero.trust_iso', 'ISO 27001 certified')}
                 </span>
               </div>
             </MotionPreset>

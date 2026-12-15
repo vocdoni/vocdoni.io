@@ -24,6 +24,7 @@ export default function HomeFAQ() {
     { question: t('faq.items.switch.question'), answer: t('faq.items.switch.answer') },
     { question: t('faq.items.dispute.question'), answer: t('faq.items.dispute.answer') },
     { question: t('faq.items.gdpr.question'), answer: t('faq.items.gdpr.answer') },
+    { question: t('faq.items.iso27001.question'), answer: t('faq.items.iso27001.answer') },
     { question: t('faq.items.techsavvy.question'), answer: t('faq.items.techsavvy.answer') },
     { question: t('faq.items.voters_app.question'), answer: t('faq.items.voters_app.answer') },
     { question: t('faq.items.vote_types.question'), answer: t('faq.items.vote_types.answer') },

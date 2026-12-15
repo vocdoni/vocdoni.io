@@ -3,6 +3,7 @@ import AboutUs from '@/components/shadcn-studio/blocks/about-us-page-03/about-us
 import { Link } from '@/components/Link'
 import { useAppAuthUrl } from '@/hooks/useAppAuthUrl'
 import { Button } from '@/components/ui/button'
+import { Iso27001Badge } from '@/components/Iso27001Badge'
 import { MotionPreset } from '@/components/ui/motion-preset'
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -181,6 +182,7 @@ export default function AboutUsPage() {
                 'Vocdoni combines open source infrastructure, cryptographic verification, privacy-conscious processes, and hands-on election experience so organizations can run votes that are easier to trust and easier to explain.'
               )}
             </p>
+            <Iso27001Badge variant='seal' href='/legal/sgi-policy.pdf' className='pt-4' />
           </MotionPreset>
 
           <div className='grid gap-4 sm:grid-cols-2'>
