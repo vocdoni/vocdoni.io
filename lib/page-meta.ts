@@ -163,11 +163,11 @@ export const metaDefaults = {
   ),
   'meta.learn.anonymous_voting_explained.title': t(
     'meta.learn.anonymous_voting_explained.title',
-    'Anonymous voting explained | Vocdoni'
+    'Anonymous voting: what it means and how it works | Vocdoni'
   ),
   'meta.learn.anonymous_voting_explained.description': t(
     'meta.learn.anonymous_voting_explained.description',
-    'How anonymous online voting keeps ballots secret while results stay verifiable, and how zero-knowledge cryptography prevents coercion and vote buying.'
+    'What anonymous voting means in an election: no one, not even the organizer, can link a ballot to a voter, and the result stays verifiable by anyone.'
   ),
   'meta.learn.blockchain_voting_myths_vs_reality.title': t(
     'meta.learn.blockchain_voting_myths_vs_reality.title',
@@ -203,11 +203,11 @@ export const metaDefaults = {
   ),
   'meta.learn.how_to_prevent_election_fraud_online.title': t(
     'meta.learn.how_to_prevent_election_fraud_online.title',
-    'How to prevent election fraud in online voting | Vocdoni'
+    'Online election fraud: 5 risks and how to prevent them | Vocdoni'
   ),
   'meta.learn.how_to_prevent_election_fraud_online.description': t(
     'meta.learn.how_to_prevent_election_fraud_online.description',
-    'The real risks in online voting and how to prevent fraud: voter authentication, ballot secrecy, verifiable tallies, audit trails and open-source scrutiny.'
+    'Ineligible voters, double voting, altered ballots, a manipulated count and coercion: the five election fraud risks in online voting and how to prevent each.'
   ),
   'meta.case_studies_index.title': t('meta.case_studies_index.title', 'Online voting case studies | Vocdoni'),
   'meta.case_studies_index.description': t(

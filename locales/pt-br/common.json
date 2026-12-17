@@ -348,23 +348,31 @@
       "eyebrow": "Explicação",
       "faq": [
         {
-          "answer": "Em um sistema realmente anônimo, não. A Vocdoni usa criptografia de conhecimento zero para que nenhum administrador, e nem mesmo a própria Vocdoni, consiga vincular um boletim de voto a um eleitor.",
+          "question": "O voto é anônimo?",
+          "answer": "Em eleições públicas, registra-se quem votou, mas não como votou. Na votação online de uma organização, depende do sistema: alguns guardam as cédulas com um identificador que pode ser ligado a uma pessoa, enquanto um sistema realmente anônimo, como a votação anônima da Vocdoni, torna esse vínculo impossível para todos, inclusive para o organizador."
+        },
+        {
+          "answer": "Em um sistema realmente anônimo, não. A Vocdoni primeiro verifica se a pessoa pode votar e depois autoriza a cédula dela com uma assinatura cega, para que nenhum administrador, nem mesmo a própria Vocdoni, consiga vincular uma cédula a um eleitor.",
           "question": "Os administradores conseguem ver como alguém votou?"
         },
         {
           "answer": "Se ninguém consegue provar como votou, um voto não pode ser comprado ou forçado de forma confiável, porque quem compra não tem como confirmar a “compra”.",
-          "question": "Como a anonimidade impede a compra de votos?"
+          "question": "Como a anonimato impede a compra de votos?"
         },
         {
           "answer": "Sim, e isso também ajuda na conformidade. Reduzir e desvincular dados pessoais é exatamente o tipo de proteção de dados desde a origem que o GDPR incentiva.",
           "question": "A votação anônima é compatível com o GDPR?"
+        },
+        {
+          "question": "Qual é a diferença entre voto secreto e voto anônimo?",
+          "answer": "O voto secreto mantém sua escolha privada em relação aos outros, mas o sistema ainda pode saber qual cédula é sua. O voto anônimo vai além: o vínculo entre cédula e eleitor é rompido, de modo que ninguém, nem o organizador, consegue reconstituí-lo, e o resultado continua verificável."
         }
       ],
       "faq_title": "Perguntas frequentes",
-      "intro": "Votação anônima significa que ninguém consegue vincular um boletim de voto de volta à pessoa que o enviou - enquanto o resultado continua totalmente contável e verificável. Veja como isso é possível e por que isso protege os eleitores.",
+      "intro": "Votação anônima significa que ninguém consegue vincular uma cédula de volta à pessoa que a enviou - enquanto o resultado continua totalmente contável e verificável. Veja como isso é possível e por que isso protege os eleitores.",
       "sections": [
         {
-          "heading": "Por que o sigilo do boletim de voto é importante",
+          "heading": "Por que o sigilo da cédula é importante",
           "paragraphs": [
             "O voto secreto existe por um motivo: quando as pessoas temem que seu voto possa ser visto, elas podem ser pressionadas, subornadas ou punidas por isso. O anonimato de verdade é o que permite que as pessoas votem de acordo com a própria consciência, especialmente em decisões contestadas ou sensíveis."
           ]
@@ -376,10 +384,10 @@
           ]
         },
         {
-          "heading": "Como a criptografia de conhecimento zero ajuda",
+          "heading": "Como a Vocdoni mantém as cédulas anônimas",
           "paragraphs": [
-            "As provas de conhecimento zero permitem que o sistema confirme que algo é verdadeiro - por exemplo, que um eleitor é elegível e ainda não votou - sem revelar a identidade por trás disso. É assim que um sistema pode garantir uma pessoa, um voto e ainda manter o boletim anônimo.",
-            "O eleitor prova que tem o direito de votar; o sistema verifica essa prova; e o boletim é registrado sem nenhuma identidade associada."
+            "Votar de forma anônima e votar apenas uma vez parecem exigências opostas: o sistema precisa saber quem você é para verificar que pode votar, mas não pode saber qual é a sua cédula. A Vocdoni resolve isso em dois passos. Primeiro, verifica que você é um eleitor habilitado que ainda não votou. Depois, autoriza sua cédula com uma assinatura cega.",
+            "É como carimbar um envelope fechado sem olhar dentro: o sistema valida a cédula sem saber a quem ela pertence, então ninguém, nem o organizador nem a Vocdoni, consegue vinculá-la a você. As cédulas permanecem criptografadas até o fim da votação e o resultado continua verificável. A partir de 2027, a Vocdoni começa a migrar para a criptografia pós-quântica: cada voto será dividido entre partes independentes, para que ninguém possa lê-lo e apenas o resultado final seja revelado."
           ]
         },
         {
@@ -390,14 +398,14 @@
         }
       ],
       "takeaways": [
-        "O sigilo do boletim protege os eleitores de coerção, suborno e retaliação.",
+        "O sigilo da cédula protege os eleitores de coerção, suborno e retaliação.",
         "Pseudonimato não é anonimato - o vínculo com a identidade pode ser revertido.",
-        "As provas de conhecimento zero confirmam a elegibilidade sem revelar a identidade.",
-        "Boletins anônimos ainda podem ser apurados e verificados.",
-        "A resistência à coerção depende de uma anonimidade real e irreversível."
+        "A elegibilidade é verificada primeiro e depois uma assinatura cega autoriza a cédula, então ninguém consegue vinculá-la ao eleitor.",
+        "Cédulas anônimas ainda podem ser apuradas e verificadas.",
+        "A resistência à coerção depende de uma anonimato real e irreversível."
       ],
       "takeaways_title": "Principais pontos",
-      "title": "Votação anônima explicada"
+      "title": "Votação anônima: o que é e como funciona"
     },
     "blockchain_voting_myths_vs_reality": {
       "cta_label": "Explore as soluções",
@@ -596,6 +604,10 @@
         {
           "answer": "Porque a contagem é verificável ponta a ponta: qualquer pessoa pode conferir a prova publicada. Se a contagem não correspondesse às cédulas, a prova falharia, o que tornaria a manipulação detectável.",
           "question": "Como podemos ter certeza de que a contagem não foi manipulada?"
+        },
+        {
+          "question": "Quais são os principais tipos de fraude eleitoral na votação online?",
+          "answer": "São cinco: pessoas não habilitadas votando, voto duplo, cédulas alteradas ou perdidas, apuração manipulada e coerção dos eleitores. Cada uma precisa da sua própria defesa, e este guia explica como cada uma é coberta."
         }
       ],
       "faq_title": "Perguntas frequentes",
@@ -634,7 +646,7 @@
         "O sigilo dificulta a coerção, e o código aberto revela falhas para que sejam corrigidas."
       ],
       "takeaways_title": "Principais aprendizados",
-      "title": "Como evitar fraudes eleitorais na votação online"
+      "title": "Fraude eleitoral na votação online: 5 riscos e como evitá-los"
     },
     "how_to_run_a_legally_valid_agm_online": {
       "cta_label": "Explore as soluções",
@@ -4209,8 +4221,8 @@
     },
     "learn": {
       "anonymous_voting_explained": {
-        "description": "Como a votação online anônima mantém as cédulas em segredo enquanto os resultados permanecem verificáveis, e como a criptografia de conhecimento zero evita coerção e compra de votos.",
-        "title": "Votação anônima explicada | Vocdoni"
+        "description": "O que significa votação anônima em uma eleição: ninguém, nem mesmo o organizador, consegue ligar uma cédula a um eleitor, e qualquer pessoa pode verificar o resultado.",
+        "title": "Votação anônima: o que é e como funciona | Vocdoni"
       },
       "blockchain_voting_myths_vs_reality": {
         "description": "Um olhar fundamentado sobre votação com blockchain: o que a blockchain faz e não resolve para as eleições, mitos comuns, riscos reais e onde ela realmente agrega valor.",
@@ -4225,8 +4237,8 @@
         "title": "Como funciona a votação online segura | Vocdoni"
       },
       "how_to_prevent_election_fraud_online": {
-        "description": "Os riscos reais da votação online e como prevenir fraudes: autenticação do eleitor, sigilo do voto, apurações verificáveis, trilhas de auditoria e verificação por código aberto.",
-        "title": "Como prevenir fraudes eleitorais na votação online | Vocdoni"
+        "description": "Eleitores não habilitados, voto duplo, cédulas alteradas, apuração manipulada e coerção: os cinco riscos de fraude eleitoral na votação online e a defesa para cada um.",
+        "title": "Fraude eleitoral na votação online: 5 riscos e como evitá-los | Vocdoni"
       },
       "how_to_run_a_legally_valid_agm_online": {
         "description": "Um guia prático para realizar uma Assembleia Geral Anual válida por lei online: estatuto, aviso de convocação, quórum, procurações, votos secretos, resultados verificáveis e registro de informações.",

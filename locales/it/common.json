@@ -348,7 +348,11 @@
       "eyebrow": "Spiegazione",
       "faq": [
         {
-          "answer": "In un sistema correttamente anonimo, no. Vocdoni utilizza la crittografia zero-knowledge in modo che nessun amministratore, né Vocdoni stesso, possa collegare una scheda a un votante.",
+          "question": "Il voto è anonimo?",
+          "answer": "Nelle elezioni pubbliche si registra chi ha votato, ma non come ha votato. Nel voto online di un'organizzazione dipende dal sistema: alcuni conservano le schede con un identificativo riconducibile a una persona, mentre un sistema davvero anonimo, come il voto anonimo di Vocdoni, rende quel collegamento impossibile per tutti, organizzatore compreso."
+        },
+        {
+          "answer": "In un sistema correttamente anonimo, no. Vocdoni verifica prima che la persona abbia diritto di voto, poi autorizza la sua scheda con una firma cieca, in modo che nessun amministratore, né Vocdoni stesso, possa collegare una scheda a un votante.",
           "question": "Gli amministratori possono vedere come ha votato qualcuno?"
         },
         {
@@ -358,6 +362,10 @@
         {
           "answer": "Sì, e supporta la conformità. Ridurre al minimo e scollegare i dati personali è esattamente il tipo di protezione dei dati by design che il GDPR incoraggia.",
           "question": "Il voto anonimo è compatibile con il GDPR?"
+        },
+        {
+          "question": "Qual è la differenza tra voto segreto e voto anonimo?",
+          "answer": "Il voto segreto tiene la tua scelta privata rispetto agli altri, ma il sistema può comunque sapere quale scheda è tua. Il voto anonimo va oltre: il legame tra scheda e votante viene spezzato, così nessuno, nemmeno l'organizzatore, può ricostruirlo, e il risultato resta verificabile."
         }
       ],
       "faq_title": "Domande frequenti",
@@ -376,10 +384,10 @@
           ]
         },
         {
-          "heading": "Come la crittografia a conoscenza zero aiuta",
+          "heading": "Come Vocdoni mantiene anonime le schede",
           "paragraphs": [
-            "Le prove a conoscenza zero permettono al sistema di confermare che qualcosa è vero, ad esempio che un votante è eleggibile e non ha ancora votato, senza rivelare l'identità sottostante. È così che un sistema può garantire un voto per persona e mantenere il voto anonimo.",
-            "Il votante dimostra di avere il diritto di voto; il sistema verifica quella prova; e il voto viene registrato senza alcuna identità associata."
+            "Votare in modo anonimo e votare una sola volta sembrano due esigenze opposte: il sistema deve sapere chi sei per verificare che tu possa votare, ma non deve sapere quale scheda è la tua. Vocdoni lo risolve in due passaggi. Prima verifica che tu abbia diritto di voto e non abbia ancora votato. Poi autorizza la tua scheda con una firma cieca.",
+            "È come timbrare una busta chiusa senza guardare dentro: il sistema convalida la scheda senza sapere di chi sia, quindi nessuno, né l'organizzatore né Vocdoni, può collegarla a te. Le schede restano cifrate fino alla chiusura del voto e il risultato resta verificabile. Dal 2027 Vocdoni inizia il passaggio alla crittografia post-quantistica: ogni voto sarà suddiviso tra parti indipendenti, così nessuno potrà leggerlo e solo il risultato finale verrà rivelato."
           ]
         },
         {
@@ -391,13 +399,13 @@
       ],
       "takeaways": [
         "La segretezza del voto protegge i votanti da coercizione, corruzione e rappresaglia.",
-        "Il pseudonimato non è anonimato: il collegamento all'identità può essere invertito.",
-        "Le prove a conoscenza zero confermano l'idoneità al voto senza rivelare l'identità.",
+        "Lo pseudonimato non è anonimato: il collegamento all'identità può essere invertito.",
+        "Si verifica prima il diritto di voto, poi una firma cieca autorizza la scheda, così nessuno può collegarla al votante.",
         "I voti anonimi possono comunque essere conteggiati e verificati.",
         "La resistenza alla coercizione dipende da un anonimato reale e irreversibile."
       ],
       "takeaways_title": "Punti chiave",
-      "title": "Voto anonimo spiegato"
+      "title": "Voto anonimo: cosa significa e come funziona"
     },
     "blockchain_voting_myths_vs_reality": {
       "cta_label": "Scopri le soluzioni",
@@ -596,6 +604,10 @@
         {
           "answer": "Perché il conteggio è verificabile end-to-end: chiunque può controllare la prova pubblicata. Se il risultato non corrisponde alle schede, la prova fallirebbe, rendendo la manipolazione rilevabile.",
           "question": "Come possiamo essere sicuri che il conteggio non sia stato manipolato?"
+        },
+        {
+          "question": "Quali sono i principali tipi di frode elettorale nel voto online?",
+          "answer": "Sono cinque: persone non autorizzate che votano, doppio voto, schede alterate o perse, conteggio manipolato e coercizione degli elettori. Ognuno richiede una difesa specifica, e questa guida spiega come viene coperto ciascuno."
         }
       ],
       "faq_title": "Domande frequenti",
@@ -634,7 +646,7 @@
         "La segretezza resiste alla coercizione e l'open source espone le vulnerabilità da correggere."
       ],
       "takeaways_title": "Punti chiave",
-      "title": "Come prevenire le frodi elettorali nel voto online"
+      "title": "Frodi elettorali nel voto online: 5 rischi e come evitarle"
     },
     "how_to_run_a_legally_valid_agm_online": {
       "cta_label": "Scopri le soluzioni",
@@ -4209,8 +4221,8 @@
     },
     "learn": {
       "anonymous_voting_explained": {
-        "description": "Come il voto online anonimo mantiene la segretezza del voto e fa restare i risultati verificabili, e come la crittografia a conoscenza zero previene la costrizione e l'acquisto di voti.",
-        "title": "Spiegazione del voto anonimo | Vocdoni"
+        "description": "Cosa significa voto anonimo in un'elezione: nessuno, nemmeno l'organizzatore, può collegare una scheda a un votante, e chiunque può verificare il risultato.",
+        "title": "Voto anonimo: cosa significa e come funziona | Vocdoni"
       },
       "blockchain_voting_myths_vs_reality": {
         "description": "Un'analisi concreta del voto su blockchain: cosa la blockchain fa e cosa non risolve per le elezioni, miti comuni, rischi reali e dove aggiunge davvero valore.",
@@ -4225,8 +4237,8 @@
         "title": "Come funziona il voto online sicuro | Vocdoni"
       },
       "how_to_prevent_election_fraud_online": {
-        "description": "I rischi reali del voto online e come prevenire le frodi: autenticazione dei votanti, segretezza del voto, conteggi verificabili, tracciabilità delle verifiche e controlli sul codice sorgente.",
-        "title": "Come prevenire le frodi elettorali nel voto online | Vocdoni"
+        "description": "Votanti non autorizzati, doppio voto, schede alterate, conteggio manipolato e coercizione: i cinque rischi di frode elettorale nel voto online e la difesa per ciascuno.",
+        "title": "Frodi elettorali nel voto online: 5 rischi e come evitarle | Vocdoni"
       },
       "how_to_run_a_legally_valid_agm_online": {
         "description": "Guida pratica per tenere un'assemblea generale annuale online valida dal punto di vista legale: statuto, comunicazione, quorum, deleghe, schede segrete, risultati verificabili e gestione della documentazione.",
