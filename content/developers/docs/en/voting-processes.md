@@ -549,6 +549,15 @@ await client.jobs.waitFor(bulk.jobId)
 { "jobId": "d4e5f6..." }   // 202 - poll /jobs/{jobId}
 ```
 
+Two transient refusals send nothing, so the same request is safe to repeat:
+
+- `409` code `40905`: a question already has a change that is not confirmed yet. Retry after a few seconds.
+- `503` code `50303`: the organization's transactions stayed busy for 10 s (`Retry-After: 10`), or it is
+  recovering a dropped transaction, for 15 to 30 minutes (`Retry-After: 60`). Retry after the delay.
+
+These transactions usually finish within two blocks, but a dropped one keeps the job `pending` for up to
+about 15 minutes. Do not time the job out earlier (see [Jobs](/developers/docs/jobs#organization-transaction-jobs)).
+
 > [!TIP] Reading results
 > Each question tallies independently. See [Results](/developers/docs/results) for the per-question
 > response shape and how finality works.
@@ -591,8 +600,12 @@ request again and the questions already done are no-ops. Other errors:
   question left to extend;
 - `401` (not an admin) and `404` (no such process);
 - `500`: no job was created, so retrying is safe;
-- `503`: `50303` another transaction of the organization is in progress, or `50301` the transaction
-  queue is full.
+- `409`: `40905` a question already has a change that is not confirmed yet; retry after a few seconds;
+- `503`: `50303` the organization's transactions stayed busy for 10 s, or it is recovering a dropped
+  transaction (`Retry-After: 10` or `60`); or `50301` the transaction queue is full. Nothing was sent, so retry.
+
+The job usually finishes within two blocks, but a dropped transaction keeps it `pending` for up to about
+15 minutes, so do not time it out earlier.
 
 ## Gotchas
 
