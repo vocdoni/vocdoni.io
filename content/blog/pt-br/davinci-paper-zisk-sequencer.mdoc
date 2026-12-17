@@ -101,7 +101,7 @@ Há um bônus de que gostamos muito. O circuito de encapsulamento PLONK é defin
 
 ## Contribuímos com um pré-compilado de BabyJubJub para o ZisK
 
-O DAVINCI criptografa as cédulas com ElGamal sobre BabyJubJub, a curva do circomlib. É a escolha natural do lado do navegador: o corpo base da BabyJubJub é o corpo escalar da BN254, então a criptografia é aritmética nativa dentro de um circuito Circom.
+O DAVINCI criptografa as cédulas com ElGamal sobre BabyJubJub, a curva do circomlib. É a escolha natural do lado do navegador: o corpo base da BabyJubJub é o corpo escalar da BN254, então a criptografia é aritmética nativa dentro de um circuito Circom. Nenhuma dessas curvas é pós-quântica; veja [como a Vocdoni está migrando para a criptografia pós-quântica](/blog/vocdoni-post-quantum-cryptography).
 
 O sequencer precisa fazer muito mais aritmética de BabyJubJub do que o eleitor. Recriptografar uma cédula custa uma multiplicação escalar por texto cifrado, que é uma longa cadeia de somas de pontos, e a apuração criptografada é uma grande soma acumulada de textos cifrados. **Provar tudo isso como instruções RISC-V comuns era o gargalo.**
 

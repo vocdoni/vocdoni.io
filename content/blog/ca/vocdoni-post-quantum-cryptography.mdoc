@@ -33,6 +33,8 @@ Hem seguit aquest debat de prop, i **els últims mesos hem estat treballant en u
 
 ## On són els nostres protocols avui
 
+Si vols començar pel bàsic, llegeix [com funciona el vot en línia segur](/learn/how-secure-online-voting-works) i [com funciona el vot anònim](/learn/anonymous-voting-explained).
+
 [DAVINCI](/blog/davinci-universal-voting-protocol) xifra les paperetes amb ElGamal sobre la corba el·líptica BabyJubJub i les demostra amb zk-SNARKs Groth16 sobre la corba BN254, tal com vam explicar a [la nostra última novetat de DAVINCI](/blog/davinci-paper-zisk-sequencer). [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), el protocol que hi ha avui darrere de la Vocdoni App, fa servir signatures secp256k1 i xifratge NaCl sobre curve25519.
 
 L'algorisme de Shor, executat en un ordinador quàntic prou gran, trenca tot això. Per a un sistema de votació, vol dir dues coses. Els vots xifrats avui es podrien emmagatzemar i desxifrar d'aquí a uns anys, un atac conegut com a ["recopila ara, desxifra després"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography). I, un cop existeixi un ordinador així, les proves i les signatures es podrien falsificar.

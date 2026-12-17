@@ -33,6 +33,8 @@ We have followed this debate closely, and **for the last few months we have been
 
 ## Where our protocols stand today
 
+If you want the basics first, read [how secure online voting works](/learn/how-secure-online-voting-works) and [how anonymous voting works](/learn/anonymous-voting-explained).
+
 [DAVINCI](/blog/davinci-universal-voting-protocol) encrypts ballots with ElGamal on the BabyJubJub elliptic curve and proves them with Groth16 zk-SNARKs over the BN254 curve, as we described in [our last DAVINCI update](/blog/davinci-paper-zisk-sequencer). [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), the protocol behind the Vocdoni App today, uses secp256k1 signatures and NaCl encryption on curve25519.
 
 Shor's algorithm, run on a large enough quantum computer, breaks all of these. For a voting system that means two things. Votes encrypted today could be stored and decrypted years from now, an attack known as ["harvest now, decrypt later"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography). And once such a computer exists, proofs and signatures could be forged.

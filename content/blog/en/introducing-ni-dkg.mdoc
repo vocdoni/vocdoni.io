@@ -20,7 +20,7 @@ seo:
 
 Threshold homomorphic encryption is a key building block for the [DAVINCI](https://davinci.vote) voting protocol. It ensures that no single party can decrypt the results of the vote on their own: the decryption key is split among multiple independent nodes, and only when enough of them cooperate can the results be decrypted.
 
-Before any decryption can happen, however, those nodes must first jointly create the key. That process is called **Distributed Key Generation (DKG)**. We are building a version of DKG specifically designed for blockchain environments, where every participant must prove their contribution is correct before it is accepted on-chain.
+Before any decryption can happen, however, those nodes must first jointly create the key. That process is called **Distributed Key Generation (DKG)**. We are building a version of DKG specifically designed for blockchain environments, where every participant must prove their contribution is correct before it is accepted on-chain. Our post-quantum design needs [no key-generation ceremony](/blog/vocdoni-post-quantum-cryptography).
 
 **DAVINCI ensures** the **privacy** of the voting process through the use of a **threshold homomorphic encryption** scheme. Specifically, a [threshold ElGamal cryptosystem](https://github.com/tompetersen/threshold-crypto) over elliptic curves is used. Encrypted messages can be combined to produce an encryption of the sum of the original plaintexts without decrypting them. This scheme enables decryption of a specific ciphertext without ever revealing the threshold secret key, so the final tally can be decrypted while individual ballots remain confidential.
 

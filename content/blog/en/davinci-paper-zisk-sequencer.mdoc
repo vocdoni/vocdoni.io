@@ -101,7 +101,7 @@ There is a bonus we like a lot. The PLONK wrapper circuit is fixed by ZisK; our 
 
 ## We contributed a BabyJubJub precompile to ZisK
 
-DAVINCI encrypts ballots with ElGamal on BabyJubJub, the curve from circomlib. It is the natural choice on the browser side: BabyJubJub's base field is the BN254 scalar field, so encryption is native arithmetic inside a Circom circuit.
+DAVINCI encrypts ballots with ElGamal on BabyJubJub, the curve from circomlib. It is the natural choice on the browser side: BabyJubJub's base field is the BN254 scalar field, so encryption is native arithmetic inside a Circom circuit. None of these curves is post-quantum; see [how Vocdoni is moving to post-quantum cryptography](/blog/vocdoni-post-quantum-cryptography).
 
 The sequencer has to do a lot more BabyJubJub arithmetic than the voter. Re-encrypting a ballot is a scalar multiplication per ciphertext, which is a long chain of point additions, and the encrypted tally is one big running sum of ciphertexts. **Proving all of that as ordinary RISC-V instructions was the bottleneck.**
 

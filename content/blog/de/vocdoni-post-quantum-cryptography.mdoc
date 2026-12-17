@@ -33,6 +33,8 @@ Wir verfolgen diese Debatte genau, und **seit einigen Monaten arbeiten wir an ei
 
 ## Wo unsere Protokolle heute stehen
 
+Wenn du zuerst die Grundlagen möchtest, lies [wie sichere Online-Abstimmungen funktionieren](/learn/how-secure-online-voting-works) und [wie anonyme Abstimmungen funktionieren](/learn/anonymous-voting-explained).
+
 [DAVINCI](/blog/davinci-universal-voting-protocol) verschlüsselt Stimmzettel mit ElGamal auf der elliptischen Kurve BabyJubJub und beweist sie mit Groth16-zk-SNARKs über der Kurve BN254, wie in [unserem letzten DAVINCI-Update](/blog/davinci-paper-zisk-sequencer) beschrieben. [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), das Protokoll hinter der heutigen Vocdoni App, nutzt secp256k1-Signaturen und NaCl-Verschlüsselung auf curve25519.
 
 Der Shor-Algorithmus bricht auf einem ausreichend großen Quantencomputer all das. Für ein Abstimmungssystem bedeutet das zweierlei. Heute verschlüsselte Stimmen könnten gespeichert und Jahre später entschlüsselt werden, ein Angriff, der als ["jetzt ernten, später entschlüsseln"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography) bekannt ist. Und sobald ein solcher Computer existiert, ließen sich Beweise und Signaturen fälschen.

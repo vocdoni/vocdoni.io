@@ -33,6 +33,8 @@ Temos seguido este debate de perto e **nos últimos meses temos trabalhado numa 
 
 ## Onde estão hoje os nossos protocolos
 
+Se quer começar pelo básico, leia [como funciona a votação online segura](/learn/how-secure-online-voting-works) e [como funciona a votação anónima](/learn/anonymous-voting-explained).
+
 O [DAVINCI](/blog/davinci-universal-voting-protocol) encripta os boletins com ElGamal sobre a curva elíptica BabyJubJub e prova-os com zk-SNARKs Groth16 sobre a curva BN254, como descrevemos na [nossa última atualização do DAVINCI](/blog/davinci-paper-zisk-sequencer). A [Vochain](/blog/from-blockchain-voting-to-cryptographic-voting), o protocolo por trás da Vocdoni App atual, usa assinaturas secp256k1 e encriptação NaCl sobre curve25519.
 
 O algoritmo de Shor, executado num computador quântico suficientemente grande, quebra tudo isto. Para um sistema de votação, isso significa duas coisas. Os votos encriptados hoje poderiam ser guardados e desencriptados daqui a anos, um ataque conhecido como ["recolher agora, desencriptar depois"](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography). E, assim que esse computador existir, provas e assinaturas poderiam ser falsificadas.
