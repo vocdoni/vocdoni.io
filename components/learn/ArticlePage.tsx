@@ -1,12 +1,15 @@
 import { ArrowLeftIcon, ArrowRightIcon, BookOpenIcon, LightbulbIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Container } from '@/components/Container'
 import { Link } from '@/components/Link'
+import { TextWithLinks } from '@/components/TextWithLinks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { MotionPreset } from '@/components/ui/motion-preset'
+import { getLearnGuideDates } from '@/lib/learn-guides'
 
 export type ArticleSection = { heading: string; paragraphs: string[] }
 export type ArticleFaqItem = { question: string; answer: string }
@@ -29,6 +32,8 @@ export interface ArticlePageProps {
   content: ArticleContent
   currentGuide: GuideSlug
   ctaHref?: string
+  /** An interactive block rendered after the intro and before the sections. */
+  tool?: ReactNode
 }
 
 export type GuideSlug =
@@ -97,8 +102,13 @@ const GUIDE_HREFS: Record<GuideSlug, string> = {
 
 const asArray = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : [])
 
-export function ArticlePage({ content, currentGuide, ctaHref = '/solutions' }: ArticlePageProps) {
-  const { t } = useTranslation()
+// Dates are calendar days, so they are read and formatted in UTC to never shift by a time zone.
+const formatGuideDate = (date: string, locale: string) =>
+  new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
+
+export function ArticlePage({ content, currentGuide, ctaHref = '/solutions', tool }: ArticlePageProps) {
+  const { t, i18n } = useTranslation()
+  const dates = getLearnGuideDates(GUIDE_HREFS[currentGuide].split('/')[2])
   const sections = asArray<ArticleSection>(content.sections)
   const takeaways = asArray<string>(content.takeaways)
   const faq = asArray<ArticleFaqItem>(content.faq)
@@ -177,8 +187,23 @@ export function ArticlePage({ content, currentGuide, ctaHref = '/solutions' }: A
           >
             {content.intro}
           </MotionPreset>
+          {dates && (
+            <p className='text-muted-foreground mt-4 text-sm'>
+              <time dateTime={dates.modified}>
+                {t('learn_index.updated', 'Updated {{date}}', {
+                  date: formatGuideDate(dates.modified, i18n.language),
+                })}
+              </time>
+            </p>
+          )}
         </Container>
       </section>
+
+      {tool && (
+        <section className='pb-10'>
+          <Container className='max-w-3xl'>{tool}</Container>
+        </section>
+      )}
 
       {/* Body */}
       <section className='pb-8'>
@@ -189,7 +214,7 @@ export function ArticlePage({ content, currentGuide, ctaHref = '/solutions' }: A
                 <h2 className='text-2xl sm:text-3xl'>{section.heading}</h2>
                 {asArray<string>(section.paragraphs).map((paragraph, pIndex) => (
                   <p key={pIndex} className='text-muted-foreground text-base leading-8'>
-                    {paragraph}
+                    <TextWithLinks text={paragraph} />
                   </p>
                 ))}
               </div>

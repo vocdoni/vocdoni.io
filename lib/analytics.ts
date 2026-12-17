@@ -128,6 +128,7 @@ export const AnalyticsEvents = {
   DemoRequested: 'demo_requested',
   DemoBooked: 'demo_booked',
   SectionViewed: 'section_view',
+  ToolUsed: 'tool_used',
   PricingChanged: 'pricing_changed',
   PricingRequestOpened: 'pricing_request_opened',
   PricingRequestSent: 'pricing_request_sent',
