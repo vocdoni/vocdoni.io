@@ -131,7 +131,36 @@ read its tally from [Results](/developers/docs/results).
 > When the census verifies voters by `email`/`phone`, step 0 sends a one-time code and returns a
 > pending token. Confirm it before signing:
 > `client.elections.authStep1(processId, { authToken, authData: ['123456'] })`. Need a new code?
-> `client.elections.resend(processId, { authToken })`.
+> `client.elections.resend(processId, { authToken })`. See [One-time codes](#one-time-codes) for its limits.
+
+### One-time codes
+
+The voter's code lives **15 minutes** and can be sent at most once a **minute** to one contact.
+
+- **Repeating step 0 reuses the pending code.** A voter who reloads the page and identifies again
+  gets a new token for the same code, so the code already in their inbox still works; the code is
+  sent again only once the minute has passed. A code with less than a minute left, or with its
+  resends spent, is replaced by a new one instead.
+- **A resend sends the same code**, never a new one. A code takes **3** resends, repeated step 0
+  requests included; then the resend answers `400` (error code `40017`) without `data.retryAfter`,
+  and the voter repeats step 0 for a new code.
+- **Sends are spaced and capped per voter and process.** The first three sends wait only the minute;
+  each further send, and every 5 wrong codes, doubles the wait from 2 minutes up to an hour. Inside
+  the wait, step 0 and the resend answer `401` (error code `40103`) with `data.coolDownTime`, the
+  milliseconds left: show a countdown, and keep the code screen open, as the code already sent still
+  works. Past **15 sends** in 24 hours, they answer `400` (error code `40017`) with `data.retryAfter`,
+  the seconds until the oldest send ages out.
+
+Step 1 (and the resend, for `40106`) tells a wrong code from one that needs a new code:
+
+| Code | Meaning | What to do |
+|---|---|---|
+| `40104` | Wrong code | Let the voter retry with the same token |
+| `40105` | 5 wrong attempts: the code is locked, the right one included | Repeat step 0 for a new code |
+| `40106` | The code or the token expired, or the code was already used | Repeat step 0 for a new code |
+| `40107` | The code is from an earlier message that expired | Ask for the code in the latest message, same token |
+
+All four answer `401`.
 
 ### Password censuses
 
