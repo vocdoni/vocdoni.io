@@ -18,7 +18,10 @@ import { Card, CardContent } from '@/components/ui/card'
 import { MotionPreset } from '@/components/ui/motion-preset'
 
 export type SolutionFeature = { title: string; description: string }
-/** `link_label` turns the item into a pointer to the pricing calculator, shown below the answer. */
+/**
+ * `link_label` adds a link below the answer: to the page `faqLinks` names for the item's index, or to the
+ * pricing calculator when it names none.
+ */
 export type SolutionFaqItem = { question: string; answer: string; link_label?: string }
 export type SolutionLogo = { src: string; alt: string }
 
@@ -55,6 +58,8 @@ export interface SolutionPageProps {
   caseStudyHref?: string
   /** Vertical slug the app reads from `?type=` to tailor sign-up; omit when the app has none for this page. */
   signupType?: string
+  /** Destinations for FAQ items with a `link_label`, by item index. */
+  faqLinks?: Record<number, string>
 }
 
 // Semantic icons for the trust band, cycled by index.
@@ -62,7 +67,7 @@ const TRUST_ICONS: LucideIcon[] = [ShieldCheckIcon, EyeIcon, ScaleIcon, FileChec
 
 const asArray = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : [])
 
-export function SolutionPage({ icon: Icon, content, logos, caseStudyHref, signupType }: SolutionPageProps) {
+export function SolutionPage({ icon: Icon, content, logos, caseStudyHref, signupType, faqLinks }: SolutionPageProps) {
   const appSignupUrl = useAppAuthUrl('signup', signupType)
   const trustBadges = asArray<string>(content.trust_badges)
   const pains = asArray<string>(content.pains)
@@ -288,7 +293,18 @@ export function SolutionPage({ icon: Icon, content, logos, caseStudyHref, signup
                   {item.answer}
                   {item.link_label && (
                     <div className='mt-3'>
-                      <PricingLink ctaId='solution_faq_pricing' label={item.link_label} className='-mx-2' />
+                      {faqLinks?.[index] ? (
+                        <Link
+                          href={faqLinks[index]}
+                          variant='inlineIcon'
+                          className='text-primary min-h-11 text-sm font-medium hover:underline'
+                        >
+                          {item.link_label}
+                          <ArrowRightIcon className='size-4' aria-hidden='true' />
+                        </Link>
+                      ) : (
+                        <PricingLink ctaId='solution_faq_pricing' label={item.link_label} className='-mx-2' />
+                      )}
                     </div>
                   )}
                 </AccordionContent>

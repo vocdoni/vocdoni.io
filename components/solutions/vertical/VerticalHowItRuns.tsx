@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 
 import { Container } from '@/components/Container'
+import { Link } from '@/components/Link'
 import { SectionHeader } from '@/components/SectionHeader'
 import { Card, CardContent } from '@/components/ui/card'
 import { splitMediaSlot, VerticalMedia, type VerticalMediaSlot } from '@/components/solutions/vertical/VerticalMedia'
@@ -38,6 +39,8 @@ interface VerticalHowItRunsProps {
    * does not move when one lands.
    */
   media?: { results?: VerticalMediaSlot; ballot?: VerticalMediaSlot }
+  /** Pages that go deeper into a feature, by feature index: the feature's title links there. */
+  featureLinks?: Record<number, string>
 }
 
 /**
@@ -49,7 +52,7 @@ interface VerticalHowItRunsProps {
  * about the product's weakness. Inside the mechanism it dissolves - an email, a
  * link, a ballot, no account, no app.
  */
-export function VerticalHowItRuns({ how, pageId, quote, media }: VerticalHowItRunsProps) {
+export function VerticalHowItRuns({ how, pageId, quote, media, featureLinks }: VerticalHowItRunsProps) {
   const features = asArray<VerticalItem>(how?.features)
   const steps = asArray<VerticalItem>(how?.steps)
   const results = splitMediaSlot(media?.results)
@@ -69,7 +72,15 @@ export function VerticalHowItRuns({ how, pageId, quote, media }: VerticalHowItRu
                   <div className='bg-primary/10 text-primary inline-flex size-11 items-center justify-center rounded-lg'>
                     <FeatureIcon className='size-5' aria-hidden='true' />
                   </div>
-                  <h3 className='text-lg font-semibold text-balance'>{feature.title}</h3>
+                  <h3 className='text-lg font-semibold text-balance'>
+                    {featureLinks?.[index] ? (
+                      <Link href={featureLinks[index]} className='underline decoration-border underline-offset-4'>
+                        {feature.title}
+                      </Link>
+                    ) : (
+                      feature.title
+                    )}
+                  </h3>
                   <p className='text-muted-foreground text-sm leading-relaxed'>{feature.description}</p>
                 </CardContent>
               </Card>

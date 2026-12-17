@@ -11,6 +11,7 @@ import { VerticalPage } from '@/components/solutions/vertical/VerticalPage'
 import type { VerticalContent } from '@/components/solutions/vertical/types'
 import { getProfessionalAssociationsProof } from '@/lib/solutions/verticalProof'
 import { getTestimonialsData } from '@/lib/testimonials-data'
+import { WEIGHTED_VOTING_HREF } from '@/lib/weighted-voting'
 import type { Locale } from '@/locales'
 import logoCoib from '@/assets/logos/logo_coib_round.webp'
 import logoEic from '@/assets/logos/logo_eic_colour.webp'
@@ -150,6 +151,7 @@ export default function Page() {
         { href: '/learn/quorum-meaning-for-online-voting' },
         { href: '/learn/verifiable-voting-explained' },
         { href: '/learn/how-to-prevent-election-fraud-online' },
+        { href: WEIGHTED_VOTING_HREF },
       ]}
     />
   )

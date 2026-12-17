@@ -11,6 +11,7 @@ import { VerticalPage } from '@/components/solutions/vertical/VerticalPage'
 import type { VerticalContent } from '@/components/solutions/vertical/types'
 import { getAssociationsProof } from '@/lib/solutions/verticalProof'
 import { getTestimonialsData } from '@/lib/testimonials-data'
+import { WEIGHTED_VOTING_HREF } from '@/lib/weighted-voting'
 import type { Locale } from '@/locales'
 import logoOmnium from '@/assets/logos/logo_omnium_colour.webp'
 import logoCec from '@/assets/logos/logo_cec_colour.webp'
@@ -134,6 +135,7 @@ export default function Page() {
           <MemberJourneyMockup copy={content?.mockups} figures={FIGURES} label={content?.how?.steps_media_caption} />
         ),
       }}
+      featureLinks={{ 3: WEIGHTED_VOTING_HREF }}
       resourceLinks={[
         { href: CASE_STUDY_HREF },
         { href: '/learn/quorum-meaning-for-online-voting' },
@@ -141,6 +143,7 @@ export default function Page() {
         { href: '/learn/anonymous-voting-explained' },
         { href: '/learn/verifiable-voting-explained' },
         { href: '/learn/gdpr-requirements-for-digital-voting' },
+        { href: WEIGHTED_VOTING_HREF },
       ]}
     />
   )
