@@ -17,9 +17,9 @@ Aquest article proposa una prova de concepte que aprofita els zk-SNARKs per asso
 
 _El contingut tècnic d'aquesta proposta també s'ha publicat al fòrum_ [_Ethresear.ch_](https://ethresear.ch)_&#xA0;_[_aquí_](https://ethresear.ch/t/experiment-in-gassless-voting-using-snarks/10927)_&#xA0;perquè la comunitat en pugui debatre._
 
-# **Context**
+## **Context**
 
-Com a projecte capdavanter en governança digital, Vocdoni inverteix molt a investigar i innovar en models de governança. Hem identificat diverses solucions de governança de layer 2 que mostren potencial, però que també deixen obertes diverses qüestions tècniques. Hem aconseguit processos de votació sense gas a la nostra [blockchain de votació](https://docs.vocdoni.io/architecture/components.html#vochain) especialitzada, la Vochain, i també hem dissenyat i implementat un mètode per fer servir les [proves d'emmagatzematge d'Ethereum](https://docs.vocdoni.io/architecture/census/on-chain.html) (Storage Proofs) per portar censos basats en tokens ERC20 des d'Ethereum cap a la Vochain. Fins ara, però, la possibilitat de portar els resultats _de tornada a Ethereum_ era una qüestió de recerca oberta.
+Com a projecte capdavanter en governança digital, Vocdoni inverteix molt a investigar i innovar en models de governança. Hem identificat diverses solucions de governança de layer 2 que mostren potencial, però que també deixen obertes diverses qüestions tècniques. Hem aconseguit processos de votació sense gas a la nostra [blockchain de votació](https://vocdoni.io/ca/developers/) especialitzada, la Vochain, i també hem dissenyat i implementat un mètode per fer servir les [proves d'emmagatzematge d'Ethereum](https://vocdoni.io/ca/developers/) (Storage Proofs) per portar censos basats en tokens ERC20 des d'Ethereum cap a la Vochain. Fins ara, però, la possibilitat de portar els resultats _de tornada a Ethereum_ era una qüestió de recerca oberta.
 
 Amb aquest objectiu, Vocdoni ha estat experimentant amb un nou disseny que permetria portar a Ethereum els resultats d'un procés de votació off-chain, sense fer servir oracles subjectius ni cap altre component de confiança.
 
@@ -27,7 +27,7 @@ La innovació central darrere d'aquesta proposta és clara: no coneixem cap sist
 
 La nostra proposta permetria que processos de votació fets completament off-chain executessin resultats a Ethereum amb la mateixa integritat que la governança on-chain, per una fracció del cost.
 
-# **Requisits de la prova de concepte del protocol de votació**
+## **Requisits de la prova de concepte del protocol de votació**
 
 Abans de dissenyar una solució tècnica, vam definir els paràmetres de la nostra proposta de recerca:
 
@@ -48,7 +48,7 @@ Com a disseny de prova de concepte, vam acceptar les **limitacions** següents:
 3. No està pensat per gestionar eleccions d'escala nacional: només per a DAOs o posseïdors d'ERC20 / NFT. Per tant, cal fixar una mida màxima de cens (segons el rendiment i els costos).
 4. Sense model d'incentius definit per als relayers.
 
-# **Proposta ideal**
+## **Proposta ideal**
 
 Segons el disseny d'aquesta proposta, en crear un nou procés de votació, els organitzadors envien una transacció a Ethereum on especifiquen l'adreça de contracte d'un token ERC20 que farà de cens de votants. El Storage Root Hash d'aquesta adreça, a una alçada de bloc determinada, esdevé l'arrel del cens per a aquest procés. Qualsevol persona que tingui el token pot demostrar la seva elegibilitat aportant una prova de Merkle (via [EIP1186](https://github.com/ethereum/EIPs/issues/1186)) del seu saldo del token. Després pot emetre un vot enviant la prova (siblings) i una signatura a un relayer de rollup [zk-SNARK](https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof), que computarà una prova dels resultats finals.
 
@@ -84,7 +84,7 @@ En resum, podem gestionar la majoria de verificacions dins d'un SNARK, però no 
 - Computar resultats parcials de la votació → SNARK
 - Verificar la signatura del vot → SNARK
 
-# **Proposta**
+## **Proposta**
 
 ![](/blog/images/2026/01/vocdoni_zk_scheme_2.webp)
 
@@ -97,7 +97,7 @@ Execució vinculant a Ethereum amb zkSNARKs - proposta
 
 ### **Contracte intel·ligent de votació**
 
-- Registra el procés de votació, incloent-hi: l'adreça del contracte intel·ligent ERC20, l'índex de slot del mapatge adreça→saldo de l'ERC20, el hash de l'arrel d'estat del bloc d'inici del procés de votació i els paràmetres del procés per computar el recompte de vots (vegeu el [Ballot Protocol](https://developer.vocdoni.io/protocol) de Vocdoni).
+- Registra el procés de votació, incloent-hi: l'adreça del contracte intel·ligent ERC20, l'índex de slot del mapatge adreça→saldo de l'ERC20, el hash de l'arrel d'estat del bloc d'inici del procés de votació i els paràmetres del procés per computar el recompte de vots (vegeu el [Ballot Protocol](/blog/vocdoni-ballot-protocol) de Vocdoni).
 - Escolta el registre de vots nous via zk-Rollup, un SNARK que demostra:
 - El càlcul del resultat.
 - Que la signatura del vot està feta amb una clau BabyJubJub.
@@ -143,9 +143,9 @@ Les entrades de la crida a la funció del contracte intel·ligent per pujar els 
 - Còmput dels resultats de la votació d'aquest lot.
 - Prova SNARK.
 
-# **Implementació de la prova de concepte**
+## **Implementació de la prova de concepte**
 
-Hem implementat els contractes intel·ligents i circuits mínims viables per comprovar els costos i la viabilitat de la solució [aquí](https://github.com/vocdoni/voterollup). Aquesta PoC només inclou el registre d'usuaris, l'agregació de vots i la verificació de proves de frau.
+Hem implementat els contractes intel·ligents i circuits mínims viables per comprovar els costos i la viabilitat de la solució [aquí](https://web.archive.org/web/20251113160129/https://github.com/vocdoni/voterollup). Aquesta PoC només inclou el registre d'usuaris, l'agregació de vots i la verificació de proves de frau.
 
 Les nostres proves van donar els costos de gas següents:
 
@@ -166,7 +166,7 @@ En les mesures per estimar un nombre factible de vots a agregar, amb un servidor
 
 En el costat positiu, la prova que cal computar per generar una prova de frau és prou petita (50k) per generar-se en un navegador. Això permet als usuaris impugnar un lot de votació sense haver de descarregar cap programari especialitzat.
 
-# **Recerca futura**
+## **Recerca futura**
 
 A partir d'aquesta recerca, ens agradaria explorar amb més profunditat les idees següents:
 

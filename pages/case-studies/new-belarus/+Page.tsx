@@ -13,7 +13,7 @@ export default function Page() {
       content={content}
       logo={logoNewBelarus}
       image={imageNewBelarus}
-      blogHref='https://blog.vocdoni.io/new-belarus-case-study/'
+      blogHref='/blog/new-belarus-vocdoni'
       solutionHref='/solutions/ngos'
     />
   )

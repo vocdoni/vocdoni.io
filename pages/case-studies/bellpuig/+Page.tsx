@@ -13,7 +13,7 @@ export default function Page() {
       content={content}
       logo={logoBellpuig}
       image={imageBellpuig}
-      blogHref='https://blog.vocdoni.io/referendum-bellpuig/'
+      blogHref='/blog/referendum-bellpuig'
       solutionHref='/solutions/municipalities'
     />
   )

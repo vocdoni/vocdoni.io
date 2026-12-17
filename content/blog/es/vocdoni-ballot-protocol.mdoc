@@ -13,13 +13,13 @@ featured: false
 draft: false
 ---
 
-# **El protocolo de papeletas de Vocdoni**
+## **El protocolo de papeletas de Vocdoni**
 
 La principal innovación del núcleo del protocolo de Vocdoni consiste en implementar el primer protocolo de voto online descentralizado, resistente a la censura y anónimo. Pero, más allá de estas aspiraciones técnicas, el protocolo es compatible con una amplia variedad de procesos democráticos. Vocdoni lo consigue, en parte, gracias a nuestra versátil especificación para las papeletas de voto.
 
 El **protocolo de papeletas de Vocdoni** (*Vocdoni Ballot Protocol*) pretende ser una especificación sencilla pero potente para representar las papeletas y los resultados de un proceso de votación.
 
-# **Primero, algunas definiciones:**
+## **Primero, algunas definiciones:**
 
 Un **_proceso de votación_** se compone de uno o más **_campos_**, cada uno de los cuales representa una pregunta o una opción de una pregunta, según el **_tipo de proceso_**. Al votar, los electores con derecho a voto eligen entre un conjunto de **_respuestas_** predefinidas para cada campo. El número de respuestas permitidas, el tipo de respuesta, etc., también dependen del tipo concreto de proceso. Un elector expresa sus preferencias emitiendo una **_papeleta_**.
 
@@ -37,7 +37,7 @@ Puede que al principio no resulte intuitivo. Prueba a seguir un par de valores m
 
 ---
 
-# **El protocolo en sí**
+## **El protocolo en sí**
 
 El protocolo de papeletas se compone de un conjunto de variables numéricas y booleanas (verdadero/falso) que restringen el formato de una papeleta válida.
 
@@ -75,7 +75,7 @@ La última variable que nos queda por fijar es `costExponent`, relacionada con e
 
 De nuevo, dedica un momento a reflexionar sobre cada una de estas variables y comprueba si entiendes cómo afectaría a nuestro proceso de ejemplo cambiar cualquiera de ellas.
 
-# **Interpretación de resultados**
+## **Interpretación de resultados**
 
 Las variables anteriores constituyen la totalidad del protocolo de papeletas de Vocdoni, que cubre la validación de papeletas y la tabulación de resultados tal y como las gestiona la infraestructura principal. Pero es evidente que falta mucha información en lo que respecta a la experiencia humana. Quienes integran el protocolo deben decidir cómo comunicar a los votantes el contenido real de un proceso, y también cómo interpretar y representar la matriz de resultados. La interpretación de resultados queda fuera del alcance del protocolo de papeletas, pero es relevante para entender cómo puede usarse el protocolo.
 
@@ -101,7 +101,7 @@ Estos dos formatos no pretenden ser exhaustivos. Como decíamos antes, el protoc
 
 ---
 
-# **Ejemplos**
+## **Ejemplos**
 
 Veamos un par de ejemplos del mundo real para que te hagas una idea de lo versátil que es el protocolo de papeletas.
 
@@ -195,7 +195,7 @@ Puedes imaginar cómo, en un proceso mayor con más candidatos y votantes, el vo
 
 ---
 
-# **Un protocolo abierto y flexible**
+## **Un protocolo abierto y flexible**
 
 Esperamos que ya te hagas una idea de algunos posibles casos de uso del protocolo de papeletas de Vocdoni. Sin embargo, la característica más importante del protocolo es su flexibilidad. Además de las configuraciones presentadas, existen infinidad de variantes y mecanismos de interpretación. Estas 8 variables abarcan una amplia gama de escenarios que representan casi todos los tipos de votación que conocemos, además de otros que ni siquiera se han inventado todavía. Y esto es solo una primera iteración: el protocolo podría ampliarse si fuera necesario para abrir aún más posibilidades.
 
@@ -203,13 +203,13 @@ La flexibilidad técnica y la apertura de este protocolo se reflejan en sus usos
 
 ---
 
-# **Nota: ejemplos de código**
+## **Nota: ejemplos de código**
 
 Si eres de perfil técnico y has llegado hasta aquí, puede que el protocolo no signifique gran cosa sin unos ejemplos de código con los pies en la tierra. Así es como podrías usar [dvote-js](https://github.com/vocdoni/dvote-js), la implementación en TypeScript/JavaScript del protocolo, para crear un proceso.
 
 Primero, preparemos el entorno. Importa los paquetes necesarios, conéctate a las pasarelas de Vocdoni y genera un censo de votantes ficticios. También obtendremos la altura de bloque actual para poder fijar correctamente el inicio del proceso.
 
-_Consulta la&#xA0;_[_documentación_](https://docs.vocdoni.io/#/integration/overview)_&#xA0;para ver guías más detalladas sobre la configuración inicial, la conexión a las pasarelas, la generación de un censo, etc._
+_Consulta la&#xA0;_[_documentación_](https://vocdoni.io/es/developers/)_&#xA0;para ver guías más detalladas sobre la configuración inicial, la conexión a las pasarelas, la generación de un censo, etc._
 
 Ahora podemos crear los metadatos del proceso. Vamos a crear un proceso para el ejemplo de los sabores de golosinas que hemos visto antes. Los metadatos son la información que ayuda a los clientes a mostrar correctamente el proceso de votación y contienen la información legible por humanos, sin configurar el proceso a nivel de protocolo. Aquí definimos una pregunta por sabor, incluyendo cada uno de los valores de elección predefinidos, de `0` a `3`. También declaramos los tipos de agregación y de visualización, que indican a los clientes cómo interpretar los resultados y cómo mostrar el proceso a los usuarios.
 

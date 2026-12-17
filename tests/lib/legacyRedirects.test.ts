@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -7,6 +7,19 @@ import { buildNetlifyRedirects, LEGACY_REDIRECTS } from '@/lib/legacyRedirects'
 import { localeDefault, locales } from '@/locales'
 
 const PAGES_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../pages')
+const BLOG_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../content/blog')
+
+// A blog post is a real target only when its English file exists and is not a draft (drafts 404 in production).
+const isPublishedPost = (slug: string) => {
+  const file = join(BLOG_DIR, 'en', `${slug}.mdoc`)
+  if (!existsSync(file)) return false
+  const frontmatter = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? ''
+  return !/^draft:\s*true\s*$/m.test(frontmatter)
+}
+
+// Blog posts are dynamic routes (`pages/blog/@slug`), so a redirect may target any published post.
+const isRealRoute = (route: string) =>
+  REAL_BASE_ROUTES.includes(route) || (/^\/blog\/[^/]+$/.test(route) && isPublishedPost(route.slice('/blog/'.length)))
 
 /** Every directory under `pages/` that holds a `+Page.*` file (Vike filesystem routing). */
 const collectPageDirs = (dir: string): string[] => {
@@ -64,7 +77,7 @@ describe('LEGACY_REDIRECTS source of truth', () => {
     for (const { to } of LEGACY_REDIRECTS) {
       const rest = stripLocale(to)
       expect(rest, `"${to}" must be locale-prefixed`).not.toBeNull()
-      expect(REAL_BASE_ROUTES).toContain(rest)
+      expect(isRealRoute(rest ?? ''), `"${to}" must be a real route`).toBe(true)
       expect(froms.has(to)).toBe(false) // a target must not itself be a redirect source
     }
   })
@@ -80,6 +93,7 @@ describe('LEGACY_REDIRECTS source of truth', () => {
     expect(map['/footer']).toBe('/en/')
     expect(map['/api']).toBe('/en/') // internal only - never an external site
     expect(map['/politica-priv-14fruites']).toBe('/en/privacy/')
+    expect(map['/blog/new-belarus-case-study']).toBe('/en/blog/new-belarus-vocdoni/')
   })
 
   it('keeps the language for active locales and collapses inactive ones to the default', () => {

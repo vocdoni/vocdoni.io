@@ -13,13 +13,13 @@ featured: false
 draft: false
 ---
 
-# **Vocdoni Ballot Protocol**
+## **Vocdoni Ballot Protocol**
 
 The core innovation of the Vocdoni core protocol is in implementing the first ever decentralized, censorship-resistant, and anonymous online voting protocol. But on top of these technical aspirations, the Protocol enables compatibility with a wide range of democratic processes. Vocdoni achieves this partly with our versatile specification for vote ballots.
 
 The **Vocdoni Ballot Protocol** aims to be a simple yet powerful specification for the representation of ballots and results for a voting process.
 
-# **First, some definitions:**
+## **First, some definitions:**
 
 A **_voting process_** is made from one or more **_fields_**, each of which represents a single question or an option for a question, depending on the **_type of process_**. When voting, eligible voters choose from a set of predefined **_answers_** for each field. The allowed number of answers, type of answer, etc. also depend on the specific type of process. An eligible voter expresses their choices by casting a **_ballot_**.
 
@@ -37,7 +37,7 @@ This might not be intuitive at first. Try following a couple more values from on
 
 ---
 
-# **The Protocol Itself**
+## **The Protocol Itself**
 
 The ballot protocol is composed of a set of numeric and boolean (true/false) variables that restrict the format of a valid ballot.
 
@@ -75,7 +75,7 @@ The final variable we need to set is `costExponent`, which pertains to [quadra
 
 Again, take a moment to reflect on each of these variables, and see if you can understand how changing any one of them might affect our example voting process.
 
-# **Results parsing**
+## **Results parsing**
 
 The variables above represent the entirety of the Vocdoni Ballot Protocol, which covers ballot validation and results tabulation as handled by the core infrastructure. But there's obviously still a lot of missing information when it comes to the human experience. Integrators of the protocol need to decide how to communicate the actual content of a process to voters, as well as how to parse and represent the results matrix. Results parsing is outside the scope of the Ballot Protocol but is relevant to understanding how the Protocol might be used.
 
@@ -101,7 +101,7 @@ These two formats are not intended to be exhaustive. As stated above, the Ballot
 
 ---
 
-# **Examples**
+## **Examples**
 
 Let's run through a couple real-world examples to give you an idea of how versatile the Ballot Protocol is.
 
@@ -195,7 +195,7 @@ You might imagine how, in a larger process with more candidates and voters, quad
 
 ---
 
-# **Open & Flexible Protocol**
+## **Open & Flexible Protocol**
 
 Hopefully you have a good sense of a few possible use-cases for the Vocdoni Ballot Protocol. The most important feature of the Protocol, however, is its flexibility. In addition to the configurations presented above, there are countless other variants and interpretation mechanisms. These 8 variables encompass a wide range of scenarios representing nearly all of the voting types we're aware of, plus others that haven't even been invented yet. And this is just an early iteration- the Protocol could expand if needed to enable even more possibilities.
 
@@ -203,13 +203,13 @@ The technical flexibility and openness of this Protocol is reflected in its real
 
 ---
 
-# **NB: Code Examples**
+## **NB: Code Examples**
 
 For those of you techies who have made it this far, the Protocol might mean nothing without some down-to-earth code examples. Here's how you might use [dvote-js](https://github.com/vocdoni/dvote-js), the typescript/javascript implementation of the Protocol, to create a process.
 
 First, let's get set up. Import the necessary packages, connect to the Vocdoni gateways, and generate a census of fake voters. We'll also fetch the current block height so we can correctly set the start time for the process.
 
-_See the&#xA0;_[_documentation_](https://docs.vocdoni.io/#/integration/overview)_&#xA0;for more in-depth guides for getting set up, connecting to gateways, generating a census, etc._
+_See the&#xA0;_[_documentation_](https://vocdoni.io/en/developers/)_&#xA0;for more in-depth guides for getting set up, connecting to gateways, generating a census, etc._
 
 Now we can create our process metadata. Let's create a process for the candy flavors example we discussed above. The metadata is information which helps clients to properly display the voting process and contains the human-readable information, without configuring the process at a protocol level. Here we define one question per candy flavor, including each of the pre-defined choice values from `0` to `3`. We also declare the aggregation and display types, which tell clients how to parse results and display the process to users.
 

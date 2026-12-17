@@ -37,8 +37,8 @@ export function PrivacyPolicyES() {
         </Paragraph>
         <Paragraph variant='legal'>
           Esta Política de Privacidad se aplica tanto a la aplicación Vocdoni (
-          <Link href='https://app.vocdoni.io'>app.vocdoni.io</Link>) como al sitio web de Vocdoni (
-          <Link href='https://vocdoni.io'>vocdoni.io</Link>).
+          <Link href='https://app.vocdoni.io/es'>app.vocdoni.io</Link>) como al sitio web de Vocdoni (
+          <Link href='/'>vocdoni.io</Link>).
         </Paragraph>
         <Paragraph variant='legal'>
           La aplicación incluye actividades de tratamiento adicionales relacionadas con usuarios registrados,

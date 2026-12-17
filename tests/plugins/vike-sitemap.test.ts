@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { buildRobotsTxt, buildSitemapXml } from '@/plugins/vike-sitemap'
+import { buildRobotsTxt, buildSitemapXml, discoverDocsRoutes } from '@/plugins/vike-sitemap'
 
 describe('vike sitemap plugin', () => {
   it('emits canonical trailing-slash locale-prefixed URLs with reciprocal hreflang alternates', () => {
@@ -57,5 +57,20 @@ describe('buildRobotsTxt', () => {
     expect(robots).not.toContain('Sitemap:')
     // Still `Allow: /` on purpose - a blocked crawl would never read the X-Robots-Tag header.
     expect(robots).toContain('Allow: /')
+  })
+})
+
+describe('docs sitemap routes', () => {
+  it('lists every docs slug, except the overview, in every locale with trailing-slash hreflang alternates', async () => {
+    const locales = ['en', 'es']
+    const routes = await discoverDocsRoutes(process.cwd(), locales)
+    expect(routes.length).toBeGreaterThan(5)
+    expect(routes.every((route) => route.baseRoute.startsWith('/developers/docs/'))).toBe(true)
+    expect(routes.some((route) => route.baseRoute.endsWith('/overview'))).toBe(false)
+
+    const xml = buildSitemapXml('https://vocdoni.io', routes, 'en')
+    const slug = routes[0].baseRoute
+    expect(xml).toContain(`<loc>https://vocdoni.io/es${slug}/</loc>`)
+    expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="x-default" href="https://vocdoni.io/en${slug}/" />`)
   })
 })

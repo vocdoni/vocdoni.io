@@ -13,7 +13,7 @@ export default function Page() {
       content={content}
       logo={logoErc}
       image={imageErc}
-      blogHref='https://blog.vocdoni.io/esquerra-republicana-political-party-membership-vote-with-vocdoni-77-12-turnout-in-a-decisive-political-decision/'
+      blogHref='/blog/esquerra-republicana-political-party-membership-vote-with-vocdoni-77-12-turnout-in-a-decisive-political-decision'
       solutionHref='/solutions/political-parties'
     />
   )
