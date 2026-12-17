@@ -12,7 +12,9 @@ elections in one batch - no separate census setup, no per-question wiring.
 
 You create a process as a **draft** (`published: false`), edit it freely, then **publish** it. One
 **`processId`** identifies it for its whole life; each published question exposes its on-chain election
-id as **`upstreamId`** (voters need it to sign; you never address the process by it).
+id as **`upstreamId`** (voters need it to sign; you never address the process by it). A process that
+[commits its metadata hash](#the-on-chain-metadata) also publishes a metadata-only **parent election**
+holding its own title, description and media.
 
 ## Creating a process
 
@@ -29,8 +31,9 @@ descriptions are [multilanguage strings](/developers/docs/api-conventions#multil
 | `description` | multilang | Longer description. |
 | `startDate` (required) | string (ISO 8601) | When voting opens. |
 | `endDate` (required) | string (ISO 8601) | When voting closes. |
-| `header` | string | Optional banner image URL. |
+| `header` | string | Optional banner image URL. With `commitMetadataHash` it is [imported](#images) into the SaaS storage on save. |
 | `streamUri` | string | Optional live-stream URL. |
+| `commitMetadataHash` | boolean | Commit each election's metadata hash on chain at publish, so every vote must attest the ballot the voter was shown. Off by default; vocdoni-app sets it on every process it creates. Required to [edit the content of a published process](#editing-the-content-of-a-published-process). See [The on-chain metadata](#the-on-chain-metadata). |
 | `initialStatus` | string | On-chain status the questions publish with: `READY` (the default, voting opens at `startDate`) or `PAUSED` (voting stays closed until you set each question to `READY`). See [Publishing paused](#publishing-paused). |
 | `questions` (required) | array | 1..N questions (see below). Each becomes one on-chain election. |
 
@@ -46,6 +49,7 @@ Each **question** shapes one ballot:
 | `ballotProtocol` | object | Optional raw ballot override for shapes the named types do not cover. Takes priority over `type`/`typeSetup`. |
 | `census` | object | Optional eligibility subset (`groupId`/`memberIds`) within the process census. Omit to include all census members. |
 | `secretUntilTheEnd` | boolean | Keep this question's tally encrypted until it ends. |
+| `metadata` | object | Optional free-form display info, published in the question's election document. Each entry of `metadata.choices` (`{ value, description, image, ... }`) becomes the display info of the choice with that `value`; every other key goes to the question. With `commitMetadataHash`, choice images are [imported](#images) on save. |
 
 :::code-tabs[create a process]
 
@@ -164,9 +168,14 @@ before creating the process**.
 
 ## Editing a draft
 
-While a process is unpublished you can replace its fields with the same body. Once published it is
-immutable - the update returns `409`. The census is rebuilt as on create, so the response carries the
-same `{ processId, missingData }` shape and refuses indistinguishable members the same way.
+While a process is unpublished you can replace its fields with the same body. Once published this
+update returns `409`: the ballot is fixed, the census and end date have their own endpoints (see
+[Managing a published census](#managing-a-published-census) and
+[Extending the end date](#extending-the-end-date)), and the text changes through
+[`PUT /processes/{processId}/metadata`](#editing-the-content-of-a-published-process). The census
+is rebuilt as on create, so the response carries the same `{ processId, missingData }` shape and
+refuses indistinguishable members the same way. The body replaces the whole draft, so send
+`commitMetadataHash` again on every update to keep it.
 
 To stop two editors overwriting each other, send the `updatedAt` you read from
 `GET /processes/{processId}` in the body: the update is then rejected with `409` (error code `40171`) if
@@ -242,13 +251,17 @@ const { processes } = await client.elections.list({ orgAddress: org, status: 'RE
 
 ```jsonc
 {
-  "id": "6a1f...", "orgAddress": "0x...", "published": true,
+  "id": "6a1f...", "orgAddress": "0x...", "published": true, "commitMetadataHash": true,
+  "upstreamId": "e4f5...64hex...",   // the parent election
+  "metadataURL": "https://.../storage/0b7c....json", "metadataHash": "5d41...64hex...",
   "census": { "authFields": ["memberNumber"], "size": 500, "totalWeight": 500 },
   "title": { "default": "Board election 2027" },
   "startDate": "2027-07-01T09:00:00Z", "endDate": "2027-07-03T18:00:00Z",
   "questions": [{
     "id": "b2c3...", "upstreamId": "a1b2...64hex...", "parentProcessId": "6a1f...",
     "status": "READY", "type": "singlechoice",
+    "metadataURL": "https://.../storage/4f2a....json", "metadataHash": "9f86d081...64hex...",
+    "parentUpstreamId": "e4f5...64hex...",
     "title": { "default": "Who should chair the board?" },
     "choices": [ /* ... */ ],
     "results": { "voteCount": 12, "maxVoters": 500, "finalResults": false, "results": [ ["7", "5"] ] }
@@ -273,6 +286,16 @@ is absent only for a **draft** (no election yet). A published question with no v
 [open-value](/developers/docs/voting-types#open-value-choices) question a manager/admin also gets a
 `memos` array inside this object; it is absent for everyone else. The `GET /processes` **list** does
 not resolve results. See [Results](/developers/docs/results).
+
+A published process with `commitMetadataHash` carries its **parent election** as `upstreamId`,
+`metadataURL` and `metadataHash`, and each published question its own **`metadataURL`** (where the
+metadata document its election points to is served), **`metadataHash`** (the SHA-256 of the exact bytes served there, as committed on chain)
+and **`parentUpstreamId`** (the parent it is linked to). Every vote attests both the question's and the
+process's `metadataHash`, so a voter app reads them from the same response it renders the ballot from -
+see [Casting votes](/developers/docs/casting-votes#the-ballot-metadata-hashes) - and anyone can use them
+to [audit the ballot](#auditing-on-chain). All are absent on a draft. A process without
+`commitMetadataHash` has no parent election: its questions carry a `metadataURL` but no `metadataHash`
+or `parentUpstreamId`.
 
 A question that was **ended early** - set to `ENDED` before its `endDate` - carries **`endedAt`**, the
 moment its election actually stopped accepting votes. The process carries an `endedAt` too, the latest
@@ -341,9 +364,10 @@ const { valid, errors } = await client.elections.validate(processId)
 
 ## Publishing on-chain
 
-Publishing is **asynchronous** and **atomic**: the census and one election per question are published
-in a single batch. It returns a `jobId`; poll the [job](/developers/docs/jobs) until it completes.
-Either all questions publish or none do.
+Publishing is **asynchronous** and **atomic**: the census, the metadata-only
+[parent election](#the-on-chain-metadata) (with `commitMetadataHash`) and one election per question are
+published in a single batch. It returns a `jobId`; poll the [job](/developers/docs/jobs) until it
+completes. Either all questions publish or none do.
 
 - **POST** `/processes/{processId}/publish`
 
@@ -368,9 +392,10 @@ await client.elections.publishAndWait(processId, { timeoutMs: 5 * 60_000 })
 ```
 :::
 
-On success each question gains its `upstreamId` and a `status` of `READY` (or `PAUSED`, see below),
-and the process flips to `published: true`. Re-read the process to get the `upstreamId`s that voters
-sign against.
+On success the process gains the parent's `upstreamId` (if it has one), each question its own
+`upstreamId` and a `status` of `READY` (or `PAUSED`, see below), and the process flips to `published: true` - only once
+every election is confirmed; a retry publishes only what is missing. Re-read the process to get the
+`upstreamId`s that voters sign against.
 
 ### Publishing paused
 
@@ -401,6 +426,213 @@ const { jobId } = await client.elections.bulkSetQuestionStatus(processId, { stat
 await client.jobs.waitFor(jobId)
 ```
 :::
+
+## Editing the content of a published process
+
+What voters read stays editable after publishing - to fix a typo or a translation, or swap an image -
+for a process created with `commitMetadataHash`. The chain requires a metadata hash on every update,
+so editing any other published process answers `409` (`40908`) before anything is imported or sent; a
+draft is always editable.
+A dedicated endpoint pair reads and writes only that content: the process `title`, `description`,
+`header` and `streamUri`, and each question's `title`, `description` and choices - each choice's
+`title` and its display info `meta` (`description`, `image`...). Nothing structural can change: the
+body has no field for a question's type, setup, choice values or ballot protocol, nor for dates or
+census.
+
+- **GET** `/processes/{processId}/metadata`
+- **PUT** `/processes/{processId}/metadata`
+
+The read is public for a published process; a draft is visible only to a manager/admin of the org (or a
+`voting:write` API key) and is a `404` for everyone else. The write requires a manager/admin, or a
+`voting:write` API key. Both use the same shape, so read it, change the content, and send it back:
+
+:::code-tabs
+
+```bash
+curl -s "$B/processes/$PROCESS/metadata" > meta.json
+# edit meta.json, keeping every question and choice in place
+curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/metadata" -d @meta.json
+```
+```ts
+const meta = await client.elections.getProcessMetadata(processId)
+meta.questions[0].title = { default: 'Who should chair the board in 2027?' }
+// Resolves to undefined for a draft, else to the completed set_process_metadata job; throws
+// JobFailedError if it fails. Waits up to METADATA_UPDATE_TIMEOUT_MS by default.
+await client.elections.updateProcessMetadataAndWait(processId, meta)
+```
+:::
+
+```jsonc
+{
+  "title": { "default": "Board election 2026" },
+  "description": { "default": "Elect the new board" },
+  "header": "https://.../storage/1c9e....png",
+  "streamUri": "https://www.youtube.com/watch?v=...",
+  "questions": [{
+    "title": { "default": "Who should chair the board?" },
+    "choices": [
+      { "title": { "default": "Ada Lovelace" },
+        "meta": { "description": { "default": "Mathematician" }, "image": "https://.../storage/77ab....png" } },
+      { "title": { "default": "Alan Turing" } }
+    ]
+  }]
+}
+```
+
+Questions and choices carry no ids: they are **matched by position**, so the body must keep the order
+the read returned and the **same number** of questions, and of choices in each question - otherwise the
+call is a `400`. A choice sent without `meta` keeps its display info; `"meta": {}` clears it. New
+external images of a process with `commitMetadataHash` are [imported](#images) as on create - a `422`
+(`40186`) names the field and URL of one that cannot be, and nothing is changed.
+
+What happens next depends on the process:
+
+- **Draft** - the content is stored right away: `200`.
+- **Published, nothing changed** - an edit that changes no metadata document answers `200` without
+  touching the chain. This is the only case of a published process that does not create a job.
+- **Published, content changed** - every election whose
+  [metadata document](#the-on-chain-metadata) changes gets a new document at a new `metadataURL`,
+  committed on chain with a `SET_PROCESS_METADATA` transaction: the process's **parent election** when
+  its `title`, `description`, `header` or `streamUri` change, and **each question** whose title,
+  description or choices change. The call answers `202` with a `jobId` to poll - a
+  `set_process_metadata` [job](/developers/docs/jobs#job-types) whose result has a `parent` entry (when
+  the parent changes) and one `questions` entry per changed question, each with the
+  `metadataURL`/`metadataHash` its transaction commits and its own status.
+
+```jsonc
+{ "jobId": "c7d8e9..." }   // 202 - poll /jobs/{jobId}
+```
+
+The stored content, `metadataURL` and `metadataHash` change only **once the transaction is mined**, so
+what the API serves always matches what the election commits to on chain. A transaction can also never
+be mined - the chain may drop it, for example when the organization's balance is insufficient or the
+election is no longer `READY` or `PAUSED`. That entry then ends as `failed` in the job and the election
+**keeps its previous version**, which stays valid for voting. If some entries failed, send the same edit
+again - the elections already updated are skipped. Earlier documents stay served at their old URLs, so
+what a voter was shown at any time remains checkable.
+
+Only one edit per process is in flight at a time: a second `PUT` is refused with `409` (`40907`) until
+the previous edit is final - every transaction mined or dropped, which takes at most about ten minutes.
+Poll its job, then edit again.
+
+The chain accepts a metadata update only while the election is `READY` or `PAUSED`. The `PUT` returns
+`409` with one of these codes:
+
+| Code | When |
+| --- | --- |
+| `40903` | A publish of the process is in progress. |
+| `40907` | A previous metadata edit of the process is not final yet (mined or dropped) - poll its job, then edit again. |
+| `40908` | The process does not commit its metadata hash, or an election whose metadata would change is no longer `READY` or `PAUSED` (ended, canceled, results). |
+
+> [!WARNING] Voters holding the old ballot must reload
+> Every vote attests the metadata hashes of the ballot the voter was shown - the question's and the
+> parent's. While an edit is pending, votes attesting either the current or the pending version are
+> relayed and the chain decides which one it accepts. A vote attesting any other version is refused
+> with `409` code `40906`, and the voter app must reload the process and show the updated ballot before
+> letting them vote. See [Casting votes](/developers/docs/casting-votes#the-ballot-metadata-hashes).
+> Edit a live process only when the correction is worth that interruption.
+
+## The on-chain metadata
+
+The text and images a voter is shown are not stored on chain - only a pointer to them is. Every
+election commits the `metadataURL` of its metadata document. A process created with
+**`commitMetadataHash: true`** also commits the `metadataHash`, the SHA-256 (lowercase hex) of the exact
+bytes served there. It is off by default in the API and always on for processes created in vocdoni-app.
+Without it, each question's document also holds the process title, description and media, no parent
+election is published, images are not imported and votes attest no hash, so nothing pins what the
+voter was shown. With it, a process publishes:
+
+- a **parent election**, metadata-only: no vote options or census, so it can never be voted on. Its
+  document holds the process `title`, `description`, `header` and `streamUri`, with no questions. The
+  process read exposes it as the process's `upstreamId`, `metadataURL` and `metadataHash`;
+- **one election per question**, linked to the parent on chain (the question's `parentUpstreamId`).
+  Its document holds the question's title, description and choices, with the question's display info
+  in `questions[0].meta` and each choice's in `choices[i].meta`.
+
+Every vote carries **both hashes** - its question's and the parent's - and the chain refuses it unless
+both match the elections' current ones. So a voter never needs to check anything: the ballot they vote
+on is, by construction, the one committed on chain.
+
+The hash pins the bytes of the document, and the document pins the **images** it references:
+`meta.mediaHashes` maps each image URL to the SHA-256 of its bytes - the `header` in the parent's
+document, the choice images in each question's:
+
+```jsonc
+{
+  "title": { "default": "Who should chair the board?" },
+  "questions": [{
+    "title": { "default": "Who should chair the board?" },
+    "choices": [{
+      "title": { "default": "Ada Lovelace" }, "value": 0,
+      "meta": { "description": { "default": "Mathematician" }, "image": "https://.../storage/77ab....png" }
+    }]
+  }],
+  "meta": { "mediaHashes": { "https://.../storage/77ab....png": "3a7bd3e2...64hex..." } }
+}
+```
+
+The video (`streamUri`) and images embedded inside descriptions are covered **by URL only**: the hash
+fixes which URL was shown, not the bytes behind it.
+
+### Images
+
+So that every image can be hashed by content, the images of a process with `commitMetadataHash` are
+**imported into the SaaS storage when the process is saved** - on create, on a draft update and on a
+metadata edit. The process `header` and the
+choice images (a choice's `image`, as a URL or as `default`/`thumbnail` URLs) are fetched, stored, and
+their URL is replaced with the stored copy's. Only public `http`/`https` URLs are fetched, and only
+JPEG and PNG images up to 32 MiB are accepted. If one cannot be imported the save fails with `422`,
+code `40186`, naming the field and the URL, and nothing is stored.
+
+### Auditing on chain
+
+Anyone can audit a process without trusting the SaaS. Fetch each document and compare its SHA-256 with
+the committed hash:
+
+:::code-tabs
+
+```bash
+P=$(curl -s "$B/processes/$PROCESS")
+curl -s "$(jq -r .metadataURL <<<"$P")" | sha256sum                # the parent: = .metadataHash
+curl -s "$(jq -r '.questions[0].metadataURL' <<<"$P")" | sha256sum  # a question: = .questions[0].metadataHash
+```
+```ts
+import { verifyProcessMetadata } from '@vocdoni/metadata-verify'
+
+// Fetches each document and image and compares it with the hashes in the process read.
+const process = await client.elections.get(processId)
+const { status, documents, media } = await verifyProcessMetadata(process)
+```
+:::
+
+To check against the chain itself, read the elections from the Vochain API (`/v2`):
+
+- `GET /elections/{electionId}` - the election's current `metadataURL` and `metadataHash`;
+- `GET /elections/{electionId}/metadata/history` - every version the election has had, oldest first:
+  the one it was published with and each [later edit](#editing-the-content-of-a-published-process),
+  with the block, transaction and time that set it.
+
+```jsonc
+{ "versions": [
+  { "metadataURL": "https://.../storage/4f2a....json", "metadataHash": "9f86...",
+    "blockHeight": 123400, "txIndex": 0, "txHash": "a1b2...", "timestamp": "2026-07-01T08:59:12Z" },
+  { "metadataURL": "https://.../storage/8e31....json", "metadataHash": "2c26...",
+    "blockHeight": 124010, "txIndex": 3, "txHash": "c3d4...", "timestamp": "2026-07-01T10:14:40Z" }
+] }
+```
+
+The `@vocdoni/metadata-verify` package of the SDK implements both: `verifyProcessMetadata()` checks
+the documents and images a page shows against the hashes in the process read, and
+`auditProcessMetadata()` walks the metadata history of the parent and every question on the Vochain
+API, diffing each version against the previous one.
+
+> [!NOTE] Parent elections are upcoming
+> The chain already commits and enforces each question's `metadataHash`, and serves the metadata
+> history above. The metadata-only parent election, the parent hash on votes and the parent-child
+> link are not live on the chain yet: they need a chain release and an `@vocdoni/proto` release that
+> carry them. With them, the Vochain API also reports `parentElectionId` on a question election and
+> `metadataOnly: true` on a parent, and lists a parent's question elections at
+> `GET /elections/{electionId}/children`.
 
 ## Managing a published census
 
@@ -596,9 +828,12 @@ request again and the questions already done are no-ops. Other errors:
 
 ## Gotchas
 
-- A process is a **draft** until you publish it; edits are allowed only while `published: false`.
-- Publish, status changes and end date extensions are **jobs** - read the outcome from
-  `/jobs/{jobId}`, not the POST body.
+- A process is a **draft** until you publish it; full edits are allowed only while `published: false`.
+  After publishing only the content voters read can change, through `PUT /processes/{processId}/metadata`,
+  and only if the process was created with `commitMetadataHash`.
+- Publish, status changes, end date extensions and metadata edits of a published process are
+  **jobs** - read the outcome from `/jobs/{jobId}`, not the POST body.
 - Address the process by its **`processId`** everywhere server-side. A question's **`upstreamId`** is
-  only needed client-side, when a voter signs a ballot for that question.
+  only needed client-side, when a voter signs a ballot for that question. The process's own
+  `upstreamId`, present with `commitMetadataHash`, is its parent election, which is never voted on - a vote sent to it is a `404`.
 - The inline census id is internal - you never send or receive it. See [Census](/developers/docs/census).
