@@ -98,10 +98,10 @@ describe('changedUrls', () => {
     expect(changedUrls(builtHashes, liveHashes)).toEqual([])
   })
 
-  it('ignores URLs present in built but absent from live (those are newUrls)', () => {
-    const builtHashes = new Map([['https://vocdoni.io/en/new', hash('content')]])
+  it('counts a page whose live copy could not be fetched as changed', () => {
+    const builtHashes = new Map([['https://vocdoni.io/en/pricing/', hash('content')]])
     const liveHashes = new Map<string, string>()
-    expect(changedUrls(builtHashes, liveHashes)).toEqual([])
+    expect(changedUrls(builtHashes, liveHashes)).toEqual(['https://vocdoni.io/en/pricing/'])
   })
 
   it('ignores URLs present in live but absent from built (removed pages)', () => {

@@ -46,16 +46,16 @@ export function newUrls(built: string[], live: string[]): string[] {
 }
 
 /**
- * Given hash maps for the built pages and the live pages, returns the URLs where the
- * hash differs.  URLs present in built but absent from live are NOT returned here - use
- * newUrls() for those.  A URL present in live but absent from built is ignored (removed
- * pages are not resubmitted).
+ * Given hash maps for the built pages and the live pages, returns the built URLs whose live
+ * hash differs or is missing. Callers pass only URLs both sitemaps list (new URLs come from
+ * newUrls()), so a missing live hash means the live fetch failed: resubmitting is the safe
+ * choice. A URL present in live but absent from built is ignored (removed pages are not resubmitted).
  */
 export function changedUrls(builtHashes: Map<string, string>, liveHashes: Map<string, string>): string[] {
   const changed: string[] = []
   for (const [url, hash] of builtHashes) {
     const liveHash = liveHashes.get(url)
-    if (liveHash !== undefined && liveHash !== hash) {
+    if (liveHash !== hash) {
       changed.push(url)
     }
   }
