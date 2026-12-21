@@ -10,7 +10,7 @@ type StubContext = { urlOriginal: string }
 async function routeUrl(urlOriginal: string) {
   const { default: onBeforeRoute } = await import('@/pages/+onBeforeRoute')
   const result = onBeforeRoute({ urlOriginal } as any)
-  return result.pageContext as { urlLogical: string; locale: string; isCompatibilityRedirect: boolean }
+  return result.pageContext as { urlLogical: string; locale: string }
 }
 
 describe('onBeforeRoute trailing-slash normalisation', () => {

@@ -10,7 +10,6 @@ type PartialPageContext = {
   urlPathname?: string
   urlOriginal?: string
   is404?: boolean
-  isCompatibilityRedirect?: boolean
   config?: {
     title?: string
     description?: string
@@ -146,17 +145,6 @@ describe('Head meta tags', () => {
     expect(html).toContain('meta name="language" content="ca"')
     expect(html).toContain('property="og:locale" content="ca"')
     expect(html).toContain('property="og:url" content="https://vocdoni.io/ca/use-cases/"')
-  })
-
-  it('adds noindex and a refresh target for unprefixed compatibility URLs', () => {
-    const html = renderHead({
-      urlPathname: '/app',
-      config: { title: 'Vocdoni app' },
-    })
-
-    expect(html).toContain('meta name="robots" content="noindex,follow"')
-    expect(html).toContain('http-equiv="refresh" content="0;url=/en/app/"')
-    expect(html).not.toContain('rel="canonical"')
   })
 
   it('injects Organization and WebSite JSON-LD schema', () => {

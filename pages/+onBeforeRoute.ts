@@ -25,12 +25,11 @@ const onBeforeRoute = (pageContext: PageContext) => {
   const { urlOriginal } = pageContext
 
   // The Keystatic admin (/keystatic) lives outside the localized site: no locale
-  // prefix, no compatibility redirect. Route it verbatim.
+  // prefix. Route it verbatim.
   const pathname = urlOriginal.split('?')[0]
   if (pathname === '/keystatic' || pathname.startsWith('/keystatic/')) {
     return {
       pageContext: {
-        isCompatibilityRedirect: false,
         locale: localeDefault,
         urlLogical: pathname,
       },
@@ -42,7 +41,7 @@ const onBeforeRoute = (pageContext: PageContext) => {
   const pathOnly = suffixIdx === -1 ? urlOriginal : urlOriginal.slice(0, suffixIdx)
   const suffix = suffixIdx === -1 ? '' : urlOriginal.slice(suffixIdx)
 
-  const { urlPathnameWithoutLocale, locale, hasLocalePrefix } = extractLocale(pathOnly)
+  const { urlPathnameWithoutLocale, locale } = extractLocale(pathOnly)
 
   // Strip one trailing slash so a client-side navigation to /en/pricing/ gives
   // urlLogical = '/pricing' exactly as /en/pricing does. The root '/' is left unchanged.
@@ -52,7 +51,6 @@ const onBeforeRoute = (pageContext: PageContext) => {
 
   return {
     pageContext: {
-      isCompatibilityRedirect: !hasLocalePrefix,
       locale,
       urlLogical,
     },
