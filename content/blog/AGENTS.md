@@ -23,19 +23,19 @@ markdown pipeline (`lib/docs/markdown.ts`).
 
 ## Post frontmatter
 
-| Field | Type | Required | Notes |
-|---|---|---|---|
-| `title` | string | yes | Display title. Quote it if it contains `:` or apostrophes. |
-| `publishedDate` | `'YYYY-MM-DD'` | yes | Quoted ISO date. Drives newest-first sort order. |
-| `updatedDate` | `'YYYY-MM-DD'` | no | Not rendered in the post UI. Feeds `article:modified_time` and the JSON-LD `dateModified` (`lib/seo-head.tsx`); falls back to `publishedDate`. |
-| `excerpt` | string | no | Short summary; used in listings and as the meta-description fallback. |
-| `coverImage` | path | no | Web-absolute, e.g. `/blog/images/2026/01/foo.webp`. |
-| `coverAlt` | string | no | Cover alt text (usually mirrors the title). |
-| `authors` | string[] | no | Author slugs (see below). YAML list. |
-| `categories` | string[] | no | Category slugs (see below). YAML list. |
-| `featured` | boolean | no | Highlights the post at the top of the blog index. Defaults `false`. |
-| `draft` | boolean | no | Hidden on the live site, visible only in `pnpm dev`. Defaults `false`. |
-| `seo` | object | no | Optional overrides: `metaTitle`, `metaDescription`, `ogImage`, `canonicalUrl`. Falls back to title / excerpt / cover image. |
+| Field           | Type           | Required | Notes                                                                                                                                          |
+| --------------- | -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`         | string         | yes      | Display title. Quote it if it contains `:` or apostrophes.                                                                                     |
+| `publishedDate` | `'YYYY-MM-DD'` | yes      | Quoted ISO date. Drives newest-first sort order.                                                                                               |
+| `updatedDate`   | `'YYYY-MM-DD'` | no       | Not rendered in the post UI. Feeds `article:modified_time` and the JSON-LD `dateModified` (`lib/seo-head.tsx`); falls back to `publishedDate`. |
+| `excerpt`       | string         | no       | Short summary; used in listings and as the meta-description fallback.                                                                          |
+| `coverImage`    | path           | no       | Web-absolute, e.g. `/blog/images/2026/01/foo.webp`.                                                                                            |
+| `coverAlt`      | string         | no       | Cover alt text (usually mirrors the title).                                                                                                    |
+| `authors`       | string[]       | no       | Author slugs (see below). YAML list.                                                                                                           |
+| `categories`    | string[]       | no       | Category slugs (see below). YAML list.                                                                                                         |
+| `featured`      | boolean        | no       | Highlights the post at the top of the blog index. Defaults `false`.                                                                            |
+| `draft`         | boolean        | no       | Hidden on the live site, visible only in `pnpm dev`. Defaults `false`.                                                                         |
+| `seo`           | object         | no       | Optional overrides: `metaTitle`, `metaDescription`, `ogImage`, `canonicalUrl`. Falls back to title / excerpt / cover image.                    |
 
 Field names are exact: it is `publishedDate` / `updatedDate` / `coverImage` / `coverAlt` - not
 `date` / `image` / `author` / `category`.
@@ -89,7 +89,7 @@ Served locales (`locales/index.ts`): `en` (default), `es`, `ca`, `de`, `el`, `eu
 `pt`, `pt-br`.
 
 - Translate a post by creating a file with the **same filename** in another locale directory. Only
-  the frontmatter *values* and the body prose are translated - the slug, `coverImage`, `authors`,
+  the frontmatter _values_ and the body prose are translated - the slug, `coverImage`, `authors`,
   `categories`, `publishedDate`/`updatedDate`, and `featured` are shared across languages.
 - URLs are `/<lang>/blog/<slug>`; the slug is identical in every language.
 - Missing translations fall back to English, then to any locale that has the post (`resolveSource`
@@ -119,6 +119,7 @@ Served locales (`locales/index.ts`): `en` (default), `es`, `ca`, `de`, `el`, `eu
 
 - `pnpm dev`, then visit `/blog` (and `/keystatic` for the admin). Drafts are visible only in dev.
 - `pnpm test` runs `tests/lib/blog/*`. Run `pnpm validate` before pushing.
+- **Date honesty guardrail**: `pnpm guardrails` fails when a PR changes a post's body text by more than 20 words without also updating the `updatedDate` frontmatter field (set it to today's date, `YYYY-MM-DD`).
 
 ## Key files
 
