@@ -38,7 +38,7 @@ export const DEVELOPERS_SDK_DOCS_URL = 'https://vocdoni.io/en/developers'
 export const DEVELOPERS_GITHUB_URL = 'https://github.com/vocdoni'
 export const DEVELOPERS_PROTOCOL_URL = 'https://davinci.vote'
 export const DEVELOPERS_SWAGGER_URL = 'https://docs.api.vocdoni.io/swagger.yaml'
-export const DEVELOPERS_STATUS_URL = 'https://status.vocdoni.io'
+export const DEVELOPERS_STATUS_URL = 'https://status.vocdoni.io/dashboard'
 
 // True when the given logical path (locale stripped) lives in the developers section.
 // Used by the navbar to swap the primary CTA from "App" to "API Dashboard".
