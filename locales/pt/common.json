@@ -3403,7 +3403,7 @@
           "title": "Código aberto por predefinição"
         },
         "privacy": {
-          "description": "A plataforma foi pensada para organizações sensíveis à privacidade que precisam de processos alinhados com o RGPD, registos de auditoria claros e documentação eleitoral compreensível para os interessados.",
+          "description": "A Vocdoni está certificada pela norma ISO/IEC 27001 em gestão da segurança da informação, e a plataforma foi pensada para organizações sensíveis à privacidade que precisam de processos alinhados com o RGPD, registos de auditoria claros e documentação eleitoral compreensível para os interessados.",
           "title": "Privacidade e preparação jurídica"
         },
         "verifiability": {
@@ -3464,6 +3464,10 @@
         {
           "answer": "Sim. A Vocdoni app cumpre o RGPD.",
           "question": "A Vocdoni cumpre o RGPD?"
+        },
+        {
+          "question": "A Vocdoni está certificada em segurança da informação?",
+          "answer": "Sim. A Vocdoni está certificada pela norma ISO/IEC 27001: um organismo de certificação independente audita a forma como protegemos os sistemas e os dados por trás de cada voto."
         },
         {
           "answer": "A Vocdoni app está alojada na UE.",
@@ -3941,6 +3945,10 @@
       "hybrid": {
         "answer": "Sim. A Vocdoni suporta votações remotas, presenciais e híbridas, permitindo-lhe gerir toda a participação a partir de uma única fonte de verdade.",
         "question": "Também posso realizar votações presenciais ou híbridas?"
+      },
+      "iso27001": {
+        "answer": "Sim. A Vocdoni está certificada pela norma ISO/IEC 27001, o padrão internacional de gestão da segurança da informação. Um organismo de certificação independente audita a forma como protegemos os sistemas e os dados por trás de cada voto, e a nossa política de segurança da informação é pública.",
+        "question": "A Vocdoni está certificada em segurança da informação?"
       },
       "legal": {
         "answer": "A Vocdoni produz um registo de auditoria completo e verificável de forma independente, além de um documento de resultados certificado para cada eleição. Para a maioria das ordens profissionais, associações e cooperativas na Europa, isto cumpre os requisitos técnicos para uma eleição em linha válida. Se a sua organização tiver requisitos estatutários específicos, valide-os com o seu consultor jurídico - e contacte-nos se precisar de documentação.",
@@ -4717,6 +4725,13 @@
     "eyebrow": "Testemunhos",
     "title": "Histórias reais, impacto real"
   },
+  "trust": {
+    "iso27001": {
+      "caption": "Gestão da segurança da informação",
+      "label": "Certificada ISO/IEC 27001",
+      "status": "Certificada"
+    }
+  },
   "use_cases_page": {
     "bottom_cta": {
       "cta_secondary": "Fale com a nossa equipa",
@@ -4968,6 +4983,7 @@
       "title": "Realize a sua votação online,",
       "title_highlight": "com total confiança",
       "trust_gdpr": "Cumpre o RGPD",
+      "trust_iso": "Certificada ISO 27001",
       "trust_legal": "Prova legal"
     },
     "target_users": {

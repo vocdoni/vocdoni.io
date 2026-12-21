@@ -378,8 +378,15 @@ export function HeadTags(pageContext: PageContext) {
       'annual general meetings',
       'statutory votes',
       'GDPR compliant data processing',
+      'information security management',
       'open-source voting protocols',
     ],
+    hasCertification: {
+      '@type': 'Certification',
+      name: 'ISO/IEC 27001',
+      about: 'Information security management system',
+      certificationStatus: 'https://schema.org/CertificationActive',
+    },
     url: siteUrl,
     ...(organizationLogoUrl
       ? { logo: { '@type': 'ImageObject', '@id': `${siteUrl}/#logo`, url: organizationLogoUrl } }

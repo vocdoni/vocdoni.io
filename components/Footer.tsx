@@ -1,5 +1,6 @@
 import gdprLogo from '@/assets/gdpr.webp'
 import { PRICING_HREF } from '@/components/app/pricing/PricingLink'
+import { Iso27001Badge } from '@/components/Iso27001Badge'
 import { Link } from '@/components/Link'
 import { getAppHomeUrl } from '@/lib/app-links'
 import { BlueskyIcon, DiscordIcon, GitHubIcon, XIcon } from '@/components/ui/brand-icons'
@@ -233,7 +234,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Removed SECURE ARCHITECTURE badge */}
+            <Iso27001Badge href='/legal/sgi-policy.pdf' />
           </div>
         </div>
       </div>
