@@ -100,7 +100,7 @@ export default function Footer() {
                 <GitHubIcon className='h-5 w-5' aria-hidden='true' />
               </Link>
               <Link
-                href='https://twitter.com/vocdoni'
+                href='https://x.com/vocdoni'
                 target='_blank'
                 variant='footerLegal'
                 aria-label={t('footer.social.twitter', 'Vocdoni on X / Twitter (opens in new tab)')}
@@ -116,7 +116,7 @@ export default function Footer() {
                 <BlueskyIcon className='h-5 w-5' aria-hidden='true' />
               </Link>
               <Link
-                href='https://chat.vocdoni.io'
+                href='https://discord.gg/Qjm7krrFBf'
                 target='_blank'
                 variant='footerLegal'
                 aria-label={t('footer.social.discord', 'Vocdoni on Discord (opens in new tab)')}
