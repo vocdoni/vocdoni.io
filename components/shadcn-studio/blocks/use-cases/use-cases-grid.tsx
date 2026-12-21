@@ -254,7 +254,7 @@ const UseCasesGrid = () => {
               </Link>
             </Button>
             <Button size='lg' variant='outline' asChild>
-              <Link href='https://vocdoni.io/contact' variant='unstyled'>
+              <Link href='/contact' variant='unstyled'>
                 {t('use_cases_page.bottom_cta.cta_secondary')}
               </Link>
             </Button>
