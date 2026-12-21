@@ -116,7 +116,7 @@ export default function Footer() {
                 <BlueskyIcon className='h-5 w-5' aria-hidden='true' />
               </Link>
               <Link
-                href='https://discord.gg/Qjm7krrFBf'
+                href='https://discord.com/invite/Qjm7krrFBf'
                 target='_blank'
                 variant='footerLegal'
                 aria-label={t('footer.social.discord', 'Vocdoni on Discord (opens in new tab)')}
