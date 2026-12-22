@@ -134,8 +134,9 @@ console.log('voteID:', job.result?.voteID)
 ## Networks and explorer links
 
 `@vocdoni/api-client` (from 2.8.0) maps a chain id to its network and builds block-explorer links, so
-a voter app needs no network setting beside the API URL. Always pass the **process's own** `chainId`:
-a process published before a chain migration stays on the older chain.
+a voter app needs no network setting beside the API URL. The `try` network is known from 2.9.0: an
+older client returns `undefined` for its chain. Always pass the **process's own** `chainId`: a process
+published before a chain migration stays on the older chain.
 
 ```ts
 import { explorerElectionUrl, explorerVoteUrl, networkFromChainId } from '@vocdoni/api-client'

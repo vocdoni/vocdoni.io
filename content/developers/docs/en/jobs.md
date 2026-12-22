@@ -110,10 +110,13 @@ accepted:
 ## Publish jobs
 
 A `publish_voting_process` job can stay `pending` for a long time. The server retries transient
-failures itself (the chain not answering or confirming, a full transaction queue) up to 5 times, about
-2.5 minutes apart, so on a stalled chain a one-question publish can take about 15 minutes, and hours
-with many questions. Keep polling until it is `completed` or `failed`. A failed job's `errors` say why,
-for example `chain rejected the election for question ...`.
+failures itself (the chain not answering or confirming, a full transaction queue) up to 5 times,
+waiting 5 s before the first retry and twice as long before each next one: about 2.5 minutes of backoff
+in all. Most of the time goes into the attempts themselves: each of the 6 makes up to 3 rounds, and a
+round waits up to 40 s per question for its election to be mined. On a stalled chain a one-question
+publish can therefore take about 15 minutes, and over 3 hours with the maximum of 15 questions. Keep
+polling until it is `completed` or `failed`. A failed job's `errors` say why, for example
+`chain rejected the election for question ...`.
 
 What a failure costs depends on whether anything reached the chain:
 
@@ -134,7 +137,9 @@ then.
 transactions signed with the organization's key. They usually finish within two blocks. A transaction
 the chain drops leaves the job `pending` for up to about 15 minutes (about 30 minutes when a publish is
 involved), so do not time these jobs out earlier. With the SDK, pass `client.jobs.waitFor` a
-`timeoutMs` of at least 35 minutes: its default is 5.
+`timeoutMs` of at least 35 minutes for a status, end date or census job: its default is 5. A publish
+has no such bound (see [Publish jobs](#publish-jobs)): wait for it with
+`client.elections.publishAndWait`, which sets no deadline unless you pass a `timeoutMs`.
 
 Whether the request that creates the job can be refused as busy depends on the job:
 

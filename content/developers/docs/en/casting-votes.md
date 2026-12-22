@@ -658,11 +658,19 @@ confirmation - the endpoint a receipt screen calls. It takes up to 100 nullifier
 of a multi-question process) and answers synchronously, per nullifier and in request order, whether
 the chain knows that vote:
 
+:::code-tabs
+
 ```bash
 curl -X POST "$B/votes/verify" \
   -H "Content-Type: application/json" \
   -d '{ "nullifiers": [ "<nullifier question 1>", "<nullifier question 2>" ] }'
 ```
+```ts
+// one nullifier per question; needs no API key
+const { votes } = await client.elections.verifyVotes([nullifier1, nullifier2])
+const confirmed = votes.every((vote) => vote.verified)
+```
+:::
 
 ```jsonc
 { "votes": [
@@ -673,7 +681,8 @@ curl -X POST "$B/votes/verify" \
 ] }
 ```
 
-`@vocdoni/api-client` does not wrap this endpoint yet - call it with any HTTP client; it needs no key.
+The endpoint needs no key. If the service cannot reach the chain it answers `500`, and
+`verifyVotes` throws, instead of reporting the votes as not found.
 
 To let the voter check a receipt themselves, link it to the block explorer. `explorerVoteUrl` builds
 that link from the process's own `chainId` (see

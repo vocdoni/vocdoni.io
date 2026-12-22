@@ -745,8 +745,8 @@ request again and the questions already done are no-ops. Other errors:
 - `500`: no job was created, so retrying is safe;
 - `409`: `40905` a question already has a change that is not confirmed yet; retry after a few seconds;
 - `503`: `50303` the organization's transactions stayed busy for 10 s, or it is recovering a dropped
-  transaction, which can take up to about 30 minutes (`Retry-After: 10` or `60`); or `50301` the
-  transaction queue is full. Nothing was sent, so retry.
+  transaction, which can take up to about 30 minutes (`Retry-After: 10` or `60`). Nothing was sent,
+  so retry.
 
 The job usually finishes within two blocks, but a dropped transaction keeps it `pending` for up to about
 15 minutes, so do not time it out earlier.
