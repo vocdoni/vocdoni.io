@@ -146,9 +146,10 @@ If you build with an AI coding agent, Vocdoni publishes [Agent Skills](https://g
 They are packaged as a Claude Code plugin marketplace, and installable via `npx` for any client that reads a skills directory (Cursor, Cline, Zed and similar):
 
 ```sh
-# Claude Code: add the marketplace, then install the plugin
+# Claude Code: add the marketplace, then install the plugins
 claude plugin marketplace add vocdoni/skills
 claude plugin install vocdoni-integrator-sdk@vocdoni
+claude plugin install vocdoni-ballot-protocol@vocdoni
 
 # Any skills-directory client
 npx @vocdoni/skills install
