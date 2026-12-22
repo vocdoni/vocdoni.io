@@ -327,6 +327,41 @@ question, each on its own vote.
 > than plain text) rides through unchanged, and only a holder of your key can read it back from the
 > results.
 
+### Blank votes
+
+A question can mark one choice [`blank`](/developers/docs/voting-types#blank-votes): its blank vote.
+The flag is on the public question read. A blank vote is a ballot that selects that choice and
+nothing else:
+
+| Question | Blank ballot |
+| --- | --- |
+| `singlechoice` | `[blank.value]`, as for any other choice. |
+| `multichoice` | One `0`/`1` field per choice, with `1` at the blank choice's position only. |
+| `multichoice` with `secretUntilTheEnd` | `1` on every field of the [blank group](/developers/docs/voting-types#blank-votes-on-secret-multichoice-questions), `0` elsewhere. |
+
+`@vocdoni/ballot` builds all three from the blank choice's value:
+
+```ts
+import { blankChoice, encodeQuestionBallot } from '@vocdoni/ballot'
+
+const fullQuestion = await client.elections.getQuestion(processId, question.questionId)
+const blank = blankChoice(fullQuestion)
+if (!blank) return // this question has no blank choice
+
+const jobId = await voting.vote({
+  // ...same options as above, plus:
+  choices: encodeQuestionBallot(fullQuestion, [blank.value]),
+})
+```
+
+- `blankChoice` and `isBlankSelection` are in `@vocdoni/ballot` from 1.5.0, and `decodeQuestionResults`
+  flags the blank row with `blank: true`. From 1.6.0 `encodeQuestionBallot` expands a blank vote to the
+  whole group, and the decoded results report a group as one row.
+- A blank vote is exempt from `minChoices`, but it cannot be mixed with other choices: the relay
+  refuses such a plaintext ballot with `400` (error code `40187`) - see
+  [Relay ballot checks](#relay-ballot-checks) - and `encodeQuestionBallot` throws before anything is
+  signed.
+
 ### Building with React
 
 `@vocdoni/react-providers` wraps this whole flow in context providers and hooks that authenticate,
@@ -461,7 +496,9 @@ curl -X POST "$B/votes" \
 # -> 202 Accepted   { "jobId": "<jobId>" }
 ```
 
-The batch is validated synchronously and **enqueued all or nothing** - one undecodable envelope, a
+The batch is validated synchronously and **enqueued all or nothing** - one undecodable envelope, one
+ballot that breaks its question's rules (`400`, error code `40187`, see
+[Relay ballot checks](#relay-ballot-checks)), a
 batch spanning two organizations, or a queue without room for all of them rejects the call with
 nothing relayed (at most 100 votes per call; each envelope's body is capped at 8 KiB). The single
 `jobId` covers the whole batch as a `relay_votes` [job](/developers/docs/jobs) whose result reports
@@ -794,3 +831,22 @@ the questions are signed under a single authorization and relayed all or nothing
 > [question read](/developers/docs/voting-processes#reading-a-process): the field is **absent until the
 > keykeepers publish the keys**, so poll the question until `encryptionKeys` is present, then encrypt
 > with them.
+
+### Relay ballot checks
+
+The relay forwards an envelope without decoding it, with one exception: on a `singlechoice` or
+`multichoice` question that is not `secretUntilTheEnd`, `POST /vote` and `POST /votes` read the vote
+package and refuse a ballot that breaks the question's rules with `400` (error code `40187`,
+`ApiErrorCode.InvalidBallot` in the SDK). Nothing is relayed. The ballot is refused when:
+
+- the vote package cannot be decoded;
+- on `singlechoice`, it is not exactly one value, or that value is no choice of the question;
+- on `multichoice`, a field is neither `0` nor `1`, or there are more fields than choices;
+- on `multichoice`, it selects the [blank choice](/developers/docs/voting-types#blank-votes) together
+  with another choice;
+- on `multichoice`, it selects fewer than `minChoices` or more than `maxChoices`. A ballot that selects
+  only the blank choice is exempt from `minChoices`.
+
+Ballots of `secretUntilTheEnd` questions, of `ranked` and `cumulative` questions, and of questions
+shaped by a raw `ballotProtocol` that matches no named type are not checked: only the chain's own
+limits apply to them.

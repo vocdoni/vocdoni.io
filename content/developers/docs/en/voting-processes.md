@@ -40,9 +40,9 @@ Each **question** shapes one ballot:
 | --- | --- | --- |
 | `title` (required) | multilang | Question title. |
 | `description` | multilang | Question description. |
-| `choices` (required) | array | Options, each a `title` plus a numeric `value`. One choice may set `openValue: true` to collect a free-text memo - see [Open-value choices](/developers/docs/voting-types#open-value-choices). |
+| `choices` (required) | array | Options, each a `title` plus a numeric `value`. One choice may set `openValue: true` to collect a free-text memo - see [Open-value choices](/developers/docs/voting-types#open-value-choices) - and one may set `blank: true` to be the blank vote - see [Blank votes](/developers/docs/voting-types#blank-votes). |
 | `type` | string | `singlechoice`, `multichoice`, `ranked` or `cumulative`. See [Voting types](/developers/docs/voting-types). |
-| `typeSetup` | object | Tuning for the type: `maxChoices` (`multichoice`), `budget` and `costExponent` (`cumulative`), `minChoices`. |
+| `typeSetup` | object | Tuning for the type: `maxChoices` and `minChoices` (`multichoice`), `budget` and `costExponent` (`cumulative`). |
 | `ballotProtocol` | object | Optional raw ballot override for shapes the named types do not cover. Takes priority over `type`/`typeSetup`. |
 | `census` | object | Optional eligibility subset (`groupId`/`memberIds`) within the process census. Omit to include all census members. |
 | `secretUntilTheEnd` | boolean | Keep this question's tally encrypted until it ends. |
@@ -161,6 +161,13 @@ before creating the process**.
 > [Open-value choices](/developers/docs/voting-types#open-value-choices) for which types allow it and
 > the one-per-question rule, and [Casting votes](/developers/docs/casting-votes#open-value-choices) for
 > how a voter fills it in.
+
+> [!NOTE] Offering a blank vote
+> To let voters cast a blank vote, add a choice marked `"blank": true` to a `singlechoice` or
+> `multichoice` question. It is a choice like the others, counted on its own. See
+> [Blank votes](/developers/docs/voting-types#blank-votes) for its rules, including the group a
+> `secretUntilTheEnd` multichoice question needs, and
+> [Casting votes](/developers/docs/casting-votes#blank-votes) for the ballot a voter sends.
 
 ## Editing a draft
 
