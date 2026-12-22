@@ -158,20 +158,21 @@ explorerVoteUrl(chainId, voteID) // a vote receipt
 `@vocdoni/react-providers` wraps the client in context providers and hooks that authenticate, sign and
 relay for you, and `@vocdoni/react-components` adds unstyled UI on top, including `<CspAuth />`, a
 packaged voter login. Both build on TanStack Query, and the components read their labels through
-`react-i18next` (the versions below are the ones `@vocdoni/react-components` 4.7.0 supports). It also
-imports `react-router-dom`, so install that too; check the other peer dependencies in the
-[SDK repository]({{SDK_URL}}):
+`react-i18next` and format dates with `date-fns` (the versions below are the ones
+`@vocdoni/react-components` 4.7.0 supports). The other packages on the install line are peer
+dependencies of these two. Yarn does not install peer dependencies for you, so list them all.
+`react-router-dom` is marked optional, but the components import it, so install it too:
 
 :::code-tabs
 
 ```npm
-npm install @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query 'i18next@^25' 'react-i18next@^16' react-router-dom
+npm install @vocdoni/react-providers @vocdoni/react-components @vocdoni/api-client @vocdoni/api-voting @vocdoni/api-types @vocdoni/ballot @tanstack/react-query "i18next@^25" "react-i18next@^16" "date-fns@^4" react-router-dom
 ```
 ```pnpm
-pnpm add @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query 'i18next@^25' 'react-i18next@^16' react-router-dom
+pnpm add @vocdoni/react-providers @vocdoni/react-components @vocdoni/api-client @vocdoni/api-voting @vocdoni/api-types @vocdoni/ballot @tanstack/react-query "i18next@^25" "react-i18next@^16" "date-fns@^4" react-router-dom
 ```
 ```yarn
-yarn add @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query 'i18next@^25' 'react-i18next@^16' react-router-dom
+yarn add @vocdoni/react-providers @vocdoni/react-components @vocdoni/api-client @vocdoni/api-voting @vocdoni/api-types @vocdoni/ballot @tanstack/react-query "i18next@^25" "react-i18next@^16" "date-fns@^4" react-router-dom
 ```
 :::
 

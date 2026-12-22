@@ -170,6 +170,9 @@ The voter's code lives **15 minutes** and can be sent at most once a **minute** 
   works. Past **15 sends** in 24 hours, they answer `400` (error code `40017`) with `data.retryAfter`,
   the seconds until the oldest send ages out. Both refusals also set a `Retry-After` header, in whole
   seconds, which browser clients can read.
+- **A code that cannot be delivered is refused, not sent.** When the service has no email or SMS
+  provider for the voter's channel, or cannot reach their phone number, step 0 and the resend answer
+  `400` (error code `40025`). Waiting does not help: the voter needs another contact.
 - **A successful step 0 or resend says when the next send is allowed.** Its `coolDownTime` is the
   milliseconds until the code can be sent again to that contact: `0` means now, and an absent field
   means no resend is possible (no code is pending, its resends are spent, or the 24-hour cap is
@@ -878,7 +881,7 @@ the questions are signed under a single authorization and relayed all or nothing
 > (`VoteEnvelope.memo`, from `@vocdoni/proto` 1.15.13 on) - a sibling of the vote package, not part of
 > it. The chain caps it at **256 bytes** and **rejects the entire vote** past that - the transaction is
 > refused at mempool admission, so the ballot is lost, not just the note. The saas API relays the
-> signed envelope without checking, so the node is the only enforcement point: **validate the byte
+> signed envelope without checking the memo, so the node is the only enforcement point: **validate the byte
 > length client-side** to fail before the CSP signature is spent, exactly as the SDK does above. The
 > field is opaque - the chain checks length only, not encoding - so measure the UTF-8 byte length, not
 > the character count.
@@ -892,10 +895,11 @@ the questions are signed under a single authorization and relayed all or nothing
 
 ### Relay ballot checks
 
-The relay forwards an envelope without decoding it, with one exception: on a `singlechoice` or
-`multichoice` question that is not `secretUntilTheEnd`, `POST /vote` and `POST /votes` read the vote
-package and refuse a ballot that breaks the question's rules with `400` (error code `40187`,
-`ApiErrorCode.InvalidBallot` in the SDK). Nothing is relayed. The ballot is refused when:
+The relay decodes an envelope to find its process, and forwards it without reading the ballot, with
+one exception: on a `singlechoice` or `multichoice` question that is not `secretUntilTheEnd`,
+`POST /vote` and `POST /votes` read the vote package and refuse a ballot that breaks the question's
+rules with `400` (error code `40187`, `ApiErrorCode.InvalidBallot` in the SDK). Nothing is relayed.
+The ballot is refused when:
 
 - the vote package cannot be decoded;
 - on `singlechoice`, it is not exactly one value, or that value is no choice of the question;

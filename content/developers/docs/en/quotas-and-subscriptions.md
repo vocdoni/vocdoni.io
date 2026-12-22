@@ -18,7 +18,7 @@ on its own; nothing is pooled with its integrator.
 | Limit | Value | When exceeded |
 | --- | --- | --- |
 | Admins and managers per organization (pending invitations included) | 5 | `400` (error code `40182`) |
-| Members in the memberbase | 50 000 | error code `40145` |
+| Members in the memberbase | 50 000 | `401` (error code `40145`): a limit, not an authentication failure |
 | Drafts per organization | 20 | `400` (error code `40031`) |
 | Questions per process | 15 | `400` |
 | Process duration, from start to end | 90 days | `400` |

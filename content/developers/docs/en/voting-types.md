@@ -49,7 +49,7 @@ Set `type` and, optionally, `typeSetup` on the question:
 | `maxChoices` | integer | Maximum selections for `multichoice`. Required for that type, between 1 and the number of choices. |
 | `budget` | integer | Total credits a voter distributes in a `cumulative` ballot. Required and greater than zero for that type. |
 | `costExponent` | integer | Cost curve for `cumulative`: `1` linear, `2` quadratic. Required for that type; no other value is accepted. |
-| `minChoices` | integer | Minimum selections for `multichoice`, at most `maxChoices`. Enforced on chain - see [Ballot minimums](#ballot-minimums). |
+| `minChoices` | integer | Minimum selections for `multichoice`, at most `maxChoices`. Enforced on chain, except with a [blank choice](#blank-votes), where the chain enforces at most `1` and the vote relay the rest - see [Ballot minimums](#ballot-minimums). |
 | `uniqueChoices` | boolean | **Not a named-type input.** `ranked` derives distinct values from its type, and the other named types have nothing for it to bind to. `multichoice` in particular **rejects** it: on that layout no ballot could satisfy it and the question would tally to zero. Use `uniqueValues` in a raw override if you really need the flag. |
 
 ## Raw ballot override
@@ -57,9 +57,10 @@ Set `type` and, optionally, `typeSetup` on the question:
 The four named types above are presets over the same on-chain parameters. For a shape none of them
 expresses - or to reach a knob `typeSetup` has no field for, such as `maxVoteOverwrites` or
 `costFromWeight` - set `ballotProtocol` on the question instead. When present it **takes priority**
-over `type`/`typeSetup` and maps directly onto the on-chain election parameters. Note the field names
-differ from `typeSetup`: the raw override uses `maxCount`/`maxValue`/`uniqueValues` (protocol names),
-where `typeSetup` uses `maxChoices`/`uniqueChoices`.
+over `type`/`typeSetup`, except for the [minimums](#ballot-minimums), and maps directly onto the
+on-chain election parameters. Note the field names differ from `typeSetup`: the raw override uses
+`maxCount`/`maxValue`/`uniqueValues` (protocol names), where `typeSetup` uses
+`maxChoices`/`uniqueChoices`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -114,7 +115,9 @@ budget taken from each voter's census weight rather than a fixed number:
 `typeSetup.minChoices` is enforced on chain, as the question's `minTotalCost`:
 
 - `multichoice` - the fewest options a ballot may select. To require exactly K selections, set
-  `minChoices` and `maxChoices` both to K.
+  `minChoices` and `maxChoices` both to K. With a single [blank choice](#blank-votes) the chain
+  enforces a minimum of at most `1`, the cost of a blank vote, and only the vote relay checks the rest
+  of `minChoices`. A signed envelope sent to the chain without the relay skips that check.
 - `singlechoice` - always `1` when the question is authored through its `type`, so the empty ballot
   `[]` is not counted.
 - `ranked` and `cumulative` take no minimum; sending `minChoices` on either is a `400`.

@@ -108,11 +108,13 @@ def member_password_hash(org_address: str, password: str) -> str:
 ## Adding members
 
 Member imports are **bulk**. Add `?async=true` (`{ async: true }` in the SDK) to run them as a job: the
-call returns a `jobId`, and you poll a members-job until it reports `progress: 100`. Without it the call
+call returns a `jobId`, and you poll a members-job until it is `completed`, then check that it added
+every row. Without it the call
 imports synchronously and answers `{ "added": N }` with no `jobId` - unless the members carry more than
 150 phones and passwords between them, which are slow to hash: then the import runs as a job anyway and
 answers with a `jobId`, so always check for one. The memberbase holds at most 50 000 members; an
-import past it is refused (error code `40145`).
+import past it is refused with `401` (error code `40145`). That `401` is a limit, not an authentication
+failure, so branch on the error code.
 
 - **POST** `/organizations/{address}/members`
 
@@ -126,14 +128,17 @@ JOB=$(curl -s "${auth[@]}" -X POST "$B/organizations/$ORG/members?async=true" -d
   ]
 }' | jq -r .jobId)
 
-# poll the members-job until done
-# a members-job never fails: a row that cannot be stored leaves it pending, so poll with a deadline
+# poll the members-job until it is completed
 if [ -z "$JOB" ] || [ "$JOB" = "null" ]; then echo "no jobId - check the import response" >&2; else
   for i in $(seq 120); do
-    [ "$(curl -s "${auth[@]}" "$B/jobs/$JOB" | jq -r .status)" = "completed" ] && break
+    RES=$(curl -s "${auth[@]}" "$B/jobs/$JOB")
+    [ "$(echo "$RES" | jq -r .status)" = "completed" ] && break
     [ "$i" = 120 ] && echo "members-job $JOB did not complete - do not build the census yet" >&2
     sleep 1
   done
+  # it completes even when rows failed: compare the counters (added is absent when it is 0)
+  [ "$(echo "$RES" | jq '.result.added // 0')" = "$(echo "$RES" | jq '.result.total')" ] ||
+    echo "members-job $JOB did not add every row - do not build the census yet" >&2
 fi
 ```
 ```ts
@@ -143,30 +148,43 @@ const { jobId } = await client.organizations.addMembers(
   [{ name: 'Alice', surname: 'Doe', email: 'alice@example.org', memberNumber: 'A-101', weight: '1' }],
   { async: true },
 )
-// Polls the members-job until progress 100. A members-job never reports `failed`: if a row cannot be
-// stored it stays pending below 100, so this times out (5 min by default - raise timeoutMs for large imports).
-if (jobId) await client.jobs.waitFor(jobId, { timeoutMs: 10 * 60_000 })
+if (jobId) {
+  // Resolves once the job is `completed` (5 min by default - raise timeoutMs for large imports).
+  const job = await client.jobs.waitFor(jobId, { timeoutMs: 10 * 60_000 })
+  // It completes even when rows failed, so check the counters before building a census.
+  const { added = 0, total } = job.result ?? {}
+  if (added !== total) throw new Error(`members-job ${jobId} added ${added} of ${total} members`)
+}
 ```
 ```csharp
 var job = (await Post($"/organizations/{org}/members?async=true",
     new { members = new[] { new { name = "Alice", memberNumber = "A-101", weight = "1" } } }))
     .GetProperty("jobId").GetString();
-// completes at progress 100; a failed row keeps it pending, hence the deadline
-for (var i = 1; (await Get($"/jobs/{job}")).GetProperty("status").GetString() != "completed"; i++)
+JsonElement imported;
+for (var i = 1; (imported = await Get($"/jobs/{job}")).GetProperty("status").GetString() != "completed"; i++)
 {
     if (i == 120) throw new Exception($"members-job {job} did not complete");
     await Task.Delay(1000);
 }
+// it completes even when rows failed: compare the counters (added is absent when it is 0)
+var counters = imported.GetProperty("result");
+var added = counters.TryGetProperty("added", out var n) ? n.GetInt32() : 0;
+if (added != counters.GetProperty("total").GetInt32())
+    throw new Exception($"members-job {job} did not add every row");
 ```
 ```python
 job = post(f"/organizations/{org}/members?async=true",
            {"members": [{"name": "Alice", "memberNumber": "A-101", "weight": "1"}]}).json()["jobId"]
-for _ in range(120):  # completes at progress 100; a failed row keeps it pending, hence the deadline
-    if get(f"/jobs/{job}").json()["status"] == "completed":
+for _ in range(120):
+    res = get(f"/jobs/{job}").json()
+    if res["status"] == "completed":
         break
     time.sleep(1)
 else:
     raise RuntimeError(f"members-job {job} did not complete")
+# it completes even when rows failed: compare the counters (added is absent when it is 0)
+if res["result"].get("added", 0) != res["result"]["total"]:
+    raise RuntimeError(f"members-job {job} did not add every row")
 ```
 :::
 
@@ -176,11 +194,12 @@ else:
   "result": { "added": 1, "total": 1, "progress": 100 } }   // errors omitempty: absent when empty
 ```
 
-> [!WARNING] Wait for the import job
-> Don't build the census until the members-job reaches `progress: 100` - the participants won't be
-> there yet. A members-job never reports `failed`: when a row cannot be stored the job stays `pending`
-> with `progress` below 100 (or absent), so give your poll loop a deadline instead of waiting forever.
-> See [Jobs](/developers/docs/jobs) for the full job model.
+> [!WARNING] A completed import is not always a full one
+> Don't build the census until the members-job is `completed` - the participants won't be there yet.
+> A members-job always ends `completed`, never `failed`, even when rows could not be stored: `added`
+> is then lower than `total` and `progress` stays below 100. Check `added == total` before building
+> the census, or the rows left out will not be able to vote. `errors` names each failed row, but only
+> to a dashboard session - see [The members-job](/developers/docs/jobs#the-members-job).
 
 ## Listing members
 
@@ -542,7 +561,8 @@ An empty group cannot narrow a question: see
 
 ## Gotchas
 
-- Adding members with `?async=true` is a **job** - wait for `progress: 100` before building a census.
+- Adding members with `?async=true` is a **job** - wait for it to be `completed` and check `added == total` before
+  building a census.
 - Listing is **paginated** - walk the pages.
 - Delete is `DELETE /organizations/{addr}/members` (**plural**), with `{ "ids": [...] }`.
 - For an **auth-only** census, each `memberNumber` must be **unique** - it becomes the voting

@@ -43,7 +43,7 @@ Each **question** shapes one ballot:
 | `choices` (required) | array | Options, each a `title` plus a numeric `value`. One choice may set `openValue: true` to collect a free-text memo - see [Open-value choices](/developers/docs/voting-types#open-value-choices) - and one may set `blank: true` to be the blank vote - see [Blank votes](/developers/docs/voting-types#blank-votes). |
 | `type` | string | `singlechoice`, `multichoice`, `ranked` or `cumulative`. See [Voting types](/developers/docs/voting-types). |
 | `typeSetup` | object | Tuning for the type: `maxChoices` and `minChoices` (`multichoice`), `budget` and `costExponent` (`cumulative`). |
-| `ballotProtocol` | object | Optional raw ballot override for shapes the named types do not cover. Takes priority over `type`/`typeSetup`. |
+| `ballotProtocol` | object | Optional raw ballot override for shapes the named types do not cover. Takes priority over `type`/`typeSetup`, except for the [minimums](/developers/docs/voting-types#ballot-minimums). |
 | `census` | object | Optional eligibility subset (`groupId`/`memberIds`) within the process census. Omit to include all census members. |
 | `secretUntilTheEnd` | boolean | Keep this question's tally encrypted until it ends. |
 
@@ -560,7 +560,11 @@ votes, is refused with `402` and writes nothing: error code `40178`, or for a ma
 `processId` and `censusSize` say what to buy. Buy the room with `POST /processes/{processId}/census/checkout` (`{"censusSize": N}`, which debits the
 difference from the wallet at once when it covers it) and send the growth again, or send it with
 `"charge": {}` in the body to debit the growth in the same call (`chargedCents` in the response).
-Charging a growth that is due needs an admin and, for an API key, the `voting:write` scope. The same
+Charging a growth that is due needs an admin and, for an API key, the `voting:write` scope. When the
+wallet does not cover a growth sent with `charge`, an API key and any caller of a managed organization
+get the same `402`. A dashboard session on an organization that pays for itself gets `202` instead,
+with `payment` (a wallet top-up checkout) and `operationId`: nothing is written until the top-up is
+paid, and then the growth is debited and applied. The same
 `402` and `charge` apply to member and group writes that grow a published census (see
 [Members and groups](/developers/docs/members-and-groups#updating-and-deleting-members)).
 

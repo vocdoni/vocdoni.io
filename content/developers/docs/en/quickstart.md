@@ -60,7 +60,7 @@ ORG=$(curl -s "${auth[@]}" -X POST "$B/integrator/organizations" \
 
 ## Add a member
 
-With `?async=true` bulk member writes run as a job: the call returns a `jobId` you poll until `progress: 100`.
+With `?async=true` bulk member writes run as a job: the call returns a `jobId` you poll until the job is `completed`, then you check that it added every row.
 
 ```bash
 JOB=$(curl -s "${auth[@]}" -X POST "$B/organizations/$ORG/members?async=true" -d '{
@@ -68,13 +68,16 @@ JOB=$(curl -s "${auth[@]}" -X POST "$B/organizations/$ORG/members?async=true" -d
     { "name": "Alice", "memberNumber": "A-101", "email": "alice@example.org", "weight": "1" }
   ]
 }' | jq -r .jobId)
-# a members-job never fails: a row that cannot be stored leaves it pending, so poll with a deadline
 if [ -z "$JOB" ] || [ "$JOB" = "null" ]; then echo "no jobId - check the import response" >&2; else
   for i in $(seq 120); do
-    [ "$(curl -s "${auth[@]}" "$B/jobs/$JOB" | jq -r .status)" = "completed" ] && break
+    RES=$(curl -s "${auth[@]}" "$B/jobs/$JOB")
+    [ "$(echo "$RES" | jq -r .status)" = "completed" ] && break
     [ "$i" = 120 ] && echo "members-job $JOB did not complete - do not build the census yet" >&2
     sleep 1
   done
+  # it completes even when rows failed: compare the counters (added is absent when it is 0)
+  [ "$(echo "$RES" | jq '.result.added // 0')" = "$(echo "$RES" | jq '.result.total')" ] ||
+    echo "members-job $JOB did not add every row - do not build the census yet" >&2
 fi
 ```
 
@@ -212,7 +215,11 @@ const { jobId } = await client.organizations.addMembers(
   [{ name: 'Alice', memberNumber: 'A-101', email: 'alice@example.org' }], // weight defaults to 1
   { async: true },
 )
-if (jobId) await client.jobs.waitFor(jobId)
+if (jobId) {
+  const job = await client.jobs.waitFor(jobId)
+  // the job completes even when rows failed, so check the counters
+  if ((job.result?.added ?? 0) !== job.result?.total) throw new Error(`members-job ${jobId} did not add every row`)
+}
 
 // 3. all-members group
 const { id: group } = await client.organizations.createGroup(org, {
@@ -251,16 +258,21 @@ console.log(await client.elections.getResults(processId))
 var org = (await Post("/integrator/organizations",
     new { type = "association", meta = new { name = "Maple Street HOA" } })).GetProperty("address").GetString();
 
-// 2. member (async) -> poll the members-job until progress == 100
+// 2. member (async) -> poll the members-job until it is completed
 var job = (await Post($"/organizations/{org}/members?async=true",
     new { members = new[] { new { name = "Alice", memberNumber = "A-101",
                                   email = "alice@example.org", weight = "1" } } })).GetProperty("jobId").GetString();
-// completes at progress 100; a failed row keeps it pending, hence the deadline
-for (var i = 1; (await Get($"/jobs/{job}")).GetProperty("status").GetString() != "completed"; i++)
+JsonElement imported;
+for (var i = 1; (imported = await Get($"/jobs/{job}")).GetProperty("status").GetString() != "completed"; i++)
 {
     if (i == 120) throw new Exception($"members-job {job} did not complete");
     await Task.Delay(1000);
 }
+// it completes even when rows failed: compare the counters (added is absent when it is 0)
+var counters = imported.GetProperty("result");
+var added = counters.TryGetProperty("added", out var n) ? n.GetInt32() : 0;
+if (added != counters.GetProperty("total").GetInt32())
+    throw new Exception($"members-job {job} did not add every row");
 
 // 3. all-members group
 var group = (await Post($"/organizations/{org}/groups",
@@ -306,12 +318,16 @@ org = post("/integrator/organizations",
 job = post(f"/organizations/{org}/members?async=true",
            {"members": [{"name": "Alice", "memberNumber": "A-101",
                          "email": "alice@example.org", "weight": "1"}]}).json()["jobId"]
-for _ in range(120):  # completes at progress 100; a failed row keeps it pending, hence the deadline
-    if get(f"/jobs/{job}").json()["status"] == "completed":
+for _ in range(120):
+    res = get(f"/jobs/{job}").json()
+    if res["status"] == "completed":
         break
     time.sleep(1)
 else:
     raise RuntimeError(f"members-job {job} did not complete")
+# it completes even when rows failed: compare the counters (added is absent when it is 0)
+if res["result"].get("added", 0) != res["result"]["total"]:
+    raise RuntimeError(f"members-job {job} did not add every row")
 
 # 3. all-members group
 group = post(f"/organizations/{org}/groups",

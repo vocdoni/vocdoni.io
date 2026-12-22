@@ -157,7 +157,9 @@ Any of them can be absent, and absent is never zero:
 - The process `totalCensus` is also absent when the census cannot be read or is empty, and the
   process `identifiedUsers` when the logins cannot be counted.
 - The per-question `totalCensus` and `identifiedUsers` are absent on a legacy process.
-  `identifiedUsers` is also absent for a moment when it cannot be counted.
+  `totalCensus` is also absent when no cap is known (`maxVoters` is `0`, the census cannot be read or
+  is empty, and the question has no eligibility subset), and `identifiedUsers` for a moment when it
+  cannot be counted.
 
 There is no `abstentions` field: compute it as shown in [Turnout](#turnout). The counters and the
 `VotingProcessResults` type are in `@vocdoni/api-types` from 2.10.0 (`@vocdoni/api-client` 2.11.1).

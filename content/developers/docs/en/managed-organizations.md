@@ -22,7 +22,10 @@ integrator endpoints are **path-less** - you never pass your own address in a UR
 
 The election lifecycle inside a managed org ([members](/developers/docs/members-and-groups),
 [census](/developers/docs/census), [processes](/developers/docs/voting-processes)) is authorized
-by your key acting as that org's admin - no extra scope beyond having created it.
+by your key acting as that org's admin, and the key still needs the
+[scope](/developers/docs/api-keys#scopes) of each endpoint: `members:write` for members and groups,
+`voting:write` for processes and their censuses. Without it the call answers `403` (error code
+`40158`).
 
 > [!WARNING] Run elections in managed orgs only
 > Your integrator organization is a management shell: it cannot own processes. Creating one there
