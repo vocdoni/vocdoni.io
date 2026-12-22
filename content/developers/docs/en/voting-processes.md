@@ -40,10 +40,10 @@ Each **question** shapes one ballot:
 | --- | --- | --- |
 | `title` (required) | multilang | Question title. |
 | `description` | multilang | Question description. |
-| `choices` (required) | array | Options, each a `title` plus a numeric `value`. One choice may set `openValue: true` to collect a free-text memo - see [Open-value choices](/developers/docs/voting-types#open-value-choices). |
+| `choices` (required) | array | Options, each a `title` plus a numeric `value`. One choice may set `openValue: true` to collect a free-text memo - see [Open-value choices](/developers/docs/voting-types#open-value-choices) - and one may set `blank: true` to be the blank vote - see [Blank votes](/developers/docs/voting-types#blank-votes). |
 | `type` | string | `singlechoice`, `multichoice`, `ranked` or `cumulative`. See [Voting types](/developers/docs/voting-types). |
-| `typeSetup` | object | Tuning for the type: `maxChoices` (`multichoice`), `budget` and `costExponent` (`cumulative`), `minChoices`. |
-| `ballotProtocol` | object | Optional raw ballot override for shapes the named types do not cover. Takes priority over `type`/`typeSetup`. |
+| `typeSetup` | object | Tuning for the type: `maxChoices` and `minChoices` (`multichoice`), `budget` and `costExponent` (`cumulative`). |
+| `ballotProtocol` | object | Optional raw ballot override for shapes the named types do not cover. Takes priority over `type`/`typeSetup`, except for the [minimums](/developers/docs/voting-types#ballot-minimums). |
 | `census` | object | Optional eligibility subset (`groupId`/`memberIds`) within the process census. Omit to include all census members. |
 | `secretUntilTheEnd` | boolean | Keep this question's tally encrypted until it ends. |
 
@@ -162,6 +162,13 @@ before creating the process**.
 > the one-per-question rule, and [Casting votes](/developers/docs/casting-votes#open-value-choices) for
 > how a voter fills it in.
 
+> [!NOTE] Offering a blank vote
+> To let voters cast a blank vote, add a choice marked `"blank": true` to a `singlechoice` or
+> `multichoice` question. It is a choice like the others, counted on its own. See
+> [Blank votes](/developers/docs/voting-types#blank-votes) for its rules, including the group a
+> `secretUntilTheEnd` multichoice question needs, and
+> [Casting votes](/developers/docs/casting-votes#blank-votes) for the ballot a voter sends.
+
 ## Editing a draft
 
 While a process is unpublished you can replace its fields with the same body. Once published it is
@@ -185,7 +192,8 @@ await client.elections.update(processId, draft) // draft: the same shape you pas
 ```
 :::
 
-Delete a draft you no longer need (allowed only while unpublished):
+Delete a draft you no longer need (allowed only while unpublished). A draft that already paid (its
+publish failed after the debit) is credited back to the wallet that paid it first, never to a card:
 
 - **DELETE** `/processes/{processId}`
 
@@ -206,7 +214,7 @@ synced `status`, and live per-question results). `GET /processes` lists them pag
 `orgAddress`, question `status`, and `published` (`true` for published processes only, `false` for
 drafts only, which needs a manager/admin).
 
-These reads are **public for published processes** - anyone can read them, no API key. Three things are
+These reads are **public for published processes** - anyone can read them, no API key. Four things are
 gated to a **manager/admin** of the org (or a `voting:write` API key acting as one):
 
 - **drafts** (`published: false`) - the single read returns `404` for everyone else (hiding existence),
@@ -216,7 +224,10 @@ gated to a **manager/admin** of the org (or a `voting:write` API key acting as o
   [`POST /processes/{processId}/check`](/developers/docs/casting-votes#voter-status);
 - **`results.memos`** on an [open-value](/developers/docs/voting-types#open-value-choices) question -
   the free-text voter memos, returned only to a manager and absent for everyone else. See
-  [Voter memos](/developers/docs/results#voter-memos).
+  [Voter memos](/developers/docs/results#voter-memos);
+- **`totalCensus` and `identifiedUsers`** - the census and login counters, inside each question's
+  `results` and inside the process's own `results`. See
+  [Participation counters](/developers/docs/results#participation-counters).
 
 - **GET** `/processes/{processId}`
 - **GET** `/processes`
@@ -246,6 +257,7 @@ const { processes } = await client.elections.list({ orgAddress: org, status: 'RE
   "census": { "authFields": ["memberNumber"], "size": 500, "totalWeight": 500 },
   "title": { "default": "Board election 2027" },
   "startDate": "2027-07-01T09:00:00Z", "endDate": "2027-07-03T18:00:00Z",
+  "results": { "voteCount": 12 },
   "questions": [{
     "id": "b2c3...", "upstreamId": "a1b2...64hex...", "parentProcessId": "6a1f...",
     "status": "READY", "type": "singlechoice",
@@ -271,8 +283,14 @@ is absent only for a **draft** (no election yet). A published question with no v
 **zero-filled** matrix; while a `secretUntilTheEnd` question is still encrypted the inner `results` is
 **omitted** (only `voteCount` moves) - poll until it appears. On an
 [open-value](/developers/docs/voting-types#open-value-choices) question a manager/admin also gets a
-`memos` array inside this object; it is absent for everyone else. The `GET /processes` **list** does
-not resolve results. See [Results](/developers/docs/results).
+`memos` array inside this object; it is absent for everyone else. A question with a
+[blank choice](/developers/docs/voting-types#blank-votes) also carries `blankVotes`, that choice's
+tally. The `GET /processes` **list** does not resolve results. See [Results](/developers/docs/results).
+
+The detail read `GET /processes/{processId}` also carries a `results` object on the **process**: its
+`voteCount`, the highest among the questions, plus `totalCensus` and `identifiedUsers` for a
+manager/admin. See [Participation counters](/developers/docs/results#participation-counters) for what
+each counts and when the object is absent.
 
 A question that was **ended early** - set to `ENDED` before its `endDate` - carries **`endedAt`**, the
 moment its election actually stopped accepting votes. The process carries an `endedAt` too, the latest
@@ -321,7 +339,7 @@ published through `/processes`. The SDK types do not carry the `legacy` flag yet
 ## Checking readiness
 
 Before publishing, dry-run the publish preconditions. It changes nothing and lists what is still
-missing (dates, choices, a resolvable census, ballot params within your plan).
+missing (dates, choices, a resolvable census, valid ballot params).
 
 - **GET** `/processes/{processId}/validation`
 
@@ -338,6 +356,79 @@ const { valid, errors } = await client.elections.validate(processId)
 ```jsonc
 { "valid": true, "errors": [] }
 ```
+
+## Price and add-ons
+
+Every process is paid when it is published (see [Billing and limits](/developers/docs/quotas-and-subscriptions)).
+The price comes from the census size and the add-ons: the 2FA channels in the census `twoFaFields`,
+and the `addOns` object on the create or update body (`signedCertificate`, `customUrl`, `branding`,
+each a boolean). Read a draft's server-side price before publishing; quoting never charges anything.
+Requires the `voting:write` scope.
+
+- **GET** `/processes/{processId}/price`
+
+:::code-tabs
+
+```bash
+curl "${auth[@]}" "$B/processes/$PROCESS/price"
+```
+```ts
+const { totalCents, quoteRequired } = await client.elections.getPrice(processId)
+```
+:::
+
+```jsonc
+{ "currency": "eur", "totalCents": 7460, "quoteRecommended": false, "quoteRequired": false,
+  "signedCertificatePaid": false,
+  "lines": [ { "kind": "base", "description": "voting process (120 eligible voters)", "amountCents": 7460 } ] }
+```
+
+A `totalCents` of `0` publishes for free, unless `quoteRequired` is true: the census is above
+50 000 voters, there is no self-service price, and publishing answers `422` (error code `40176`).
+Branding and custom URL are charged **once per organization**: they are not priced again once the
+organization paid them. While another draft's payment holds one that this draft selects, the price
+names that draft in `addOnsHeldBy` and publishing answers `409` (error code `40177`) until that payment
+completes or is cancelled.
+
+### Buying the signed certificate after publishing
+
+A draft selects the signed results certificate with `addOns.signedCertificate`. A process that is
+already published, open or ended, buys it with one call instead. The call debits the add-on's flat
+price from the payer's wallet and turns `addOns.signedCertificate` on. Admin only: a JWT, or an API key
+with `voting:write` whose user is an Admin.
+
+- **POST** `/processes/{processId}/signed-certificate`
+
+```bash
+curl "${auth[@]}" -X POST "$B/processes/$PROCESS/signed-certificate"
+```
+
+```jsonc
+{ "amountCents": 0, "currency": "eur" }   // 200 - already paid, nothing debited
+```
+
+> [!NOTE] Not in the SDK yet
+> `@vocdoni/api-client` does not wrap this endpoint yet. Call it with any HTTP client, sending your
+> key as the bearer token.
+
+`amountCents` is what the call debited. To know the amount beforehand, read the process price: on a
+published process `signedCertificatePaid` says whether the certificate is paid, and
+`signedCertificateDueCents`, present only while it is not, is what this call would debit. On a draft
+`signedCertificatePaid` is always `false`.
+
+No checkout is opened, and nothing is charged when the call is refused:
+
+- `409` (error code `40910`) - the process is a draft. Select the add-on with
+  `PUT /processes/{processId}` instead.
+- `402` (error code `40178`) - a standard organization's wallet does not cover it. Top the wallet up by
+  at least `data.shortfallCents` and call again.
+- `402` (error code `40175` or `40183`) - for a managed organization, your integrator wallet does not
+  cover it, or it would pass the organization's
+  [spend cap](/developers/docs/managed-organizations#spend-caps).
+- `409` (error code `40177`) - a checkout opened for the process is still open, or the process was
+  refunded.
+- `409` (error code `40901`) - the organization is being deleted.
+- `503` (error code `50302`) - the server is busy. Retry after the `Retry-After` delay.
 
 ## Publishing on-chain
 
@@ -363,14 +454,38 @@ fi
 ```
 ```ts
 // Publishes and polls the job; throws JobFailedError if the publish fails.
-// The wait gives up after 60s by default while the publish carries on; allow longer.
-await client.elections.publishAndWait(processId, { timeoutMs: 5 * 60_000 })
+// It waits for as long as the publish takes; pass timeoutMs to give up earlier.
+await client.elections.publishAndWait(processId)
 ```
 :::
 
 On success each question gains its `upstreamId` and a `status` of `READY` (or `PAUSED`, see below),
 and the process flips to `published: true`. Re-read the process to get the `upstreamId`s that voters
 sign against.
+
+### Paying at publish
+
+Publishing debits the price from the payer's wallet: the organization's own, or your integrator wallet
+for a managed organization. Nothing is charged when it is refused:
+
+- `402` (error code `40175`) - your integrator wallet does not cover a managed organization's price
+  (`data`: `requiredCents`, `availableCents`). Top up and publish again.
+- `402` (error code `40183`) - the price would take the managed organization past its
+  [spend cap](/developers/docs/managed-organizations#spend-caps).
+- `402` (error code `40178`) - a standard organization's wallet does not cover the price (`data`: the
+  quote, `balanceCents` and `shortfallCents`). An admin can pay the shortfall with
+  `POST /processes/{processId}/checkout` from a user session; once Stripe confirms the payment the
+  process publishes on its own, never charging more than the checkout amount. If the price went up
+  meanwhile, the credit stays in the wallet and the process has to be published by hand.
+- `409` (error code `40177`) - a checkout opened for the draft is still open, or another draft holds an
+  add-on this one selects.
+- `422` (error code `40176`) - the census is above 50 000 voters.
+
+The server retries transient failures, so the publish job can stay `pending` for a while. If it
+finally fails before submitting anything to the chain, its price is credited back to the wallet (a
+`creditBack` row) and publishing again charges again. If it failed after submitting elections, the
+draft stays paid, and publishing again charges nothing and resumes it. See
+[Publish jobs](/developers/docs/jobs#publish-jobs).
 
 ### Publishing paused
 
@@ -395,10 +510,10 @@ curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/questions/status" -d '{"status":
 // draft: the same shape you passed to create. initialStatus is not in the SDK types yet, so cast;
 // the client sends it through as is
 await client.elections.update(processId, { ...draft, initialStatus: 'PAUSED' } as typeof draft)
-await client.elections.publishAndWait(processId, { timeoutMs: 5 * 60_000 })
+await client.elections.publishAndWait(processId)
 // later, open the vote on every published question
 const { jobId } = await client.elections.bulkSetQuestionStatus(processId, { status: 'READY' })
-await client.jobs.waitFor(jobId)
+await client.jobs.waitFor(jobId, { timeoutMs: 35 * 60_000 }) // see Changing status
 ```
 :::
 
@@ -430,7 +545,7 @@ curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/census" -d '{"memberIds":["<id1>
 ```
 ```ts
 const { added, jobId } = await client.elections.addCensusMembers(processId, ['<id1>', '<id2>'])
-if (jobId) await client.jobs.waitFor(jobId) // the on-chain resize
+if (jobId) await client.jobs.waitFor(jobId, { timeoutMs: 35 * 60_000 }) // the on-chain resize
 ```
 :::
 
@@ -438,6 +553,34 @@ if (jobId) await client.jobs.waitFor(jobId) // the on-chain resize
 { "added": 2, "jobId": "e5f6a7..." }   // 202 - resize enqueued, poll /jobs/{jobId}
 { "added": 2 }                          // 200 - no election to grow, nothing to poll
 ```
+
+A process paid for the census it was published with. Growing it past that size, while it still takes
+votes, is refused with `402` and writes nothing: error code `40178`, or for a managed organization
+`40183` past its spend cap and `40175` when your wallet falls short. The `40178` data is a quote whose
+`processId` and `censusSize` say what to buy. Buy the room with `POST /processes/{processId}/census/checkout` (`{"censusSize": N}`, which debits the
+difference from the wallet at once when it covers it) and send the growth again, or send it with
+`"charge": {}` in the body to debit the growth in the same call (`chargedCents` in the response).
+Charging a growth that is due needs an admin and, for an API key, the `voting:write` scope. When the
+wallet does not cover a growth sent with `charge`, an API key and any caller of a managed organization
+get the same `402`. A dashboard session on an organization that pays for itself gets `202` instead,
+with `payment` (a wallet top-up checkout) and `operationId`: nothing is written until the top-up is
+paid, and then the growth is debited and applied. The same
+`402` and `charge` apply to member and group writes that grow a published census (see
+[Members and groups](/developers/docs/members-and-groups#updating-and-deleting-members)).
+
+:::code-tabs[buy census room]
+
+```bash
+curl "${auth[@]}" -X POST "$B/processes/$PROCESS/census/checkout" -d '{"censusSize":150}'
+# or grow and pay in one call
+curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/census" -d '{"memberIds":["<id1>"],"charge":{}}'
+```
+```ts
+// returnURL is required by the SDK types but unused when the wallet covers it, as it must for an API key
+await client.elections.censusCheckout(processId, { censusSize: 150, returnURL: 'https://example.org' })
+await client.elections.addCensusMembers(processId, ['<id1>'])
+```
+:::
 
 ### Removing members from the census
 
@@ -534,20 +677,34 @@ JSON
 ```ts
 // one question
 const { jobId } = await client.elections.setQuestionStatus(processId, questionId, 'ENDED')
-await client.jobs.waitFor(jobId)
+await client.jobs.waitFor(jobId, { timeoutMs: 35 * 60_000 })
 
 // many questions (omit "questions" to target all published questions)
 const bulk = await client.elections.bulkSetQuestionStatus(processId, {
   status: 'ENDED',
   questions: [{ id: questionId }],
 })
-await client.jobs.waitFor(bulk.jobId)
+await client.jobs.waitFor(bulk.jobId, { timeoutMs: 35 * 60_000 })
 ```
 :::
 
 ```jsonc
 { "jobId": "d4e5f6..." }   // 202 - poll /jobs/{jobId}
 ```
+
+Two transient refusals send nothing, so the same request is safe to repeat:
+
+- `409` code `40905` (`ApiErrorCode.QuestionChangePending` in the SDK): a question already has a change
+  that is not confirmed yet. Retry after a few seconds.
+- `503` code `50303`: the organization's transactions stayed busy for 10 s (`Retry-After: 10`), or it is
+  recovering a dropped transaction, which can take up to about 30 minutes (`Retry-After: 60`). Retry
+  after the delay.
+
+These transactions usually finish within two blocks, but a dropped one keeps the job `pending` for up to
+about 15 minutes, or about 30 while the organization recovers a dropped publish transaction. Do not
+time the job out earlier (see [Jobs](/developers/docs/jobs#organization-transaction-jobs)).
+`client.jobs.waitFor` gives up after 5 minutes by default, so the snippets above pass a `timeoutMs` of
+35 minutes; do the same for the job of a [census change](#managing-a-published-census).
 
 > [!TIP] Reading results
 > Each question tallies independently. See [Results](/developers/docs/results) for the per-question
@@ -569,16 +726,15 @@ curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/endDate" -d '{"endDate":"2027-07
 
 > [!NOTE] Not in the SDK yet
 > `@vocdoni/api-client` does not wrap this endpoint yet. Call it with any HTTP client, sending your
-> bearer token, and poll the job with `client.jobs.waitFor(jobId, { timeoutMs: 10 * 60_000 })`: it
-> mines one transaction per open question, about a minute each, so the 60 s default is too short.
+> bearer token, and poll the job with `client.jobs.waitFor(jobId, { timeoutMs: 35 * 60_000 })`: a
+> dropped transaction can keep the job `pending` well past the 5 minute default.
 
 `endDate` is RFC 3339 (any offset; stored in UTC, truncated to seconds). The request is refused with a
 `400` unless:
 
 - the new end is at least **5 minutes after the current end** (sending the current end again is an
   accepted no-op);
-- it is at most the plan's maximum process duration (`organization.maxDaysDuration` in the plan)
-  after the process's `startDate`. For a managed organization the integrator's plan sets the limit;
+- it is at most **90 days** after the process's `startDate`;
 - it arrives at least **5 minutes plus 1 minute per open question** before the current end. The one
   exception is a repair: an `endDate` that an open question already ends at on chain, left behind by
   a partially failed job, is accepted even later.
@@ -591,8 +747,13 @@ request again and the questions already done are no-ops. Other errors:
   question left to extend;
 - `401` (not an admin) and `404` (no such process);
 - `500`: no job was created, so retrying is safe;
-- `503`: `50303` another transaction of the organization is in progress, or `50301` the transaction
-  queue is full.
+- `409`: `40905` a question already has a change that is not confirmed yet; retry after a few seconds;
+- `503`: `50303` the organization's transactions stayed busy for 10 s, or it is recovering a dropped
+  transaction, which can take up to about 30 minutes (`Retry-After: 10` or `60`). Nothing was sent,
+  so retry.
+
+The job usually finishes within two blocks, but a dropped transaction keeps it `pending` for up to about
+15 minutes, so do not time it out earlier.
 
 ## Gotchas
 

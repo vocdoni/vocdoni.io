@@ -34,11 +34,12 @@ import { VocdoniApiClient } from '@vocdoni/api-client'
 
 // The SDK sends the key as the bearer token on every request.
 const client = new VocdoniApiClient({ apiUrl: '{{API_BASE_URL}}', authToken: 'vsk_your_api_key' })
-const { limits, usage } = await client.organizations.getIntegratorInfo() // needs quota:read
+const { enabled, usage } = await client.organizations.getIntegratorInfo() // needs quota:read
 ```
 :::
 
-A key works only on endpoints its scopes allow, and only on the organization that owns it.
+A key works only on endpoints its scopes allow, and only on the organization that owns it and the
+organizations that one manages.
 
 ## Scopes
 
@@ -47,17 +48,20 @@ with exactly what the integration needs.
 
 | Scope | Grants |
 | --- | --- |
-| `managed:write` | Create and delete managed organizations (`POST` / `DELETE /integrator/organizations`). |
+| `managed:write` | Create and delete managed organizations (`POST` / `DELETE /integrator/organizations`) and set their spend caps (`PUT /integrator/organizations/{orgAddress}`). |
 | `managed:read` | List managed organizations (`GET /integrator/organizations`). |
-| `quota:read` | Read integrator quota and usage (`GET /integrator`). |
-| `members:write` | Manage members and groups inside a managed org (`/organizations/{addr}/members` and `/groups`). |
-| `voting:write` | Author and publish processes, read them, and relay votes (`/processes`, `/vote`). |
+| `quota:read` | Read your integrator status and usage (`GET /integrator`) and your organization's wallet (`GET /organizations/{addr}/wallet`), and download its top-up invoices (`GET /organizations/{addr}/wallet/history/{entryId}/invoice`). |
+| `members:write` | Manage members, groups and labels inside a managed org (`/organizations/{addr}/members`, `/groups` and `/labels`), the members summary and preview (`/members/summary`, `/members/preview`) included. |
+| `voting:write` | Author, price and publish processes, read them, validate a census (`POST /processes/census/validation`), buy census room and buy the signed certificate after publishing (`/processes`). Also list a managed org's censuses (`GET /organizations/{addr}/censuses`). |
 
 The election lifecycle inside a managed org is split across `members:write` (members and groups) and
-`voting:write` (processes and vote relay), so an integration that runs a vote end to end
+`voting:write` (processes and their censuses), so an integration that runs a vote end to end
 needs **both**, in addition to the `managed:*` scopes it uses to provision the org. An admin user
 logging in with email/password carries these implicitly; an API key must be granted each one
 explicitly.
+
+Relaying votes needs no scope and no key: `POST /vote` and `POST /votes` are public, and the envelope
+carries the voter's own credential - see [Casting votes](/developers/docs/casting-votes).
 
 > [!TIP] Least privilege
 > Grant the minimum scopes a workload needs, use a separate key per environment (each environment needs

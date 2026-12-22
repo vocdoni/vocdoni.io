@@ -47,6 +47,7 @@ customer, use the integrator flow in [Managed organizations](/developers/docs/ma
 | `timezone` | string | Default timezone used for election scheduling. |
 | `website` | string | Public website URL. |
 | `defaultLang` | string | [Notification language](#notification-language). Defaults to `en`. |
+| `integrator` | boolean | Makes the organization an [integrator](#the-integrator-relationship): it can create managed organizations and pays for their processes from its wallet. Defaults to `false`. |
 
 :::code-tabs
 
@@ -130,8 +131,9 @@ await session.organizations.update(org, { // the user-session client from above
 Every organization has a `defaultLang`: the language of the emails and SMS sent on its behalf, such
 as the one-time codes voters receive and member import reports. It defaults to `en` at creation; set
 another one on create or update (sending it empty on update leaves it unchanged, it cannot be
-cleared). An unsupported value is a `400`. `GET /organizations/languages` lists the supported
-languages and the fallback default, and needs no authentication.
+cleared). Codes are trimmed and lowercased on input, so `PT-BR` is stored as `pt-br`. An unsupported
+value is a `400`. `GET /organizations/languages` lists the supported languages and the fallback
+default, and needs no authentication.
 
 - **GET** `/organizations/languages`
 
@@ -140,7 +142,7 @@ curl "$B/organizations/languages"
 ```
 
 ```jsonc
-{ "languages": ["en", "es", "ca"], "default": "en" }
+{ "languages": ["ca", "de", "el", "en", "es", "eu", "fr", "it", "pt", "pt-br"], "default": "en" }
 ```
 
 > [!NOTE] Not in the SDK yet
@@ -156,9 +158,11 @@ with a `lang` option. On authenticated endpoints, `defaultLang` always wins.
 
 Your **integrator organization** is the parent account; each managed organization is an isolated
 tenant beneath it, with its own address, members, groups, and processes. Customers never need a
-Vocdoni account - your integrator key acts as the admin of every org it creates.
+Vocdoni account - your integrator key acts as the admin of every org it creates. An organization is an
+integrator when it was created with `integrator: true`. It cannot own processes itself (creating or
+publishing one there answers `403`, error code `40174`): run every election in a managed organization.
 
 - To **provision** a managed org, see [Managed organizations](/developers/docs/managed-organizations).
 - To add people to it, see [Members and groups](/developers/docs/members-and-groups).
-- To check how many orgs/processes/seats you've used against your limits, see
-  [Quotas and subscriptions](/developers/docs/quotas-and-subscriptions).
+- For pricing, the wallet that pays for every managed org, and the limits every organization has, see
+  [Billing and limits](/developers/docs/quotas-and-subscriptions).

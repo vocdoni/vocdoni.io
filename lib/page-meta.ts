@@ -316,7 +316,7 @@ export const metaDefaults = {
   ),
   'meta.developers.managed_organizations.description': t(
     'meta.developers.managed_organizations.description',
-    'Provision and manage sub-organizations for your own customers as a Vocdoni integrator, and track your quota and usage.'
+    'Provision and manage sub-organizations for your own customers as a Vocdoni integrator, pay for their processes from your wallet and cap what each one spends.'
   ),
   'meta.developers.api_keys.title': t('meta.developers.api_keys.title', 'API keys | Vocdoni'),
   'meta.developers.api_keys.description': t(
@@ -325,11 +325,11 @@ export const metaDefaults = {
   ),
   'meta.developers.quotas_and_subscriptions.title': t(
     'meta.developers.quotas_and_subscriptions.title',
-    'Quotas and subscriptions | Vocdoni'
+    'Billing and limits | Vocdoni'
   ),
   'meta.developers.quotas_and_subscriptions.description': t(
     'meta.developers.quotas_and_subscriptions.description',
-    'Understand Vocdoni subscription plans, features and limits, and read your current usage counters through the API.'
+    'See how a Vocdoni voting process is priced and paid from a prepaid credit wallet, the fixed limits every organization has, and what an integrator account can read and cap.'
   ),
 } as const
 

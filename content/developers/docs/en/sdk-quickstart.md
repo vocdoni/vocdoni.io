@@ -105,7 +105,7 @@ const { authToken } = await client.elections.authStep0(processId, { memberNumber
 // 2. Check the voter's standing - census membership plus, per question,
 //    eligibility and that question's on-chain election id (upstreamId)
 const { belongsToProcess, questions } = await client.elections.check(processId, { authToken })
-const question = questions.find((q) => q.canVote && !q.hasVoted)
+const question = questions.find((q) => q.canVote && q.votableNow !== false && !q.hasVoted)
 if (!belongsToProcess || !question?.upstreamId) throw new Error('Cannot vote')
 
 // 3. Get a CSP signature over a fresh ephemeral address for that question's election
@@ -131,10 +131,96 @@ console.log('voteID:', job.result?.voteID)
 
 ::::
 
-> [!TIP] Building with React
-> `@vocdoni/react-providers` wraps the client in context providers and hooks that authenticate,
-> sign and relay for you, and `@vocdoni/react-components` adds unstyled UI on top. See the
-> [SDK repository]({{SDK_URL}}) for the React packages.
+## Networks and explorer links
+
+`@vocdoni/api-client` (from 2.8.0) maps a chain id to its network and builds block-explorer links, so
+a voter app needs no network setting beside the API URL. The `try` network is known from 2.9.0: an
+older client returns `undefined` for its chain. Always pass the **process's own** `chainId`: a process
+published before a chain migration stays on the older chain.
+
+```ts
+import { explorerElectionUrl, explorerVoteUrl, networkFromChainId } from '@vocdoni/api-client'
+
+const { chainId, questions } = await client.elections.get(processId)
+networkFromChainId(chainId) // 'prod' for vocdoni/LTS/..., also 'stg', 'try' or 'dev'; undefined otherwise
+explorerElectionUrl(chainId, questions[0].upstreamId!) // the question's election on the explorer
+explorerVoteUrl(chainId, voteID) // a vote receipt
+```
+
+- `client.network()` gives the network of the service's **current** chain, for links not tied to one
+  process. `explorerOrganizationUrl(chainId, orgAddress)` links an organization.
+- The builders return `undefined` for an unknown chain rather than guessing a network.
+- `isProcessId`, `isVochainElectionId` and `isOrganizationAddress` tell the three kinds of id apart -
+  handy to validate a route parameter before calling the API.
+
+## Building with React
+
+`@vocdoni/react-providers` wraps the client in context providers and hooks that authenticate, sign and
+relay for you, and `@vocdoni/react-components` adds unstyled UI on top, including `<CspAuth />`, a
+packaged voter login. Both build on TanStack Query, and the components read their labels through
+`react-i18next` and format dates with `date-fns` (the versions below are the ones
+`@vocdoni/react-components` 4.7.0 supports). The other packages on the install line are peer
+dependencies of these two. Yarn does not install peer dependencies for you, so list them all.
+`react-router-dom` is marked optional, but the components import it, so install it too:
+
+:::code-tabs
+
+```npm
+npm install @vocdoni/react-providers @vocdoni/react-components @vocdoni/api-client @vocdoni/api-voting @vocdoni/api-types @vocdoni/ballot @tanstack/react-query "i18next@^25" "react-i18next@^16" "date-fns@^4" react-router-dom
+```
+```pnpm
+pnpm add @vocdoni/react-providers @vocdoni/react-components @vocdoni/api-client @vocdoni/api-voting @vocdoni/api-types @vocdoni/ballot @tanstack/react-query "i18next@^25" "react-i18next@^16" "date-fns@^4" react-router-dom
+```
+```yarn
+yarn add @vocdoni/react-providers @vocdoni/react-components @vocdoni/api-client @vocdoni/api-voting @vocdoni/api-types @vocdoni/ballot @tanstack/react-query "i18next@^25" "react-i18next@^16" "date-fns@^4" react-router-dom
+```
+:::
+
+```tsx
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import {
+  ComponentsProvider,
+  CspAuth,
+  ElectionQuestions,
+  Voted,
+  reactComponentsResources,
+} from '@vocdoni/react-components'
+import { ClientProvider, ElectionProvider } from '@vocdoni/react-providers'
+import i18next from 'i18next'
+import { initReactI18next } from 'react-i18next'
+
+const queryClient = new QueryClient()
+
+// without an initialized i18next the components render their label keys, not the text
+i18next.use(initReactI18next).init({
+  lng: 'en',
+  fallbackLng: 'en',
+  resources: reactComponentsResources,
+  interpolation: { escapeValue: false },
+})
+
+<QueryClientProvider client={queryClient}>
+  <ClientProvider apiUrl='{{API_BASE_URL}}'>
+    <ComponentsProvider>
+      <ElectionProvider id={processId}>
+        <CspAuth />
+        <ElectionQuestions />
+        <Voted />
+      </ElectionProvider>
+    </ComponentsProvider>
+  </ClientProvider>
+</QueryClientProvider>
+```
+
+The components must render inside a `<ComponentsProvider>` and throw outside one. It holds the slots
+they render with: pass `components` to replace any of them. `reactComponentsResources` carries the
+labels in English, Catalan and Spanish under the `react-components` namespace; an app with its own
+i18next instance adds that namespace to it instead of calling `init` again.
+
+`ElectionProvider` takes an optional `explorerUrl` and otherwise uses the explorer of the process's
+`chainId`, which `<Voted />` links each vote id to. See
+[Building with React](/developers/docs/casting-votes#building-with-react) for the login flow and its
+customization slots, and the [SDK repository]({{SDK_URL}}) for the full React packages.
 
 ## AI agent skills
 
