@@ -332,6 +332,54 @@ describe('Head meta tags', () => {
     expect(html).toContain('"text":"No, the prices you see do not include VAT."')
   })
 
+  it('adds FAQPage schema for the weighted voting page, without the app landing schema', () => {
+    const html = renderHead({
+      locale: 'de',
+      urlLogical: '/app/weighted-voting',
+      config: { title: 'Gewichtete Abstimmung online | Vocdoni' },
+      initialI18nStore: {
+        de: {
+          common: {
+            weighted_voting: {
+              faq: { items: [{ question: 'Was ist eine gewichtete Abstimmung?', answer: 'Eine Abstimmung.' }] },
+            },
+          },
+        },
+      },
+    })
+
+    expect(node(html, 'FAQPage')?.mainEntity[0].name).toBe('Was ist eine gewichtete Abstimmung?')
+    expect(node(html, 'SoftwareApplication')).toBeUndefined()
+    const page = node(html, 'WebPage')!
+    expect(page.about).toEqual({ '@id': 'https://vocdoni.io/#vocdoni-app' })
+    expect(page.mainEntity).toEqual({ '@id': 'https://vocdoni.io/#vocdoni-app' })
+  })
+
+  it("lists the app's features, led by weighted voting, on the app's SoftwareApplication node", () => {
+    const html = renderHead({
+      locale: 'en',
+      urlLogical: '/app',
+      config: { title: 'Vocdoni app | Vocdoni' },
+      initialI18nStore: {
+        en: {
+          common: {
+            weighted_voting: { comparison: { weighted: 'Weighted voting' } },
+            app_landing: {
+              features: { items: [{ title: 'Flexible voting methods' }, { title: 'Downloadable reports' }] },
+            },
+          },
+        },
+      },
+    })
+
+    expect(node(html, 'SoftwareApplication')?.featureList).toEqual([
+      'Weighted voting',
+      'Flexible voting methods',
+      'Downloadable reports',
+    ])
+    expect(node(html, 'WebPage')?.about).toBeUndefined()
+  })
+
   it('advertises the single English llms.txt index from every locale', () => {
     for (const locale of ['en', 'es', 'ca']) {
       expect(renderHead({ locale, urlLogical: '/app', config: { title: 'Vocdoni' } })).toContain(

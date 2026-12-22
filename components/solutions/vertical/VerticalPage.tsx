@@ -23,6 +23,8 @@ interface Props extends VerticalPageProps {
    * member's phone. Slots hold their space whether or not a visual exists.
    */
   media?: { console?: VerticalMediaSlot; results?: VerticalMediaSlot; ballot?: VerticalMediaSlot }
+  /** Pages that go deeper into a capability of `how.features`, by feature index. */
+  featureLinks?: Record<number, string>
 }
 
 /**
@@ -50,6 +52,7 @@ export function VerticalPage({
   quotes,
   resourceLinks,
   media,
+  featureLinks,
 }: Props) {
   // Rebuilt every render on purpose: `content` comes from a
   // `t(..., { returnObjects: true })` call, which hands back a fresh object each
@@ -108,6 +111,7 @@ export function VerticalPage({
         pageId={ctaPrefix}
         quote={quotes?.how}
         media={{ results: media?.results, ballot: media?.ballot }}
+        featureLinks={featureLinks}
       />
 
       <VerticalTimeline timeline={content?.timeline} pageId={ctaPrefix} />

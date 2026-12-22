@@ -1264,6 +1264,11 @@
             "kind": "gida",
             "title": "DBEOren betekizunak boto digitalean",
             "description": "Zer espero duen datuen babeserako araudiak bozketa bat digitalera eramaten duzuenean."
+          },
+          {
+            "kind": "produktua",
+            "title": "Boto haztatua",
+            "description": "Nola bozkatzen duten kide diren erakundeek zure estatutuek ematen dieten pisuarekin, eta nola zenbatzen den emaitza."
           }
         ]
       },
@@ -1414,7 +1419,8 @@
         "items": [
           {
             "answer": "Bai. Vocdoni-k akzioetan oinarritutako haztapena eta ordezkaritzak automatikoki kudeatzen ditu, beraz akziodunen egitura konplexuak ere eskuzko lanik gabe behar bezala zenbatzen dira.",
-            "question": "Ponderatutako botazioa eta ordezkaritza bidezko botoa onartzen al ditu?"
+            "question": "Ponderatutako botazioa eta ordezkaritza bidezko botoa onartzen al ditu?",
+            "link_label": "Nola funtzionatzen du boto haztatuak"
           },
           {
             "answer": "Jurisdikzio gehienetan, AGM digitala edo hibridoa legez baliozkoa da, enpresaren estatutuek eta lege aplikagarriak parte-hartze elektronikoa baimentzen dutenean. Vocdoni-k emaitza defendagarria izateko behar den erregistro oso eta egiaztagarria eskaintzen du.",
@@ -1523,7 +1529,8 @@
         "items": [
           {
             "answer": "Bai. Vocdonik kide bakoitzeko boto bat, akzioetan edo parte-hartzean oinarritutako boto pisudunak eta arau proportzionalak onartzen ditu. Pisuak automatikoki aplikatzen dira emaitzak zenbatzean, beraz ez dago eskuz kalkulatu beharrik eta ez dago akatsik egiteko aukerarik.",
-            "question": "Ponderatutako edo proportzional botazioa ezar dezakegu?"
+            "question": "Ponderatutako edo proportzional botazioa ezar dezakegu?",
+            "link_label": "Nola funtzionatzen du boto haztatuak"
           },
           {
             "answer": "Kasu gehienetan, urruneko edo hibridozko batzarra baliozkoa da zure estatutuek parte-hartze elektronikoa baimentzen badute, edo debekatzen ez badute. Vocdonik botoaren erregistro oso eta egiaztagarria eskaintzen du, erabakia defendagarria izan dadin. Kooperatiba askok beren estatutuak eguneratzen dituzte batzar digitalak esplizituki baimentzeko.",
@@ -2332,6 +2339,11 @@
             "kind": "gida",
             "title": "Nola saihestu hauteskunde iruzurra sarean",
             "description": "Urrunetik egindako bozketa baten benetako arriskuak, eta haiei erantzuten dieten defentsak."
+          },
+          {
+            "kind": "produktua",
+            "title": "Boto haztatua",
+            "description": "Nola bozkatzen duen kide-kategoria edo atal bakoitzak arauek ematen dioten pisuarekin, eta nola zenbatzen den emaitza."
           }
         ]
       },
@@ -3506,7 +3518,8 @@
       "items": [
         {
           "description": "Abiarazi boto-orri mota hauek aplikazio berean: aukera bakarra, aukera anitz, ponderatutako botazioa, onarpenzko botazioa, puntuazioa eta galdera anitz.",
-          "title": "Boto-emateko metodo malguak"
+          "title": "Boto-emateko metodo malguak",
+          "link_label": "Nola funtzionatzen du boto haztatuak"
         },
         {
           "description": "Aukeratu hauteskunde bakoitzerako botogilearen autentifikazio-maila egokia.",
@@ -4109,7 +4122,11 @@
     },
     "app": {
       "description": "Hasi doan, inportatu zure bazkide-zerrenda eta argitaratu zure kideek egiazta ditzaketen emaitzak. Kreditu-txartelik gabe, minututan konfiguratuta.",
-      "title": "Doako online bozketa-softwarea erakundeentzat | Vocdoni"
+      "title": "Doako online bozketa-softwarea erakundeentzat | Vocdoni",
+      "weighted_voting": {
+        "description": "Vocdonik boto haztatua onartzen du: botoak akzioen, koefizientearen edo bazkide motaren arabera balio du. Anonimoa, egiaztagarria, doan 25 botogilera arte.",
+        "title": "Online bozketa boto haztatuarekin | Vocdoni"
+      }
     },
     "blog_index": {
       "description": "Produktuaren berritasunak, azterketa teknikoak eta Vocdonirekin lineako bozketa seguru eta egiaztagarriak egiten dituzten erakundeen arrakasta-istorioak.",
@@ -4469,6 +4486,11 @@
         {
           "answer": "Tamaina horretako bozketek neurrira egindako prezioa dute. Kontatu zer behar duzun eta zifra bat bidaliko dizugu lanegun baten barruan.",
           "question": "Zer gertatzen da 50.000 pertsona baino gehiagok bozka badezakete?"
+        },
+        {
+          "question": "Boto haztatuak gehiago kostatzen du?",
+          "answer": "Ez. Boto haztatua, boto-paper bakoitza botogilearen boto-pisuaren arabera zenbatzen duena, bozketa guztietan dago barne, baita 25 pertsonara arteko bozketa doakoetan ere.",
+          "link_label": "Nola funtzionatzen du boto haztatuak"
         }
       ],
       "title": "Prezioei buruzko galderak"
@@ -5028,6 +5050,145 @@
         }
       },
       "title": "Zergatik Vocdoni?"
+    }
+  },
+  "weighted_voting": {
+    "closing": {
+      "text": "Ezarri behin kide bakoitzaren boto-pisua eta erabili bozketa haztatu guztietan. 25 pertsonara arteko bozketak doakoak dira.",
+      "title": "Egin online zure hurrengo bozketa haztatua"
+    },
+    "cta_primary": "Sortu zure bozketa haztatua",
+    "example": {
+      "answer": "Erantzuna",
+      "equal_title": "Pertsona bat, boto bat",
+      "eyebrow": "Adibide praktikoa",
+      "lede": "Federazio bateko hiru kidek, bakoitzak estatutuek ematen dioten boto-pisuarekin, proposamen bat bozkatzen dute.",
+      "member": "{{letter}} kidea",
+      "member_column": "Kidea",
+      "no": "Ez",
+      "outcome": "Emaitza: {{choice}}",
+      "power_column": "Boto-pisua",
+      "share": "Ehunekoa",
+      "takeaway": "Pertsona bat, boto bat zenbatuta, bi kide txikiek handia gainditzen dute. Boto haztatuarekin, boto-pisuaren zatirik handiena duen kideak erabakitzen du. Horregatik, pisuek zure estatutuek edo araudiak ezartzen dituztenak izan behar dute, zehazki.",
+      "tie": "Emaitza: berdinketa",
+      "title": "Boto-paper berak, bi emaitza desberdin",
+      "vote_column": "Botoa",
+      "votes_column": "Botoak",
+      "weighted_title": "Boto-pisuaren arabera haztatua",
+      "weighted_votes_column": "Boto haztatuak",
+      "yes": "Bai"
+    },
+    "eyebrow": "Vocdoni App",
+    "faq": {
+      "eyebrow": "Ohiko galderak",
+      "items": [
+        {
+          "question": "Zer da boto haztatua?",
+          "answer": "Boto haztatua bozketa bat da, non boto-paper bakoitzak botogilearen pisuaren arabera balio duen, behin zenbatu beharrean. Pisua zure estatutuetatik edo araudietatik etorri ohi da: akziodun baten akzioak, jabekideen erkidego bateko etxebizitza baten koefizientea edo kide den erakunde batek ordezkatzen dituen bazkideak. Boto-pisu handiena duen erantzunak irabazten du, eta hori ez da beti botogile gehien dituena."
+        },
+        {
+          "question": "Boto haztatua anonimoa izan daiteke?",
+          "answer": "Bai. Boto haztatua eta boto anonimoa ezarpen bereiziak dira, eta biak aktiba ditzakezu bozketa berean. Boto-paper bakoitzak botogilearen pisuarekin balio du, eta bozketak muturretik muturrera egiaztagarria izaten jarraitzen du: botogile bakoitzak egiazta dezake bere boto-papera erregistratu eta zenbatu dela, zer bozkatu duen agerian utzi gabe."
+        },
+        {
+          "question": "Nola igotzen ditut pisuak?",
+          "answer": "Gehitu itzazu zure kide-zerrendara, non kide bakoitzak boto-pisuaren eremu bat duen. Idatzi kide bakoitzaren zenbakia, edo inportatu CSV, XLSX, XLS edo ODS fitxategi bat eta lotu pisuen zutabea boto-pisuarekin. Ondoren, aukeratu boto haztatua bozketa sortzean."
+        },
+        {
+          "question": "Bozketa batek boto haztatua eta berdintasunezkoa nahas ditzake?",
+          "answer": "Bozketa bakoitza haztatua da edo pertsona bat, boto bat, eta sortzean aukeratzen duzu. Pisuak zure kide-zerrendan daudenez, kide berek bozketa haztatu batean eta berdintasunezko batean har dezakete parte, adibidez akzioen arabera zenbatutako erabaki batean eta pertsonen arabera zenbatutako zuzendaritza-hauteskundeetan."
+        },
+        {
+          "question": "Vocdoni egokia al da kooperatibetan eta akziodunen batzarretan boto haztatua erabiltzeko?",
+          "answer": "Bai. Ezarri kide bakoitzaren boto-pisua zure estatutuek edo araudiak zehazten duten bezala, adibidez akzioak akziodunen batzar batean edo erakunde bakoitzaren pisua bigarren mailako kooperatiba batean edo federazio batean, eta Vocdonik boto-paper bakoitzari aplikatzen dio. Erabaki bat boto haztatuz har daitekeen ala ez zure estatutuen eta aplikatzen zaizun legearen araberakoa da, beraz egiaztatu itzazu hasi aurretik."
+        },
+        {
+          "question": "Boto haztatuak gehiago kostatzen du?",
+          "answer": "Ez. Boto haztatua bozketa guztietan dago barne, baita doakoetan ere. Bozketa bakoitzeko behin ordaintzen duzu, botoa eman dezaketen pertsonen kopuruaren arabera, eta 25 pertsonara arteko bozketak doakoak dira."
+        }
+      ],
+      "title": "Boto haztatua: ohiko galderak"
+    },
+    "hero": {
+      "answer": "Vocdonik boto haztatua onartzen du: kide bakoitzaren botoak zuk ezartzen duzun pisu baten arabera balio du, hala nola bere akzioak, jabetza-koefizientea edo bazkide mota, pertsona bat, boto bat izan beharrean. Boto anonimoarekin eta muturretik muturrera egiaztagarriarekin funtzionatzen du.",
+      "note": "Boto haztatua bozketa guztietan dago barne, kostu gehigarririk gabe, baita 25 pertsonara arteko bozketa doakoetan ere.",
+      "trust": {
+        "certified": "ISO/IEC 27001 ziurtagiria",
+        "eu": "EBn ostatatua, DBEOren araberakoa",
+        "open_source": "Kode irekiko protokoloa eta SDKa",
+        "verifiable": "Muturretik muturrera egiaztagarria"
+      }
+    },
+    "how": {
+      "eyebrow": "Nola funtzionatzen duen",
+      "lede": "Kide bakoitzaren boto-pisua behin ezartzen duzu, zure kide-zerrendan, eta bozketa haztatu guztietan erabiltzen duzu.",
+      "steps": {
+        "power": {
+          "description": "Idatzi kide bakoitzarena, edo inportatu zure kide-zerrenda CSV, XLSX, XLS edo ODS fitxategi batetik eta lotu pisuen zutabea boto-pisuaren eremuarekin.",
+          "title": "Eman kide bakoitzari boto-pisu bat"
+        },
+        "result": {
+          "description": "Erantzun bakoitzak bere boto haztatuak erakusten ditu, hau da, hura aukeratu duten guztien boto-pisuen batura, eta guztizkoaren gaineko ehunekoa.",
+          "title": "Kontsultatu emaitza haztatua"
+        },
+        "setting": {
+          "description": "Bozketa sortzean, aukeratu boto haztatua, pertsona bat, boto bat izan beharrean. Boto anonimoa beste etengailu bat da ezarpen berberetan.",
+          "title": "Aukeratu boto haztatua bozketarako"
+        },
+        "vote": {
+          "description": "Botogileak zuk aukeratutako kredentzialekin sartzen dira, eta botoa eman aurretik ikusten dute zenbat balio duen.",
+          "title": "Kideek beti bezala bozkatzen dute"
+        }
+      },
+      "title": "Zure kide-zerrendatik emaitza haztatu batera"
+    },
+    "limits": {
+      "items": {
+        "defaults": {
+          "label": "Pisurik gabeko kideak",
+          "text": "Boto-pisurik ezarri gabeko kide batek 1 balio du. 0 duen kide batek ezin du bozkatu bozketa haztatu batean."
+        },
+        "questions": {
+          "label": "Galdera motak",
+          "text": "Pisuek aukera bakarreko eta aukera anitzeko galderekin funtzionatzen dute."
+        },
+        "results": {
+          "label": "Emaitzak",
+          "text": "Erantzun bakoitzak bere boto haztatuak eta guztizkoaren gaineko ehunekoa erakusten ditu, eta bozketak erakusten du zenbat pertsonak bozkatu duten."
+        }
+      },
+      "title": "Mugak eta arauak, begirada batean"
+    },
+    "uses": {
+      "eyebrow": "Ohiko erabilerak",
+      "items": {
+        "agm": {
+          "description": "Akziodun bakoitzak dituen akzioen proportzioan bozkatzen du.",
+          "title": "Enpresen batzar nagusiak"
+        },
+        "cooperatives": {
+          "description": "Bigarren mailako kooperatibak eta estatutuek botoa haztatzen duten edozein kooperatiba.",
+          "title": "Kooperatibak"
+        },
+        "federations": {
+          "description": "Kide diren erakundeek pisu batekin bozkatzen dute, adibidez ordezkatzen dituzten bazkide kopurua islatzen duena.",
+          "title": "Federazioak eta bigarren mailako erakundeak"
+        },
+        "owners": {
+          "description": "Jabe bakoitzak bere etxebizitzaren partaidetza-koefizientearekin bozkatzen du. Legeak gehiengo bikoitza eskatu ohi du, koefizienteen arabera eta jabe kopuruaren arabera: emaitza haztatuak lehena ematen dizu, eta pertsona bat, boto bat erako bigarren bozketa batek bigarrena.",
+          "title": "Jabekideen erkidegoak"
+        },
+        "professional": {
+          "description": "Kide-kategoria bakoitzak zure arauek ematen dioten boto-pisua du.",
+          "title": "Elkargo profesionalak"
+        },
+        "proxies": {
+          "description": "Zure estatutuek eskuordetzeak onartzen badituzte, ordezkari baten boto-paperak ordezkatzen dituen kideen alde balio dezake.",
+          "title": "Eskuordetutako botoak"
+        }
+      },
+      "lede": "Zure estatutuek edo araudiak kide batzuei beste batzuei baino pisu handiagoa ematen dieten guztietan.",
+      "title": "Non egokitzen den boto haztatua"
     }
   }
 }

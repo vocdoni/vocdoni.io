@@ -50,6 +50,14 @@ export const metaDefaults = {
     'meta.app.description',
     'Start free, import your member list, and publish results your members can verify. No credit card, set up in minutes.'
   ),
+  'meta.app.weighted_voting.title': t(
+    'meta.app.weighted_voting.title',
+    'Weighted voting software for online votes and AGMs | Vocdoni'
+  ),
+  'meta.app.weighted_voting.description': t(
+    'meta.app.weighted_voting.description',
+    'Yes, Vocdoni supports weighted voting: each vote counts by shares, coefficient or membership type. Anonymous, verifiable and free for up to 25 voters.'
+  ),
   'meta.solutions_index.title': t(
     'meta.solutions_index.title',
     'Online voting solutions by organization type | Vocdoni'
