@@ -10,7 +10,7 @@ describe('getContentDates', () => {
 
   it('returns dates for a learn guide added after the initial batch', () => {
     const dates = getContentDates('/learn/quorum-meaning-for-online-voting')
-    expect(dates).toEqual({ published: '2026-08-26', modified: '2026-08-26' })
+    expect(dates).toEqual({ published: '2026-08-26', modified: '2026-12-14' })
   })
 
   it('returns dates for a known case study', () => {

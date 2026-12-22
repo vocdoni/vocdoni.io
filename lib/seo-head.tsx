@@ -1,6 +1,8 @@
 import { stripBrandSuffix } from '@/lib/brand'
 import { getContentDates } from '@/lib/content-dates'
 import { DEVELOPERS_SKILLS_URL, DEVELOPERS_SWAGGER_URL } from '@/lib/developers'
+import { stripInlineLinks } from '@/lib/inline-links'
+import { getLearnGuideSlug, getLearnGuideValues, interpolate } from '@/lib/learn-guides'
 import { getCompatibilityRedirectTarget } from '@/lib/localeRedirect'
 import { withTrailingSlash } from '@/lib/url-form'
 import { localeDefault, locales } from '@/locales'
@@ -162,9 +164,11 @@ const getFaqItemsKey = (urlLogical: string) => {
   return null
 }
 
-const buildFaqSchema = (pageContext: PageContext, locale: string, itemsKey: string) => {
+// The raw locale strings skip i18next, so the FAQ text gets the page's interpolation values and loses link markup here.
+const buildFaqSchema = (pageContext: PageContext, locale: string, itemsKey: string, values: Record<string, string>) => {
   const items = getLocalizedValue(pageContext, locale, itemsKey)
   if (!Array.isArray(items)) return null
+  const plain = (text: string) => stripInlineLinks(interpolate(text, values))
 
   const mainEntity = items
     .map((item) => {
@@ -175,10 +179,10 @@ const buildFaqSchema = (pageContext: PageContext, locale: string, itemsKey: stri
 
       return {
         '@type': 'Question',
-        name: question,
+        name: plain(question),
         acceptedAnswer: {
           '@type': 'Answer',
-          text: answer,
+          text: plain(answer),
         },
       }
     })
@@ -548,7 +552,9 @@ export function HeadTags(pageContext: PageContext) {
     appSchema,
     moduleSourceSchema,
     moduleAppSchema,
-    faqItemsKey ? buildFaqSchema(pageContext, locale, faqItemsKey) : null,
+    faqItemsKey
+      ? buildFaqSchema(pageContext, locale, faqItemsKey, getLearnGuideValues(getLearnGuideSlug(urlLogical), locale))
+      : null,
     buildArticleSchema(urlLogical, siteUrl, canonicalUrl, locale, title ?? undefined, description ?? undefined, {
       image: ogImageUrl,
       logo: organizationLogoUrl,

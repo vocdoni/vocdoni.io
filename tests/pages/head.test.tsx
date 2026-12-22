@@ -97,6 +97,44 @@ describe('Head meta tags', () => {
     expect(article?.publisher.logo.url).toBe(node(html, 'Organization')?.logo.url)
   })
 
+  it('dates the quorum guide and fills its FAQ figures and links in the JSON-LD', () => {
+    const html = renderHead({
+      locale: 'en',
+      urlLogical: '/learn/quorum-meaning-for-online-voting',
+      initialI18nStore: {
+        en: {
+          common: {
+            learn: {
+              quorum_meaning_for_online_voting: {
+                faq: [
+                  {
+                    question: 'What percentage is a quorum?',
+                    answer:
+                      'With {{eligible}} members, more than half is {{majority}}. See the [calculator](/learn/x).',
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    })
+
+    expect(node(html, 'Article')).toMatchObject({
+      datePublished: '2026-08-26T00:00:00.000Z',
+      dateModified: '2026-12-14T00:00:00.000Z',
+    })
+    expect(node(html, 'FAQPage')?.mainEntity[0].acceptedAnswer.text).toBe(
+      'With 120 members, more than half is 61. See the calculator.'
+    )
+  })
+
+  it('leaves learn guides without dates undated', () => {
+    const article = node(renderHead({ locale: 'en', urlLogical: '/learn/unknown-guide' }), 'Article')
+    expect(article).toBeDefined()
+    expect(article?.datePublished).toBeUndefined()
+  })
+
   it('keeps the wordmark as the blog post publisher logo while the cover is the post image', () => {
     const html = renderHead({
       locale: 'en',
