@@ -206,7 +206,7 @@ export function TermsCA() {
         </Paragraph>
         <Paragraph variant='legal'>
           Per a més informació sobre com es processen les dades personals, consulta la nostra Política de Privacitat
-          disponible a <Link href='https://vocdoni.io/privacy'>vocdoni.io/privacy</Link>.
+          disponible a <Link href='/privacy'>vocdoni.io/privacy</Link>.
         </Paragraph>
       </LegalSection>
 

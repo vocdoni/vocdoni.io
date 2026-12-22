@@ -17,9 +17,9 @@ Artikulu honek kontzeptu-froga bat proposatzen du, zk-SNARKak baliatuz gobernant
 
 _Proposamen honen eduki teknikoa_ [_Ethresear.ch_](https://ethresear.ch) _foroan ere argitaratu dugu&#xA0;_[_hemen_](https://ethresear.ch/t/experiment-in-gassless-voting-using-snarks/10927)_&#xA0;, komunitateak eztabaida dezan._
 
-# **Testuingurua**
+## **Testuingurua**
 
-Gobernantza digitaleko proiektu aitzindaria den aldetik, Vocdonik inbertsio handia egiten du gobernantza-ereduak ikertzen eta berritzen. Layer-2 mailako hainbat gobernantza-soluzio identifikatu ditugu; potentziala erakusten dute, baina hainbat galdera tekniko irekita uzten dituzte. Gasik gabeko bozketa-prozesuak lortu ditugu gure [bozketarako blockchain](https://docs.vocdoni.io/architecture/components.html#vochain) espezializatuan (Vochain), eta [Ethereumeko biltegiratze-frogak](https://docs.vocdoni.io/architecture/census/on-chain.html) (*storage proofs*) erabiltzeko metodo bat diseinatu eta inplementatu dugu, ERC20 tokenetan oinarritutako erroldak Ethereumetik Vochainera ekartzeko. Orain arte, ordea, emaitzak _Ethereumera itzultzeko_ aukera ikerketa-galdera ireki bat izan da.
+Gobernantza digitaleko proiektu aitzindaria den aldetik, Vocdonik inbertsio handia egiten du gobernantza-ereduak ikertzen eta berritzen. Layer-2 mailako hainbat gobernantza-soluzio identifikatu ditugu; potentziala erakusten dute, baina hainbat galdera tekniko irekita uzten dituzte. Gasik gabeko bozketa-prozesuak lortu ditugu gure [bozketarako blockchain](https://vocdoni.io/eu/developers/) espezializatuan (Vochain), eta [Ethereumeko biltegiratze-frogak](https://vocdoni.io/eu/developers/) (*storage proofs*) erabiltzeko metodo bat diseinatu eta inplementatu dugu, ERC20 tokenetan oinarritutako erroldak Ethereumetik Vochainera ekartzeko. Orain arte, ordea, emaitzak _Ethereumera itzultzeko_ aukera ikerketa-galdera ireki bat izan da.
 
 Horretarako, Vocdoni diseinu berri batekin esperimentatzen aritu da: kate kanpoko bozketa-prozesu baten emaitzak Ethereumera eramatea ahalbidetuko luke, orakulu subjektiborik edo konfiantzazko beste osagairik erabili gabe.
 
@@ -27,7 +27,7 @@ Proposamen honen atzeko berrikuntza nagusia argia da: guk ezagutzen dugun sistem
 
 Gure proposamenak aukera emango luke erabat kate kanpoan egiten diren bozketa-prozesuek emaitzak Ethereumen exekuta ditzaten, kate barruko gobernantzaren osotasun berarekin eta kostuaren zati txiki batean.
 
-# **Bozketa-protokoloaren kontzeptu-frogaren baldintzak**
+## **Bozketa-protokoloaren kontzeptu-frogaren baldintzak**
 
 Soluzio teknikoa diseinatu aurretik, gure ikerketa-proposamenaren parametroak zehaztu genituen:
 
@@ -48,7 +48,7 @@ Kontzeptu-froga baten diseinua denez, honako **muga** hauek onartu genituen prop
 3. Ez dago nazio mailako hauteskundeetarako diseinatuta: DAOetarako edo ERC20/NFT edukitzaileentzat baino ez. Beraz, erroldaren gehienezko tamaina bat ezarri behar da (errendimenduaren eta kostuen arabera).
 4. Relayer-entzako pizgarri-eredurik ez dago zehaztuta.
 
-# **Proposamen ideala**
+## **Proposamen ideala**
 
 Proposamen honen diseinuaren arabera, bozketa-prozesu berri bat sortzean, antolatzaileek transakzio bat bidaltzen dute Ethereumera, errolda gisa erabiliko den ERC20 tokenaren kontratu-helbidea zehaztuz. Helbide horren Storage Root Hash-a, zehaztutako bloke-altuera batean, prozesu horren errolda-erro bihurtzen da. Token hori duen edonork bere hautagarritasuna froga dezake, tokenaren saldoaren Merkle froga bat aurkeztuz ([EIP1186](https://github.com/ethereum/EIPs/issues/1186) bidez). Ondoren, botoa eman dezake froga (siblings) eta sinadura bat [zk-SNARK](https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof) rollup relayer bati bidaliz; relayer horrek azken emaitzen froga kalkulatuko du.
 
@@ -84,7 +84,7 @@ Laburbilduz, egiaztapen gehienak SNARK baten barruan egin ditzakegu, baina ez gu
 - Bozketaren emaitza partzialak kalkulatzea → SNARK
 - Botoaren sinadura egiaztatzea → SNARK
 
-# **Proposamena**
+## **Proposamena**
 
 ![](/blog/images/2026/01/vocdoni_zk_scheme_2.webp)
 
@@ -97,7 +97,7 @@ Exekuzio loteslea Ethereumen zk-SNARKekin: proposamena
 
 ### **Bozketa-kontratu adimenduna**
 
-- Bozketa-prozesua erregistratzen du, honako hauek barne: ERC20 kontratu adimendunaren helbidea, ERC20aren helbidea→saldoa mapaketaren slot-indizea, bozketa-prozesuaren hasierako blokearen egoera-erroaren hash-a, eta botoen zenbaketa kalkulatzeko prozesu-parametroak (ikus Vocdoniren [Ballot Protocol](https://developer.vocdoni.io/protocol)).
+- Bozketa-prozesua erregistratzen du, honako hauek barne: ERC20 kontratu adimendunaren helbidea, ERC20aren helbidea→saldoa mapaketaren slot-indizea, bozketa-prozesuaren hasierako blokearen egoera-erroaren hash-a, eta botoen zenbaketa kalkulatzeko prozesu-parametroak (ikus Vocdoniren [Ballot Protocol](/blog/vocdoni-ballot-protocol)).
 - Boto berrien erregistroa entzuten du zk-rollup bidez; SNARK horrek honako hauek frogatzen ditu:
 - Emaitzen kalkulua.
 - Botoaren sinadura BabyJubJub gako batek egin duela.
@@ -143,9 +143,9 @@ Koordinatzailearen emaitzak igotzeko kontratu adimendunaren funtzio-deiaren sarr
 - Sorta honen bozketa-emaitzen kalkulua.
 - SNARK froga.
 
-# **Kontzeptu-frogaren inplementazioa**
+## **Kontzeptu-frogaren inplementazioa**
 
-Soluzioaren kostuak eta bideragarritasuna egiaztatzeko, gutxieneko kontratu adimendun eta zirkuitu bideragarriak inplementatu ditugu [hemen](https://github.com/vocdoni/voterollup). Kontzeptu-froga honek erabiltzaileen erregistroa, botoen agregazioa eta iruzur-frogen egiaztapena baino ez ditu barne hartzen.
+Soluzioaren kostuak eta bideragarritasuna egiaztatzeko, gutxieneko kontratu adimendun eta zirkuitu bideragarriak inplementatu ditugu [hemen](https://web.archive.org/web/20251113160129/https://github.com/vocdoni/voterollup). Kontzeptu-froga honek erabiltzaileen erregistroa, botoen agregazioa eta iruzur-frogen egiaztapena baino ez ditu barne hartzen.
 
 Gure probek gas-kostu hauek izan zituzten:
 
@@ -166,7 +166,7 @@ Agrega daitekeen boto kopuru bideragarria kalkulatzeko neurketetan, 32 GB RAM et
 
 Alde onean, iruzur-froga bat sortzeko kalkulatu beharreko froga nahikoa txikia da (50k) nabigatzaile batean sortzeko. Horri esker, erabiltzaileek boto sorta bat auzitan jar dezakete, software espezializaturik deskargatu gabe.
 
-# **Etorkizuneko ikerketa**
+## **Etorkizuneko ikerketa**
 
 Ikerketa honetan oinarrituta, ideia hauek sakonago aztertu nahiko genituzke:
 

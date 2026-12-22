@@ -102,7 +102,7 @@ export default function SocialProof() {
               </p>
             </div>
             <Link
-              href='https://blog.vocdoni.io/how-coib-a-professional-body-of-nurses-ran-its-2025-annual-general-meeting-vote-online-securely-and-with-instant-results/'
+              href='/blog/how-coib-a-professional-body-of-nurses-ran-its-2025-annual-general-meeting-vote-online-securely-and-with-instant-results'
               className='inline-flex items-center gap-2 text-sm font-medium no-underline'
             >
               {t('app_landing.social_proof.case_study.link', 'Read the case study')}

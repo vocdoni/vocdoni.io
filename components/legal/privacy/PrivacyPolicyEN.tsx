@@ -36,8 +36,9 @@ export function PrivacyPolicyEN() {
           principles of data avoidance and data minimization.
         </Paragraph>
         <Paragraph variant='legal'>
-          This Privacy Policy applies both to the Vocdoni App (<Link href='https://app.vocdoni.io'>app.vocdoni.io</Link>
-          ) and to the Vocdoni website (<Link href='https://vocdoni.io'>vocdoni.io</Link>).
+          This Privacy Policy applies both to the Vocdoni App (
+          <Link href='https://app.vocdoni.io/en'>app.vocdoni.io</Link>) and to the Vocdoni website (
+          <Link href='/'>vocdoni.io</Link>).
         </Paragraph>
         <Paragraph variant='legal'>
           The App includes additional processing activities related to registered users, administrators, and voting

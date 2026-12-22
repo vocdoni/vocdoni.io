@@ -13,13 +13,13 @@ featured: false
 draft: false
 ---
 
-# **Protocolo de Cédulas da Vocdoni**
+## **Protocolo de Cédulas da Vocdoni**
 
 A inovação central do protocolo da Vocdoni está em implementar o primeiro protocolo de votação online descentralizado, resistente à censura e anônimo da história. Mas, além dessas aspirações técnicas, o Protocolo permite compatibilidade com uma ampla gama de processos democráticos. A Vocdoni consegue isso, em parte, graças à nossa especificação versátil para cédulas de voto.
 
 O **Protocolo de Cédulas da Vocdoni** (Vocdoni Ballot Protocol) pretende ser uma especificação simples, porém poderosa, para a representação de cédulas e resultados de um processo de votação.
 
-# **Primeiro, algumas definições:**
+## **Primeiro, algumas definições:**
 
 Um **_processo de votação_** é composto por um ou mais **_campos_**, cada um representando uma única pergunta ou uma opção de uma pergunta, dependendo do **_tipo de processo_**. Ao votar, os eleitores habilitados escolhem entre um conjunto de **_respostas_** predefinidas para cada campo. O número permitido de respostas, o tipo de resposta etc. também dependem do tipo específico de processo. Um eleitor habilitado expressa suas escolhas depositando uma **_cédula_**.
 
@@ -37,7 +37,7 @@ Isso pode não ser intuitivo à primeira vista. Tente acompanhar mais alguns val
 
 ---
 
-# **O Protocolo em si**
+## **O Protocolo em si**
 
 O protocolo de cédulas é composto por um conjunto de variáveis numéricas e booleanas (verdadeiro/falso) que restringem o formato de uma cédula válida.
 
@@ -75,7 +75,7 @@ A última variável que precisamos definir é `costExponent`, que se relaciona c
 
 Mais uma vez, reserve um momento para refletir sobre cada uma dessas variáveis e veja se consegue entender como a mudança de qualquer uma delas afetaria nosso processo de votação de exemplo.
 
-# **Interpretação dos resultados**
+## **Interpretação dos resultados**
 
 As variáveis acima representam a totalidade do Protocolo de Cédulas da Vocdoni, que cobre a validação de cédulas e a tabulação de resultados conforme processadas pela infraestrutura central. Mas obviamente ainda falta muita informação quando se trata da experiência humana. Os integradores do protocolo precisam decidir como comunicar aos eleitores o conteúdo real de um processo, bem como interpretar e representar a matriz de resultados. A interpretação dos resultados está fora do escopo do Protocolo de Cédulas, mas é relevante para entender como o Protocolo pode ser usado.
 
@@ -101,7 +101,7 @@ Esses dois formatos não pretendem ser exaustivos. Como dito acima, o Protocolo 
 
 ---
 
-# **Exemplos**
+## **Exemplos**
 
 Vamos passar por alguns exemplos do mundo real para dar uma ideia de quão versátil o Protocolo de Cédulas é.
 
@@ -195,7 +195,7 @@ Você pode imaginar como, em um processo maior, com mais candidatos e eleitores,
 
 ---
 
-# **Um protocolo aberto e flexível**
+## **Um protocolo aberto e flexível**
 
 Esperamos que você tenha agora uma boa noção de alguns casos de uso possíveis para o Protocolo de Cédulas da Vocdoni. A característica mais importante do Protocolo, no entanto, é sua flexibilidade. Além das configurações apresentadas acima, existem inúmeras outras variantes e mecanismos de interpretação. Essas 8 variáveis abrangem uma ampla gama de cenários, representando quase todos os tipos de votação que conhecemos, além de outros que ainda nem foram inventados. E isso é apenas uma iteração inicial — o Protocolo pode se expandir, se necessário, para permitir ainda mais possibilidades.
 
@@ -203,13 +203,13 @@ A flexibilidade técnica e a abertura desse Protocolo se refletem em seus usos n
 
 ---
 
-# **Obs.: exemplos de código**
+## **Obs.: exemplos de código**
 
 Para quem é da área técnica e chegou até aqui, o Protocolo pode não significar muito sem alguns exemplos de código concretos. Veja como você poderia usar a [dvote-js](https://github.com/vocdoni/dvote-js), a implementação do Protocolo em typescript/javascript, para criar um processo.
 
 Primeiro, vamos preparar o ambiente. Importe os pacotes necessários, conecte-se aos gateways da Vocdoni e gere um censo de eleitores fictícios. Também vamos buscar a altura de bloco atual para definir corretamente o horário de início do processo.
 
-_Consulte a&#xA0;_[_documentação_](https://docs.vocdoni.io/#/integration/overview)_&#xA0;para guias mais aprofundados sobre configuração inicial, conexão a gateways, geração de censo etc._
+_Consulte a&#xA0;_[_documentação_](https://vocdoni.io/pt-br/developers/)_&#xA0;para guias mais aprofundados sobre configuração inicial, conexão a gateways, geração de censo etc._
 
 Agora podemos criar os metadados do nosso processo. Vamos criar um processo para o exemplo dos sabores de doce que discutimos acima. Os metadados são informações que ajudam os clientes a exibir corretamente o processo de votação e contêm as informações legíveis por humanos, sem configurar o processo no nível do protocolo. Aqui definimos uma pergunta por sabor de doce, incluindo cada um dos valores de escolha predefinidos de `0` a `3`. Também declaramos os tipos de agregação e exibição, que indicam aos clientes como interpretar os resultados e apresentar o processo aos usuários.
 

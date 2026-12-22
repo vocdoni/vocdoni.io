@@ -23,7 +23,7 @@ const SuccessStories = () => {
       key: 'bellpuig',
       logo: logoBellpuig,
       image: imageBellpuig,
-      caseStudyHref: 'https://blog.vocdoni.io/referendum-bellpuig/',
+      caseStudyHref: '/blog/referendum-bellpuig',
       org: t('use_cases_page.success_stories.items.bellpuig.org'),
       industry: t('use_cases_page.success_stories.items.bellpuig.industry'),
       quote: t('use_cases_page.success_stories.items.bellpuig.quote'),
@@ -44,7 +44,7 @@ const SuccessStories = () => {
       key: 'new_belarus',
       logo: logoNewBelarus,
       image: imageNewBelarus,
-      caseStudyHref: 'https://blog.vocdoni.io/new-belarus-case-study/',
+      caseStudyHref: '/blog/new-belarus-vocdoni',
       org: t('use_cases_page.success_stories.items.new_belarus.org'),
       industry: t('use_cases_page.success_stories.items.new_belarus.industry'),
       quote: t('use_cases_page.success_stories.items.new_belarus.quote'),
@@ -66,7 +66,7 @@ const SuccessStories = () => {
       logo: logoErc,
       image: imageErc,
       caseStudyHref:
-        'https://blog.vocdoni.io/esquerra-republicana-political-party-membership-vote-with-vocdoni-77-12-turnout-in-a-decisive-political-decision/',
+        '/blog/esquerra-republicana-political-party-membership-vote-with-vocdoni-77-12-turnout-in-a-decisive-political-decision',
       org: t('use_cases_page.success_stories.items.erc.org'),
       industry: t('use_cases_page.success_stories.items.erc.industry'),
       quote: t('use_cases_page.success_stories.items.erc.quote'),
@@ -88,7 +88,7 @@ const SuccessStories = () => {
       logo: logoCoib,
       image: imageCoib,
       caseStudyHref:
-        'https://blog.vocdoni.io/how-coib-a-professional-body-of-nurses-ran-its-2025-annual-general-meeting-vote-online-securely-and-with-instant-results/',
+        '/blog/how-coib-a-professional-body-of-nurses-ran-its-2025-annual-general-meeting-vote-online-securely-and-with-instant-results',
       org: t('use_cases_page.success_stories.items.coib.org'),
       industry: t('use_cases_page.success_stories.items.coib.industry'),
       quote: t('use_cases_page.success_stories.items.coib.quote'),
@@ -255,7 +255,7 @@ const SuccessStories = () => {
         {/* Read more CTA */}
         <div className='mt-16 flex justify-center'>
           <Button size='lg' className='min-w-[240px]' asChild>
-            <Link href='https://blog.vocdoni.io/tag/success-stories/' variant='inlineIcon'>
+            <Link href='/blog/category/success-stories' variant='inlineIcon'>
               {t('use_cases_page.success_stories.read_more', 'Read more success stories')}
               <ArrowRightIcon className='ml-2 size-5' />
             </Link>

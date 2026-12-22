@@ -13,7 +13,7 @@ featured: false
 draft: false
 ---
 
-# **Definindo o voto anônimo**
+## **Definindo o voto anônimo**
 
 Antes de entrar nas especificações técnicas, vale explicar como definimos voto anônimo e por que chegamos a este design. No artigo de anúncio do produto, apresentamos dois tipos de anonimato: a ofuscação da cédula e o anonimato do eleitor.
 
@@ -23,7 +23,7 @@ Em primeiro lugar, a ofuscação da cédula traz consigo alguns compromissos sig
 
 Outra desvantagem da ofuscação da cédula é a dificuldade de implementá-la em um sistema de votação digital. Uma técnica de ofuscação da cédula é o uso de criptografia homomórfica, que já foi [proposta](https://www.itm-conferences.org/articles/itmconf/pdf/2020/02/itmconf_icacc2020_03023.pdf) para fornecer anonimato criptográfico a sistemas de votação tradicionais. A criptografia homomórfica permite computar sobre valores criptografados, ou seja, é possível calcular a apuração dos votos sem examinar o conteúdo de uma única cédula. Embora sólida na teoria, a criptografia homomórfica carrega muitas desvantagens que a tornam menos desejável como espinha dorsal de uma tecnologia de votação.
 
-A mais notável é que esse método só permite computações básicas sobre as cédulas criptografadas, o que torna esquemas como o [voto quadrático](https://en.wikipedia.org/wiki/Quadratic_voting?oldformat=true) ou o [voto](https://en.wikipedia.org/wiki/Instant-runoff_voting?oldformat=true) [preferencial](https://www.wikiwand.com/en/Instant-runoff_voting) mais difíceis de [implementar](https://blog.aragon.org/vocdoni-ballot-protocol/). Além disso, embora a computação dos resultados seja garantida com a criptografia homomórfica, a verificação de ponta a ponta da cédula de um eleitor não é. Esse esquema não fornece nenhuma prova criptográfica que garanta que a cédula de um eleitor foi incluída e representada corretamente no conjunto de resultados. Estimamos ainda que a validação da prova homomórfica de um processo de votação exigiria recursos computacionais significativos, que só crescem com processos de votação maiores. Isso poderia anular os benefícios de um sistema universalmente verificável, já que a verificação só poderia ser computada em máquinas potentes e caras, em uma escala de tempo proibitivamente longa.
+A mais notável é que esse método só permite computações básicas sobre as cédulas criptografadas, o que torna esquemas como o [voto quadrático](https://en.wikipedia.org/wiki/Quadratic_voting?oldformat=true) ou o [voto](https://en.wikipedia.org/wiki/Instant-runoff_voting?oldformat=true) [preferencial](https://www.wikiwand.com/en/Instant-runoff_voting) mais difíceis de implementar. Além disso, embora a computação dos resultados seja garantida com a criptografia homomórfica, a verificação de ponta a ponta da cédula de um eleitor não é. Esse esquema não fornece nenhuma prova criptográfica que garanta que a cédula de um eleitor foi incluída e representada corretamente no conjunto de resultados. Estimamos ainda que a validação da prova homomórfica de um processo de votação exigiria recursos computacionais significativos, que só crescem com processos de votação maiores. Isso poderia anular os benefícios de um sistema universalmente verificável, já que a verificação só poderia ser computada em máquinas potentes e caras, em uma escala de tempo proibitivamente longa.
 
 O anonimato do eleitor tem uma série de vantagens sobre a criptografia homomórfica. Em primeiro lugar, é possível um grau muito maior de verificabilidade de ponta a ponta. Embora o vínculo entre um eleitor e sua cédula deva ser opaco para qualquer observador _terceiro_, os próprios eleitores ainda conseguem identificar sua cédula. Como as cédulas em si são visíveis, qualquer usuário pode rastrear seu voto desde o momento em que foi depositado até sua inclusão nos resultados. Além disso, terceiros conseguem verificar que cada cédula pertence a um eleitor válido e que o conteúdo dessa cédula foi contado corretamente.
 
@@ -31,9 +31,9 @@ O anonimato do eleitor também tende a permitir designs muito mais eficientes do
 
 Por isso, decidimos incorporar o anonimato do eleitor ao nosso mecanismo de prova de censo.
 
-# **Árvore de Merkle do censo**
+## **Árvore de Merkle do censo**
 
-O ponto de partida do mecanismo de censo de eleitores é uma [_árvore de Merkle do censo_](https://docs.vocdoni.io/architecture/census/off-chain-tree.html). Trata-se de uma estrutura de chaves públicas com hash, cada uma representando um eleitor apto do censo. O uso de uma árvore de Merkle aqui permite, na prática, que qualquer eleitor válido prove que possui uma `censusKey` pertencente ao censo, sem conhecer as chaves de nenhum outro eleitor. O eleitor então envia essa prova como parte de sua cédula. Também vem anexado a esse _envelope de voto_ um `nullifier`: um dado derivado da `censusKey` do usuário e do `electionID`, que corresponde de forma única ao seu voto.
+O ponto de partida do mecanismo de censo de eleitores é uma [_árvore de Merkle do censo_](https://vocdoni.io/pt-br/developers/). Trata-se de uma estrutura de chaves públicas com hash, cada uma representando um eleitor apto do censo. O uso de uma árvore de Merkle aqui permite, na prática, que qualquer eleitor válido prove que possui uma `censusKey` pertencente ao censo, sem conhecer as chaves de nenhum outro eleitor. O eleitor então envia essa prova como parte de sua cédula. Também vem anexado a esse _envelope de voto_ um `nullifier`: um dado derivado da `censusKey` do usuário e do `electionID`, que corresponde de forma única ao seu voto.
 
 Usar apenas essa prova permitiria ao organizador de um processo correlacionar cada envelope de voto, via seu `nullifier`, com a `censusKey` de um eleitor, desanonimizando a votação. Para combater isso, a Vocdoni usa _zk-SNARKs_ para garantir o anonimato do voto.
 
@@ -65,7 +65,7 @@ Sem revelar a `secretKey` nem a _prova de Merkle do censo_, esse circuito é cap
 2. A `zkCensusKey` do eleitor está incluída na árvore de Merkle do censo.
 3. O `nullifier` fornecido pelo eleitor corresponde de forma única à sua `secretKey` e ao `election ID` de um processo de votação específico.
 
-Embora a computação seja intensiva em CPU e memória, as ZKPs podem ser geradas no cliente do usuário, rodando em hardware modesto. No protocolo da [Vocdoni](https://vocdoni.app), a prova é validada pelos nós da [Vochain](https://docs.vocdoni.io/architecture/services/vochain.html), pelos mineradores e por qualquer terceiro que esteja monitorando o processo.
+Embora a computação seja intensiva em CPU e memória, as ZKPs podem ser geradas no cliente do usuário, rodando em hardware modesto. No protocolo da [Vocdoni](https://app.vocdoni.io/pt-br), a prova é validada pelos nós da [Vochain](https://vocdoni.io/pt-br/developers/), pelos mineradores e por qualquer terceiro que esteja monitorando o processo.
 
 O circuito é minimizado e otimizado até seus requisitos mínimos para torná-lo acessível a qualquer tipo de hardware de cliente. Essa é a razão de não usarmos verificação de assinatura, e sim uma abordagem baseada em secretKey.
 
@@ -73,7 +73,7 @@ O circuito é minimizado e otimizado até seus requisitos mínimos para torná-l
 
 A árvore de Merkle usada para construir o _censo anônimo_ precisa ser uma implementação compatível com zk-SNARKs. Como atualmente usamos o compilador [Circom](https://github.com/iden3/circom) para os circuitos zk-SNARK, precisamos de uma árvore compatível com a implementação de árvore de Merkle da [circomlib](https://github.com/iden3/circomlib/tree/master/circuits/smt). Uma especificação dessa árvore de Merkle [pode ser encontrada aqui](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf).
 
-A [Vochain](https://docs.vocdoni.io/architecture/services/vochain.html) usa a árvore de Merkle [arbo](https://github.com/vocdoni/arbo), uma implementação em Go compatível com o design do Circom. A árvore de Merkle usa o hash Poseidon, uma função de hash "amigável a SNARKs" que pode depois ser provada dentro de um circuito sem exigir restrições demais. O diagrama a seguir é uma representação visual da estrutura de dados das folhas da árvore de Merkle usada no esquema da zk-census-proof.
+A [Vochain](https://vocdoni.io/pt-br/developers/) usa a árvore de Merkle [arbo](https://github.com/vocdoni/arbo), uma implementação em Go compatível com o design do Circom. A árvore de Merkle usa o hash Poseidon, uma função de hash "amigável a SNARKs" que pode depois ser provada dentro de um circuito sem exigir restrições demais. O diagrama a seguir é uma representação visual da estrutura de dados das folhas da árvore de Merkle usada no esquema da zk-census-proof.
 
 ![](/blog/images/2026/01/zksnarks_anonymous_2.webp)
 
@@ -108,7 +108,7 @@ Todos os parâmetros são `string` ou `[]string` que representam `bigInt` ou `[]
 - Mais detalhes podem ser encontrados na [especificação da árvore de Merkle](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf).
 - Para inserir esses siblings no circuito, o `nLevels` do circuito é fixo, então `siblings.length` também precisa ser fixo.
 - O `siblings.length` dependerá do zk-Circuit em uso, especificamente do parâmetro `nLevels` do circuito
-- A lógica que precisa ser implementada no lado do usuário pode ser encontrada [aqui (go), linhas 67-70](https://github.com/vocdoni/zk-franchise-proof-circuit/blob/feature/go-code-inputs-generation/test/go-inputs-generator/census_test.go#L67) e [aqui (js), linha 23](https://github.com/vocdoni/zk-franchise-proof-circuit/blob/feature/go-code-inputs-generation/src/franchise.js#L33): `while (siblings.length < this.levels) siblings.push(BigInt(0));`
+- A lógica que precisa ser implementada no lado do usuário pode ser encontrada [aqui](https://github.com/vocdoni/zk-franchise-proof-circuit) (go), linhas 67-70 e [aqui](https://github.com/vocdoni/zk-franchise-proof-circuit) (js), linha 23: `while (siblings.length < this.levels) siblings.push(BigInt(0));`
 - `index`: determinado pela Vochain ao adicionar a `zkCensusKey` do usuário à árvore de censo
 - `secretKey`: gerada pelo usuário
 - `voteValue`: valor com hash do voto do usuário, composto por dois inteiros grandes.
@@ -127,13 +127,13 @@ E a entrada json do `voteValue` para o circuito seria: `"voteValue": [b1, b2]`
 - `electionID`: o ID da eleição em que o _usuário_ está participando
 - `nullifier`: computado pelo _usuário_: `nullifier = poseidon.Hash(sk, electionID)`
 
-# **Voto anônimo para DAOs**
+## **Voto anônimo para DAOs**
 
 Para responder à pergunta "como essa tecnologia pode ser usada na votação de DAOs no Ethereum", precisamos acrescentar um pouco de contexto:
 
 - Atualmente, a criptografia interna, as estruturas de dados e a árvore de Merkle do Ethereum não são amigáveis a zk-SNARKs, então as opções são limitadas (por enquanto).
-- A Vocdoni atualmente oferece [votação com provas de armazenamento do Ethereum](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21), que é hoje a forma mais segura e sem intermediários de confiança (trustless) de executar votações offchain sem gas (implementada no frontend [Aragon Voice](https://blog.aragon.org/introducing-vocdoni-anonymous-voting/))
-- Embora a Vocdoni ainda não ofereça execução vinculante offchain completa (votar dentro do Ethereum exige uma abordagem otimista), já fizemos alguns [trabalhos de prova de conceito nesse escopo](https://blog.aragon.org/binding-execution-on-ethereum-with-zk-rollups/) e continuamos pesquisando para alcançar as propriedades completas (novos designs e provas de conceito em breve).
+- A Vocdoni atualmente oferece [votação com provas de armazenamento do Ethereum](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21), que é hoje a forma mais segura e sem intermediários de confiança (trustless) de executar votações offchain sem gas (implementada no frontend Aragon Voice)
+- Embora a Vocdoni ainda não ofereça execução vinculante offchain completa (votar dentro do Ethereum exige uma abordagem otimista), já fizemos [alguns trabalhos de prova de conceito nesse escopo](/blog/binding-execution-zkrollups) e continuamos pesquisando para alcançar as propriedades completas (novos designs e provas de conceito em breve).
 
 A forma como a Vocdoni pode atualmente oferecer voto anônimo em DAOs segue estes passos:
 

@@ -13,13 +13,13 @@ featured: false
 draft: false
 ---
 
-# **Vocdoni Ballot Protocol**
+## **Vocdoni Ballot Protocol**
 
 Die zentrale Innovation des Vocdoni-Kernprotokolls: Es implementiert das erste dezentrale, zensurresistente und anonyme Protokoll für Online-Abstimmungen überhaupt. Über diese technischen Ambitionen hinaus ist das Protokoll aber auch mit einer breiten Palette demokratischer Prozesse kompatibel. Das gelingt Vocdoni unter anderem durch unsere vielseitige Spezifikation für Stimmzettel.
 
 Das **Vocdoni Ballot Protocol** will eine einfache und zugleich leistungsfähige Spezifikation für die Darstellung von Stimmzetteln und Ergebnissen eines Abstimmungsprozesses sein.
 
-# **Zunächst einige Definitionen**
+## **Zunächst einige Definitionen**
 
 Ein **_Abstimmungsprozess_** besteht aus einem oder mehreren **_Feldern_**. Je nach **_Prozesstyp_** steht ein Feld für eine einzelne Frage oder für eine Antwortoption einer Frage. Bei der Stimmabgabe wählen die Stimmberechtigten für jedes Feld aus einer Menge vordefinierter **_Antworten_**. Auch die zulässige Anzahl der Antworten, der Antworttyp usw. hängen vom jeweiligen Prozesstyp ab. Stimmberechtigte drücken ihre Auswahl aus, indem sie einen **_Stimmzettel_** abgeben.
 
@@ -37,7 +37,7 @@ Das wirkt auf den ersten Blick vielleicht nicht intuitiv. Verfolgen Sie am beste
 
 ---
 
-# **Das Protokoll selbst**
+## **Das Protokoll selbst**
 
 Das Ballot-Protokoll besteht aus einer Reihe numerischer und boolescher (wahr/falsch) Variablen, die das Format eines gültigen Stimmzettels einschränken.
 
@@ -75,7 +75,7 @@ Bleibt noch `costExponent`, eine Variable, die mit [Quadratic Voting](https://ww
 
 Nehmen Sie sich auch hier einen Moment Zeit für die einzelnen Variablen und überlegen Sie, wie sich eine Änderung jeder einzelnen auf unseren Beispielprozess auswirken würde.
 
-# **Auswertung der Ergebnisse**
+## **Auswertung der Ergebnisse**
 
 Die obigen Variablen sind bereits das gesamte Vocdoni Ballot Protocol. Es deckt die Validierung der Stimmzettel und die Auszählung der Ergebnisse ab, wie sie die Kerninfrastruktur übernimmt. Für die menschliche Seite fehlt aber offensichtlich noch einiges: Wer das Protokoll integriert, muss entscheiden, wie der eigentliche Inhalt eines Prozesses den Abstimmenden vermittelt wird und wie die Ergebnismatrix ausgewertet und dargestellt wird. Die Auswertung der Ergebnisse liegt außerhalb des Geltungsbereichs des Ballot-Protokolls, hilft aber zu verstehen, wie sich das Protokoll einsetzen lässt.
 
@@ -101,7 +101,7 @@ Diese beiden Formate erheben keinen Anspruch auf Vollständigkeit. Wie gesagt: D
 
 ---
 
-# **Beispiele**
+## **Beispiele**
 
 Gehen wir ein paar praxisnahe Beispiele durch, damit Sie einen Eindruck davon bekommen, wie vielseitig das Ballot-Protokoll ist.
 
@@ -195,7 +195,7 @@ Sie können sich vorstellen, wie Quadratic Voting in einem größeren Prozess mi
 
 ---
 
-# **Ein offenes und flexibles Protokoll**
+## **Ein offenes und flexibles Protokoll**
 
 Hoffentlich haben Sie jetzt ein gutes Gespür für einige mögliche Anwendungsfälle des Vocdoni Ballot Protocol. Die wichtigste Eigenschaft des Protokolls ist jedoch seine Flexibilität. Neben den oben vorgestellten Konfigurationen gibt es unzählige weitere Varianten und Interpretationsmechanismen. Diese 8 Variablen decken ein breites Spektrum an Szenarien ab – nahezu alle uns bekannten Abstimmungstypen und darüber hinaus solche, die noch gar nicht erfunden wurden. Und das ist erst eine frühe Iteration: Bei Bedarf ließe sich das Protokoll erweitern, um noch mehr Möglichkeiten zu eröffnen.
 
@@ -203,13 +203,13 @@ Die technische Flexibilität und Offenheit des Protokolls zeigt sich in seinen r
 
 ---
 
-# **Hinweis: Codebeispiele**
+## **Hinweis: Codebeispiele**
 
 Für alle Technikbegeisterten, die bis hierher durchgehalten haben: Ohne handfeste Codebeispiele bleibt das Protokoll womöglich abstrakt. So könnten Sie mit [dvote-js](https://github.com/vocdoni/dvote-js), der TypeScript-/JavaScript-Implementierung des Protokolls, einen Prozess erstellen.
 
 Zuerst die Vorbereitung: Wir importieren die nötigen Pakete, verbinden uns mit den Vocdoni-Gateways und generieren einen Zensus aus fiktiven Wählern. Außerdem rufen wir die aktuelle Blockhöhe ab, um die Startzeit des Prozesses korrekt zu setzen.
 
-_Ausführlichere Anleitungen zur Einrichtung, zur Verbindung mit Gateways, zur Erstellung eines Zensus usw. finden Sie in der&#xA0;_[_Dokumentation_](https://docs.vocdoni.io/#/integration/overview)_._
+_Ausführlichere Anleitungen zur Einrichtung, zur Verbindung mit Gateways, zur Erstellung eines Zensus usw. finden Sie in der&#xA0;_[_Dokumentation_](https://vocdoni.io/de/developers/)_._
 
 Jetzt können wir die Prozess-Metadaten anlegen. Erstellen wir einen Prozess für das oben besprochene Lutscher-Beispiel. Die Metadaten helfen Clients, den Abstimmungsprozess korrekt anzuzeigen; sie enthalten die menschenlesbaren Informationen, ohne den Prozess auf Protokollebene zu konfigurieren. Wir definieren hier eine Frage pro Geschmacksrichtung, jeweils mit den vordefinierten Auswahlwerten von `0` bis `3`. Außerdem geben wir Aggregations- und Anzeigetyp an; sie sagen den Clients, wie Ergebnisse auszuwerten sind und wie der Prozess den Nutzern angezeigt werden soll.
 

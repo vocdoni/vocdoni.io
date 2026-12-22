@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { getAppAuthUrl, withAppCtaRef } from '@/lib/app-links'
+import { getAppAuthUrl, getAppHomeUrl, withAppCtaRef } from '@/lib/app-links'
+
+describe('getAppHomeUrl', () => {
+  it('links to the app home in a language the app serves', () => {
+    expect(getAppHomeUrl('es')).toBe(`${APP_URL}/es`)
+  })
+
+  it('falls back to /en, never the bare root, for a language the app does not serve', () => {
+    expect(getAppHomeUrl('hi')).toBe(`${APP_URL}/en`)
+    expect(getAppHomeUrl(undefined)).toBe(`${APP_URL}/en`)
+  })
+})
 
 describe('getAppAuthUrl', () => {
   it('links to sign-up in the page language', () => {

@@ -13,7 +13,7 @@ featured: false
 draft: false
 ---
 
-# **Boto anonimoa definitzea**
+## **Boto anonimoa definitzea**
 
 Zehaztapen teknikoetan murgildu aurretik, komeni da azaltzea nola definitzen dugun boto anonimoa, eta zergatik iritsi ginen diseinu honetara. Produktua iragartzeko artikuluan bi anonimotasun mota aurkeztu genituen: boto-txartelen lausotzea eta hauteslearen anonimotasuna.
 
@@ -23,7 +23,7 @@ Lehenik eta behin, boto-txartelen lausotzeak kostu nabarmenak dakartza berekin. 
 
 Boto-txartelen lausotzearen beste eragozpen bat da zaila dela bozketa-sistema digital batean inplementatzea. Lausotze-teknika horietako bat zifratze homomorfikoa da, ohiko bozketa-sistemei anonimotasun kriptografikoa emateko [proposatu](https://www.itm-conferences.org/articles/itmconf/pdf/2020/02/itmconf_icacc2020_03023.pdf) izan dena. Zifratze homomorfikoak balio zifratuekin kalkuluak egitea ahalbidetzen du; hau da, botoen zenbaketa egin daiteke boto-txartel bakar baten edukia ere aztertu gabe. Teorian sendoa bada ere, zifratze homomorfikoak eragozpen asko ditu, eta horiek erakargarritasuna kentzen diote bozketa-teknologiaren oinarri gisa.
 
-Nabarmenena: metodo honek boto-txartel zifratuen oinarrizko kalkuluak baino ez ditu ahalbidetzen, eta, horren ondorioz, zailagoa da [bozketa koadratikoa](https://en.wikipedia.org/wiki/Quadratic_voting?oldformat=true) edo [hurrenkerazko](https://en.wikipedia.org/wiki/Instant-runoff_voting?oldformat=true) [bozketa](https://www.wikiwand.com/en/Instant-runoff_voting) bezalako eskemak [inplementatzea](https://blog.aragon.org/vocdoni-ballot-protocol/). Gainera, zifratze homomorfikoarekin emaitzen kalkulua bermatuta badago ere, hauteslearen boto-txartelaren muturretik muturrerako egiaztapena ez dago bermatuta. Eskema honek ez du froga kriptografikorik ematen hauteslearen boto-txartela emaitzen multzoan sartu dela eta zuzen islatu dela bermatzeko. Horrez gain, gure kalkuluen arabera, bozketa-prozesu baten froga homomorfikoa balidatzeak baliabide konputazional handiak eskatuko lituzke, eta eskakizun hori areagotu egiten da bozketa handiagoetan. Horrek unibertsalki egiaztagarria den sistema baten onurak ezerezean utz litzake, egiaztapena makina ahaltsu eta garestietan soilik kalkulatu ahal izango bailitzateke, gehiegizko epe luze batean.
+Nabarmenena: metodo honek boto-txartel zifratuen oinarrizko kalkuluak baino ez ditu ahalbidetzen, eta, horren ondorioz, zailagoa da [bozketa koadratikoa](https://en.wikipedia.org/wiki/Quadratic_voting?oldformat=true) edo [hurrenkerazko](https://en.wikipedia.org/wiki/Instant-runoff_voting?oldformat=true) [bozketa](https://www.wikiwand.com/en/Instant-runoff_voting) bezalako eskemak inplementatzea. Gainera, zifratze homomorfikoarekin emaitzen kalkulua bermatuta badago ere, hauteslearen boto-txartelaren muturretik muturrerako egiaztapena ez dago bermatuta. Eskema honek ez du froga kriptografikorik ematen hauteslearen boto-txartela emaitzen multzoan sartu dela eta zuzen islatu dela bermatzeko. Horrez gain, gure kalkuluen arabera, bozketa-prozesu baten froga homomorfikoa balidatzeak baliabide konputazional handiak eskatuko lituzke, eta eskakizun hori areagotu egiten da bozketa handiagoetan. Horrek unibertsalki egiaztagarria den sistema baten onurak ezerezean utz litzake, egiaztapena makina ahaltsu eta garestietan soilik kalkulatu ahal izango bailitzateke, gehiegizko epe luze batean.
 
 Hauteslearen anonimotasunak hainbat abantaila ditu zifratze homomorfikoaren aldean. Lehenik, muturretik muturrerako egiaztagarritasun-maila askoz handiagoa lor daiteke. Hauteslearen eta haren boto-txartelaren arteko loturak opakua izan behar du kanpoko edozein _hirugarrenentzat_, baina hautesleek beraiek beren boto-txartela identifika dezakete. Boto-txartelak ikusgai daudenez, beraz, edozein erabiltzailek bere botoaren jarraipena egin dezake, eman zuen unetik emaitzetan sartu arte. Gainera, hirugarrenek egiazta dezakete boto-txartel bakoitza hautesle baliodun batena dela eta txartel horren edukia zuzen zenbatu dela.
 
@@ -31,9 +31,9 @@ Hauteslearen anonimotasunak, gainera, diseinu konputazionalki askoz eraginkorrag
 
 Horregatik erabaki dugu hauteslearen anonimotasuna gure errolda-frogaren mekanismoan txertatzea.
 
-# **Erroldaren Merkle zuhaitza**
+## **Erroldaren Merkle zuhaitza**
 
-Hautesle-erroldaren mekanismoaren abiapuntua [_erroldaren Merkle zuhaitza_](https://docs.vocdoni.io/architecture/census/off-chain-tree.html) da: gako publiko hashatuen egitura bat, non gako bakoitzak erroldako hautesle baliodun bat ordezkatzen duen. Merkle zuhaitzari esker, edozein hautesle baliodunek froga dezake erroldako `censusKey` bat duela, gainerako hautesleen gakoak ezagutu gabe. Ondoren, hautesleak froga hori bere boto-txartelaren barruan bidaltzen du. _Boto-gutunazal_ horri `nullifier` bat ere eransten zaio: erabiltzailearen `censusKey`-tik eta `electionID`-tik eratorritako datu bat, haren botoari modu bakarrean dagokiona.
+Hautesle-erroldaren mekanismoaren abiapuntua [_erroldaren Merkle zuhaitza_](https://vocdoni.io/eu/developers/) da: gako publiko hashatuen egitura bat, non gako bakoitzak erroldako hautesle baliodun bat ordezkatzen duen. Merkle zuhaitzari esker, edozein hautesle baliodunek froga dezake erroldako `censusKey` bat duela, gainerako hautesleen gakoak ezagutu gabe. Ondoren, hautesleak froga hori bere boto-txartelaren barruan bidaltzen du. _Boto-gutunazal_ horri `nullifier` bat ere eransten zaio: erabiltzailearen `censusKey`-tik eta `electionID`-tik eratorritako datu bat, haren botoari modu bakarrean dagokiona.
 
 Froga hori bakarrik erabiliko balitz, prozesuaren antolatzaileak boto-gutunazal bakoitza hautesle baten `censusKey`-arekin lotu ahal izango luke, `nullifier`-aren bidez, eta bozketa desanonimizatu. Hori eragozteko, Vocdonik _zk-SNARKak_ erabiltzen ditu bozketaren anonimotasuna bermatzeko.
 
@@ -65,7 +65,7 @@ Zirkuituaren sorkuntza [konfiantzazko ezarpen-zeremonia](https://medium.com/qed-
 2. Hauteslearen `zkCensusKey`-a erroldaren Merkle zuhaitzean sartuta dagoela.
 3. Hauteslearen `nullifier`-a modu bakarrean dagokiela haren `secretKey`-ari eta bozketa-prozesu jakin baten `election ID`-ari.
 
-Kalkulua PUZ eta memoria aldetik intentsiboa bada ere, ZKPak erabiltzailearen bezeroan sor daitezke, hardware apalean exekutatuta. [Vocdoni](https://vocdoni.app) protokoloan, froga [Vochain](https://docs.vocdoni.io/architecture/services/vochain.html) nodoek, meatzariek eta prozesua behatzen duen edozein hirugarrenek balidatzen dute.
+Kalkulua PUZ eta memoria aldetik intentsiboa bada ere, ZKPak erabiltzailearen bezeroan sor daitezke, hardware apalean exekutatuta. [Vocdoni](https://app.vocdoni.io/eu) protokoloan, froga [Vochain](https://vocdoni.io/eu/developers/) nodoek, meatzariek eta prozesua behatzen duen edozein hirugarrenek balidatzen dute.
 
 Zirkuitua bere gutxieneko eskakizunetaraino minimizatu eta optimizatu da, edozein bezero-hardwarerentzat eskuragarri izan dadin. Horregatik ez da sinadura-egiaztapenik erabiltzen, secretKey bidezko planteamendua baizik.
 
@@ -73,7 +73,7 @@ Zirkuitua bere gutxieneko eskakizunetaraino minimizatu eta optimizatu da, edozei
 
 _Errolda anonimoa_ eraikitzeko erabiltzen den Merkle zuhaitzak zk-SNARKekin bateragarria den inplementazio bat izan behar du. Gaur egun [Circom](https://github.com/iden3/circom) konpilatzailea erabiltzen dugunez zk-SNARK zirkuituetarako, [circomlib](https://github.com/iden3/circomlib/tree/master/circuits/smt)-en Merkle zuhaitzaren inplementazioarekin bateragarria den zuhaitz bat behar dugu. Merkle zuhaitz horren zehaztapena [hemen aurki daiteke](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf).
 
-[Vochain](https://docs.vocdoni.io/architecture/services/vochain.html)-ek [arbo](https://github.com/vocdoni/arbo) Merkle zuhaitza erabiltzen du, Circom diseinuarekin bateragarria den Go inplementazio bat. Merkle zuhaitzak Poseidon hash-a erabiltzen du: «SNARK-lagunkoa» den hash-funtzio bat, gero zirkuitu baten barruan froga daitekeena murrizketa gehiegi behar izan gabe. Hurrengo diagramak zk-census-proof eskeman erabiltzen den Merkle zuhaitzeko hostoen datu-egitura irudikatzen du.
+[Vochain](https://vocdoni.io/eu/developers/)-ek [arbo](https://github.com/vocdoni/arbo) Merkle zuhaitza erabiltzen du, Circom diseinuarekin bateragarria den Go inplementazio bat. Merkle zuhaitzak Poseidon hash-a erabiltzen du: «SNARK-lagunkoa» den hash-funtzio bat, gero zirkuitu baten barruan froga daitekeena murrizketa gehiegi behar izan gabe. Hurrengo diagramak zk-census-proof eskeman erabiltzen den Merkle zuhaitzeko hostoen datu-egitura irudikatzen du.
 
 ![](/blog/images/2026/01/zksnarks_anonymous_2.webp)
 
@@ -108,7 +108,7 @@ Parametro guztiak `string` edo `[]string` dira, eta `bigInt` edo `[]bigInt` adie
 - Xehetasun gehiago [Merkle zuhaitzaren zehaztapenean](https://docs.iden3.io/publications/pdfs/Merkle-Tree.pdf) aurki daitezke.
 - Sibling horiek zirkuituan sartzeko, zirkuituaren `nLevels` finkoa da; beraz, `siblings.length` ere finkoa izan behar da.
 - `siblings.length` erabilitako zk-Circuit-aren araberakoa izango da, zehazki zirkuituaren `nLevels` parametroaren araberakoa
-- Erabiltzailearen aldean inplementatu beharreko logika [hemen (go), 67-70 lerroak](https://github.com/vocdoni/zk-franchise-proof-circuit/blob/feature/go-code-inputs-generation/test/go-inputs-generator/census_test.go#L67) eta [hemen (js), 23. lerroa](https://github.com/vocdoni/zk-franchise-proof-circuit/blob/feature/go-code-inputs-generation/src/franchise.js#L33) aurki daiteke: `while (siblings.length < this.levels) siblings.push(BigInt(0));`
+- Erabiltzailearen aldean inplementatu beharreko logika [hemen](https://github.com/vocdoni/zk-franchise-proof-circuit) (go), 67-70 lerroak eta [hemen](https://github.com/vocdoni/zk-franchise-proof-circuit) (js), 23. lerroa aurki daiteke: `while (siblings.length < this.levels) siblings.push(BigInt(0));`
 - `index`: Vochain-ek zehazten du, erabiltzailearen `zkCensusKey`-a errolda-zuhaitzean gehitzean
 - `secretKey`: erabiltzaileak sortzen du
 - `voteValue`: erabiltzailearen botoaren hash balioa, bi osoko handiz osatua.
@@ -127,13 +127,13 @@ Eta zirkuiturako `voteValue`-ren json sarrera hau litzateke: `"voteValue": [b1, 
 - `electionID`: _erabiltzailea_ parte hartzen ari den bozketaren IDa
 - `nullifier`: _erabiltzaileak_ kalkulatzen du: `nullifier = poseidon.Hash(sk, electionID)`
 
-# **Boto anonimoa DAOetarako**
+## **Boto anonimoa DAOetarako**
 
 «Nola erabil daiteke teknologia hau Ethereumeko DAOen bozketetarako?» galderari erantzuteko, testuinguru pixka bat gehitu behar dugu:
 
 - Gaur egun, Ethereumen barne-kriptografia, datu-egiturak eta merkle zuhaitza ez dira zk-SNARKekin bateragarriak; beraz, aukerak mugatuak dira (oraingoz).
-- Vocdonik gaur egun [Ethereumeko biltegiratze-froga bidezko bozketa](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21) onartzen du; hori da, gaur-gaurkoz, kateaz kanpoko gasik gabeko bozketak exekutatzeko modurik seguru eta konfiantza-beharrik gabekoena ([Aragon Voice](https://blog.aragon.org/introducing-vocdoni-anonymous-voting/) frontend-ean inplementatua)
-- Vocdonik oraindik ez du eskaintzen kateaz kanpoko exekuzio lotesle osoa (Ethereumen barruan bozkatzeak planteamendu optimista bat eskatzen du), baina [kontzeptu-proba batzuk egin ditugu esparru honetan](https://blog.aragon.org/binding-execution-on-ethereum-with-zk-rollups/), eta ikertzen jarraitzen dugu propietate osoak lortzeko (diseinu eta kontzeptu-proba berriak iritsiko dira laster).
+- Vocdonik gaur egun [Ethereumeko biltegiratze-froga bidezko bozketa](https://www.notion.so/Introducing-Vocdoni-Bridge-voice-cf7e73d38c4a45788358e9a1497cdf19?pvs=21) onartzen du; hori da, gaur-gaurkoz, kateaz kanpoko gasik gabeko bozketak exekutatzeko modurik seguru eta konfiantza-beharrik gabekoena (Aragon Voice frontend-ean inplementatua)
+- Vocdonik oraindik ez du eskaintzen kateaz kanpoko exekuzio lotesle osoa (Ethereumen barruan bozkatzeak planteamendu optimista bat eskatzen du), baina [kontzeptu-proba batzuk](/blog/binding-execution-zkrollups) egin ditugu esparru honetan, eta ikertzen jarraitzen dugu propietate osoak lortzeko (diseinu eta kontzeptu-proba berriak iritsiko dira laster).
 
 Vocdonik gaur egun urrats hauen bidez onar dezake DAOetan modu anonimoan bozkatzea:
 

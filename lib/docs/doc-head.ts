@@ -6,9 +6,10 @@ import { getMetaByKey } from '@/lib/page-meta'
 
 const metaKey = (slug: string, field: 'title' | 'description') => `meta.developers.${slug.replace(/-/g, '_')}.${field}`
 
+// `+data.ts` returns `{ doc, nav }`, so the frontmatter lives under `data.doc`.
 const frontmatter = (pageContext: Vike.PageContextServer) =>
-  (pageContext as { data?: { frontmatter?: { title?: string; lead?: string; description?: string } } }).data
-    ?.frontmatter
+  (pageContext as { data?: { doc?: { frontmatter?: { title?: string; lead?: string; description?: string } } } }).data
+    ?.doc?.frontmatter
 
 const slugOf = (pageContext: Vike.PageContextServer) =>
   (pageContext as { routeParams?: { slug?: string } }).routeParams?.slug

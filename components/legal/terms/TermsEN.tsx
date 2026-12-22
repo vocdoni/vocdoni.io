@@ -201,7 +201,7 @@ export function TermsEN() {
         </Paragraph>
         <Paragraph variant='legal'>
           For further information about how personal data are processed, please refer to our Privacy Policy available at{' '}
-          <Link href='https://vocdoni.io/privacy'>vocdoni.io/privacy</Link>.
+          <Link href='/privacy'>vocdoni.io/privacy</Link>.
         </Paragraph>
       </LegalSection>
 

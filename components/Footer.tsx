@@ -2,6 +2,7 @@ import gdprLogo from '@/assets/gdpr.webp'
 import { PRICING_HREF } from '@/components/app/pricing/PricingLink'
 import { Iso27001Badge } from '@/components/Iso27001Badge'
 import { Link } from '@/components/Link'
+import { getAppHomeUrl } from '@/lib/app-links'
 import { BlueskyIcon, DiscordIcon, GitHubIcon, XIcon } from '@/components/ui/brand-icons'
 import type { TFunction } from 'i18next'
 import { Globe, Send } from 'lucide-react'
@@ -12,8 +13,8 @@ import VocdoniLogo from './Logo'
 
 type FooterLink = { label: string; href: string; external?: boolean; highlight?: boolean }
 
-const buildProductLinks = (t: TFunction): FooterLink[] => [
-  { label: t('footer.product.voting_platform', 'Voting platform'), href: APP_URL, external: true },
+const buildProductLinks = (t: TFunction, locale: string): FooterLink[] => [
+  { label: t('footer.product.voting_platform', 'Voting platform'), href: getAppHomeUrl(locale), external: true },
   { label: t('footer.product.pricing', 'Pricing'), href: PRICING_HREF },
   { label: t('footer.product.sdk_api', 'SDK & API'), href: '/developers' },
   { label: t('footer.product.decidim', 'Decidim Secure Elections'), href: getSolutionVertical('decidim').href },
@@ -71,9 +72,9 @@ const FooterColumn = ({ title, links }: { title: string; links: FooterLink[] }) 
 )
 
 export default function Footer() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
-  const productLinks = buildProductLinks(t)
+  const productLinks = buildProductLinks(t, i18n.language)
   const solutionsLinks = buildSolutionsLinks(t)
   const companyLinks = buildCompanyLinks(t)
 
@@ -99,7 +100,7 @@ export default function Footer() {
                 <GitHubIcon className='h-5 w-5' aria-hidden='true' />
               </Link>
               <Link
-                href='https://twitter.com/vocdoni'
+                href='https://x.com/vocdoni'
                 target='_blank'
                 variant='footerLegal'
                 aria-label={t('footer.social.twitter', 'Vocdoni on X / Twitter (opens in new tab)')}
@@ -115,7 +116,7 @@ export default function Footer() {
                 <BlueskyIcon className='h-5 w-5' aria-hidden='true' />
               </Link>
               <Link
-                href='https://chat.vocdoni.io'
+                href='https://discord.com/invite/Qjm7krrFBf'
                 target='_blank'
                 variant='footerLegal'
                 aria-label={t('footer.social.discord', 'Vocdoni on Discord (opens in new tab)')}
@@ -131,7 +132,7 @@ export default function Footer() {
                 <Send className='h-5 w-5' aria-hidden='true' />
               </Link>
               <Link
-                href='https://vocdoni.io'
+                href='/'
                 target='_blank'
                 variant='footerLegal'
                 aria-label={t('footer.social.website', 'Vocdoni website (opens in new tab)')}

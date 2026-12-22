@@ -2,7 +2,13 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import type { Plugin } from 'vite'
 
-import { discoverBlogCategories, discoverPageRoutes, discoverPosts } from '../lib/llms/routes'
+import {
+  discoverBlogCategories,
+  discoverDocs,
+  discoverPageRoutes,
+  discoverPosts,
+  OVERVIEW_SLUG,
+} from '../lib/llms/routes'
 import { withTrailingSlash } from '../lib/url-form'
 
 type Options = {
@@ -102,10 +108,21 @@ async function discoverBlogRoutes(resolvedRoot: string, allLocales: string[]): P
   ]
 }
 
+// One route per developer docs page (the dynamic `@slug` route is skipped by the filesystem walk).
+// Docs are authored in English and mirrored into every locale, so each slug exists in all of them.
+// The overview is the docs index, already listed as a page route.
+export async function discoverDocsRoutes(resolvedRoot: string, allLocales: string[]): Promise<SitemapRoute[]> {
+  const docs = await discoverDocs(resolvedRoot, 'en')
+  return docs
+    .filter((doc) => doc.slug !== OVERVIEW_SLUG)
+    .map((doc) => ({ baseRoute: `/developers/docs/${doc.slug}`, locales: allLocales }))
+}
+
 async function resolveRoutes(resolvedRoot: string, locales: string[]): Promise<SitemapRoute[]> {
   const baseRoutes = await discoverPageRoutes(resolvedRoot)
   const routes: SitemapRoute[] = baseRoutes.map((baseRoute) => ({ baseRoute, locales }))
   routes.push(...(await discoverBlogRoutes(resolvedRoot, locales)))
+  routes.push(...(await discoverDocsRoutes(resolvedRoot, locales)))
   return routes
 }
 

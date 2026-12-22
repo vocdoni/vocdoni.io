@@ -11,7 +11,7 @@ export default function Page() {
     <CaseStudyPage
       content={content}
       logo={logoOmnium}
-      blogHref='https://blog.vocdoni.io/tag/success-stories/'
+      blogHref='/blog/category/success-stories'
       solutionHref='/solutions/associations'
     />
   )
