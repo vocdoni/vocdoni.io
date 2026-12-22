@@ -3588,7 +3588,7 @@
           "title": "Open source by default"
         },
         "privacy": {
-          "description": "The platform is designed for privacy-aware organizations that need GDPR-aligned processes, clear audit trails, and election documentation their stakeholders can understand.",
+          "description": "Vocdoni is ISO/IEC 27001 certified for information security management, and the platform is designed for privacy-aware organizations that need GDPR-aligned processes, clear audit trails, and election documentation their stakeholders can understand.",
           "title": "Privacy and legal readiness"
         },
         "verifiability": {
@@ -3649,6 +3649,10 @@
         {
           "answer": "Yes. Vocdoni app is GDPR compliant.",
           "question": "Is Vocdoni GDPR compliant?"
+        },
+        {
+          "question": "Is Vocdoni certified for information security?",
+          "answer": "Yes. Vocdoni is ISO/IEC 27001 certified: an independent certification body audits how we protect the systems and the data behind every vote."
         },
         {
           "answer": "Vocdoni app is EU-hosted.",
@@ -4126,6 +4130,10 @@
       "hybrid": {
         "answer": "Yes. Vocdoni supports remote, in-person, and hybrid voting, allowing you to manage all participation through a single source of truth.",
         "question": "Can I run in-person or hybrid votes too?"
+      },
+      "iso27001": {
+        "answer": "Yes. Vocdoni is ISO/IEC 27001 certified, the international standard for information security management. An independent certification body audits how we protect the systems and the data behind every vote, and our information security policy is public.",
+        "question": "Is Vocdoni certified for information security?"
       },
       "legal": {
         "answer": "Vocdoni produces a full, independently verifiable audit trail and a certified results document for every election. For most professional bodies, associations, and cooperatives across Europe, this meets the technical requirements for a valid online election. If your organization has specific statutory requirements, check with your legal adviser - and contact us if you need documentation.",
@@ -4898,6 +4906,11 @@
         "content": "At the Escola Collserola families' association (AFA), we wanted the board election to reach every family, not just those who could come to the assembly. Every family has its own circumstances: work hours, young children, travel... With Vocdoni we made it possible for everyone to vote remotely, simply and securely.",
         "handle": "Board member · AFA Collserola",
         "title": "Remote voting so every family can take part"
+      },
+      "18": {
+        "content": "At Henza we were looking for a verifiable voting platform with a Spanish-language interface for our clients' assemblies. With Vocdoni we ran two votes for an association of 76 members without a single incident, and every question we had was resolved the same day.",
+        "handle": "Founder · Henza",
+        "title": "Verifiable voting, zero incidents and same-day support"
       }
     }
   },
@@ -4905,6 +4918,13 @@
     "description": "From grassroots movements to large institutions, see how Vocdoni transforms decision-making through secure, accessible, and transparent technology.",
     "eyebrow": "Testimonials",
     "title": "Real stories, real impact"
+  },
+  "trust": {
+    "iso27001": {
+      "caption": "Information security management",
+      "label": "ISO/IEC 27001 certified",
+      "status": "Certified"
+    }
   },
   "use_cases_page": {
     "bottom_cta": {
@@ -5137,6 +5157,7 @@
       "title": "Run your vote online,",
       "title_highlight": "with confidence",
       "trust_gdpr": "GDPR compliant",
+      "trust_iso": "ISO 27001 certified",
       "trust_legal": "Legal evidence"
     },
     "target_users": {

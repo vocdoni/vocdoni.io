@@ -3617,7 +3617,7 @@
           "title": "Código abierto por defecto"
         },
         "privacy": {
-          "description": "La plataforma está diseñada para organizaciones sensibles a la privacidad que necesitan procesos alineados con el GDPR, rastros de auditoría claros y documentación electoral comprensible.",
+          "description": "Vocdoni cuenta con la certificación ISO/IEC 27001 de gestión de la seguridad de la información, y la plataforma está diseñada para organizaciones sensibles a la privacidad que necesitan procesos alineados con el GDPR, rastros de auditoría claros y documentación electoral comprensible.",
           "title": "Privacidad y preparación legal"
         },
         "verifiability": {
@@ -3678,6 +3678,10 @@
         {
           "answer": "Sí. Vocdoni app cumple el RGPD.",
           "question": "¿Vocdoni cumple el RGPD?"
+        },
+        {
+          "question": "¿Vocdoni está certificado en seguridad de la información?",
+          "answer": "Sí. Vocdoni cuenta con la certificación ISO/IEC 27001: un organismo de certificación independiente audita cómo protegemos los sistemas y los datos que hay detrás de cada voto."
         },
         {
           "answer": "Vocdoni app está alojada en la UE.",
@@ -4155,6 +4159,10 @@
       "hybrid": {
         "answer": "Sí. Vocdoni admite votaciones remotas, presenciales e híbridas, lo que te permite gestionar toda la participación a través de una única fuente de verdad.",
         "question": "¿Puedo organizar también votaciones presenciales o híbridas?"
+      },
+      "iso27001": {
+        "answer": "Sí. Vocdoni cuenta con la certificación ISO/IEC 27001, el estándar internacional de gestión de la seguridad de la información. Un organismo de certificación independiente audita cómo protegemos los sistemas y los datos que hay detrás de cada voto, y nuestra política de seguridad de la información es pública.",
+        "question": "¿Vocdoni está certificado en seguridad de la información?"
       },
       "legal": {
         "answer": "Vocdoni genera un rastro de auditoría completo e independientemente verificable, además de un documento de resultados certificado para cada elección. Para la mayoría de colegios profesionales, asociaciones y cooperativas en Europa, esto cumple con los requisitos técnicos para una elección online válida. Si tu organización tiene requisitos estatutarios específicos, consúltalo con tu asesor legal; y contáctanos si necesitas documentación.",
@@ -4927,6 +4935,11 @@
         "content": "En la AFA de la Escola Collserola queríamos que la elección de la Junta Directiva llegara a todas las familias, no solo a las que podían venir a la asamblea. Cada familia tiene sus circunstancias: horarios de trabajo, niños pequeños, desplazamientos... Con Vocdoni conseguimos que todo el mundo pudiera votar a distancia, de forma sencilla y segura.",
         "handle": "Vocal de la Junta · AFA Collserola",
         "title": "Voto a distancia para que todas las familias participen"
+      },
+      "18": {
+        "content": "En Henza buscábamos una plataforma de voto verificable y con interfaz en castellano para las asambleas de nuestros clientes. Con Vocdoni organizamos dos votaciones para una asociación de 76 socios, sin ninguna incidencia, y cada duda que tuvimos se resolvió el mismo día.",
+        "handle": "Fundador · Henza",
+        "title": "Voto verificable, sin incidencias y con soporte el mismo día"
       }
     }
   },
@@ -4934,6 +4947,13 @@
     "description": "Desde movimientos de base hasta grandes instituciones, descubre cómo Vocdoni transforma la toma de decisiones con tecnología segura, accesible y transparente.",
     "eyebrow": "Testimonios",
     "title": "Historias reales, impacto real"
+  },
+  "trust": {
+    "iso27001": {
+      "caption": "Gestión de la seguridad de la información",
+      "label": "Certificado ISO/IEC 27001",
+      "status": "Certificado"
+    }
   },
   "use_cases_page": {
     "bottom_cta": {
@@ -5186,6 +5206,7 @@
       "title": "Realiza tu votación online,",
       "title_highlight": "con total confianza",
       "trust_gdpr": "Cumple con el RGPD",
+      "trust_iso": "Certificado ISO 27001",
       "trust_legal": "Evidencia legal"
     },
     "target_users": {

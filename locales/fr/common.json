@@ -3597,7 +3597,7 @@
           "title": "Open source par défaut"
         },
         "privacy": {
-          "description": "La plateforme est conçue pour les organisations soucieuses de la confidentialité, qui ont besoin de processus conformes au RGPD, de pistes d'audit claires et d'une documentation électorale compréhensible pour leurs parties prenantes.",
+          "description": "Vocdoni est certifié ISO/IEC 27001 pour le management de la sécurité de l'information, et la plateforme est conçue pour les organisations soucieuses de la confidentialité, qui ont besoin de processus conformes au RGPD, de pistes d'audit claires et d'une documentation électorale compréhensible pour leurs parties prenantes.",
           "title": "Confidentialité et préparation juridique"
         },
         "verifiability": {
@@ -3658,6 +3658,10 @@
         {
           "answer": "Oui. Vocdoni app est conforme au RGPD.",
           "question": "Vocdoni est-il conforme au RGPD ?"
+        },
+        {
+          "question": "Vocdoni est-il certifié en sécurité de l'information ?",
+          "answer": "Oui. Vocdoni est certifié ISO/IEC 27001 : un organisme de certification indépendant audite la manière dont nous protégeons les systèmes et les données derrière chaque vote."
         },
         {
           "answer": "Vocdoni app est hébergée dans l'UE.",
@@ -4135,6 +4139,10 @@
       "hybrid": {
         "answer": "Oui. Vocdoni prend en charge les votes à distance, en présentiel et hybrides, ce qui vous permet de gérer toute la participation depuis une source de vérité unique.",
         "question": "Puis-je aussi organiser des votes en présentiel ou hybrides ?"
+      },
+      "iso27001": {
+        "answer": "Oui. Vocdoni est certifié ISO/IEC 27001, la norme internationale de management de la sécurité de l'information. Un organisme de certification indépendant audite la manière dont nous protégeons les systèmes et les données derrière chaque vote, et notre politique de sécurité de l'information est publique.",
+        "question": "Vocdoni est-il certifié en sécurité de l'information ?"
       },
       "legal": {
         "answer": "Vocdoni produit, pour chaque élection, une piste d'audit complète et vérifiable de manière indépendante, ainsi qu'un document de résultats certifié. Pour la plupart des ordres professionnels, associations et coopératives en Europe, cela répond aux exigences techniques d'une élection en ligne valide. Si votre organisation a des exigences statutaires spécifiques, vérifiez-les avec votre conseiller juridique - et contactez-nous si vous avez besoin de documentation.",
@@ -4907,6 +4915,11 @@
         "content": "À l'AFA de l'Escola Collserola, l'association des familles d'élèves, nous voulions que l'élection du bureau touche toutes les familles, pas seulement celles qui pouvaient venir à l'assemblée. Chaque famille a ses contraintes : horaires de travail, jeunes enfants, déplacements... Avec Vocdoni, nous avons pu permettre à tout le monde de voter à distance, simplement et en toute sécurité.",
         "handle": "Membre du bureau · AFA Collserola",
         "title": "Le vote à distance pour que toutes les familles participent"
+      },
+      "18": {
+        "content": "Chez Henza, nous cherchions une plateforme de vote vérifiable, avec une interface en espagnol, pour les assemblées de nos clients. Avec Vocdoni, nous avons organisé deux votes pour une association de 76 membres, sans le moindre incident, et tous nos doutes ont été levés le jour même.",
+        "handle": "Fondateur · Henza",
+        "title": "Un vote vérifiable, sans incident et avec une assistance le jour même"
       }
     }
   },
@@ -4914,6 +4927,13 @@
     "description": "Des mouvements de terrain aux grandes institutions, découvrez comment Vocdoni transforme la prise de décision grâce à une technologie sûre, accessible et transparente.",
     "eyebrow": "Témoignages",
     "title": "De vraies histoires, un vrai impact"
+  },
+  "trust": {
+    "iso27001": {
+      "caption": "Management de la sécurité de l'information",
+      "label": "Certifié ISO/IEC 27001",
+      "status": "Certifié"
+    }
   },
   "use_cases_page": {
     "bottom_cta": {
@@ -5166,6 +5186,7 @@
       "title": "Organisez votre vote en ligne,",
       "title_highlight": "en toute confiance",
       "trust_gdpr": "Conforme au RGPD",
+      "trust_iso": "Certifié ISO 27001",
       "trust_legal": "Preuve juridique"
     },
     "target_users": {

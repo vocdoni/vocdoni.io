@@ -120,7 +120,10 @@ describe('Head meta tags', () => {
       },
     })
 
-    expect(node(html, 'Article')).toMatchObject({ datePublished: '2026-08-26', dateModified: '2026-12-14' })
+    expect(node(html, 'Article')).toMatchObject({
+      datePublished: '2026-08-26T00:00:00.000Z',
+      dateModified: '2026-12-14T00:00:00.000Z',
+    })
     expect(node(html, 'FAQPage')?.mainEntity[0].acceptedAnswer.text).toBe(
       'With 120 members, more than half is 61. See the calculator.'
     )
@@ -148,7 +151,10 @@ describe('Head meta tags', () => {
       },
     })
 
-    expect(node(html, 'Article')).toMatchObject({ datePublished: '2026-12-14', dateModified: '2026-12-14' })
+    expect(node(html, 'Article')).toMatchObject({
+      datePublished: '2026-12-14T00:00:00.000Z',
+      dateModified: '2026-12-14T00:00:00.000Z',
+    })
     expect(node(html, 'FAQPage')?.mainEntity[0]).toMatchObject({
       name: 'How many votes is two thirds of 100?',
       acceptedAnswer: { text: 'It is 67. Try the calculator.' },
@@ -156,7 +162,8 @@ describe('Head meta tags', () => {
   })
 
   it('leaves learn guides without dates undated', () => {
-    const article = node(renderHead({ locale: 'en', urlLogical: '/learn/anonymous-voting-explained' }), 'Article')
+    const article = node(renderHead({ locale: 'en', urlLogical: '/learn/unknown-guide' }), 'Article')
+    expect(article).toBeDefined()
     expect(article?.datePublished).toBeUndefined()
   })
 

@@ -3592,7 +3592,7 @@
           "title": "Open source per impostazione predefinita"
         },
         "privacy": {
-          "description": "La piattaforma è pensata per organizzazioni attente alla privacy che hanno bisogno di processi conformi al GDPR, tracce di audit chiare e una documentazione elettorale comprensibile per gli stakeholder.",
+          "description": "Vocdoni è certificata ISO/IEC 27001 per la gestione della sicurezza delle informazioni, e la piattaforma è pensata per organizzazioni attente alla privacy che hanno bisogno di processi conformi al GDPR, tracce di audit chiare e una documentazione elettorale comprensibile per gli stakeholder.",
           "title": "Privacy e prontezza legale"
         },
         "verifiability": {
@@ -3653,6 +3653,10 @@
         {
           "answer": "Sì. Vocdoni app è conforme al GDPR.",
           "question": "Vocdoni è conforme al GDPR?"
+        },
+        {
+          "question": "Vocdoni è certificata per la sicurezza delle informazioni?",
+          "answer": "Sì. Vocdoni è certificata ISO/IEC 27001: un ente di certificazione indipendente verifica come proteggiamo i sistemi e i dati dietro ogni voto."
         },
         {
           "answer": "Vocdoni app è ospitata nell'UE.",
@@ -4130,6 +4134,10 @@
       "hybrid": {
         "answer": "Sì. Vocdoni supporta votazioni a distanza, in presenza e ibride, permettendoti di gestire tutta la partecipazione tramite un unico registro affidabile.",
         "question": "Posso organizzare anche votazioni in presenza o ibride?"
+      },
+      "iso27001": {
+        "answer": "Sì. Vocdoni è certificata ISO/IEC 27001, lo standard internazionale per la gestione della sicurezza delle informazioni. Un ente di certificazione indipendente verifica come proteggiamo i sistemi e i dati dietro ogni voto, e la nostra politica di sicurezza delle informazioni è pubblica.",
+        "question": "Vocdoni è certificata per la sicurezza delle informazioni?"
       },
       "legal": {
         "answer": "Vocdoni produce una traccia di audit completa e verificabile in modo indipendente, oltre a un verbale dei risultati certificato per ogni elezione. Per la maggior parte degli ordini professionali, delle associazioni e delle cooperative in Europa, questo soddisfa i requisiti tecnici per un'elezione online valida. Se la tua organizzazione ha requisiti statutari specifici, verificali con il tuo consulente legale - e contattaci se hai bisogno di documentazione.",
@@ -4902,6 +4910,11 @@
         "content": "All'AFA dell'Escola Collserola, l'associazione delle famiglie degli alunni, volevamo che l'elezione del consiglio direttivo arrivasse a tutte le famiglie, non solo a quelle che potevano venire all'assemblea. Ogni famiglia ha la sua situazione: orari di lavoro, bambini piccoli, spostamenti... Con Vocdoni siamo riusciti a far votare tutti a distanza, in modo semplice e sicuro.",
         "handle": "Membro del consiglio direttivo · AFA Collserola",
         "title": "Voto a distanza perché tutte le famiglie possano partecipare"
+      },
+      "18": {
+        "content": "In Henza cercavamo una piattaforma di voto verificabile e con interfaccia in spagnolo per le assemblee dei nostri clienti. Con Vocdoni abbiamo organizzato due votazioni per un'associazione di 76 soci, senza alcun problema, e ogni dubbio che abbiamo avuto è stato risolto in giornata.",
+        "handle": "Fondatore · Henza",
+        "title": "Voto verificabile, senza problemi e con assistenza in giornata"
       }
     }
   },
@@ -4909,6 +4922,13 @@
     "description": "Dai movimenti dal basso alle grandi istituzioni, scopri come Vocdoni trasforma il processo decisionale con tecnologia sicura, accessibile e trasparente.",
     "eyebrow": "Testimonianze",
     "title": "Storie reali, impatto reale"
+  },
+  "trust": {
+    "iso27001": {
+      "caption": "Gestione della sicurezza delle informazioni",
+      "label": "Certificata ISO/IEC 27001",
+      "status": "Certificata"
+    }
   },
   "use_cases_page": {
     "bottom_cta": {
@@ -5153,6 +5173,7 @@
       "title": "Gestisci la tua votazione online,",
       "title_highlight": "in piena fiducia",
       "trust_gdpr": "Conforme al GDPR",
+      "trust_iso": "Certificata ISO 27001",
       "trust_legal": "Validità legale"
     },
     "target_users": {
