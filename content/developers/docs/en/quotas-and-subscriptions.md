@@ -35,7 +35,7 @@ is not free), and publishing it answers `422` (error code `40176`).
 | --- | --- | --- |
 | SMS 2FA | `phone` in the census `twoFaFields` | Per eligible voter. |
 | Email 2FA | `email` in the census `twoFaFields` | Per eligible voter, for managed organizations only. |
-| Signed results certificate | `addOns.signedCertificate` | Per process. |
+| Signed results certificate | `addOns.signedCertificate` on a draft, or [bought after publishing](/developers/docs/voting-processes#buying-the-signed-certificate-after-publishing) | Per process, a flat price. |
 | Custom URL | `addOns.customUrl` | Once per organization. |
 | Branding | `addOns.branding` | Once per organization. |
 
@@ -166,13 +166,14 @@ see [Spend caps](/developers/docs/managed-organizations#spend-caps).
 
 | Status | Code | Meaning |
 | --- | --- | --- |
-| `402` | `40178` | The organization's wallet does not cover the price or the census growth. `data` carries the quote, `balanceCents` and `shortfallCents`. |
+| `402` | `40178` | The organization's wallet does not cover the price, the census growth or a signed certificate bought after publishing. `data` carries the quote, `balanceCents` and `shortfallCents`. |
 | `402` | `40175` | Your integrator wallet does not cover a managed organization's debit (`data`: `requiredCents`, `availableCents`). |
 | `402` | `40183` | The debit would take a managed organization past its spend cap (`data`: `capCents`, `spentCents`, `requiredCents`). |
 | `402` | `40184` | Top up your wallet before creating another managed organization. |
 | `403` | `40174` | Your integrator organization cannot own processes; use a managed organization. |
 | `403` | `40181` | A managed organization has no wallet; its integrator pays. |
-| `409` | `40177` | The process's payment is in a state the request cannot act on: a checkout is open, or another draft holds an add-on it selects. |
+| `409` | `40177` | The process's payment is in a state the request cannot act on: a checkout is open, another draft holds an add-on it selects, or the process was refunded. |
+| `409` | `40910` | `POST /processes/{processId}/signed-certificate` was called on a draft. Select `addOns.signedCertificate` on the draft instead. |
 | `422` | `40176` | The census is above 50 000 voters and needs a custom quote. |
 
 > [!TIP] Check before your customer acts

@@ -379,6 +379,7 @@ const { totalCents, quoteRequired } = await client.elections.getPrice(processId)
 
 ```jsonc
 { "currency": "eur", "totalCents": 7460, "quoteRecommended": false, "quoteRequired": false,
+  "signedCertificatePaid": false,
   "lines": [ { "kind": "base", "description": "voting process (120 eligible voters)", "amountCents": 7460 } ] }
 ```
 
@@ -388,6 +389,45 @@ Branding and custom URL are charged **once per organization**: they are not pric
 organization paid them. While another draft's payment holds one that this draft selects, the price
 names that draft in `addOnsHeldBy` and publishing answers `409` (error code `40177`) until that payment
 completes or is cancelled.
+
+### Buying the signed certificate after publishing
+
+A draft selects the signed results certificate with `addOns.signedCertificate`. A process that is
+already published, open or ended, buys it with one call instead. The call debits the add-on's flat
+price from the payer's wallet and turns `addOns.signedCertificate` on. Admin only: a JWT, or an API key
+with `voting:write` whose user is an Admin.
+
+- **POST** `/processes/{processId}/signed-certificate`
+
+```bash
+curl "${auth[@]}" -X POST "$B/processes/$PROCESS/signed-certificate"
+```
+
+```jsonc
+{ "amountCents": 0, "currency": "eur" }   // 200 - already paid, nothing debited
+```
+
+> [!NOTE] Not in the SDK yet
+> `@vocdoni/api-client` does not wrap this endpoint yet. Call it with any HTTP client, sending your
+> key as the bearer token.
+
+`amountCents` is what the call debited. To know the amount beforehand, read the process price: on a
+published process `signedCertificatePaid` says whether the certificate is paid, and
+`signedCertificateDueCents`, present only while it is not, is what this call would debit. On a draft
+`signedCertificatePaid` is always `false`.
+
+No checkout is opened, and nothing is charged when the call is refused:
+
+- `409` (error code `40910`) - the process is a draft. Select the add-on with
+  `PUT /processes/{processId}` instead.
+- `402` (error code `40178`) - a standard organization's wallet does not cover it. Top the wallet up by
+  at least `data.shortfallCents` and call again.
+- `402` (error code `40175` or `40183`) - for a managed organization, your integrator wallet does not
+  cover it, or it would pass the organization's
+  [spend cap](/developers/docs/managed-organizations#spend-caps).
+- `409` (error code `40177`) - a checkout opened for the process is still open, or the process was
+  refunded.
+- `503` (error code `50302`) - the server is busy. Retry after the `Retry-After` delay.
 
 ## Publishing on-chain
 
