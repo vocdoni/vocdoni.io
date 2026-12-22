@@ -166,7 +166,12 @@ The voter's code lives **15 minutes** and can be sent at most once a **minute** 
   the wait, step 0 and the resend answer `401` (error code `40103`) with `data.coolDownTime`, the
   milliseconds left: show a countdown, and keep the code screen open, as the code already sent still
   works. Past **15 sends** in 24 hours, they answer `400` (error code `40017`) with `data.retryAfter`,
-  the seconds until the oldest send ages out.
+  the seconds until the oldest send ages out. Both refusals also set a `Retry-After` header, in whole
+  seconds, which browser clients can read.
+- **A successful step 0 or resend says when the next send is allowed.** Its `coolDownTime` is the
+  milliseconds until the code can be sent again to that contact: `0` means now, and an absent field
+  means no resend is possible (no code is pending, its resends are spent, or the 24-hour cap is
+  reached). Count down from it rather than from a fixed minute.
 
 Step 1 (and the resend, for `40106`) tells a wrong code from one that needs a new code:
 
@@ -390,7 +395,10 @@ import { ElectionProvider } from '@vocdoni/react-providers'
   [React reference]({{SDK_URL}}/blob/main/skills/vocdoni-integrator-sdk/references/react.md).
 - Building your own login instead? `useElectionAuth()` exposes `auth0`, `auth1`, `resend` and
   `challengePending`, which is `true` from a 2FA `auth0()` until `auth1()` confirms the code - show
-  the code step only while it is set.
+  the code step only while it is set. From `@vocdoni/react-providers` 4.6.0, `auth0` and `resend`
+  resolve to the server's `coolDownTime` (see [One-time codes](#one-time-codes)).
+- From react-components 4.7.0 the code step counts the resend button down from that `coolDownTime`,
+  and words the `40104` to `40107` refusals.
 
 The provider's `vote(encodedBallots, memos?)` signs and relays only the questions the voter can vote
 right now: open, eligible and not yet voted. Paused, upcoming, ended and ineligible questions are
@@ -401,6 +409,19 @@ front, before any single-use CSP signature is spent. In `@vocdoni/react-componen
 reserved `memo.0`, `memo.1`, ... fields in the questions form collects them automatically - no memo
 input is rendered by default, you add one where you want it. See the
 [SDK quickstart](/developers/docs/sdk-quickstart) and the [SDK repository]({{SDK_URL}}).
+
+From `@vocdoni/react-providers` 4.5.0:
+
+- `vote()` takes a third argument, `{ only: string[] }`, naming the question ids this call sends. The
+  other questions are neither signed nor sent and stay answerable by a later call. When every named
+  question is already on chain it throws `QuestionsAlreadyVotedError`.
+- `droppedQuestions` lists the questions the last `vote()` skipped although they were given a ballot,
+  because they were not votable at that moment or the CSP refused to sign them, each with its reason.
+
+The questions form in `@vocdoni/react-components` shows a [blank choice](#blank-votes) from 4.5.0:
+ticking it clears the other picks and skips the minimum, its card carries `data-choice-blank`, and its
+results row `data-blank`. From 4.6.0 a secret multichoice blank group shows as one option, which needs
+`@vocdoni/ballot` 1.6.0 or later installed next to it.
 
 ## Casting a multi-question process in one batch
 
@@ -748,15 +769,36 @@ holds `reason` or `ballots`, never both:
 
 ```jsonc
 // 401 from sign-batch with three ballots; the second and third are refused.
-// The message names only the first refusal; read `data` for the cause.
-{ "code": 40001, "error": "authentication required: question is not open for voting",
+// The message names only the first refusal and its index; read `data` for the cause.
+{ "code": 40001, "error": "authentication required: question is not open for voting: at index 1",
   "data": { "ballots": [
     { "index": 1, "upstreamId": "<upstreamId 2>", "reason": "paused" },
     { "index": 2, "upstreamId": "<upstreamId 3>", "reason": "not_eligible" } ] } }
 ```
 
+A single `sign` returns the same message without the `: at index N` suffix.
+
 A refused batch signs nothing and spends no signature. Drop the refused ballots and resend the rest;
 a refusal that is temporary in the table above can be retried unchanged later.
+
+With the SDK, `signRefusal(err)` from `@vocdoni/api-client` (2.11.0 on) reads that `data` from the
+thrown error, whichever of the four calls it came from, and returns `undefined` when the error carries
+none. Its result is typed as `SignRefusalData`, with `SignRefusal` entries and `SignRefusalReason`
+reasons, all from `@vocdoni/api-types`:
+
+```ts
+import { signRefusal } from '@vocdoni/api-client'
+
+try {
+  await client.elections.signBatch(processId, { authToken, ballots })
+} catch (err) {
+  const refusal = signRefusal(err)
+  if (!refusal) throw err
+  if (refusal.reason) throw err // the whole request was refused
+  const refused = new Set(refusal.ballots?.map((b) => b.upstreamId))
+  // sign again without the ballots whose upstreamId is in `refused`
+}
+```
 
 ## Doing the signing yourself
 

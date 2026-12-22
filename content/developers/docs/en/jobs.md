@@ -133,18 +133,38 @@ then.
 `publish_voting_process`, `set_process_status`, `set_process_end_date` and `set_process_census` send
 transactions signed with the organization's key. They usually finish within two blocks. A transaction
 the chain drops leaves the job `pending` for up to about 15 minutes (about 30 minutes when a publish is
-involved), so do not time these jobs out earlier. The request that creates the job can be refused
-before any transaction is sent: `409` code `40905` when the question already has a change not confirmed
-yet (retry after a few seconds), and `503` code `50303` after a 10 s lock wait (`Retry-After: 10`) or while
-the organization recovers a dropped transaction, which lasts 15 to 30 minutes (`Retry-After: 60`).
+involved), so do not time these jobs out earlier. With the SDK, pass `client.jobs.waitFor` a
+`timeoutMs` of at least 35 minutes: its default is 5.
 
-A transaction that fails is reported on the job entry (in `errors`, and as the question's `error`):
+Whether the request that creates the job can be refused as busy depends on the job:
+
+- `set_process_status` and `set_process_end_date` submit their transactions during the request, so it
+  can be refused before anything is sent: `409` code `40905` when the question already has a change
+  not confirmed yet (retry after a few seconds), and `503` code `50303` after a 10 s lock wait
+  (`Retry-After: 10`) or while the organization recovers a dropped transaction, which can take up to
+  about 30 minutes (`Retry-After: 60`).
+- `publish_voting_process` sends nothing during the request, so it never answers `40905`. Its `503`
+  is `50302` while the wallet or the census is locked by another request, or `50303` only while the
+  organization recovers a dropped transaction.
+- `set_process_census` waits in the background until the organization is free, so its request is
+  never refused as busy.
+
+A transaction that fails is reported in the job's `result.questions`, as that question's `error`:
 
 - `rejected by the chain: <reason>`: the chain refused it. This is final; do not resend unchanged.
 - `transaction not sent, retry`: it never left the server. Sending the request again may succeed.
 - `not mined: another transaction took its nonce`, `not mined in time`, or `dropped behind another
   transaction, send the request again`: the chain never included it. Check the process state, then send
   the request again if the change is still needed.
+
+Read these from `result.questions[].error`, not from the top-level `errors`, which holds a summary:
+
+| Job | Top-level `errors` |
+| --- | --- |
+| `set_process_status` | `n of m questions failed to change status` |
+| `set_process_end_date` | `n of m questions failed; send the same endDate again to finish the rest` |
+| `set_process_census` | `n of m census resizes failed: question <id>: <message>; ...`, the only one that repeats the messages above |
+| `publish_voting_process` | Its own failure reasons (see [Publish jobs](#publish-jobs)), never the messages above |
 
 ## Census-update jobs
 

@@ -453,8 +453,8 @@ fi
 ```
 ```ts
 // Publishes and polls the job; throws JobFailedError if the publish fails.
-// The wait gives up after 60s by default while the publish carries on; allow longer.
-await client.elections.publishAndWait(processId, { timeoutMs: 5 * 60_000 })
+// It waits for as long as the publish takes; pass timeoutMs to give up earlier.
+await client.elections.publishAndWait(processId)
 ```
 :::
 
@@ -509,10 +509,10 @@ curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/questions/status" -d '{"status":
 // draft: the same shape you passed to create. initialStatus is not in the SDK types yet, so cast;
 // the client sends it through as is
 await client.elections.update(processId, { ...draft, initialStatus: 'PAUSED' } as typeof draft)
-await client.elections.publishAndWait(processId, { timeoutMs: 5 * 60_000 })
+await client.elections.publishAndWait(processId)
 // later, open the vote on every published question
 const { jobId } = await client.elections.bulkSetQuestionStatus(processId, { status: 'READY' })
-await client.jobs.waitFor(jobId)
+await client.jobs.waitFor(jobId, { timeoutMs: 35 * 60_000 }) // see Changing status
 ```
 :::
 
@@ -544,7 +544,7 @@ curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/census" -d '{"memberIds":["<id1>
 ```
 ```ts
 const { added, jobId } = await client.elections.addCensusMembers(processId, ['<id1>', '<id2>'])
-if (jobId) await client.jobs.waitFor(jobId) // the on-chain resize
+if (jobId) await client.jobs.waitFor(jobId, { timeoutMs: 35 * 60_000 }) // the on-chain resize
 ```
 :::
 
@@ -672,14 +672,14 @@ JSON
 ```ts
 // one question
 const { jobId } = await client.elections.setQuestionStatus(processId, questionId, 'ENDED')
-await client.jobs.waitFor(jobId)
+await client.jobs.waitFor(jobId, { timeoutMs: 35 * 60_000 })
 
 // many questions (omit "questions" to target all published questions)
 const bulk = await client.elections.bulkSetQuestionStatus(processId, {
   status: 'ENDED',
   questions: [{ id: questionId }],
 })
-await client.jobs.waitFor(bulk.jobId)
+await client.jobs.waitFor(bulk.jobId, { timeoutMs: 35 * 60_000 })
 ```
 :::
 
@@ -689,12 +689,17 @@ await client.jobs.waitFor(bulk.jobId)
 
 Two transient refusals send nothing, so the same request is safe to repeat:
 
-- `409` code `40905`: a question already has a change that is not confirmed yet. Retry after a few seconds.
+- `409` code `40905` (`ApiErrorCode.QuestionChangePending` in the SDK): a question already has a change
+  that is not confirmed yet. Retry after a few seconds.
 - `503` code `50303`: the organization's transactions stayed busy for 10 s (`Retry-After: 10`), or it is
-  recovering a dropped transaction, for 15 to 30 minutes (`Retry-After: 60`). Retry after the delay.
+  recovering a dropped transaction, which can take up to about 30 minutes (`Retry-After: 60`). Retry
+  after the delay.
 
 These transactions usually finish within two blocks, but a dropped one keeps the job `pending` for up to
-about 15 minutes. Do not time the job out earlier (see [Jobs](/developers/docs/jobs#organization-transaction-jobs)).
+about 15 minutes, or about 30 while the organization recovers a dropped publish transaction. Do not
+time the job out earlier (see [Jobs](/developers/docs/jobs#organization-transaction-jobs)).
+`client.jobs.waitFor` gives up after 5 minutes by default, so the snippets above pass a `timeoutMs` of
+35 minutes; do the same for the job of a [census change](#managing-a-published-census).
 
 > [!TIP] Reading results
 > Each question tallies independently. See [Results](/developers/docs/results) for the per-question
@@ -716,8 +721,8 @@ curl "${auth[@]}" -X PUT "$B/processes/$PROCESS/endDate" -d '{"endDate":"2027-07
 
 > [!NOTE] Not in the SDK yet
 > `@vocdoni/api-client` does not wrap this endpoint yet. Call it with any HTTP client, sending your
-> bearer token, and poll the job with `client.jobs.waitFor(jobId, { timeoutMs: 10 * 60_000 })`: it
-> mines one transaction per open question, about a minute each, so the 60 s default is too short.
+> bearer token, and poll the job with `client.jobs.waitFor(jobId, { timeoutMs: 35 * 60_000 })`: a
+> dropped transaction can keep the job `pending` well past the 5 minute default.
 
 `endDate` is RFC 3339 (any offset; stored in UTC, truncated to seconds). The request is refused with a
 `400` unless:
@@ -739,7 +744,8 @@ request again and the questions already done are no-ops. Other errors:
 - `500`: no job was created, so retrying is safe;
 - `409`: `40905` a question already has a change that is not confirmed yet; retry after a few seconds;
 - `503`: `50303` the organization's transactions stayed busy for 10 s, or it is recovering a dropped
-  transaction (`Retry-After: 10` or `60`); or `50301` the transaction queue is full. Nothing was sent, so retry.
+  transaction, which can take up to about 30 minutes (`Retry-After: 10` or `60`); or `50301` the
+  transaction queue is full. Nothing was sent, so retry.
 
 The job usually finishes within two blocks, but a dropped transaction keeps it `pending` for up to about
 15 minutes, so do not time it out earlier.
