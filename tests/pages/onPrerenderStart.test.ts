@@ -1,48 +1,57 @@
 import { describe, expect, it } from 'vitest'
 
-import { localeDefault, locales } from '@/locales'
+import { locales } from '@/locales'
 import { onPrerenderStart } from '@/pages/+onPrerenderStart'
 
 describe('onPrerenderStart', () => {
-  it('keeps unprefixed compatibility routes and adds all prefixed locales', async () => {
+  it('emits only locale-prefixed pages (no unprefixed compat stubs)', async () => {
     const result = await onPrerenderStart({
       pageContexts: [{ urlOriginal: '/contact' }],
     } as any)
 
     const pageContexts = result.prerenderContext.pageContexts
-    expect(
-      pageContexts.some(
-        (item: { isCompatibilityRedirect?: boolean; urlOriginal: string }) =>
-          item.urlOriginal === '/contact' && item.isCompatibilityRedirect === true
-      )
-    ).toBe(true)
+
+    // No unprefixed compat redirect page should be emitted.
+    expect(pageContexts.some((item: { urlOriginal: string }) => item.urlOriginal === '/contact')).toBe(false)
+
+    // One locale-prefixed page per locale.
+    expect(pageContexts).toHaveLength(locales.length)
     locales.forEach((locale) => {
       const pageContext = pageContexts.find(
-        (item: { isCompatibilityRedirect?: boolean; locale: string }) =>
-          item.locale === locale && item.isCompatibilityRedirect === false
+        (item: { urlOriginal: string }) => item.urlOriginal === `/${locale}/contact`
       )
-      expect(pageContext?.urlOriginal).toBe(`/${locale}/contact`)
+      expect(pageContext).toBeDefined()
+      expect(pageContext?.isCompatibilityRedirect).toBe(false)
+      expect(pageContext?.locale).toBe(locale)
     })
   })
 
-  it('keeps the root compatibility route and adds locale roots without extra segments', async () => {
+  it('emits locale roots without extra segments for the home page', async () => {
     const result = await onPrerenderStart({
       pageContexts: [{ urlOriginal: '/' }],
     } as any)
 
     const pageContexts = result.prerenderContext.pageContexts
-    expect(
-      pageContexts.some(
-        (item: { isCompatibilityRedirect?: boolean; urlOriginal: string }) =>
-          item.urlOriginal === '/' && item.isCompatibilityRedirect === true
-      )
-    ).toBe(true)
+
+    // No unprefixed root should be emitted.
+    expect(pageContexts.some((item: { urlOriginal: string }) => item.urlOriginal === '/')).toBe(false)
+
+    expect(pageContexts).toHaveLength(locales.length)
     locales.forEach((locale) => {
-      const pageContext = pageContexts.find(
-        (item: { isCompatibilityRedirect?: boolean; locale: string }) =>
-          item.locale === locale && item.isCompatibilityRedirect === false
-      )
-      expect(pageContext?.urlOriginal).toBe(`/${locale}`)
+      const pageContext = pageContexts.find((item: { urlOriginal: string }) => item.urlOriginal === `/${locale}`)
+      expect(pageContext).toBeDefined()
+      expect(pageContext?.locale).toBe(locale)
     })
+  })
+
+  it('still emits a single unprefixed shell for keystatic', async () => {
+    const result = await onPrerenderStart({
+      pageContexts: [{ urlOriginal: '/keystatic' }],
+    } as any)
+
+    const pageContexts = result.prerenderContext.pageContexts
+    expect(pageContexts).toHaveLength(1)
+    expect(pageContexts[0].urlOriginal).toBe('/keystatic')
+    expect(pageContexts[0].isCompatibilityRedirect).toBe(false)
   })
 })

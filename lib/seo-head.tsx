@@ -1,6 +1,5 @@
 import { stripBrandSuffix } from '@/lib/brand'
 import { DEVELOPERS_SKILLS_URL, DEVELOPERS_SWAGGER_URL } from '@/lib/developers'
-import { getCompatibilityRedirectTarget } from '@/lib/localeRedirect'
 import { withTrailingSlash } from '@/lib/url-form'
 import { localeDefault, locales } from '@/locales'
 import type { PageContext } from 'vike/types'
@@ -53,16 +52,6 @@ const getLogicalPath = (pageContext: PageContext) => {
 
   const pageId = pageContext.pageId.replace(/^\/pages/, '') || '/'
   return pageId === '/index' ? '/' : pageId
-}
-
-const isCompatibilityRedirectPage = (pageContext: PageContext) => {
-  if ((pageContext as any).isCompatibilityRedirect !== undefined) {
-    return Boolean((pageContext as any).isCompatibilityRedirect)
-  }
-
-  const urlPathname = getUrlPathname(pageContext)
-  if (!urlPathname) return false
-  return !hasLocalePrefix(urlPathname)
 }
 
 const toAbsoluteUrl = (baseUrl: string, value?: string) => {
@@ -284,7 +273,6 @@ const buildBlogPostingSchema = (
 
 export function HeadTags(pageContext: PageContext) {
   const is404 = Boolean(pageContext.is404)
-  const isCompatibilityRedirect = isCompatibilityRedirectPage(pageContext) && !is404
   const locale = getLocale(pageContext)
   const urlLogical = getLogicalPath(pageContext)
   const siteUrl = SITE_URL.endsWith('/') ? SITE_URL.slice(0, -1) : SITE_URL
@@ -528,15 +516,6 @@ export function HeadTags(pageContext: PageContext) {
       ? buildBlogPostingSchema(blogPost!, siteUrl, canonicalUrl, { image: ogImageUrl, logo: organizationLogoUrl })
       : null,
   ].filter(Boolean)
-
-  if (isCompatibilityRedirect) {
-    return (
-      <>
-        <meta name='robots' content='noindex,follow' />
-        <meta httpEquiv='refresh' content={`0;url=${getCompatibilityRedirectTarget(urlLogical)}`} />
-      </>
-    )
-  }
 
   if (is404) {
     return (

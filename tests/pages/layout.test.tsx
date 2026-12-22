@@ -39,7 +39,6 @@ describe('Layout', () => {
       initialI18nStore: { en: { common: {} } },
       locale: 'en',
       urlLogical: '/',
-      isCompatibilityRedirect: false,
     })
 
     const html = renderToStaticMarkup(
@@ -53,14 +52,12 @@ describe('Layout', () => {
     expect(html).not.toContain('pt-20')
   })
 
-  it('renders a redirect-only shell for compatibility routes', () => {
+  it('never renders a compat-redirect shell (CDN redirects replace it)', () => {
     mockedUsePageContext.mockReturnValue({
       initialLocale: 'en',
       initialI18nStore: { en: { common: {} } },
       locale: 'en',
       urlLogical: '/privacy',
-      isCompatibilityRedirect: true,
-      is404: false,
     })
 
     const html = renderToStaticMarkup(
@@ -69,8 +66,8 @@ describe('Layout', () => {
       </Layout>
     )
 
-    expect(html).toContain('data-compatibility-redirect="true"')
-    expect(html).toContain('window.location.replace(targetUrl)')
-    expect(html).not.toContain('data-testid="navbar"')
+    // The CompatibilityRedirectLayout has been removed; full layout is always rendered.
+    expect(html).not.toContain('data-compatibility-redirect')
+    expect(html).toContain('id="main-content"')
   })
 })
