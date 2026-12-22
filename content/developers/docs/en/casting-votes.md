@@ -735,6 +735,11 @@ const receipts = await client.elections.signInfo(processId, { authToken })
 ```
 :::
 
+`hasSigned` turns true once the CSP has signed the voter's ballot for the question. `hasVoted` turns
+true only once the vote is found on chain, so it lags behind `hasSigned` until the vote is mined. On an
+[anonymous census](/developers/docs/census#anonymous-voting) `hasVoted` is always `false`, because the
+CSP never learns the nullifier: there, `hasSigned` is the only signal that the voter has voted.
+
 Looking up whether specific members voted is an admin task, not a voter one:
 
 - **GET** `/processes/{processId}/participants`
