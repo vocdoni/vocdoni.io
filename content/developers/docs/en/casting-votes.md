@@ -1,13 +1,15 @@
 ---
 title: Casting votes
-lead: How a voter actually votes - authenticate once against the process census, get the credential service to sign a ballot per question, then relay the signed envelope. The SDK's voting package does the signing for you; the SaaS forwards the ballot without ever decoding it.
+lead: How a voter actually votes - authenticate once against the process census, get the credential service to sign a ballot per question, then relay the signed envelope. The SDK's voting package does the signing for you; the SaaS relays the ballot, reading a plaintext one only to check it follows the question's rules, while an encrypted one stays sealed.
 group: core_concepts
 order: 45
 skill: vocdoni-integrator-sdk
 ---
 
 Casting a vote is the only step with client-side cryptography. Everything else in the API is a plain
-REST call; here the voter signs their own ballot so the SaaS never sees how they voted. The SDK's
+REST call; here the voter signs their own ballot, and the SaaS only relays it: it reads a plaintext
+ballot to [check it follows the question's rules](#relay-ballot-checks), and cannot read the ballot of
+a `secretUntilTheEnd` question, which stays sealed until the question ends. The SDK's
 voting package, `@vocdoni/api-voting`, does that cryptography for you: it generates the ephemeral
 key, builds and signs the protobuf vote envelope, and relays it. Start with it below; if you would
 rather implement the signing yourself, the raw flow is at the
@@ -22,7 +24,9 @@ process, then **signs and relays a ballot per question** they are eligible for.
    (including a [member password](#password-censuses)) and/or a one-time code sent to their
    `email`/`phone` (a 2FA census needs no auth fields). Success
    yields a token bound to the process. Leaving a required auth field or the contact for the code
-   empty is refused with `400` (error code `40005`).
+   empty is refused with `400` (error code `40005`). On a process whose questions are **all**
+   canceled, both auth steps and the resend answer `401` (error code `40001`, "process is
+   canceled") before any code is sent; one canceled question among open ones changes nothing.
 2. **Sign per question** - for each question, the credential service (CSP) signs the
    voter's ephemeral voting address for **that question's election**. It refuses unless the voter is
    in the question's [eligibility subset](/developers/docs/census#per-question-eligibility). Signatures
@@ -86,7 +90,7 @@ const { authToken } = await client.elections.authStep0(processId, { memberNumber
 // 2. Check where the voter stands - census membership plus, per question,
 //    eligibility and that question's on-chain election id (upstreamId).
 const { belongsToProcess, questions } = await client.elections.check(processId, { authToken })
-const question = questions.find((q) => q.canVote && !q.hasVoted)
+const question = questions.find((q) => q.canVote && q.votableNow !== false && !q.hasVoted)
 if (!belongsToProcess || !question?.upstreamId) throw new Error('nothing to vote on')
 
 // 3. Fresh ephemeral key per ballot; the CSP signs its address for this
@@ -119,6 +123,11 @@ from steps 1 and 2 are reused across all of them, but each ballot needs a **fres
 they can use to [verify their vote on chain](#verifying-a-vote-on-chain). Once a question ends,
 read its tally from [Results](/developers/docs/results).
 
+A relayed vote can wait a while for its block, so `client.jobs.waitFor` (from `@vocdoni/api-client`
+2.8.0) waits up to 5 minutes by default, backing off between polls, and retries transient failures
+(network errors, `429`, `502`, `503`, `504`) instead of reporting the vote as failed. Tune it with
+`timeoutMs`, `maxIntervalMs` and `maxFailingMs`.
+
 > [!TIP] Multi-question processes: batch the signing and the relay
 > Signing and relaying question by question leaves a window in which some ballots are on chain and
 > the rest are not - a crash mid-loop leaves the voter half-voted. For multi-question processes the
@@ -131,15 +140,63 @@ read its tally from [Results](/developers/docs/results).
 > When the census verifies voters by `email`/`phone`, step 0 sends a one-time code and returns a
 > pending token. Confirm it before signing:
 > `client.elections.authStep1(processId, { authToken, authData: ['123456'] })`. Need a new code?
-> `client.elections.resend(processId, { authToken })`.
+> `client.elections.resend(processId, { authToken })`. See [One-time codes](#one-time-codes) for its limits.
+>
+> SMS codes to some countries are delivered through Twilio Verify, so they arrive from Twilio's sender
+> and with Twilio's wording rather than Vocdoni's. Do not tell voters to expect a particular sender or
+> text.
+
+> [!TIP] Testing SMS codes on staging
+> Staging sends no SMS to phone numbers starting with `+442079460`, `+34600000` or `+5511900000`: the
+> code for such a number is its **last 6 digits** (`+442079460123` gets `460123`). Cooldowns, caps,
+> expiry and resends behave as for real numbers, so you can test the whole SMS flow, wrong and expired
+> codes included, without a handset. Production ignores these prefixes.
+
+### One-time codes
+
+The voter's code lives **15 minutes** and can be sent at most once a **minute** to one contact.
+
+- **Repeating step 0 reuses the pending code.** A voter who reloads the page and identifies again
+  gets a new token for the same code, so the code already in their inbox still works; the code is
+  sent again only once the minute has passed. A code with less than a minute left, or with its
+  resends spent, is replaced by a new one instead.
+- **A resend sends the same code**, never a new one. A code takes **3** resends, repeated step 0
+  requests included; then the resend answers `400` (error code `40017`) without `data.retryAfter`,
+  and the voter repeats step 0 for a new code.
+- **Sends are spaced and capped per voter and process.** The first three sends wait only the minute;
+  each further send, and every 5 wrong codes, doubles the wait from 2 minutes up to an hour. Inside
+  the wait, step 0 and the resend answer `401` (error code `40103`) with `data.coolDownTime`, the
+  milliseconds left: show a countdown, and keep the code screen open, as the code already sent still
+  works. Past **15 sends** in 24 hours, they answer `400` (error code `40017`) with `data.retryAfter`,
+  the seconds until the oldest send ages out. Both refusals also set a `Retry-After` header, in whole
+  seconds, which browser clients can read.
+- **A code that cannot be delivered is refused, not sent.** When the service has no email or SMS
+  provider for the voter's channel, or cannot reach their phone number, step 0 and the resend answer
+  `400` (error code `40025`). Waiting does not help: the voter needs another contact.
+- **A successful step 0 or resend says when the next send is allowed.** Its `coolDownTime` is the
+  milliseconds until the code can be sent again to that contact: `0` means now, and an absent field
+  means no resend is possible (no code is pending, its resends are spent, or the 24-hour cap is
+  reached). Count down from it rather than from a fixed minute.
+
+Step 1 (and the resend, for `40106`) tells a wrong code from one that needs a new code:
+
+| Code | Meaning | What to do |
+|---|---|---|
+| `40104` | Wrong code | Let the voter retry with the same token |
+| `40105` | 5 wrong attempts: the code is locked, the right one included | Repeat step 0 for a new code |
+| `40106` | The code or the token expired, or the code was already used | Repeat step 0 for a new code |
+| `40107` | The code is from an earlier message that expired | Ask for the code in the latest message, same token |
+
+All four answer `401`.
 
 ### Password censuses
 
 When the census `authFields` include `password`, step 0 also takes `password`: the same
 [client hash](/developers/docs/members-and-groups#member-passwords) the organization set, computed
-from what the voter types and the process's `orgAddress`. The public process read returns that address
-without the `0x`, which the hash's canonical form adds back. The plaintext never leaves the voter's
-device.
+from what the voter types and the process's `orgAddress`. The raw process read returns that address
+without the `0x`, and `client.elections.get()` returns it `0x`-prefixed and lowercase (from
+`@vocdoni/api-client` 2.8.0); the hash's canonical form accepts either. The plaintext never leaves the
+voter's device.
 
 ```ts
 import { hashMemberPassword } from '@vocdoni/api-client' // from 2.7.0
@@ -171,6 +228,48 @@ const { authToken } = await client.elections.authStep0(processId, {
 `AuthRequest.password` and `OrgMember.hasPassword` are typed from `@vocdoni/api-types` 2.4.0, and
 `auth0` from `@vocdoni/react-providers` forwards `password` unchanged.
 
+The voter-auth refusals are typed in the SDK (from `@vocdoni/api-client` 2.8.0): `isApiError` narrows the
+error and its `data` by `ApiErrorCode` - `CspAuthFailed` (`40802`), `VerificationMaxAttempts`
+(`40017`, `data.retryAfter` in seconds), `AttemptCooldown` (`40103`, `data.coolDownTime` in
+milliseconds) and `ZeroWeightVoter` (`40801`):
+
+```ts
+import { ApiErrorCode, isApiError } from '@vocdoni/api-client'
+
+try {
+  await client.elections.authStep0(processId, { memberNumber: 'A-101', password })
+} catch (err) {
+  if (isApiError(err, ApiErrorCode.VerificationMaxAttempts)) {
+    showRetryIn(err.data?.retryAfter) // seconds until the hour resets
+  } else if (isApiError(err, ApiErrorCode.CspAuthFailed)) {
+    showError('These credentials do not match any voter')
+  } else throw err
+}
+```
+
+### Certificate censuses
+
+On a [certificate census](/developers/docs/census#certificate-credential) (`census.certAuth: true`)
+the voter does not type their national ID: they prove it with a personal certificate through the
+Vocdoni certificate gateway, which returns a single-use `certCode` to the voting page. The page
+redeems it at step 0 with the PKCE `codeVerifier` whose challenge it sent to the gateway, plus the
+`email` or `phone` when the census has 2FA:
+
+```ts
+const { authToken, voterRef } = await client.elections.authStep0(processId, { certCode, codeVerifier })
+```
+
+- Typed login fields are refused on such a census (`400`, error code `40005`), and so is a `certCode`
+  sent to any other census.
+- An unknown, expired, used or foreign code, or a wrong verifier, answers `401` (error code `40802`)
+  and spends the code. A `40017` or `40103` refusal leaves it redeemable.
+- The response carries `voterRef`, a stable id of the voter on the process. `@vocdoni/react-providers`
+  binds a tab's pending votes to it, so a certificate voter gets them re-sent after a reload.
+- The gateway hands codes only to the voting pages it knows, so a custom voting page needs its origin
+  registered with Vocdoni first.
+
+Sign, check and relay are unchanged.
+
 ### Encrypted questions
 
 A question created with `secretUntilTheEnd` keeps its ballots sealed until it ends. Fetch its
@@ -199,8 +298,7 @@ the voter app finds the open choice and renders a text input for it without auth
 
 ```ts
 const { choices } = await client.elections.getQuestion(processId, question.questionId)
-// `openValue` is sent by the API but not yet in the SDK's Choice type; cast until it lands
-const openChoice = choices.find((c) => (c as { openValue?: boolean }).openValue)
+const openChoice = choices.find((c) => c.openValue)
 if (!openChoice) return // this question has no open-value choice
 
 const jobId = await voting.vote({
@@ -238,14 +336,101 @@ question, each on its own vote.
 > than plain text) rides through unchanged, and only a holder of your key can read it back from the
 > results.
 
-> [!TIP] Building with React
-> `@vocdoni/react-providers` wraps this whole flow in context providers and hooks that authenticate,
-> sign and relay for you. Its `vote(encodedBallots, memos?)` takes one optional memo per question and
-> validates the count and the byte cap up front, before any single-use CSP signature is spent. In
-> `@vocdoni/react-components`, registering reserved `memo.0`, `memo.1`, ... fields in the questions
-> form collects them automatically - no memo input is rendered by default, you add one where you want
-> it. See the [SDK repository]({{SDK_URL}}) and the
-> [SDK quickstart](/developers/docs/sdk-quickstart).
+### Blank votes
+
+A question can mark one choice [`blank`](/developers/docs/voting-types#blank-votes): its blank vote.
+The flag is on the public question read. A blank vote is a ballot that selects that choice and
+nothing else:
+
+| Question | Blank ballot |
+| --- | --- |
+| `singlechoice` | `[blank.value]`, as for any other choice. |
+| `multichoice` | One `0`/`1` field per choice, with `1` at the blank choice's position only. |
+| `multichoice` with `secretUntilTheEnd` | `1` on every field of the [blank group](/developers/docs/voting-types#blank-votes-on-secret-multichoice-questions), `0` elsewhere. |
+
+`@vocdoni/ballot` builds all three from the blank choice's value:
+
+```ts
+import { blankChoice, encodeQuestionBallot } from '@vocdoni/ballot'
+
+const fullQuestion = await client.elections.getQuestion(processId, question.questionId)
+const blank = blankChoice(fullQuestion)
+if (!blank) return // this question has no blank choice
+
+const jobId = await voting.vote({
+  // ...same options as above, plus:
+  choices: encodeQuestionBallot(fullQuestion, [blank.value]),
+})
+```
+
+- `blankChoice` and `isBlankSelection` are in `@vocdoni/ballot` from 1.5.0, and `decodeQuestionResults`
+  flags the blank row with `blank: true`. From 1.6.0 `encodeQuestionBallot` expands a blank vote to the
+  whole group, and the decoded results report a group as one row.
+- A blank vote is exempt from `minChoices`, but it cannot be mixed with other choices: the relay
+  refuses such a plaintext ballot with `400` (error code `40187`) - see
+  [Relay ballot checks](#relay-ballot-checks) - and `encodeQuestionBallot` throws before anything is
+  signed.
+
+### Building with React
+
+`@vocdoni/react-providers` wraps this whole flow in context providers and hooks that authenticate,
+sign and relay for you, and `@vocdoni/react-components` adds unstyled UI on top. `<CspAuth />`
+(react-components 4.1.0) is the packaged voter login: an Identify button opening a modal with the
+census fields, then the one-time code step (with resend and start over) on a 2FA census, and a Logout
+button once connected. Wrap a page's identify buttons in one `<CspAuthSession>` so they all resume the
+same step. The components throw outside a `<ComponentsProvider>` and read their labels through
+`react-i18next` - see the [SDK quickstart](/developers/docs/sdk-quickstart#building-with-react) for
+the full provider tree and the i18next setup:
+
+```tsx
+import { ComponentsProvider, CspAuth, CspAuthSession } from '@vocdoni/react-components'
+import { ElectionProvider } from '@vocdoni/react-providers'
+
+<ComponentsProvider>
+  <ElectionProvider id={processId}>
+    <CspAuthSession>
+      <CspAuth requireTerms terms={<>I accept the <a href='/terms'>terms</a></>} />
+    </CspAuthSession>
+  </ElectionProvider>
+</ComponentsProvider>
+```
+
+- A member [password](#password-censuses) is sent only as its `hashMemberPassword(orgAddress,
+  password)` hash, never in plaintext.
+- It does not handle [certificate censuses](#certificate-censuses): for those it renders nothing
+  until your app connects the voter, then only the Logout button.
+- Restyle or replace each piece through the `CspAuthTrigger`, `CspAuthLogout`, `CspAuthModal`,
+  `CspAuthIdentifyForm` and `CspAuthCodeForm` slots of `ComponentsProvider` - see the SDK's
+  [React reference]({{SDK_URL}}/blob/main/skills/vocdoni-integrator-sdk/references/react.md).
+- Building your own login instead? `useElectionAuth()` exposes `auth0`, `auth1`, `resend` and
+  `challengePending`, which is `true` from a 2FA `auth0()` until `auth1()` confirms the code - show
+  the code step only while it is set. From `@vocdoni/react-providers` 4.6.0, `auth0` and `resend`
+  resolve to the server's `coolDownTime` (see [One-time codes](#one-time-codes)).
+- From react-components 4.7.0 the code step counts the resend button down from that `coolDownTime`,
+  and words the `40104` to `40107` refusals.
+
+The provider's `vote(encodedBallots, memos?)` signs and relays only the questions the voter can vote
+right now: open, eligible and not yet voted. Paused, upcoming, ended and ineligible questions are
+skipped and stay answerable by a later call, so pass `[]` for them; when nothing is left to sign it
+throws `NoOpenQuestionError` (no open question) or `NoEligibleQuestionError` (none the voter is
+eligible for). It takes one optional memo per question and validates the count and the byte cap up
+front, before any single-use CSP signature is spent. In `@vocdoni/react-components`, registering
+reserved `memo.0`, `memo.1`, ... fields in the questions form collects them automatically - no memo
+input is rendered by default, you add one where you want it. See the
+[SDK quickstart](/developers/docs/sdk-quickstart) and the [SDK repository]({{SDK_URL}}).
+
+From `@vocdoni/react-providers` 4.5.0, `vote()` takes a third argument, `{ only: string[] }`, naming
+the question ids this call sends. The other questions are neither signed nor sent and stay answerable
+by a later call. When every named question is already on chain it throws `QuestionsAlreadyVotedError`.
+
+`droppedQuestions` lists the questions the last `vote()` skipped although they were given a ballot,
+each with its reason: from 4.4.0 those the fresh check reports as `votableNow: false`, and from 4.5.0
+also those the CSP refused to sign.
+
+The questions form in `@vocdoni/react-components` shows a [blank choice](#blank-votes) from 4.5.0:
+ticking it clears the other picks and skips the minimum, its card carries `data-choice-blank`, and its
+results row `data-blank`. From 4.6.0 a secret multichoice blank group shows as one option, which needs
+`@vocdoni/ballot` 1.6.0 or later installed next to it.
 
 ## Casting a multi-question process in one batch
 
@@ -260,7 +445,7 @@ import { JobFailedError } from '@vocdoni/api-client'
 import { EphemeralSigner, buildVoteTransaction } from '@vocdoni/api-voting'
 
 // One fresh ephemeral signer per question, then one sign call for all of them.
-const votable = questions.filter((q) => q.canVote && !q.hasVoted)
+const votable = questions.filter((q) => q.canVote && q.votableNow !== false && !q.hasVoted)
 const signers = new Map(votable.map((q) => [q.upstreamId!, new EphemeralSigner()]))
 const { signatures } = await client.elections.signBatch(processId, {
   authToken,
@@ -340,7 +525,9 @@ curl -X POST "$B/votes" \
 # -> 202 Accepted   { "jobId": "<jobId>" }
 ```
 
-The batch is validated synchronously and **enqueued all or nothing** - one undecodable envelope, a
+The batch is validated synchronously and **enqueued all or nothing** - one undecodable envelope, one
+ballot that breaks its question's rules (`400`, error code `40187`, see
+[Relay ballot checks](#relay-ballot-checks)), a
 batch spanning two organizations, or a queue without room for all of them rejects the call with
 nothing relayed (at most 100 votes per call; each envelope's body is capped at 8 KiB). The single
 `jobId` covers the whole batch as a `relay_votes` [job](/developers/docs/jobs) whose result reports
@@ -478,11 +665,19 @@ confirmation - the endpoint a receipt screen calls. It takes up to 100 nullifier
 of a multi-question process) and answers synchronously, per nullifier and in request order, whether
 the chain knows that vote:
 
+:::code-tabs
+
 ```bash
 curl -X POST "$B/votes/verify" \
   -H "Content-Type: application/json" \
   -d '{ "nullifiers": [ "<nullifier question 1>", "<nullifier question 2>" ] }'
 ```
+```ts
+// one nullifier per question; needs no API key
+const { votes } = await client.elections.verifyVotes([nullifier1, nullifier2])
+const confirmed = votes.every((vote) => vote.verified)
+```
+:::
 
 ```jsonc
 { "votes": [
@@ -493,7 +688,20 @@ curl -X POST "$B/votes/verify" \
 ] }
 ```
 
-`@vocdoni/api-client` does not wrap this endpoint yet - call it with any HTTP client; it needs no key.
+The endpoint needs no key. If the service cannot reach the chain it answers `500`, and
+`verifyVotes` throws, instead of reporting the votes as not found.
+
+To let the voter check a receipt themselves, link it to the block explorer. `explorerVoteUrl` builds
+that link from the process's own `chainId` (see
+[Networks and explorer links](/developers/docs/sdk-quickstart#networks-and-explorer-links)), and in
+React `<Voted />` already links each vote id there:
+
+```ts
+import { explorerVoteUrl } from '@vocdoni/api-client'
+
+const { chainId } = await client.elections.get(processId)
+const href = explorerVoteUrl(chainId, voteID) // undefined on an unknown chain
+```
 
 `verified: false` means the chain has no vote with that nullifier (yet) - right after relaying,
 poll the [job](/developers/docs/jobs) first and verify once it completes.
@@ -503,21 +711,23 @@ poll the [job](/developers/docs/jobs) first and verify once it completes.
 Public helpers let a UI show a voter where they stand without casting anything. Each identifies the
 voter by their verified `authToken`:
 
-- **POST** `/processes/{processId}/check` (`client.elections.check`) - voter status:
-  `belongsToProcess`, `weight`, and per question `{ questionId, upstreamId, canVote, hasVoted }`.
-  Ineligibility is `belongsToProcess: false` with a `200`, not an error.
-- **POST** `/processes/{processId}/weight` (`client.elections.weight`) - the voter's vote weight.
-- **POST** `/processes/{processId}/sign-info` (`client.elections.signInfo`) - the voter's receipts:
-  per **voted** question its `{ questionId, upstreamId, address, nullifier, at }`. On an
-  [anonymous census](/developers/docs/census#anonymous-voting) the entries omit `address` and
-  `nullifier` - the CSP never learns them.
+- **POST** `/processes/{processId}/check`
+- **POST** `/processes/{processId}/weight`
+- **POST** `/processes/{processId}/sign-info`
+
+| Endpoint | SDK method | Answers |
+| --- | --- | --- |
+| `/check` | `client.elections.check` | The voter's status: `belongsToProcess`, `weight`, and per question `{ questionId, upstreamId, canVote, votableNow, reason, hasSigned, hasVoted }` (see [Why a question is not votable](#why-a-question-is-not-votable)). Ineligibility is `belongsToProcess: false` with a `200`, not an error. |
+| `/weight` | `client.elections.weight` | The voter's vote weight. |
+| `/sign-info` | `client.elections.signInfo` | The voter's receipts: per **voted** question its `{ questionId, upstreamId, address, nullifier, at }`. On an [anonymous census](/developers/docs/census#anonymous-voting) the entries omit `address` and `nullifier` - the CSP never learns them. |
 
 :::code-tabs
 
 ```bash
 curl -X POST "$B/processes/$PROCESS/check" -d '{ "authToken": "<authToken>" }'
 # -> { "belongsToProcess": true, "weight": "1",
-#      "questions": [ { "questionId": "...", "upstreamId": "...", "canVote": true, "hasVoted": false } ] }
+#      "questions": [ { "questionId": "...", "upstreamId": "...", "canVote": true, "votableNow": false,
+#                       "reason": "not_started", "hasSigned": false, "hasVoted": false } ] }
 ```
 ```ts
 const { belongsToProcess, weight, questions } = await client.elections.check(processId, { authToken })
@@ -525,14 +735,96 @@ const receipts = await client.elections.signInfo(processId, { authToken })
 ```
 :::
 
+`hasSigned` turns true once the CSP has signed the voter's ballot for the question. `hasVoted` turns
+true only once the vote is found on chain, so it lags behind `hasSigned` until the vote is mined. On an
+[anonymous census](/developers/docs/census#anonymous-voting) `hasVoted` is always `false`, because the
+CSP never learns the nullifier: there, `hasSigned` is the only signal the backend has, and it shows the ballot was signed, not that
+the vote reached the chain.
+
 Looking up whether specific members voted is an admin task, not a voter one:
 
-- **GET** `/processes/{processId}/participants` (`client.elections.participants()`) - requires a
-  manager/admin of the owning organization, or a `voting:write` API key. Matches organization
-  members by one field (`email`, `phone`, `memberNumber` or `nationalId`) and reports each match's
-  per-question voted status.
-- **GET** `/processes/{processId}/participants/{participantId}` - public, but a placeholder for
-  now: it validates the ids and always returns `null`.
+- **GET** `/processes/{processId}/participants`
+- **GET** `/processes/{processId}/participants/{participantId}`
+
+The list (`client.elections.participants()`) requires a manager/admin of the owning organization, or a
+`voting:write` API key. It matches organization members by one field (`email`, `phone`,
+`memberNumber` or `nationalId`) and reports each match's per-question voted status. The
+single-participant endpoint is public, but a placeholder for now: it validates the ids and always
+returns `null`.
+
+### Why a question is not votable
+
+Per question, `/check` answers two different things:
+
+- `canVote` is **eligibility**: the voter is in the census, in the question's eligibility list, and the
+  process has not ended. It ignores pause, start date, weight and signature budget, and it stays `true`
+  after the voter has voted.
+- `votableNow` is **availability**: a sign request made now with this token would pass every
+  authorization check. When it is `false`, `reason` says why; `reason` is absent otherwise.
+
+An absent `votableNow` means an older backend that does not report it, so test `votableNow !== false`,
+as the snippets above do. When several reasons apply, the permanent one is reported first.
+
+| `reason` | Meaning | Kind |
+| --- | --- | --- |
+| `not_in_census` | The voter is not in the process census. | Permanent |
+| `not_eligible` | The question's eligibility list excludes the voter. | Permanent |
+| `zero_weight` | The voter's weight in a weighted census is zero. | Permanent |
+| `closed` | The question ended, or the process is past its end date. | Permanent |
+| `canceled` | The question was canceled. | Permanent |
+| `signature_limit_reached` | The voter spent the question's signature budget: 10 signatures per question, one in a blind census. | Permanent |
+| `not_published` | The question is not on chain yet. | Temporary: wait |
+| `not_started` | The process has not started. | Temporary: wait |
+| `paused` | The question is not open (paused, or a status the server does not know). | Temporary: wait |
+| `unavailable` | Anonymous voting is switched off on this server for now. | Temporary: wait |
+
+`/check` never returns `unknown_election`; only sign refusals do.
+
+### Sign refusals
+
+`sign`, `sign-batch`, `blind-point` and `blind-sign` explain a refusal in the error's `data`, which
+holds `reason` or `ballots`, never both:
+
+- `data.reason` refuses the whole request: `not_in_census` (`401` code `40001`, or `404` code `40018`
+  when the member is gone), `zero_weight` (`401`, code `40801`) or `unavailable` (`400`, code `40037`,
+  anonymous voting off).
+- `data.ballots` lists **every** refused ballot as `{ index, upstreamId, reason }` (`401`, code
+  `40001`). `index` is the ballot's position in the request. The reasons are `not_eligible`, `closed`,
+  `canceled`, `not_started`, `paused`, and `unknown_election` when the id names no question of this
+  process. A single `sign` reports its one ballot at `index` 0.
+
+```jsonc
+// 401 from sign-batch with three ballots; the second and third are refused.
+// The message names only the first refusal and its index; read `data` for the cause.
+{ "code": 40001, "error": "authentication required: question is not open for voting: at index 1",
+  "data": { "ballots": [
+    { "index": 1, "upstreamId": "<upstreamId 2>", "reason": "paused" },
+    { "index": 2, "upstreamId": "<upstreamId 3>", "reason": "not_eligible" } ] } }
+```
+
+A single `sign` returns the same message without the `: at index N` suffix.
+
+A refused batch signs nothing and spends no signature. Drop the refused ballots and resend the rest;
+a refusal that is temporary in the table above can be retried unchanged later.
+
+With the SDK, `signRefusal(err)` from `@vocdoni/api-client` (2.11.0 on) reads that `data` from the
+thrown error, whichever of the four calls it came from, and returns `undefined` when the error carries
+none. Its result is typed as `SignRefusalData`, with `SignRefusal` entries and `SignRefusalReason`
+reasons, all from `@vocdoni/api-types`:
+
+```ts
+import { signRefusal } from '@vocdoni/api-client'
+
+try {
+  await client.elections.signBatch(processId, { authToken, ballots })
+} catch (err) {
+  const refusal = signRefusal(err)
+  if (!refusal) throw err
+  if (refusal.reason) throw err // the whole request was refused
+  const refused = new Set(refusal.ballots?.map((b) => b.upstreamId))
+  // sign again without the ballots whose upstreamId is in `refused`
+}
+```
 
 ## Doing the signing yourself
 
@@ -595,7 +887,7 @@ the questions are signed under a single authorization and relayed all or nothing
 > (`VoteEnvelope.memo`, from `@vocdoni/proto` 1.15.13 on) - a sibling of the vote package, not part of
 > it. The chain caps it at **256 bytes** and **rejects the entire vote** past that - the transaction is
 > refused at mempool admission, so the ballot is lost, not just the note. The saas API relays the
-> signed envelope without checking, so the node is the only enforcement point: **validate the byte
+> signed envelope without checking the memo, so the node is the only enforcement point: **validate the byte
 > length client-side** to fail before the CSP signature is spent, exactly as the SDK does above. The
 > field is opaque - the chain checks length only, not encoding - so measure the UTF-8 byte length, not
 > the character count.
@@ -606,3 +898,23 @@ the questions are signed under a single authorization and relayed all or nothing
 > [question read](/developers/docs/voting-processes#reading-a-process): the field is **absent until the
 > keykeepers publish the keys**, so poll the question until `encryptionKeys` is present, then encrypt
 > with them.
+
+### Relay ballot checks
+
+The relay decodes an envelope to find its process, and forwards it without reading the ballot, with
+one exception: on a `singlechoice` or `multichoice` question that is not `secretUntilTheEnd`,
+`POST /vote` and `POST /votes` read the vote package and refuse a ballot that breaks the question's
+rules with `400` (error code `40187`, `ApiErrorCode.InvalidBallot` in the SDK). Nothing is relayed.
+The ballot is refused when:
+
+- the vote package cannot be decoded;
+- on `singlechoice`, it is not exactly one value, or that value is no choice of the question;
+- on `multichoice`, a field is neither `0` nor `1`, or there are more fields than choices;
+- on `multichoice`, it selects the [blank choice](/developers/docs/voting-types#blank-votes) together
+  with another choice;
+- on `multichoice`, it selects fewer than `minChoices` or more than `maxChoices`. A ballot that selects
+  only the blank choice is exempt from `minChoices`.
+
+Ballots of `secretUntilTheEnd` questions, of `ranked` and `cumulative` questions, and of questions
+shaped by a raw `ballotProtocol` that matches no named type are not checked: only the chain's own
+limits apply to them.

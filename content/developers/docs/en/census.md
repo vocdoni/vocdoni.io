@@ -30,6 +30,7 @@ never sent or returned.
 | `twoFaFields` | string[] | Optional. Channels for a one-time-code second factor: `email` or `phone`. |
 | `weighted` | boolean | Count each member's `weight` as their vote weight. |
 | `anonymous` | boolean | Blind the CSP signatures so authorizations cannot be linked to ballots - see [Anonymous voting](#anonymous-voting). |
+| `certAuth` | boolean | Voters prove their `nationalId` with a personal certificate instead of typing it - see [Certificate credential](#certificate-credential). |
 | `groupId` | string | Populate the census from a [group's](/developers/docs/members-and-groups) members. |
 | `memberIds` | string[] | Populate the census from an explicit list of member ids. |
 
@@ -63,6 +64,11 @@ combined with any of them:
 
 - `authFields` options: `name`, `surname`, `memberNumber`, `nationalId`, `birthDate`, `password`.
 - `twoFaFields` options: `email`, `phone`.
+
+When the service cannot deliver a [one-time code](/developers/docs/casting-votes#one-time-codes) on
+the voter's channel (no email or SMS provider configured, or a phone number it cannot reach), the
+request for the code answers `400` (error code `40025`, `ApiErrorCode.NotSupported` from
+`@vocdoni/api-types` 2.11.0) instead of accepting a code that is never sent.
 
 > [!WARNING] Every voter needs complete, unique login data
 > Whatever identifies a voter - the `authFields` values, plus the `email`/`phone` used for the code -
@@ -103,6 +109,26 @@ Members without a password when the census is built are left out, like any membe
 and listed in `missingData`. Setting their password later does not add them by itself, as for any other
 auth field, so **set passwords before creating the process**.
 
+### Certificate credential
+
+Set `"certAuth": true` to make voters **prove** their national ID with a Spanish personal certificate
+(FNMT, idCAT, ACCV, DIGITEL, Bewor or Sectigo) instead of typing it, so knowing someone's DNI is not
+enough to vote as them. The certificate's DNI or NIE is matched against the member's `nationalId`, and
+the census may still add an email or SMS code:
+
+```jsonc
+"census": { "certAuth": true, "authFields": ["nationalId"], "twoFaFields": ["email"], "groupId": "<group>" }
+```
+
+- `authFields` must be exactly `["nationalId"]`, else `400` (error code `40037`).
+- The service must have a certificate gateway configured, else `400` (error code `40025`). Staging has
+  one; production does not offer certificate censuses yet.
+- Members whose `nationalId` is not a valid DNI or NIE, check letter included, are left out and listed
+  in `missingData`. Matching ignores case, separators and leading zeros.
+
+The voter flow is in
+[Certificate censuses](/developers/docs/casting-votes#certificate-censuses).
+
 ## Anonymous voting
 
 Set `"anonymous": true` on the census to make the process **unlinkable**: the credential service
@@ -127,7 +153,7 @@ for the voter flow.
 
 One consequence to plan for: the CSP never learns the voter's address or nullifier, so
 [`sign-info`](/developers/docs/casting-votes#voter-status) cannot return them - a vote receipt exists
-only in the session that cast it. Anonymous voting through the blind CSP is available on every plan.
+only in the session that cast it. Anonymous voting through the blind CSP adds nothing to the price.
 
 ## Per-question eligibility
 
@@ -138,6 +164,11 @@ but **only to a manager/admin** (or a `voting:write` key) - it is stripped from 
 reads. An **empty** subset means no restriction: the question is open to the whole census. A voter
 checks their own per-question eligibility with
 [`POST /processes/{processId}/check`](/developers/docs/casting-votes#voter-status).
+
+A `groupId` naming a group with no members is the exception: creating or updating the process with
+it is refused with `400` (error code `40037`, `eligibility group <id> has no members`), since opening
+the question to the whole census is the opposite of what an empty group asks for. The all-members
+group never narrows a question.
 
 The subset is not fixed at publish time: replace it later - even while voting is ongoing - with
 [`PUT /processes/{processId}/questions/{questionId}/census`](/developers/docs/voting-processes#changing-a-questions-eligibility).
@@ -175,19 +206,30 @@ curl "${auth[@]}" -X POST "$B/processes/census/validation" -d @- <<JSON
 JSON
 ```
 ```ts
-// Resolves when the census is usable; throws a VocdoniApiError (400) listing the offending members otherwise.
-await client.elections.validateCensus({
-  orgAddress: org,
-  census: { authFields: ['memberNumber'], groupId: group },
-})
+import { ApiErrorCode, isApiError } from '@vocdoni/api-client'
+
+// Resolves when the census is usable; throws a VocdoniApiError (400, 40037) otherwise.
+try {
+  await client.elections.validateCensus({
+    orgAddress: org,
+    census: { authFields: ['memberNumber'], groupId: group },
+  })
+} catch (err) {
+  // data is typed as CensusValidationErrorData; a malformed request carries no lists
+  if (isApiError(err, ApiErrorCode.InvalidData) && err.data && 'duplicates' in err.data) {
+    const { duplicates, missingData, notFound } = err.data // each list may be null
+  } else throw err
+}
 ```
 :::
 
 A usable census answers a bare `200`; an unusable one is a `400` (error code `40037`) whose `data`
 lists the offending member ids in `duplicates`, `missingData` and, for an explicit `memberIds` list,
-`notFound`. The same code also answers a malformed request - a census with neither `authFields` nor
-`twoFaFields`, one whose only credential is `password`, an unknown group or a malformed member id - and
-then `data` carries no lists, so check for them before reading them. The dry-run is stricter than
+`notFound` (plus the members that passed in `memberIds`). The same code also answers a malformed request - a census with neither `authFields` nor
+`twoFaFields`, one whose only credential is `password`, a [certificate census](#certificate-credential)
+whose `authFields` are not exactly `["nationalId"]`, an unknown group or a malformed member id - and
+then `data` carries no lists, so check for them before reading them. A certificate census on a service
+without a certificate gateway is `400` (error code `40025`). The dry-run is stricter than
 creating the process: members with missing data fail it, while `POST /processes` leaves them out of the
 census and goes ahead.
 
@@ -203,8 +245,9 @@ processes:
   elections are resized on chain automatically, through a
   [census-update job](/developers/docs/jobs#census-update-jobs) whose id the member or group response
   returns in `censusJobIds`. Only elections still `READY` or `PAUSED` are resized; one that already
-  ended on chain is skipped rather than failing the job. Additions are gated by your plan's census
-  quota.
+  ended on chain is skipped rather than failing the job. An addition that grows a published
+  process past the census it paid for is refused with `402` (see
+  [Growing the census](/developers/docs/voting-processes#growing-the-census)).
 - **Removals cascade, but voters are protected.** Deleting a member or removing them from a group
   strips them from the affected censuses and question eligibility lists, so the credential service
   stops signing for them. If the CSP has **already signed** for the member on a question that is

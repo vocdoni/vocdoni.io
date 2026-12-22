@@ -30,12 +30,16 @@ curl {{API_BASE_URL}}/integrator \
 import { VocdoniApiClient } from '@vocdoni/api-client'
 
 const client = new VocdoniApiClient({ apiUrl: '{{API_BASE_URL}}', authToken: 'vsk_your_api_key' })
-const { limits, usage } = await client.organizations.getIntegratorInfo()
+const { enabled, usage } = await client.organizations.getIntegratorInfo()
 ```
 :::
 
 > [!TIP] Start on staging
 > While the API is in alpha, build against staging first and switch to production once your flow is stable.
+
+The [OpenAPI specification]({{SWAGGER_URL}}) is the full contract. Two routes the service also answers
+are operational and integrators can ignore them: `GET /metrics` (monitoring, behind an operator-only
+token) and `POST /notifications/sms/status` (the SMS provider's delivery callback).
 
 ### Optional authentication
 
@@ -84,6 +88,12 @@ Errors return a consistent shape with an application code and a message, sent wi
 }
 ```
 
+Some errors add a `data` object with details, such as the quote of a `402`. Billing answers `402`,
+`403`, `409` and `422` with their own codes, listed in
+[Billing errors](/developers/docs/quotas-and-subscriptions#billing-errors). A `503` with error code
+`50302` or `50303` means the server is busy or another change for the same organization holds its
+lock: nothing was written, so retry after the `Retry-After` header's delay.
+
 ### Scheduled maintenance
 
 When a maintenance window is configured, every response carries `X-Maintenance-Window: <from>/<until>` (RFC 3339) until it ends. `GET /info` also returns `maintenance: { "from": "...", "until": "..." }` while the window is pending, so your integration can detect it before it starts.
@@ -98,6 +108,8 @@ Inside the window every write (`POST`, `PUT`, `DELETE`) answers `503` with error
 ```
 
 Reads pass through. A small set of writes stay reachable during the window: login and token refresh, read-only POSTs (process check, vote verification, vote weight and sign-info, census validation), the support ticket, and the SMS delivery status callback (it writes nothing). OAuth sign-in stays available too: `POST /oauth/{provider}/start` and `POST /oauth/exchange` answer normally for an account already linked, while an exchange that would sign up, link or upgrade an account answers `50304`. The Stripe webhook is blocked; Stripe retries it once the window ends.
+
+In TypeScript, `@vocdoni/api-client` (2.12.0 on) reads the header for you. A `VocdoniApiError` carries the window its response announced as `maintenance` (`{ from, until }`, both `Date` objects), next to `retryAfterMs`, and `parseMaintenanceWindow(value)` parses a raw `X-Maintenance-Window` value. Compare `err.code` with `ApiErrorCode.Maintenance` (`50304`) to recognize a refused write. `client.jobs.waitFor()` reads the window on every poll: when it starts before the deadline, the deadline moves to `timeoutMs` past the window end, because queued chain work waits for the window to end. `InfoResponse.maintenance` is typed from `@vocdoni/api-types` 2.11.0.
 
 ## Multilanguage strings
 

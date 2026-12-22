@@ -27,6 +27,7 @@ fields. Provide whatever your authentication strategy needs; you do not have to 
 | `password` | string | Write-only. The [client hash](#member-passwords) of the member's password, never the plaintext. |
 | `hasPassword` | boolean | Read-only. `true` when the member has a password; ignored on writes. |
 | `other` | object | Custom key-value fields specific to your organization. |
+| `labels` | string[] | Ids of the [labels](#labels) the member carries. Reads always return the array, empty when there are none. |
 
 ## Member passwords
 
@@ -107,10 +108,13 @@ def member_password_hash(org_address: str, password: str) -> str:
 ## Adding members
 
 Member imports are **bulk**. Add `?async=true` (`{ async: true }` in the SDK) to run them as a job: the
-call returns a `jobId`, and you poll a members-job until it reports `progress: 100`. Without it the call
+call returns a `jobId`, and you poll a members-job until it is `completed`, then check that it added
+every row. Without it the call
 imports synchronously and answers `{ "added": N }` with no `jobId` - unless the members carry more than
 150 phones and passwords between them, which are slow to hash: then the import runs as a job anyway and
-answers with a `jobId`, so always check for one.
+answers with a `jobId`, so always check for one. The memberbase holds at most 50 000 members; an
+import past it is refused with `401` (error code `40145`). That `401` is a limit, not an authentication
+failure, so branch on the error code.
 
 - **POST** `/organizations/{address}/members`
 
@@ -124,14 +128,17 @@ JOB=$(curl -s "${auth[@]}" -X POST "$B/organizations/$ORG/members?async=true" -d
   ]
 }' | jq -r .jobId)
 
-# poll the members-job until done
-# a members-job never fails: a row that cannot be stored leaves it pending, so poll with a deadline
+# poll the members-job until it is completed
 if [ -z "$JOB" ] || [ "$JOB" = "null" ]; then echo "no jobId - check the import response" >&2; else
   for i in $(seq 120); do
-    [ "$(curl -s "${auth[@]}" "$B/jobs/$JOB" | jq -r .status)" = "completed" ] && break
+    RES=$(curl -s "${auth[@]}" "$B/jobs/$JOB")
+    [ "$(echo "$RES" | jq -r .status)" = "completed" ] && break
     [ "$i" = 120 ] && echo "members-job $JOB did not complete - do not build the census yet" >&2
     sleep 1
   done
+  # it completes even when rows failed: compare the counters (added is absent when it is 0)
+  [ "$(echo "$RES" | jq '.result.added // 0')" = "$(echo "$RES" | jq '.result.total')" ] ||
+    echo "members-job $JOB did not add every row - do not build the census yet" >&2
 fi
 ```
 ```ts
@@ -141,30 +148,43 @@ const { jobId } = await client.organizations.addMembers(
   [{ name: 'Alice', surname: 'Doe', email: 'alice@example.org', memberNumber: 'A-101', weight: '1' }],
   { async: true },
 )
-// Polls the members-job until progress 100. A members-job never reports `failed`: if a row cannot be
-// stored it stays pending below 100, so this times out (60s by default - raise timeoutMs for large imports).
-if (jobId) await client.jobs.waitFor(jobId, { timeoutMs: 10 * 60_000 })
+if (jobId) {
+  // Resolves once the job is `completed` (5 min by default - raise timeoutMs for large imports).
+  const job = await client.jobs.waitFor(jobId, { timeoutMs: 10 * 60_000 })
+  // It completes even when rows failed, so check the counters before building a census.
+  const { added = 0, total } = job.result ?? {}
+  if (added !== total) throw new Error(`members-job ${jobId} added ${added} of ${total} members`)
+}
 ```
 ```csharp
 var job = (await Post($"/organizations/{org}/members?async=true",
     new { members = new[] { new { name = "Alice", memberNumber = "A-101", weight = "1" } } }))
     .GetProperty("jobId").GetString();
-// completes at progress 100; a failed row keeps it pending, hence the deadline
-for (var i = 1; (await Get($"/jobs/{job}")).GetProperty("status").GetString() != "completed"; i++)
+JsonElement imported;
+for (var i = 1; (imported = await Get($"/jobs/{job}")).GetProperty("status").GetString() != "completed"; i++)
 {
     if (i == 120) throw new Exception($"members-job {job} did not complete");
     await Task.Delay(1000);
 }
+// it completes even when rows failed: compare the counters (added is absent when it is 0)
+var counters = imported.GetProperty("result");
+var added = counters.TryGetProperty("added", out var n) ? n.GetInt32() : 0;
+if (added != counters.GetProperty("total").GetInt32())
+    throw new Exception($"members-job {job} did not add every row");
 ```
 ```python
 job = post(f"/organizations/{org}/members?async=true",
            {"members": [{"name": "Alice", "memberNumber": "A-101", "weight": "1"}]}).json()["jobId"]
-for _ in range(120):  # completes at progress 100; a failed row keeps it pending, hence the deadline
-    if get(f"/jobs/{job}").json()["status"] == "completed":
+for _ in range(120):
+    res = get(f"/jobs/{job}").json()
+    if res["status"] == "completed":
         break
     time.sleep(1)
 else:
     raise RuntimeError(f"members-job {job} did not complete")
+# it completes even when rows failed: compare the counters (added is absent when it is 0)
+if res["result"].get("added", 0) != res["result"]["total"]:
+    raise RuntimeError(f"members-job {job} did not add every row")
 ```
 :::
 
@@ -174,11 +194,12 @@ else:
   "result": { "added": 1, "total": 1, "progress": 100 } }   // errors omitempty: absent when empty
 ```
 
-> [!WARNING] Wait for the import job
-> Don't build the census until the members-job reaches `progress: 100` - the participants won't be
-> there yet. A members-job never reports `failed`: when a row cannot be stored the job stays `pending`
-> with `progress` below 100 (or absent), so give your poll loop a deadline instead of waiting forever.
-> See [Jobs](/developers/docs/jobs) for the full job model.
+> [!WARNING] A completed import is not always a full one
+> Don't build the census until the members-job is `completed` - the participants won't be there yet.
+> A members-job always ends `completed`, never `failed`, even when rows could not be stored: `added`
+> is then lower than `total` and `progress` stays below 100. Check `added == total` before building
+> the census, or the rows left out will not be able to vote. `errors` names each failed row, but only
+> to a dashboard session - see [The members-job](/developers/docs/jobs#the-members-job).
 
 ## Listing members
 
@@ -214,7 +235,8 @@ curl "${auth[@]}" "$B/organizations/$ORG/members?sortBy=memberNumber&sortOrder=d
 
 > [!NOTE] Not in the SDK yet
 > `client.organizations.listMembers()` sends only the page: the SDK does not wrap this endpoint's
-> `limit`, `search`, `sortBy` or `sortOrder` parameters yet.
+> `limit`, `search`, `sortBy` or `sortOrder` parameters yet, nor the
+> [filter](#filtering-members) parameters `groupId`, `labels`, `notLabels`, `conditions` and `invert`.
 
 :::code-tabs[walk every page]
 
@@ -239,6 +261,85 @@ for (let page = 1; ; page++) {
 ```
 :::
 
+### Filtering members
+
+The list also takes a **member filter** in its query string. Every criterion must hold, and
+`invert=true` returns the members that fail at least one instead. `groupId` sets the scope and is not
+a criterion: `invert` returns the group's members that fail the filter, and with no criterion it
+returns nobody.
+
+| Parameter | Description |
+| --- | --- |
+| `groupId` | The scope: only members of this [group](#groups) are filtered and counted. The all-members group restricts nothing. |
+| `labels` | [Label](#labels) ids every member must carry, comma-separated. |
+| `notLabels` | Label ids no member may carry, comma-separated. |
+| `conditions` | Conditions every member must satisfy, comma-separated (see below). |
+| `search` | Text matched literally, ignoring case, against the name, surname, email, member number, national id and birth date. Up to 256 characters. |
+| `invert` | `true` returns the members in scope failing the label, condition and search criteria. Any value but `true` or `false` is a `400` (error code `40010`). |
+
+| Condition | Members it selects |
+| --- | --- |
+| `noEmail` | No email. |
+| `noPhone` | No phone. |
+| `noContact` | Neither an email nor a phone. |
+| `hasContact` | An email or a phone. |
+| `invalidEmail` | An email that does not look like `name@domain.tld`. |
+| `minor` | Younger than 18 today (UTC). |
+| `under30` | Younger than 30 today (UTC), minors included. |
+| `adult` | 18 or older today (UTC). |
+
+A member with no birth date is neither `minor`, `under30` nor `adult`. An unknown label, condition or
+group is a `400` (error code `40037`), as is a list of more than 100 label ids.
+
+Two more endpoints read the same filter without listing anyone:
+
+- **GET** `/organizations/{address}/members/summary`
+- **POST** `/organizations/{address}/members/preview`
+
+The summary takes the same query parameters and counts the members: `total` in scope (the
+organization, or the group when `groupId` is set), `matching` the filter and, among the matching ones,
+how many satisfy each condition and carry each label.
+
+The preview takes `{ "filter": { ... } }` and explains what the filter selects: how many members are
+`in` and `out`, how many of the selected ones have no contact, and how many members fail each
+criterion. With a `groupId`, `out`, `reasons` and `overlap` count only members of that group. It
+writes nothing.
+
+In a JSON body the filter is an object with `labels`, `notLabels` and `conditions` as arrays, plus
+`search` and `groupId`; it has no `invert`. An empty filter (`{}`) selects every member. The same
+object selects the members of a [bulk label change](#labels) and of a [group](#groups).
+
+```bash
+# members carrying a label who cannot be reached
+curl "${auth[@]}" "$B/organizations/$ORG/members?labels=$LABEL&conditions=noContact&limit=100"
+curl "${auth[@]}" "$B/organizations/$ORG/members/summary?labels=$LABEL"
+curl "${auth[@]}" -X POST "$B/organizations/$ORG/members/preview" \
+  -d '{"filter":{"labels":["'$LABEL'"],"conditions":["hasContact"]}}'
+```
+
+```jsonc
+// GET /organizations/{address}/members/summary
+{ "total": 120, "matching": 40,
+  "conditions": { "noEmail": 3, "noPhone": 25, "noContact": 2, "invalidEmail": 1, "minor": 0, "under30": 12 },
+  "labels": { "6650a1...": 40, "6650a2...": 7 } }   // one entry per label of the organization, zeros included
+
+// POST /organizations/{address}/members/preview
+{ "in": 38, "out": 82, "inWithoutContact": 0,
+  "reasons": [                                       // members failing each criterion
+    { "kind": "missingLabel", "labelId": "6650a1...", "count": 80 },
+    { "kind": "condition", "condition": "hasContact", "count": 5 }
+  ],
+  "overlap": 3 }                                     // excluded members failing two or more criteria
+```
+
+> [!NOTE] Not in the SDK yet
+> `@vocdoni/api-client` does not wrap this endpoint's filter parameters, nor the summary and preview
+> endpoints, yet. Call them with any HTTP client, sending your key as the bearer token.
+
+A reason's `kind` is `missingLabel` (a label of `labels` the member lacks), `hasLabel` (a label of
+`notLabels` the member carries), `condition` or `search`. A member failing several criteria counts in
+each reason, and once in `overlap`.
+
 ## Updating and deleting members
 
 Update a single member, or delete members by id. Note the delete path is **plural** with a body of
@@ -258,6 +359,8 @@ An update merges what you send onto the stored member:
   out to keep the member's vote in a weighted census unchanged.
 - `other` is replaced as a whole: send every custom field you want to keep, `{}` to clear them all, or
   leave `other` out to keep them.
+- `labels` is replaced as a whole too: send every [label](#labels) id the member keeps, `[]` to clear
+  them all, or leave `labels` out to keep them.
 - Phone numbers are never returned in plaintext, so leave `phone` out unless you are changing it.
   Neither is the password: leave `password` out to keep it, or send `""` to clear it.
 - The whole member is normalized again on every update (names and ids trimmed, email lowercased), so
@@ -299,15 +402,102 @@ consequences for these endpoints:
   permanently blocked. The same guard applies to removing such a member from a group a live census
   was built from.
 - **Additions propagate.** A new member, or a member added to a group, joins the live censuses built
-  from that group and can vote; creations are gated by your plan's census quota.
+  from that group and can vote. A draft never blocks them: its census growth is charged when it
+  publishes. An addition that would grow a published process that still takes votes past the census
+  it paid for is refused with `402` and writes nothing. A member upsert (`PUT`) or group update sent
+  with `"charge": {}` debits the growth from the wallet instead (see
+  [Growing the census](/developers/docs/voting-processes#growing-the-census)). While a process built
+  on that census is being published, these writes answer `409` (error code `40903`) until its publish
+  job ends (after a service restart, up to 15 minutes later).
 
 Malformed or unknown ids in the delete body are ignored rather than failing the request.
+
+## Labels
+
+A **label** is a tag you put on members to tell them apart: a membership tier, a chapter, a role.
+Labels only organize the memberbase: they never change a census, a group or an election. To act on
+them, [filter the members](#filtering-members) by label or [create a group](#groups) from the filter.
+The endpoints need a manager or admin of the organization, or a `members:write` API key.
+
+- **GET** `/organizations/{address}/labels`
+- **POST** `/organizations/{address}/labels`
+- **PUT** `/organizations/{address}/labels/{labelId}`
+- **DELETE** `/organizations/{address}/labels/{labelId}`
+- **PUT** `/organizations/{address}/members/labels`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | string | Label id, the value members and filters refer to. |
+| `name` | string | Display name, unique within the organization. |
+| `membersCount` | integer | Members carrying the label. |
+| `createdAt`, `updatedAt` | string | RFC 3339 timestamps. |
+
+Creating and renaming take `{ "name": "..." }` and answer the label:
+
+- The name is trimmed and must then hold 1 to 28 characters, none of them control or invisible
+  characters, else `400` (error code `40037`).
+- Names are unique ignoring case and accents: `Socis` and `sòcis` are the same name. A clash is a
+  `409` (error code `40909`).
+- An organization holds at most 10 labels; creating one more is a `400` (error code `40189`). The list
+  returns the limit as `max`.
+- Renaming or deleting an unknown label is a `400` (error code `40037`); a `labelId` that is not a
+  well-formed id is a `400` (error code `40010`).
+- Deleting a label takes it off every member carrying it and answers `{ "removedFrom": N }`. The
+  members themselves are kept.
+
+`PUT /organizations/{address}/members/labels` adds and removes labels on many members in one call:
+
+- `add` and `remove` list label ids. Send at least one of the two, and no label in both.
+- Name the members with exactly one of `memberIds` and `filter`, a
+  [member filter](#filtering-members) object. An empty `filter` (`{}`) selects every member, and ids
+  that are not members of the organization are ignored.
+- The answer holds `matched`, the members targeted whether they changed or not, and per label the
+  members it was `added` to and `removed` from.
+- An unknown label is a `400` (error code `40037`), and nothing is written.
+
+```bash
+LABEL=$(curl -s "${auth[@]}" -X POST "$B/organizations/$ORG/labels" -d '{"name":"Board"}' | jq -r .id)
+curl "${auth[@]}" "$B/organizations/$ORG/labels"
+# label two members, then every member without a phone
+curl "${auth[@]}" -X PUT "$B/organizations/$ORG/members/labels" \
+  -d '{"add":["'$LABEL'"],"memberIds":["<memberId1>","<memberId2>"]}'
+curl "${auth[@]}" -X PUT "$B/organizations/$ORG/members/labels" \
+  -d '{"add":["'$LABEL'"],"filter":{"conditions":["noPhone"]}}'
+curl "${auth[@]}" -X PUT "$B/organizations/$ORG/labels/$LABEL" -d '{"name":"Board 2026"}'
+curl "${auth[@]}" -X DELETE "$B/organizations/$ORG/labels/$LABEL"
+```
+
+```jsonc
+// GET /organizations/{address}/labels
+{ "labels": [ { "id": "6650a1...", "name": "Board", "membersCount": 2,
+                "createdAt": "2026-05-04T10:00:00Z", "updatedAt": "2026-05-04T10:00:00Z" } ],
+  "max": 10 }
+
+// PUT /organizations/{address}/members/labels
+{ "matched": 2, "labels": [ { "id": "6650a1...", "added": 2, "removed": 0 } ] }
+```
+
+> [!NOTE] Not in the SDK yet
+> `@vocdoni/api-client` does not wrap this endpoint or the other label endpoints yet, and its member
+> types do not carry `labels`. Call them with any HTTP client, sending your key as the bearer token.
+
+You can also set a member's labels where you write the member, through its `labels` field:
+
+- Reads always return `labels` as an array of label ids, empty when the member has none.
+- On a [bulk add](#adding-members), `labels` is optional. One unknown label id fails the whole import
+  with `400` (error code `40037`) before anything is written.
+- On an [update](#updating-and-deleting-members), `labels` replaces the stored set as a whole: leave
+  it out or send `null` to keep it, send `[]` to clear it. An unknown label is a `400` (error code
+  `40037`).
+- A list of label ids holds at most 100, and every id must be well-formed. Otherwise a member update
+  answers `400` with error code `40004`, and a bulk add, a filter or a bulk label change with error
+  code `40037`.
 
 ## Groups
 
 A group is a named subset of members. The common case is an **all-members group**, which a process
 [census](/developers/docs/census) can reference by `groupId` to include everyone. You can also build a
-group from explicit member ids. To check that a group's members carry the fields a census will
+group from explicit member ids or from a [member filter](#filtering-members). To check that a group's members carry the fields a census will
 require, [validate the census](/developers/docs/census#validating-a-census) with its `groupId` - the
 per-group validation endpoint of earlier API versions is gone.
 
@@ -338,12 +528,41 @@ group = post(f"/organizations/{org}/groups",
 :::
 
 ```jsonc
-{ "id": "665f..." }   // carry forward: group id
+{ "id": "665f...", "membersCount": 1 }   // carry forward: group id
 ```
+
+A creation names its members in one of three ways:
+
+- `"includeAllMembers": true` takes every member of the organization. Sent together with `memberIds`,
+  it wins and the list is ignored.
+- `memberIds` takes the members you list. `"memberIds": []` creates an empty group, to add members to
+  later; leaving `memberIds` out with neither of the other two is a `400` (error code `40037`).
+- `filter` takes the members matching a [member filter](#filtering-members). It is resolved once, at
+  creation: the group is a snapshot and does not follow later label or member changes. It cannot be
+  combined with `memberIds` or `includeAllMembers`, and a filter matching no member is a `400` (error
+  code `40037`).
+
+:::code-tabs[create a group from a filter]
+
+```bash
+curl "${auth[@]}" -X POST "$B/organizations/$ORG/groups" \
+  -d '{"title":"Board","filter":{"labels":["<labelId>"]}}'
+```
+```ts
+const { id, membersCount } = await client.organizations.createGroup(org, {
+  title: 'Board',
+  filter: { labels: [labelId] },
+} as Parameters<typeof client.organizations.createGroup>[1]) // filter is not in the SDK types yet
+```
+:::
+
+An empty group cannot narrow a question: see
+[Per-question eligibility](/developers/docs/census#per-question-eligibility).
 
 ## Gotchas
 
-- Adding members with `?async=true` is a **job** - wait for `progress: 100` before building a census.
+- Adding members with `?async=true` is a **job** - wait for it to be `completed` and check `added == total` before
+  building a census.
 - Listing is **paginated** - walk the pages.
 - Delete is `DELETE /organizations/{addr}/members` (**plural**), with `{ "ids": [...] }`.
 - For an **auth-only** census, each `memberNumber` must be **unique** - it becomes the voting

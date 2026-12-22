@@ -12,16 +12,17 @@ to learn the outcome. This is the async spine of the API.
 ## Polling a job
 
 The generic job endpoint is **public** - the job id is the capability. Poll it until `status` is
-`completed` or `failed`, then read the result. Everyone gets the status and counters; per-row import
-error detail (which can reference member data) is added **only for a logged-in manager/admin** (a
-dashboard session) - scoped API keys are treated as anonymous on this endpoint.
+`completed` or `failed`, then read the result. Everyone gets the status, the result and, for every job
+but an import, its `errors`. The `errors` of a member import (`org_members`) name rows and can
+reference member data, so they are returned **only to a logged-in manager/admin** (a dashboard
+session) - scoped API keys are treated as anonymous on this endpoint.
 
 - **GET** `/jobs/{jobId}`
 
 :::code-tabs
 
 ```bash
-curl -s "$B/jobs/$JOBID"     # public: status + counters (per-row errors only for a manager session)
+curl -s "$B/jobs/$JOBID"     # public (the errors of a member import need a manager session)
 ```
 ```ts
 const job = await client.jobs.get(jobId) // a single poll; see below to poll to completion
@@ -40,7 +41,8 @@ const job = await client.jobs.get(jobId) // a single poll; see below to poll to 
                                       //   question's upstreamId), readable while pending
               "nullifier": "",        // on relay_vote: the vote nullifier (readable while pending)
               "voteID": "" },         // on relay_vote: the nullifier as assigned on chain (on success)
-  "errors": [] }                      // per-row import failures; omitempty (absent), manager session only
+  "errors": [] }                      // why the job failed; omitempty (absent when empty). On a member
+                                      //   import: per-row failures, manager session only
 ```
 
 | Field | Type | Description |
@@ -49,13 +51,15 @@ const job = await client.jobs.get(jobId) // a single poll; see below to poll to 
 | `type` | string | What kind of work the job performs. |
 | `status` | string | pending, completed or failed. |
 | `result` | object | On success, details such as an address or vote id. |
-| `errors` | string[] | Per-row import failures (`line N:` prefixed), returned only to a logged-in manager/admin (dashboard session); scoped API keys and anonymous callers get status and counters only. `omitempty`, so absent when empty. |
+| `errors` | string[] | Why the job failed, returned to every caller. On a member import it holds the per-row failures instead (`line N:` prefixed), returned only to a logged-in manager/admin (dashboard session): scoped API keys and anonymous callers get status and counters only. `omitempty`, so absent when empty. |
 
 Rules of thumb:
 
 - The call always returns `200`, even for failures - branch on the **`status`** field.
 - `completed`: read `result`. `failed`: **fail fast** (don't keep polling); read `errors` for the
-  reason (per-row import detail needs a manager/admin session). Anything else: keep polling (every ~2s is plenty).
+  reason. Anything else: keep polling (every ~2s is plenty).
+- A member import never ends `failed`: it ends `completed` even when rows could not be stored, so
+  check its counters - see [The members-job](#the-members-job).
 - A chain job (`publish_voting_process`, `set_process_status`, `set_process_end_date`, `set_process_census`, `relay_vote`, `relay_votes`) may stay `pending` through a [scheduled maintenance window](/developers/docs/api-conventions#scheduled-maintenance). Do not time it out - it will run as soon as the window ends.
 
 :::code-tabs[poll to completion]
@@ -106,6 +110,71 @@ accepted:
       { "processId": "4e77...", "nullifier": "b209...", "voteID": "b209...", "status": "completed" },
       { "processId": "c015...", "nullifier": "33fa...", "status": "failed", "error": "vote already exists" } ] } }
 ```
+
+## Publish jobs
+
+A `publish_voting_process` job can stay `pending` for a long time. The server retries transient
+failures itself (the chain not answering or confirming, a full transaction queue) up to 5 times,
+waiting 5 s before the first retry and twice as long before each next one: about 2.5 minutes of backoff
+in all. Most of the time goes into the attempts themselves: each of the 6 makes up to 3 rounds, and a
+round waits up to 40 s per question for its election to be mined. On a stalled chain a one-question
+publish can therefore take about 15 minutes, and over 3 hours with the maximum of 15 questions. Keep
+polling until it is `completed` or `failed`. A failed job's `errors` say why, for example
+`chain rejected the election for question ...`.
+
+What a failure costs depends on whether anything reached the chain:
+
+- Nothing submitted: the price is credited back to the wallet (a `creditBack` row) and publishing again
+  charges again.
+- Elections submitted: the draft stays paid. Publishing again charges nothing and resumes it, adopting
+  any election that was mined instead of creating a second one.
+- `publish claim lost`: the job's hold on the process went stale and was released or reclaimed, so it
+  stopped. The same rule applies: credited back only if it had submitted nothing.
+
+After a service restart, a publish interrupted mid-way holds the process for up to 15 minutes:
+publishing again, and member or census changes that reach it, answer `409` (error code `40903`) until
+then.
+
+## Organization transaction jobs
+
+`publish_voting_process`, `set_process_status`, `set_process_end_date` and `set_process_census` send
+transactions signed with the organization's key. They usually finish within two blocks. A transaction
+the chain drops leaves the job `pending` for up to about 15 minutes (about 30 minutes when a publish is
+involved), so do not time these jobs out earlier. With the SDK, pass `client.jobs.waitFor` a
+`timeoutMs` of at least 35 minutes for a status, end date or census job: its default is 5. A publish
+has no such bound (see [Publish jobs](#publish-jobs)): wait for it with
+`client.elections.publishAndWait`, which sets no deadline unless you pass a `timeoutMs`.
+
+Whether the request that creates the job can be refused as busy depends on the job:
+
+- `set_process_status` and `set_process_end_date` submit their transactions during the request, so it
+  can be refused before anything is sent: `409` code `40905` when the question already has a change
+  not confirmed yet (retry after a few seconds), and `503` code `50303` after a 10 s lock wait
+  (`Retry-After: 10`) or while the organization recovers a dropped transaction, which can take up to
+  about 30 minutes (`Retry-After: 60`).
+- `publish_voting_process` sends nothing during the request, so it never answers `40905`. Its `503`
+  is `50302` while the wallet or the census is locked by another request, or `50303` only while the
+  organization recovers a dropped transaction.
+- `set_process_census` waits in the background until the organization is free, so its request never
+  answers `40905` or `50303`. Its `503` is `50302` while another request holds the organization's
+  census lock or, with `charge`, the payer's wallet; retry after `Retry-After`.
+
+A transaction that fails is reported in the job's `result.questions`, as that question's `error`:
+
+- `rejected by the chain: <reason>`: the chain refused it. This is final; do not resend unchanged.
+- `transaction not sent, retry`: it never left the server. Sending the request again may succeed.
+- `not mined: another transaction took its nonce`, `not mined in time`, or `dropped behind another
+  transaction, send the request again`: the chain never included it. Check the process state, then send
+  the request again if the change is still needed.
+
+Read these from `result.questions[].error`, not from the top-level `errors`, which holds a summary:
+
+| Job | Top-level `errors` |
+| --- | --- |
+| `set_process_status` | `n of m questions failed to change status` |
+| `set_process_end_date` | `n of m questions failed; send the same endDate again to finish the rest` |
+| `set_process_census` | `n of m census resizes failed: question <id>: <message>; ...`, the only one that repeats the messages above |
+| `publish_voting_process` | Its own failure reasons (see [Publish jobs](#publish-jobs)), never the messages above |
 
 ## Census-update jobs
 
@@ -167,7 +236,12 @@ entry per open question in the census-update shape:
 
 A bulk member add is an `org_members` job - poll the same generic `GET /jobs/{jobId}`. Its `result`
 carries the import counters (`added`, `total`, `progress`); top-level `errors` carries any per-row
-failures:
+failures.
+
+The job always ends `completed`, never `failed`, even when rows could not be stored, and
+`client.jobs.waitFor` returns it like any completed job. A partial import shows only in the counters:
+`added` is lower than `total` and `progress` stays below 100. Check `added == total` on the completed
+job; `added` is absent when it is 0.
 
 :::code-tabs
 
@@ -176,22 +250,29 @@ curl -s "${auth[@]}" "$B/jobs/$JOBID"
 ```
 ```ts
 const job = await client.jobs.get(jobId) // a single poll; jobs.waitFor(jobId) polls to completion
-const { added, total, progress } = job.result ?? {}
+const { added = 0, total, progress } = job.result ?? {}
+const partial = job.status === 'completed' && added !== total
 ```
 :::
 
 ```jsonc
+// still importing
 { "type": "org_members", "status": "pending",
-  "result": { "added": 120, "total": 200, "progress": 60 } }   // errors omitempty: absent when empty
+  "result": { "added": 120, "total": 200, "progress": 60 } }
+// done, with two rows left out; errors only for a manager session, absent when empty
+{ "type": "org_members", "status": "completed",
+  "result": { "added": 198, "total": 200, "progress": 99 },
+  "errors": ["line 7: <reason>", "line 42: <reason>"] }
 ```
 
 When present, each entry in `errors` is prefixed with `line N:` - the 1-based position of the offending
-member in the list you submitted - so you can map a failure back to its input row. Per-row `errors`
-detail is returned **only to a logged-in manager/admin** (a dashboard session); anonymous and API-key
-polls get the counters only. Because `errors` is omitempty it is **absent** (never `[]`) when there is
-nothing to report.
+member in the list you submitted - so you can map a failure back to its input row. On this job
+`errors` is returned **only to a logged-in manager/admin** (a dashboard session); anonymous and API-key
+polls get the counters only, so with an API key `added == total` is the only sign of a full import.
+Because `errors` is omitempty it is **absent** (never `[]`) when there is nothing to report.
 
-Wait for `result.progress: 100` before publishing a process whose census uses the members.
+Wait for the job to be `completed` with `added == total` before publishing a process whose census
+uses the members.
 See [Members and groups](/developers/docs/members-and-groups#adding-members).
 
 ## Listing jobs

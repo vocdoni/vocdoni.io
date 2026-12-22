@@ -15,8 +15,9 @@ order: 50
 > walks through exactly how the matrix encodes and aggregates per type.
 
 Results are **public** (no auth) and available both while a process runs (a live tally) and after it
-ends (final). Because each question is its own election, results come back **per question**. The one
-exception is the free-text [memos](#voter-memos) on an open-value question, which are returned to a
+ends (final). Because each question is its own election, results come back **per question**. The
+exceptions are the free-text [memos](#voter-memos) on an open-value question and the
+`totalCensus` and `identifiedUsers` [counters](#participation-counters), which are returned to a
 manager/admin only. The results payload does not say when a question ended early: read `endedAt` on
 the [process or question](/developers/docs/voting-processes#reading-a-process) instead, or let the SDK's
 `resolveEndDate` and `questionsEndedAt` helpers pick the right date.
@@ -52,10 +53,12 @@ votes = r["questions"][0]["voteCount"]
 ```jsonc
 {
   "id": "6a1f...",
+  "voteCount": 42,
   "questions": [{
     "questionId": "b2c3...", "upstreamId": "a1b2...64hex...",
     "voteCount": 42, "maxVoters": 500, "finalResults": true,
-    "results": [ ["25", "17"] ]
+    "results": [ ["25", "12", "5"] ],
+    "blankVotes": "5"
   }]
 }
 ```
@@ -68,10 +71,20 @@ votes = r["questions"][0]["voteCount"]
 | `maxVoters` | integer | Eligible voters for this question - its own `maxCensusSize`, restricted to its eligibility subset. |
 | `results` | string[][] | The raw histogram - one row per field, one tally per value. |
 | `finalResults` | boolean | True once the question has ended and its results are final. |
+| `blankVotes` | string | Tally of the question's [blank choice](/developers/docs/voting-types#blank-votes), in the same unit as `results` (weight on a weighted census). Absent when the question has no blank choice or its matrix is not out yet. |
+| `totalCensus` | integer | Voters who can vote the question. Returned to a manager/admin only - see [Participation counters](#participation-counters). |
+| `identifiedUsers` | integer | Voters who logged in while eligible for the question. Returned to a manager/admin only - see [Participation counters](#participation-counters). |
 | `memos` | string[] | Free-text voter memos on an [open-value](/developers/docs/voting-types#open-value-choices) question. Returned to a manager/admin only - see [Voter memos](#voter-memos). |
 
 - `finalResults: false` - the question is still open; the tally is provisional.
 - `finalResults: true` - voting has ended; results are final.
+
+`blankVotes` is the blank choice's cell of the matrix, read for you: `results[0][blank.value]` on
+`singlechoice`, and `results[i][1]` on `multichoice`, where `i` is the blank choice's position. On a
+secret multichoice question it is the row of the first choice of the
+[blank group](/developers/docs/voting-types#blank-votes-on-secret-multichoice-questions), and
+approximate. An absent `blankVotes` is not a zero. The field is typed from `@vocdoni/api-types` 2.9.0
+(`@vocdoni/api-client` 2.11.0).
 
 > [!NOTE] The matrix before a tally is revealed
 > A published question with no votes yet returns a **zero-filled** matrix (e.g. `[["0","0"]]`,
@@ -89,6 +102,67 @@ votes = r["questions"][0]["voteCount"]
 > [!NOTE] Live versus final results
 > While a question is running, results reflect votes counted so far unless it was set
 > `secretUntilTheEnd`. Once it ends, `finalResults` becomes true and the tally no longer changes.
+
+## Participation counters
+
+Next to the tally, the API counts how many voters could vote and how many logged in. `voteCount` is
+public. `totalCensus` and `identifiedUsers` are returned only to a manager/admin of the owning
+organization, or a `voting:write` API key acting as one; everyone else gets the same `200` without
+them ([optional authentication](/developers/docs/api-conventions#optional-authentication)).
+
+Per question:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `totalCensus` | integer | The least of `maxVoters`, the census size and the size of the question's eligibility subset. It counts voters, not weight. It is live: removing a voter from the census lowers it, even below `voteCount`. |
+| `identifiedUsers` | integer | Voters who logged in while eligible for the question, counted until 30 seconds after it closes. It can be below `voteCount`. |
+
+For the whole process:
+
+| Field | Type | Returned to | Description |
+| --- | --- | --- | --- |
+| `voteCount` | integer | Everyone | The highest `voteCount` among the questions: a lower bound of the distinct voters. Questions can have different electorates, so do not subtract it from the other two counters. |
+| `totalCensus` | integer | Manager/admin | The current census size. |
+| `identifiedUsers` | integer | Manager/admin | Distinct voters who logged in while eligible for any question. It is cached apart from the per-question counts, so the two can briefly disagree while a question is open. |
+
+Where they sit depends on the read:
+
+| Read | Per-question counters | Process counters |
+| --- | --- | --- |
+| `GET /processes/{processId}/results` | `questions[]`, beside `results` | At the root, beside `id` |
+| `GET /processes/{processId}` | `questions[].results`, inside the results object | In a `results` object on the process |
+| `GET /processes/{processId}/questions/{questionId}` | `results`, inside the results object | Not returned |
+
+The `GET /processes` list returns none of them.
+
+```jsonc
+// GET /processes/{processId}/results with a manager key
+{
+  "id": "6a1f...",
+  "voteCount": 42, "totalCensus": 480, "identifiedUsers": 61,
+  "questions": [{
+    "questionId": "b2c3...", "upstreamId": "a1b2...64hex...",
+    "voteCount": 42, "maxVoters": 500, "finalResults": true,
+    "results": [ ["25", "12", "5"] ],
+    "blankVotes": "5", "totalCensus": 480, "identifiedUsers": 61
+  }]
+}
+```
+
+Any of them can be absent, and absent is never zero:
+
+- The process counters are absent on a
+  [legacy process](/developers/docs/voting-processes#elections-from-the-previous-api), while no
+  question is on chain, and on the process read when a question's tally could not be read.
+- The process `totalCensus` is also absent when the census cannot be read or is empty, and the
+  process `identifiedUsers` when the logins cannot be counted.
+- The per-question `totalCensus` and `identifiedUsers` are absent on a legacy process.
+  `totalCensus` is also absent when no cap is known (`maxVoters` is `0`, the census cannot be read or
+  is empty, and the question has no eligibility subset), and `identifiedUsers` for a moment when it
+  cannot be counted.
+
+There is no `abstentions` field: compute it as shown in [Turnout](#turnout). The counters and the
+`VotingProcessResults` type are in `@vocdoni/api-types` from 2.10.0 (`@vocdoni/api-client` 2.11.1).
 
 ## Voter memos
 
@@ -122,8 +196,7 @@ curl -s -H "Authorization: Bearer $TOKEN" "$B/processes/$PROCESS/results"
 ```ts
 // same call, two answers: a client without authToken gets no memos; a manager key gets them
 const { questions } = await client.elections.getResults(processId)
-// memos is not in the SDK's result types yet; it is absent unless the caller is a manager
-const memos = (questions[0] as { memos?: string[] }).memos ?? []
+const memos = questions[0].memos ?? [] // absent unless the caller is a manager
 ```
 :::
 
@@ -226,3 +299,22 @@ already restricted to the question's
 `voteCount / maxVoters`**, straight from the response. A bar that fills `votesForOption / maxVoters`
 reads as turnout share; one that fills against the leading option always shows the winner at 100%,
 which hides participation.
+
+A manager/admin can also count **abstentions**, the eligible voters who did not vote a question, as
+`max(totalCensus - voteCount, 0)` on that question. `totalCensus` follows the census as it is now, so
+clamp the difference at zero. Voters who selected the blank choice voted: they are in `voteCount`
+and in `blankVotes`, not among the abstentions. See [Participation counters](#participation-counters).
+
+On a [weighted census](/developers/docs/census#the-census-object) `voteCount` still counts ballots,
+not weight. `castVotingPower(question, results)` from `@vocdoni/ballot` (1.4.0 on) reads the voting
+power cast on a question from its raw matrix, to set against the census `totalWeight`. It returns
+`null` when the matrix cannot tell: no tally yet, a question with no inferable type, and `cumulative`
+ballots, whose cells already hold credits times weight.
+
+```ts
+import { castVotingPower } from '@vocdoni/ballot'
+
+const process = await client.elections.get(processId)
+const question = process.questions[0]
+const power = castVotingPower(question, question.results?.results)
+```
