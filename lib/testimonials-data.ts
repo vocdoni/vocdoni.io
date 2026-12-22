@@ -29,6 +29,7 @@ import logoIntersindicalRound from '@/assets/logos/logo_intersindical_round.webp
 import logoUstecRound from '@/assets/logos/logo_ustec_round.webp'
 import logoFoodcoopRound from '@/assets/logos/logo_foodcoop_round.webp'
 import logoAfaCollserolaRound from '@/assets/logos/logo_afa_collserola_round.webp'
+import logoHenzaRound from '@/assets/logos/logo_henza_round.webp'
 
 export type Testimonial = {
   name: string
@@ -282,6 +283,19 @@ export function getTestimonialsData(t: TFunction): Testimonial[] {
       platformName: 'AFA Collserola',
       platformImage: logoAfaCollserolaRound,
       logo: logoAfaCollserolaRound,
+    },
+    {
+      name: 'Alejandro Celada',
+      handle: t('testimonials_marquee.items.18.handle', 'Founder · Henza'),
+      rating: 5,
+      title: t('testimonials_marquee.items.18.title', 'Verifiable voting, zero incidents and same-day support'),
+      content: t(
+        'testimonials_marquee.items.18.content',
+        "At Henza we were looking for a verifiable voting platform with a Spanish-language interface for our clients' assemblies. With Vocdoni we ran two votes for an association of 76 members without a single incident, and every question we had was resolved the same day."
+      ),
+      platformName: 'Henza',
+      platformImage: logoHenzaRound,
+      logo: logoHenzaRound,
     },
   ]
 }
