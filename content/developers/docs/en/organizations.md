@@ -131,8 +131,9 @@ await session.organizations.update(org, { // the user-session client from above
 Every organization has a `defaultLang`: the language of the emails and SMS sent on its behalf, such
 as the one-time codes voters receive and member import reports. It defaults to `en` at creation; set
 another one on create or update (sending it empty on update leaves it unchanged, it cannot be
-cleared). An unsupported value is a `400`. `GET /organizations/languages` lists the supported
-languages and the fallback default, and needs no authentication.
+cleared). Codes are trimmed and lowercased on input, so `PT-BR` is stored as `pt-br`. An unsupported
+value is a `400`. `GET /organizations/languages` lists the supported languages and the fallback
+default, and needs no authentication.
 
 - **GET** `/organizations/languages`
 
@@ -141,7 +142,7 @@ curl "$B/organizations/languages"
 ```
 
 ```jsonc
-{ "languages": ["en", "es", "ca"], "default": "en" }
+{ "languages": ["ca", "de", "el", "en", "es", "eu", "fr", "it", "pt", "pt-br"], "default": "en" }
 ```
 
 > [!NOTE] Not in the SDK yet

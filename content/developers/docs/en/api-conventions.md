@@ -109,6 +109,8 @@ Inside the window every write (`POST`, `PUT`, `DELETE`) answers `503` with error
 
 Reads pass through. A small set of writes stay reachable during the window: login and token refresh, read-only POSTs (process check, vote verification, vote weight and sign-info, census validation), the support ticket, and the SMS delivery status callback (it writes nothing). OAuth sign-in stays available too: `POST /oauth/{provider}/start` and `POST /oauth/exchange` answer normally for an account already linked, while an exchange that would sign up, link or upgrade an account answers `50304`. The Stripe webhook is blocked; Stripe retries it once the window ends.
 
+In TypeScript, `@vocdoni/api-client` (2.12.0 on) reads the header for you. A `VocdoniApiError` carries the window its response announced as `maintenance` (`{ from, until }`, both `Date` objects), next to `retryAfterMs`, and `parseMaintenanceWindow(value)` parses a raw `X-Maintenance-Window` value. Compare `err.code` with `ApiErrorCode.Maintenance` (`50304`) to recognize a refused write. `client.jobs.waitFor()` reads the window on every poll: when it starts before the deadline, the deadline moves to `timeoutMs` past the window end, because queued chain work waits for the window to end. `InfoResponse.maintenance` is typed from `@vocdoni/api-types` 2.11.0.
+
 ## Multilanguage strings
 
 Every human-readable metadata string - election titles and descriptions, question titles, choice titles, and other display text - is a **multilanguage string**, not a plain string. It is an object keyed by [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) language code, plus a special `default` key used as the fallback when the reader's language is missing.

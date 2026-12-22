@@ -65,6 +65,11 @@ combined with any of them:
 - `authFields` options: `name`, `surname`, `memberNumber`, `nationalId`, `birthDate`, `password`.
 - `twoFaFields` options: `email`, `phone`.
 
+When the service cannot deliver a [one-time code](/developers/docs/casting-votes#one-time-codes) on
+the voter's channel (no email or SMS provider configured, or a phone number it cannot reach), the
+request for the code answers `400` (error code `40025`, `ApiErrorCode.NotSupported` from
+`@vocdoni/api-types` 2.11.0) instead of accepting a code that is never sent.
+
 > [!WARNING] Every voter needs complete, unique login data
 > Whatever identifies a voter - the `authFields` values, plus the `email`/`phone` used for the code -
 > must be **unique** across the members you include. Members the census cannot tell apart (equal data,
@@ -159,6 +164,11 @@ but **only to a manager/admin** (or a `voting:write` key) - it is stripped from 
 reads. An **empty** subset means no restriction: the question is open to the whole census. A voter
 checks their own per-question eligibility with
 [`POST /processes/{processId}/check`](/developers/docs/casting-votes#voter-status).
+
+A `groupId` naming a group with no members is the exception: creating or updating the process with
+it is refused with `400` (error code `40037`, `eligibility group <id> has no members`), since opening
+the question to the whole census is the opposite of what an empty group asks for. The all-members
+group never narrows a question.
 
 The subset is not fixed at publish time: replace it later - even while voting is ongoing - with
 [`PUT /processes/{processId}/questions/{questionId}/census`](/developers/docs/voting-processes#changing-a-questions-eligibility).
