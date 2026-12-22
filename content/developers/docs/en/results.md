@@ -154,6 +154,8 @@ Any of them can be absent, and absent is never zero:
 - The process counters are absent on a
   [legacy process](/developers/docs/voting-processes#elections-from-the-previous-api), while no
   question is on chain, and on the process read when a question's tally could not be read.
+- The process `totalCensus` is also absent when the census cannot be read or is empty, and the
+  process `identifiedUsers` when the logins cannot be counted.
 - The per-question `totalCensus` and `identifiedUsers` are absent on a legacy process.
   `identifiedUsers` is also absent for a moment when it cannot be counted.
 

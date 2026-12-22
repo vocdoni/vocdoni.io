@@ -146,8 +146,9 @@ Whether the request that creates the job can be refused as busy depends on the j
 - `publish_voting_process` sends nothing during the request, so it never answers `40905`. Its `503`
   is `50302` while the wallet or the census is locked by another request, or `50303` only while the
   organization recovers a dropped transaction.
-- `set_process_census` waits in the background until the organization is free, so its request is
-  never refused as busy.
+- `set_process_census` waits in the background until the organization is free, so its request never
+  answers `40905` or `50303`. Its `503` is `50302` while another request holds the organization's
+  census lock; retry after `Retry-After`.
 
 A transaction that fails is reported in the job's `result.questions`, as that question's `error`:
 

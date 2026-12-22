@@ -1,13 +1,15 @@
 ---
 title: Casting votes
-lead: How a voter actually votes - authenticate once against the process census, get the credential service to sign a ballot per question, then relay the signed envelope. The SDK's voting package does the signing for you; the SaaS forwards the ballot without ever decoding it.
+lead: How a voter actually votes - authenticate once against the process census, get the credential service to sign a ballot per question, then relay the signed envelope. The SDK's voting package does the signing for you; the SaaS relays the ballot, reading a plaintext one only to check it follows the question's rules, while an encrypted one stays sealed.
 group: core_concepts
 order: 45
 skill: vocdoni-integrator-sdk
 ---
 
 Casting a vote is the only step with client-side cryptography. Everything else in the API is a plain
-REST call; here the voter signs their own ballot so the SaaS never sees how they voted. The SDK's
+REST call; here the voter signs their own ballot, and the SaaS only relays it: it reads a plaintext
+ballot to [check it follows the question's rules](#relay-ballot-checks), and cannot read the ballot of
+a `secretUntilTheEnd` question, which stays sealed until the question ends. The SDK's
 voting package, `@vocdoni/api-voting`, does that cryptography for you: it generates the ephemeral
 key, builds and signs the protobuf vote envelope, and relays it. Start with it below; if you would
 rather implement the signing yourself, the raw flow is at the
@@ -410,13 +412,13 @@ reserved `memo.0`, `memo.1`, ... fields in the questions form collects them auto
 input is rendered by default, you add one where you want it. See the
 [SDK quickstart](/developers/docs/sdk-quickstart) and the [SDK repository]({{SDK_URL}}).
 
-From `@vocdoni/react-providers` 4.5.0:
+From `@vocdoni/react-providers` 4.5.0, `vote()` takes a third argument, `{ only: string[] }`, naming
+the question ids this call sends. The other questions are neither signed nor sent and stay answerable
+by a later call. When every named question is already on chain it throws `QuestionsAlreadyVotedError`.
 
-- `vote()` takes a third argument, `{ only: string[] }`, naming the question ids this call sends. The
-  other questions are neither signed nor sent and stay answerable by a later call. When every named
-  question is already on chain it throws `QuestionsAlreadyVotedError`.
-- `droppedQuestions` lists the questions the last `vote()` skipped although they were given a ballot,
-  because they were not votable at that moment or the CSP refused to sign them, each with its reason.
+`droppedQuestions` lists the questions the last `vote()` skipped although they were given a ballot,
+each with its reason: from 4.4.0 those the fresh check reports as `votableNow: false`, and from 4.5.0
+also those the CSP refused to sign.
 
 The questions form in `@vocdoni/react-components` shows a [blank choice](#blank-votes) from 4.5.0:
 ticking it clears the other picks and skips the minimum, its card carries `data-choice-blank`, and its

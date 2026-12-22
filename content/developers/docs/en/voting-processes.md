@@ -427,6 +427,7 @@ No checkout is opened, and nothing is charged when the call is refused:
   [spend cap](/developers/docs/managed-organizations#spend-caps).
 - `409` (error code `40177`) - a checkout opened for the process is still open, or the process was
   refunded.
+- `409` (error code `40901`) - the organization is being deleted.
 - `503` (error code `50302`) - the server is busy. Retry after the `Retry-After` delay.
 
 ## Publishing on-chain
