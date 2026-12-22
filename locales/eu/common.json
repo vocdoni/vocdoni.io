@@ -3418,7 +3418,7 @@
           "title": "Kode irekia, lehenespenez"
         },
         "privacy": {
-          "description": "Plataforma pribatutasunari begiratzen dioten erakundeentzat diseinatuta dago: GDPRarekin bat datozen prozesuak, auditoretza-lerro argiak eta interesdunek uler ditzaketen hauteskundeei buruzko dokumentazioa behar dituztelako.",
+          "description": "Vocdoni-k ISO/IEC 27001 ziurtagiria du informazioaren segurtasunaren kudeaketarako, eta plataforma pribatutasunari begiratzen dioten erakundeentzat diseinatuta dago: GDPRarekin bat datozen prozesuak, auditoretza-lerro argiak eta interesdunek uler ditzaketen hauteskundeei buruzko dokumentazioa behar dituztelako.",
           "title": "Pribatutasuna eta prestutasun juridikoa"
         },
         "verifiability": {
@@ -3479,6 +3479,10 @@
         {
           "answer": "Bai. Vocdoni app GDPRarekin bat dator.",
           "question": "Vocdoni GDPRarekin bat dator?"
+        },
+        {
+          "question": "Vocdoni ziurtatuta dago informazioaren segurtasunerako?",
+          "answer": "Bai. Vocdoni-k ISO/IEC 27001 ziurtagiria du: ziurtapen-erakunde independente batek auditatzen du boto bakoitzaren atzean dauden sistemak eta datuak nola babesten ditugun."
         },
         {
           "answer": "Vocdoni app EBn ostatatuta dago.",
@@ -3956,6 +3960,10 @@
       "hybrid": {
         "answer": "Bai. Vocdoni-k urruneko, bertaratutako eta erdiko (hibrido) bozak onartzen ditu, parte-hartze osoa egia bakar baten iturburutik kudeatzeko aukera emanez.",
         "question": "Bertaratutako edo hibridoak ere egin al ditzakezu?"
+      },
+      "iso27001": {
+        "answer": "Bai. Vocdoni-k ISO/IEC 27001 ziurtagiria du, informazioaren segurtasunaren kudeaketarako nazioarteko estandarra. Ziurtapen-erakunde independente batek auditatzen du boto bakoitzaren atzean dauden sistemak eta datuak nola babesten ditugun, eta gure informazioaren segurtasun-politika publikoa da.",
+        "question": "Vocdoni ziurtatuta dago informazioaren segurtasunerako?"
       },
       "legal": {
         "answer": "Vocdoni-k hauteskunde bakoitzerako auditoretza-jarraipen oso bat ekoizten du, modu independentean egiaztagarri dena, eta emaitzen dokumentu ziurtatu bat. Europan erakunde profesional gehienek, elkarteek eta kooperatibek, horrek baliozko online hauteskunde baterako behar teknikoak betetzen ditu. Zure erakundeak baldintza legal zehatzak baditu, kontsultatu zure abokatuari - eta dokumentazioa behar baduzu, jarri gurekin harremanetan.",
@@ -4724,6 +4732,11 @@
         "content": "Escola Collserolako familia-elkartean (AFA) zuzendaritza-batzordearen hauteskundea familia guztiengana iristea nahi genuen, ez batzarrera etor zitezkeenengana bakarrik. Familia bakoitzak bere egoera du: lan-ordutegiak, haur txikiak, joan-etorriak... Vocdoniri esker, denek urrutitik bozkatu ahal izan zuten, modu erraz eta seguruan.",
         "handle": "Zuzendaritza-batzordeko kidea · AFA Collserola",
         "title": "Urruneko bozketa, familia guztiek parte har dezaten"
+      },
+      "18": {
+        "content": "Henzan bozketa egiaztagarriko plataforma bat bilatzen genuen, gaztelaniazko interfazearekin, gure bezeroen batzarretarako. Vocdonirekin bi bozketa antolatu genituen 76 bazkideko elkarte batentzat, inolako gorabeherarik gabe, eta izan genuen zalantza oro egun berean argitu zen.",
+        "handle": "Sortzailea · Henza",
+        "title": "Bozketa egiaztagarria, gorabeherarik gabe eta egun bereko laguntzarekin"
       }
     }
   },
@@ -4731,6 +4744,13 @@
     "description": "Oinarri-mailako mugimenduetatik erakunde handietara, ikusi nola Vocdoni-k erabakiak hartzeko modua eraldatzen duen teknologia seguru, eskuragarri eta gardenaren bidez.",
     "eyebrow": "Testigantzak",
     "title": "Benetako istorioak, benetako eragina"
+  },
+  "trust": {
+    "iso27001": {
+      "caption": "Informazioaren segurtasunaren kudeaketa",
+      "label": "ISO/IEC 27001 ziurtatua",
+      "status": "Ziurtatua"
+    }
   },
   "use_cases_page": {
     "bottom_cta": {
@@ -4975,6 +4995,7 @@
       "title": "Egin zure bozketa online,",
       "title_highlight": "konfiantzaz",
       "trust_gdpr": "GDPRrekin bat dator",
+      "trust_iso": "ISO 27001 ziurtatua",
       "trust_legal": "Legezko frogak"
     },
     "target_users": {

@@ -3398,7 +3398,7 @@
           "title": "Open Source per Voreinstellung"
         },
         "privacy": {
-          "description": "Die Plattform ist auf datenschutzbewusste Organisationen ausgelegt, die DSGVO-konforme Prozesse, klare Prüfpfade und verständliche Wahlunterlagen für ihre Stakeholder benötigen.",
+          "description": "Vocdoni ist nach ISO/IEC 27001 für das Informationssicherheitsmanagement zertifiziert, und die Plattform ist auf datenschutzbewusste Organisationen ausgelegt, die DSGVO-konforme Prozesse, klare Prüfpfade und verständliche Wahlunterlagen für ihre Stakeholder benötigen.",
           "title": "Datenschutz und rechtliche Vorbereitung"
         },
         "verifiability": {
@@ -3459,6 +3459,10 @@
         {
           "answer": "Ja. Vocdoni app ist DSGVO-konform.",
           "question": "Ist Vocdoni DSGVO-konform?"
+        },
+        {
+          "question": "Ist Vocdoni für Informationssicherheit zertifiziert?",
+          "answer": "Ja. Vocdoni ist nach ISO/IEC 27001 zertifiziert: Eine unabhängige Zertifizierungsstelle prüft, wie wir die Systeme und die Daten hinter jeder Stimme schützen."
         },
         {
           "answer": "Vocdoni app wird in der EU gehostet.",
@@ -3936,6 +3940,10 @@
       "hybrid": {
         "answer": "Ja. Vocdoni unterstützt Fern-, Präsenz- und Hybrid-Abstimmungen, sodass du die gesamte Beteiligung über eine einzige verlässliche Quelle steuern kannst.",
         "question": "Kann ich auch Präsenz- oder Hybrid-Abstimmungen durchführen?"
+      },
+      "iso27001": {
+        "answer": "Ja. Vocdoni ist nach ISO/IEC 27001 zertifiziert, dem internationalen Standard für Informationssicherheitsmanagement. Eine unabhängige Zertifizierungsstelle prüft, wie wir die Systeme und die Daten hinter jeder Stimme schützen, und unsere Informationssicherheitsrichtlinie ist öffentlich.",
+        "question": "Ist Vocdoni für Informationssicherheit zertifiziert?"
       },
       "legal": {
         "answer": "Vocdoni erzeugt für jede Wahl einen vollständigen, unabhängig prüfbaren Prüfpfad und ein zertifiziertes Ergebnisdokument. Für die meisten Berufskammern, Vereine und Genossenschaften in Europa erfüllt das die technischen Anforderungen an eine gültige Online-Wahl. Wenn deine Organisation besondere Satzungsanforderungen hat, kläre sie mit deinem Rechtsbeistand - und schreib uns, wenn du Unterlagen brauchst.",
@@ -4704,6 +4712,11 @@
         "content": "Beim Familienverein (AFA) der Escola Collserola wollten wir, dass die Vorstandswahl alle Familien erreicht, nicht nur diejenigen, die zur Versammlung kommen konnten. Jede Familie hat ihre eigenen Umstände: Arbeitszeiten, kleine Kinder, lange Wege... Mit Vocdoni konnten wir allen ermöglichen, einfach und sicher aus der Ferne abzustimmen.",
         "handle": "Vorstandsmitglied · AFA Collserola",
         "title": "Fernabstimmung, damit alle Familien teilnehmen können"
+      },
+      "18": {
+        "content": "Bei Henza suchten wir für die Versammlungen unserer Kunden eine Plattform für verifizierbare Abstimmungen mit spanischsprachiger Oberfläche. Mit Vocdoni haben wir zwei Abstimmungen für einen Verein mit 76 Mitgliedern durchgeführt, ganz ohne Zwischenfälle, und jede unserer Fragen wurde noch am selben Tag geklärt.",
+        "handle": "Gründer · Henza",
+        "title": "Verifizierbare Abstimmungen ohne Zwischenfälle und mit Support am selben Tag"
       }
     }
   },
@@ -4711,6 +4724,13 @@
     "description": "Von Basisbewegungen bis zu großen Institutionen - sieh, wie Vocdoni Entscheidungsfindung mit sicherer, zugänglicher und transparenter Technologie verändert.",
     "eyebrow": "Kundenstimmen",
     "title": "Echte Geschichten, echte Wirkung"
+  },
+  "trust": {
+    "iso27001": {
+      "caption": "Informationssicherheitsmanagement",
+      "label": "ISO/IEC 27001-zertifiziert",
+      "status": "Zertifiziert"
+    }
   },
   "use_cases_page": {
     "bottom_cta": {
@@ -4959,6 +4979,7 @@
       "title": "Führe deine Abstimmung online durch,",
       "title_highlight": "mit voller Sicherheit",
       "trust_gdpr": "DSGVO-konform",
+      "trust_iso": "ISO-27001-zertifiziert",
       "trust_legal": "Rechtlicher Nachweis"
     },
     "target_users": {
