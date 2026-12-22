@@ -214,7 +214,7 @@ synced `status`, and live per-question results). `GET /processes` lists them pag
 `orgAddress`, question `status`, and `published` (`true` for published processes only, `false` for
 drafts only, which needs a manager/admin).
 
-These reads are **public for published processes** - anyone can read them, no API key. Three things are
+These reads are **public for published processes** - anyone can read them, no API key. Four things are
 gated to a **manager/admin** of the org (or a `voting:write` API key acting as one):
 
 - **drafts** (`published: false`) - the single read returns `404` for everyone else (hiding existence),
@@ -224,7 +224,10 @@ gated to a **manager/admin** of the org (or a `voting:write` API key acting as o
   [`POST /processes/{processId}/check`](/developers/docs/casting-votes#voter-status);
 - **`results.memos`** on an [open-value](/developers/docs/voting-types#open-value-choices) question -
   the free-text voter memos, returned only to a manager and absent for everyone else. See
-  [Voter memos](/developers/docs/results#voter-memos).
+  [Voter memos](/developers/docs/results#voter-memos);
+- **`totalCensus` and `identifiedUsers`** - the census and login counters, inside each question's
+  `results` and inside the process's own `results`. See
+  [Participation counters](/developers/docs/results#participation-counters).
 
 - **GET** `/processes/{processId}`
 - **GET** `/processes`
@@ -254,6 +257,7 @@ const { processes } = await client.elections.list({ orgAddress: org, status: 'RE
   "census": { "authFields": ["memberNumber"], "size": 500, "totalWeight": 500 },
   "title": { "default": "Board election 2027" },
   "startDate": "2027-07-01T09:00:00Z", "endDate": "2027-07-03T18:00:00Z",
+  "results": { "voteCount": 12 },
   "questions": [{
     "id": "b2c3...", "upstreamId": "a1b2...64hex...", "parentProcessId": "6a1f...",
     "status": "READY", "type": "singlechoice",
@@ -279,8 +283,14 @@ is absent only for a **draft** (no election yet). A published question with no v
 **zero-filled** matrix; while a `secretUntilTheEnd` question is still encrypted the inner `results` is
 **omitted** (only `voteCount` moves) - poll until it appears. On an
 [open-value](/developers/docs/voting-types#open-value-choices) question a manager/admin also gets a
-`memos` array inside this object; it is absent for everyone else. The `GET /processes` **list** does
-not resolve results. See [Results](/developers/docs/results).
+`memos` array inside this object; it is absent for everyone else. A question with a
+[blank choice](/developers/docs/voting-types#blank-votes) also carries `blankVotes`, that choice's
+tally. The `GET /processes` **list** does not resolve results. See [Results](/developers/docs/results).
+
+The detail read `GET /processes/{processId}` also carries a `results` object on the **process**: its
+`voteCount`, the highest among the questions, plus `totalCensus` and `identifiedUsers` for a
+manager/admin. See [Participation counters](/developers/docs/results#participation-counters) for what
+each counts and when the object is absent.
 
 A question that was **ended early** - set to `ENDED` before its `endDate` - carries **`endedAt`**, the
 moment its election actually stopped accepting votes. The process carries an `endedAt` too, the latest

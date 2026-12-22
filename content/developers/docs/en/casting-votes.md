@@ -288,8 +288,7 @@ the voter app finds the open choice and renders a text input for it without auth
 
 ```ts
 const { choices } = await client.elections.getQuestion(processId, question.questionId)
-// `openValue` is sent by the API but not yet in the SDK's Choice type; cast until it lands
-const openChoice = choices.find((c) => (c as { openValue?: boolean }).openValue)
+const openChoice = choices.find((c) => c.openValue)
 if (!openChoice) return // this question has no open-value choice
 
 const jobId = await voting.vote({
