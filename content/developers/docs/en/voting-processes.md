@@ -63,6 +63,7 @@ PROCESS=$(curl -s "${auth[@]}" -X POST "$B/processes" -d @- <<JSON | jq -r .proc
   "description": { "default": "Elect the new board" },
   "startDate": "2027-07-01T09:00:00Z",
   "endDate": "2027-07-03T18:00:00Z",
+  "commitMetadataHash": true,
   "questions": [
     {
       "title": { "default": "Who should chair the board?" },
@@ -86,6 +87,7 @@ const processId = await client.elections.create({
   description: 'Elect the new board',
   startDate: '2027-07-01T09:00:00Z',
   endDate: '2027-07-03T18:00:00Z',
+  commitMetadataHash: true,
   questions: [
     {
       title: 'Who should chair the board?',
@@ -104,6 +106,7 @@ var processId = (await Post("/processes", new {
     census = new { authFields = new[] { "memberNumber" } },
     title = new { @default = "Board election 2027" },
     startDate = "2027-07-01T09:00:00Z", endDate = "2027-07-03T18:00:00Z",
+    commitMetadataHash = true,
     questions = new[] { new {
         title = new { @default = "Who should chair the board?" },
         choices = new[] { new { title = new { @default = "Ada Lovelace" }, value = 0 },
@@ -117,6 +120,7 @@ processId = post("/processes", {
     "census": {"authFields": ["memberNumber"]},
     "title": {"default": "Board election 2027"},
     "startDate": "2027-07-01T09:00:00Z", "endDate": "2027-07-03T18:00:00Z",
+    "commitMetadataHash": True,
     "questions": [{
         "title": {"default": "Who should chair the board?"},
         "choices": [{"title": {"default": "Ada Lovelace"}, "value": 0},
@@ -364,10 +368,10 @@ const { valid, errors } = await client.elections.validate(processId)
 
 ## Publishing on-chain
 
-Publishing is **asynchronous** and **atomic**: the census, the metadata-only
+Publishing is **asynchronous**: the census, the metadata-only
 [parent election](#the-on-chain-metadata) (with `commitMetadataHash`) and one election per question are
 published in a single batch. It returns a `jobId`; poll the [job](/developers/docs/jobs) until it
-completes. Either all questions publish or none do.
+completes.
 
 - **POST** `/processes/{processId}/publish`
 
@@ -431,8 +435,9 @@ await client.jobs.waitFor(jobId)
 
 What voters read stays editable after publishing - to fix a typo or a translation, or swap an image -
 for a process created with `commitMetadataHash`. The chain requires a metadata hash on every update,
-so editing any other published process answers `409` (`40908`) before anything is imported or sent; a
-draft is always editable.
+so editing any other published process answers `409` (`40912`) before anything is imported or sent. A
+draft is editable until its publish starts: once a publish is in progress or one of its elections is
+mined it answers `409` (`40903` or `40904`).
 A dedicated endpoint pair reads and writes only that content: the process `title`, `description`,
 `header` and `streamUri`, and each question's `title`, `description` and choices - each choice's
 `title` and its display info `meta` (`description`, `image`...). Nothing structural can change: the
@@ -511,24 +516,30 @@ election is no longer `READY` or `PAUSED`. That entry then ends as `failed` in t
 again - the elections already updated are skipped. Earlier documents stay served at their old URLs, so
 what a voter was shown at any time remains checkable.
 
-Only one edit per process is in flight at a time: a second `PUT` is refused with `409` (`40907`) until
-the previous edit is final - every transaction mined or dropped, which takes at most about ten minutes.
-Poll its job, then edit again.
+Only one edit per process is in flight at a time: a second `PUT` is refused with `409` (`40911`) until
+the previous edit is final - every transaction mined or dropped. A transaction counts as dropped 15
+minutes after it was sent, so this takes at most about 16 minutes; the SDK's
+`METADATA_UPDATE_TIMEOUT_MS` waits as long. Poll its job, then edit again.
 
 The chain accepts a metadata update only while the election is `READY` or `PAUSED`. The `PUT` returns
 `409` with one of these codes:
 
 | Code | When |
 | --- | --- |
-| `40903` | A publish of the process is in progress. |
-| `40907` | A previous metadata edit of the process is not final yet (mined or dropped) - poll its job, then edit again. |
-| `40908` | The process does not commit its metadata hash, or an election whose metadata would change is no longer `READY` or `PAUSED` (ended, canceled, results). |
+| `40903` | A publish of the process is in progress, or a draft's earlier publish is not settled on chain yet - publish it again or retry later. |
+| `40904` | A draft already has an election on chain (a publish failed part way) - publish it again to finish. |
+| `40905` | Another change of the process or its questions, such as a status change, is not mined yet - retry in a few seconds. |
+| `40911` | A previous metadata edit of the process is not final yet (mined or dropped) - poll its job, then edit again. |
+| `40912` | The process does not commit its metadata hash, or an election whose metadata would change is no longer `READY` or `PAUSED` (ended, canceled, results). |
+
+A published process also answers `503` (`50303`) while its organization recovers a dropped
+transaction; retry after the `Retry-After` header.
 
 > [!WARNING] Voters holding the old ballot must reload
 > Every vote attests the metadata hashes of the ballot the voter was shown - the question's and the
 > parent's. While an edit is pending, votes attesting either the current or the pending version are
 > relayed and the chain decides which one it accepts. A vote attesting any other version is refused
-> with `409` code `40906`, and the voter app must reload the process and show the updated ballot before
+> with `409` code `40908`, and the voter app must reload the process and show the updated ballot before
 > letting them vote. See [Casting votes](/developers/docs/casting-votes#the-ballot-metadata-hashes).
 > Edit a live process only when the correction is worth that interruption.
 
@@ -581,8 +592,9 @@ So that every image can be hashed by content, the images of a process with `comm
 metadata edit. The process `header` and the
 choice images (a choice's `image`, as a URL or as `default`/`thumbnail` URLs) are fetched, stored, and
 their URL is replaced with the stored copy's. Only public `http`/`https` URLs are fetched, and only
-JPEG and PNG images up to 32 MiB are accepted. If one cannot be imported the save fails with `422`,
-code `40186`, naming the field and the URL, and nothing is stored.
+JPEG and PNG images up to 10 MiB each are accepted. One save imports at most 64 distinct URLs and 64
+MiB in total, and each fetch must finish within 10 seconds. If one cannot be imported the save fails
+with `422`, code `40186`, naming the field and the URL, and nothing is stored.
 
 ### Auditing on chain
 

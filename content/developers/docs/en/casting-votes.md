@@ -276,7 +276,7 @@ commits no hashes: its reads carry none, and votes leave both fields empty.
 - `POST /vote` and `POST /votes` check both hashes before relaying anything. While a metadata edit is
   pending, a vote attesting either the current or the pending version is relayed and the chain decides,
   so a vote can also fail on chain with a stale-metadata error on its job. A vote attesting any other
-  version is refused with **`409`** and code **`40906`** ("ballot metadata changed, reload the process
+  version is refused with **`409`** and code **`40908`** ("ballot metadata changed, reload the process
   and vote again"); in a batch, nothing is relayed. The API client throws a `StaleMetadataError` for
   the `409`, and `isStaleMetadataError()` recognizes both cases.
 - On that error, **reload the process, show the voter the updated ballot, and let them vote again**.
@@ -394,7 +394,7 @@ curl -X POST "$B/votes" \
 ```
 
 The batch is validated synchronously and **enqueued all or nothing** - one undecodable envelope, one
-attesting an [outdated metadata hash](#the-ballot-metadata-hashes) (`409`, code `40906`), a batch
+attesting an [outdated metadata hash](#the-ballot-metadata-hashes) (`409`, code `40908`), a batch
 spanning two organizations, or a queue without room for all of them rejects the call with
 nothing relayed (at most 100 votes per call; each envelope's body is capped at 8 KiB). The single
 `jobId` covers the whole batch as a `relay_votes` [job](/developers/docs/jobs) whose result reports
@@ -623,7 +623,7 @@ curl -X POST "$B/processes/$PROCESS/sign" \
 
 # c) Build + sign the protobuf Vote envelope locally (metadataHash = the question's metadataHash,
 #    parentMetadataHash = the process's), hex-encode the SignedTx, then relay it (async).
-#    409 code 40906: the ballot changed.
+#    409 code 40908: the ballot changed.
 curl -X POST "$B/vote" \
   -H "Content-Type: application/json" \
   -d '{ "txPayload": "<hex of the signed Vote envelope>" }'
