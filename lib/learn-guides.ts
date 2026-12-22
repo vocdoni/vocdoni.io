@@ -1,21 +1,9 @@
+import { learnDates, type ContentDates } from '@/lib/content-dates'
 import { quorumExampleFigures } from '@/lib/quorum'
 
-/** Publication and last substantive update of a learn guide, as `YYYY-MM-DD`. */
-export interface LearnGuideDates {
-  published: string
-  modified: string
-}
-
-/**
- * Per-guide dates, keyed by the route slug under `/learn/`. They feed the Article JSON-LD and the visible
- * "Updated" line; `published` is the date of the guide's first commit. A guide without an entry shows neither.
- */
-const LEARN_GUIDE_DATES: Record<string, LearnGuideDates> = {
-  'quorum-meaning-for-online-voting': { published: '2026-08-26', modified: '2026-12-14' },
-}
-
-export function getLearnGuideDates(slug: string | undefined): LearnGuideDates | undefined {
-  return slug ? LEARN_GUIDE_DATES[slug] : undefined
+/** Dates of a learn guide, from the map the Article JSON-LD and the sitemap use. They feed the visible "Updated" line. */
+export function getLearnGuideDates(slug: string | undefined): ContentDates | undefined {
+  return slug ? learnDates[slug] : undefined
 }
 
 /** The route slug of a `/learn/<slug>` path, or undefined for anything else. */

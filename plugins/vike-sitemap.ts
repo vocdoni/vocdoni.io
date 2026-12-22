@@ -2,6 +2,7 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import type { Plugin } from 'vite'
 
+import { getContentDates } from '../lib/content-dates'
 import { discoverBlogCategories, discoverPageRoutes, discoverPosts } from '../lib/llms/routes'
 import { withTrailingSlash } from '../lib/url-form'
 
@@ -104,7 +105,10 @@ async function discoverBlogRoutes(resolvedRoot: string, allLocales: string[]): P
 
 async function resolveRoutes(resolvedRoot: string, locales: string[]): Promise<SitemapRoute[]> {
   const baseRoutes = await discoverPageRoutes(resolvedRoot)
-  const routes: SitemapRoute[] = baseRoutes.map((baseRoute) => ({ baseRoute, locales }))
+  const routes: SitemapRoute[] = baseRoutes.map((baseRoute) => {
+    const dates = getContentDates(baseRoute)
+    return dates ? { baseRoute, locales, lastModified: dates.modified } : { baseRoute, locales }
+  })
   routes.push(...(await discoverBlogRoutes(resolvedRoot, locales)))
   return routes
 }
