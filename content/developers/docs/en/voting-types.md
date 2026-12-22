@@ -64,7 +64,7 @@ where `typeSetup` uses `maxChoices`/`uniqueChoices`.
 | Field | Type | Description |
 | --- | --- | --- |
 | `maxCount` | integer | Number of fields in the ballot. |
-| `maxValue` | integer | Largest value any field may take (`0` = values are amounts to aggregate). |
+| `maxValue` | integer | Largest value any field may take (`0` = values are amounts to aggregate, so it needs `maxTotalCost` or `costFromWeight`: without either the API answers 400). |
 | `uniqueValues` | boolean | Require distinct values across fields (ranked). |
 | `costExponent` | integer | Exponent applied per value when computing ballot cost (quadratic uses a squared cost). |
 | `maxTotalCost` | integer | Cap on the summed cost across the ballot (e.g. the number of approvals, or a credit budget). |
@@ -76,7 +76,7 @@ over `N` choices:
 
 | `type` | Equivalent `ballotProtocol` |
 | --- | --- |
-| `singlechoice` | `maxCount: 1`, `maxValue` = the highest `value` among the choices. |
+| `singlechoice` | `maxCount: 1`, `maxValue` = the highest `value` among the choices, and at least 1 (`0` is reserved for amounts). |
 | `multichoice` | `maxCount: N`, `maxValue: 1`, `costExponent: 1`, `maxTotalCost` = `maxChoices`. |
 | `ranked` | `maxCount: N`, `maxValue: N - 1`, `uniqueValues: true`. |
 | `cumulative` | `maxCount: N`, `maxValue: 0`, `costExponent` = `costExponent` (1 or 2), `maxTotalCost` = `budget`. |
