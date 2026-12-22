@@ -129,6 +129,38 @@ describe('Head meta tags', () => {
     )
   })
 
+  it('dates the majority guide and fills its FAQ figures from lib/majority.ts', () => {
+    const html = renderHead({
+      locale: 'en',
+      urlLogical: '/learn/simple-absolute-and-qualified-majority',
+      initialI18nStore: {
+        en: {
+          common: {
+            learn: {
+              simple_absolute_and_qualified_majority: {
+                faq: [
+                  {
+                    question: 'How many votes is two thirds of {{hundred}}?',
+                    answer: 'It is {{two_thirds_of_100}}. Try the [calculator](/learn/x).',
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    })
+
+    expect(node(html, 'Article')).toMatchObject({
+      datePublished: '2026-12-14T00:00:00.000Z',
+      dateModified: '2026-12-14T00:00:00.000Z',
+    })
+    expect(node(html, 'FAQPage')?.mainEntity[0]).toMatchObject({
+      name: 'How many votes is two thirds of 100?',
+      acceptedAnswer: { text: 'It is 67. Try the calculator.' },
+    })
+  })
+
   it('leaves learn guides without dates undated', () => {
     const article = node(renderHead({ locale: 'en', urlLogical: '/learn/unknown-guide' }), 'Article')
     expect(article).toBeDefined()

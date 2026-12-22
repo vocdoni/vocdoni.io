@@ -1,5 +1,5 @@
 import { ArrowLeftIcon, ArrowRightIcon, BookOpenIcon, LightbulbIcon } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Container } from '@/components/Container'
@@ -34,6 +34,8 @@ export interface ArticlePageProps {
   ctaHref?: string
   /** An interactive block rendered after the intro and before the sections. */
   tool?: ReactNode
+  /** Blocks rendered right after the section at that index, such as a reference table. */
+  sectionExtras?: Partial<Record<number, ReactNode>>
 }
 
 export type GuideSlug =
@@ -44,6 +46,7 @@ export type GuideSlug =
   | 'how_to_prevent_election_fraud_online'
   | 'how_to_run_a_legally_valid_agm_online'
   | 'quorum_meaning_for_online_voting'
+  | 'simple_absolute_and_qualified_majority'
   | 'verifiable_voting_explained'
 
 const RELATED_GUIDES: Record<GuideSlug, GuideSlug[]> = {
@@ -74,12 +77,17 @@ const RELATED_GUIDES: Record<GuideSlug, GuideSlug[]> = {
   ],
   how_to_run_a_legally_valid_agm_online: [
     'quorum_meaning_for_online_voting',
+    'simple_absolute_and_qualified_majority',
     'gdpr_requirements_for_digital_voting',
-    'how_secure_online_voting_works',
   ],
   quorum_meaning_for_online_voting: [
+    'simple_absolute_and_qualified_majority',
     'how_to_run_a_legally_valid_agm_online',
     'gdpr_requirements_for_digital_voting',
+  ],
+  simple_absolute_and_qualified_majority: [
+    'quorum_meaning_for_online_voting',
+    'how_to_run_a_legally_valid_agm_online',
     'how_secure_online_voting_works',
   ],
   verifiable_voting_explained: [
@@ -97,6 +105,7 @@ const GUIDE_HREFS: Record<GuideSlug, string> = {
   how_to_prevent_election_fraud_online: '/learn/how-to-prevent-election-fraud-online',
   how_to_run_a_legally_valid_agm_online: '/learn/how-to-run-a-legally-valid-agm-online',
   quorum_meaning_for_online_voting: '/learn/quorum-meaning-for-online-voting',
+  simple_absolute_and_qualified_majority: '/learn/simple-absolute-and-qualified-majority',
   verifiable_voting_explained: '/learn/verifiable-voting-explained',
 }
 
@@ -106,7 +115,13 @@ const asArray = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T
 const formatGuideDate = (date: string, locale: string) =>
   new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
 
-export function ArticlePage({ content, currentGuide, ctaHref = '/solutions', tool }: ArticlePageProps) {
+export function ArticlePage({
+  content,
+  currentGuide,
+  ctaHref = '/solutions',
+  tool,
+  sectionExtras = {},
+}: ArticlePageProps) {
   const { t, i18n } = useTranslation()
   const dates = getLearnGuideDates(GUIDE_HREFS[currentGuide].split('/')[2])
   const sections = asArray<ArticleSection>(content.sections)
@@ -139,6 +154,10 @@ export function ArticlePage({ content, currentGuide, ctaHref = '/solutions', too
     quorum_meaning_for_online_voting: t(
       'learn_index.cards.quorum_meaning_for_online_voting.title',
       'Quorum meaning for online voting'
+    ),
+    simple_absolute_and_qualified_majority: t(
+      'learn_index.cards.simple_absolute_and_qualified_majority.title',
+      'Simple, absolute and qualified majority'
     ),
     verifiable_voting_explained: t(
       'learn_index.cards.verifiable_voting_explained.title',
@@ -185,7 +204,7 @@ export function ArticlePage({ content, currentGuide, ctaHref = '/solutions', too
             delay={0.3}
             transition={{ duration: 0.5 }}
           >
-            {content.intro}
+            <TextWithLinks text={content.intro} />
           </MotionPreset>
           {dates && (
             <p className='text-muted-foreground mt-4 text-sm'>
@@ -210,14 +229,17 @@ export function ArticlePage({ content, currentGuide, ctaHref = '/solutions', too
         <Container className='max-w-3xl'>
           <article className='space-y-10'>
             {sections.map((section, index) => (
-              <div key={index} className='space-y-4'>
-                <h2 className='text-2xl sm:text-3xl'>{section.heading}</h2>
-                {asArray<string>(section.paragraphs).map((paragraph, pIndex) => (
-                  <p key={pIndex} className='text-muted-foreground text-base leading-8'>
-                    <TextWithLinks text={paragraph} />
-                  </p>
-                ))}
-              </div>
+              <Fragment key={index}>
+                <div className='space-y-4'>
+                  <h2 className='text-2xl sm:text-3xl'>{section.heading}</h2>
+                  {asArray<string>(section.paragraphs).map((paragraph, pIndex) => (
+                    <p key={pIndex} className='text-muted-foreground text-base leading-8'>
+                      <TextWithLinks text={paragraph} />
+                    </p>
+                  ))}
+                </div>
+                {sectionExtras[index]}
+              </Fragment>
             ))}
           </article>
 

@@ -667,7 +667,7 @@
         {
           "heading": "Notice, agenda and quorum",
           "paragraphs": [
-            "Send proper notice with the agenda within the timeframe your rules require, and make sure the platform can verify attendance and quorum in real time. A digital AGM should make quorum easier to confirm, not harder - the system counts who is present and eligible automatically. To work out how many members you need before you send the notice, use our [quorum calculator](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
+            "Send proper notice with the agenda within the timeframe your rules require, and make sure the platform can verify attendance and quorum in real time. A digital AGM should make quorum easier to confirm, not harder - the system counts who is present and eligible automatically. To work out how many members you need before you send the notice, use our [quorum calculator](/learn/quorum-meaning-for-online-voting#quorum-calculator). To check the majority each resolution needs, and whether it passed, use the [majority calculator](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -750,7 +750,7 @@
           "heading": "Quorum is not the same as a voting majority",
           "paragraphs": [
             "Quorum decides whether the group may act. A voting threshold decides whether a proposal passes. These are separate tests.",
-            "For example, an association may need {{majority}} members present to reach quorum. Its rules may then require more than half of the votes cast to approve an ordinary motion. A higher threshold may apply to changes such as amending bylaws."
+            "For example, an association may need {{majority}} members present to reach quorum. Its rules may then require more than half of the votes cast to approve an ordinary motion. A higher threshold may apply to changes such as amending bylaws. To check whether a motion reaches the [simple, absolute or qualified majority](/learn/simple-absolute-and-qualified-majority) it needs, use the majority calculator in that guide."
           ]
         },
         {
@@ -853,6 +853,195 @@
       "takeaways_title": "Key takeaways",
       "title": "Verifiable voting explained"
     },
+    "simple_absolute_and_qualified_majority": {
+      "eyebrow": "Guide",
+      "title": "Simple majority vs absolute majority: calculator",
+      "intro": "A simple majority means more votes in favor than against. An absolute majority means more than half of a fixed base, such as the votes cast or all the members. A qualified majority, or supermajority, is a higher share, such as two thirds. This guide explains each rule with worked examples, a quick table and a [majority calculator](#majority-calculator).",
+      "sections": [
+        {
+          "heading": "What a majority is",
+          "paragraphs": [
+            "A majority is the support a proposal needs to pass. Every majority rule has two parts: a threshold, such as more than half or two thirds, and a base, the number that threshold is measured against. Most disputes about majorities come from the base, not the threshold.",
+            "The base can be the votes cast for and against, everyone present or voting including abstentions, or every member entitled to vote, including those who stayed away. Your bylaws, standing orders or the law that governs your organization say which base applies. When they only say \"a majority\", it is usually read as more than half of the votes cast, but confirm it before the vote opens.",
+            "Terms vary between sources. [Robert's Rules of Order](https://robertsrules.com/frequently-asked-questions/) define a majority vote as more than half of the votes cast, while in elections \"simple majority\" sometimes means the most votes among several options. This guide always states the base."
+          ]
+        },
+        {
+          "heading": "Simple majority",
+          "paragraphs": [
+            "A simple majority means more votes in favor than against. Abstentions and blank votes count neither way, so a motion can pass even when fewer than half of the people in the room support it.",
+            "With {{yes}} votes in favor, {{no}} against and {{abstentions}} abstentions, the motion passes: it needed {{simple_required}} votes in favor, one more than the votes against. Robert's Rules of Order, which many US organizations follow, call this a majority vote: more than half of the votes cast, where an abstention is not a vote. It gives the same result as long as blank votes are not counted."
+          ]
+        },
+        {
+          "heading": "Absolute majority",
+          "paragraphs": [
+            "An absolute majority means more than half of a fixed base: half the base, rounded down, plus one. It does not depend on how many people vote against, only on how many votes or members the rule counts. Exactly half is not enough: an absolute majority of {{hundred}} votes is {{absolute_of_100}}.",
+            "The base changes the result. In the example vote, an absolute majority of the {{votes_cast}} votes cast is {{absolute_cast}}, so the motion passes. Of the {{present}} members present, abstentions included, it is {{absolute_present}}, so the same {{yes}} votes in favor fall short. Of all {{members}} members it is {{absolute_members}}. When a rule says \"absolute majority\", read which base it names: votes cast, members present or members entitled to vote.",
+            "When a constitution asks a parliament for an absolute majority, it usually means of all seats, not of the members who vote. The UK House of Commons has [{{parliament_seats}} seats](https://www.legislation.gov.uk/ukpga/1986/56/schedule/2), so a majority of all of them is {{parliament_absolute}}."
+          ]
+        },
+        {
+          "heading": "Qualified majority or supermajority",
+          "paragraphs": [
+            "A qualified majority, often called a supermajority, asks for more than an absolute majority: at least two thirds, three fifths or three quarters of a base. Rules keep it for decisions that are hard to undo or that change the rules themselves, such as amending the bylaws, dissolving or merging the organization, or removing a board member.",
+            "Round up to a whole vote: two thirds of {{hundred}} votes means {{two_thirds_of_100}} in favor, three fifths means {{three_fifths_of_100}} and three quarters means {{three_quarters_of_100}}. In the example vote, two thirds of the {{votes_cast}} votes cast is {{two_thirds_cast}} and two thirds of all {{members}} members is {{two_thirds_members}}. Watch the wording: \"at least two thirds\" passes at exactly two thirds, \"more than two thirds\" does not."
+          ]
+        },
+        {
+          "heading": "Which majority does an association need in the UK?",
+          "paragraphs": [
+            "If the association is a company, such as a charity set up as a company limited by guarantee, the Companies Act 2006 sets the rule. An ordinary resolution of the members passes by a simple majority ([section 282](https://www.legislation.gov.uk/ukpga/2006/46/section/282)) and a special resolution by a majority of not less than 75% ([section 283](https://www.legislation.gov.uk/ukpga/2006/46/section/283)). Changing the articles needs a special resolution ([section 21](https://www.legislation.gov.uk/ukpga/2006/46/section/21)).",
+            "An unincorporated club or association is not a company, so its own constitution sets the majorities. Check it for the base as well as the threshold before the vote opens."
+          ]
+        },
+        {
+          "heading": "Relative majority or plurality",
+          "paragraphs": [
+            "When there are more than two options, such as an election with several candidates, a relative majority, or plurality, means the option with the most votes wins, even with less than half. With {{plurality_first}}, {{plurality_second}} and {{plurality_third}} votes for three candidates, the first wins by plurality but has no absolute majority, which would need {{absolute_of_100}}.",
+            "Rules that require an absolute majority in an election often add a runoff between the two leading candidates, or let voters rank the candidates. Choose the method before the vote opens and state it in the notice."
+          ]
+        },
+        {
+          "heading": "Abstentions, blank and invalid votes",
+          "paragraphs": [
+            "An abstention is a choice not to vote for or against. Under a simple majority or an absolute majority of the votes cast it has no effect. Under an absolute majority of the members present, or of all members, it works like a vote against, because it adds to the base without adding a vote in favor.",
+            "Blank votes depend on your rules: some count them as votes cast, which raises the number needed, and others treat them like abstentions. Invalid ballots are usually left out of the count. Decide how each one is treated before the vote, and record them separately in the minutes."
+          ]
+        },
+        {
+          "heading": "Ties and casting votes",
+          "paragraphs": [
+            "A tie is not a majority. With {{tie_votes}} votes in favor and {{tie_votes}} against, a motion needs {{tie_required}} votes in favor, so it fails. Some bylaws give the chair a casting vote to break a tie, and others call for a new vote. Where the rules say nothing, a tied motion is lost in general, although some laws give the chair a casting vote."
+          ]
+        },
+        {
+          "heading": "Majority and quorum are different tests",
+          "paragraphs": [
+            "Quorum is the minimum attendance a meeting needs before it can decide anything. The majority is the support a motion needs to pass once the meeting can decide. A decision needs both: a motion with a large majority still fails if the meeting had no quorum. To check attendance first, use the [quorum calculator](/learn/quorum-meaning-for-online-voting#quorum-calculator) in our quorum guide.",
+            "In an online vote, the platform can apply both tests for you: it knows who was entitled to vote, who took part and the totals for each option, without revealing how anyone voted. You still choose the rule, so write it down before the vote opens. This guide gives general information, not legal advice."
+          ]
+        }
+      ],
+      "takeaways_title": "Key takeaways",
+      "takeaways": [
+        "A simple majority means more votes in favor than against.",
+        "An absolute majority means more than half of a stated base: votes cast, members present or all members.",
+        "A qualified majority, or supermajority, needs a higher share, such as two thirds, rounded up to a whole vote.",
+        "Abstentions only count against a motion when the base includes them.",
+        "A tie never passes unless your rules give someone a casting vote."
+      ],
+      "faq_title": "Frequently asked questions",
+      "faq": [
+        {
+          "question": "What is an absolute majority?",
+          "answer": "An absolute majority is more than half of a fixed base: half the base, rounded down, plus one. With {{members}} members entitled to vote, an absolute majority of the members is {{absolute_members}} votes in favor, and of {{votes_cast}} votes cast it is {{absolute_cast}}. In the UK House of Commons, with {{parliament_seats}} seats, a majority of all seats is {{parliament_absolute}}."
+        },
+        {
+          "question": "What is the difference between a simple and an absolute majority?",
+          "answer": "A simple majority only needs more votes in favor than against, so abstentions do not matter. An absolute majority needs more than half of a base that can include abstentions or absent members. With {{yes}} in favor, {{no}} against and {{abstentions}} abstentions, a simple majority passes because it needs {{simple_required}}, but an absolute majority of the {{present}} members present fails because it needs {{absolute_present}}."
+        },
+        {
+          "question": "What is a qualified majority or supermajority?",
+          "answer": "A qualified majority, or supermajority, is a threshold above more than half, usually two thirds, three fifths or three quarters of the votes cast or of the members. It is kept for major decisions such as amending the bylaws or dissolving the organization. Of {{hundred}} votes, two thirds means {{two_thirds_of_100}} in favor and three quarters means {{three_quarters_of_100}}."
+        },
+        {
+          "question": "How many votes is two thirds of {{hundred}}?",
+          "answer": "Two thirds of {{hundred}} is {{two_thirds_of_100_decimal}}, so a two-thirds majority of {{hundred}} votes needs {{two_thirds_of_100}} in favor: always round up to the next whole vote. With {{members}} members, two thirds of the members is {{two_thirds_members}}."
+        },
+        {
+          "question": "Do abstentions count in a majority vote?",
+          "answer": "It depends on the base. Under a simple majority or a majority of the votes cast, abstentions are ignored. Under a majority of the members present or of all members, they count in the base, so they work like votes against. With {{yes}} in favor, {{no}} against and {{abstentions}} abstentions, a majority of the votes cast needs {{absolute_cast}} and a majority of those present needs {{absolute_present}}."
+        },
+        {
+          "question": "What is a relative majority?",
+          "answer": "A relative majority, or plurality, is the largest number of votes among several options, even if it is less than half. With {{plurality_first}}, {{plurality_second}} and {{plurality_third}} votes for three candidates, the first wins by relative majority but has no absolute majority, which would need {{absolute_of_100}}."
+        },
+        {
+          "question": "What happens if a vote is tied?",
+          "answer": "A tie is not a majority, so the motion fails unless your rules say otherwise. With {{tie_votes}} votes on each side, passing needs {{tie_required}}. Some bylaws give the chair a casting vote or call for a new vote, so check yours before the meeting."
+        },
+        {
+          "question": "Which majority does an association need in the UK?",
+          "answer": "A company, including a charity set up as one, passes an ordinary resolution by a simple majority and a special resolution, such as changing its articles, by not less than 75% (Companies Act 2006, sections 282, 283 and 21). An unincorporated club or association follows its own constitution."
+        }
+      ],
+      "cta_title": "Plan your next member vote",
+      "cta_text": "See how associations run member votes online with a secret ballot and a result anyone can check.",
+      "cta_label": "Explore voting for associations"
+    },
+    "majority_calculator": {
+      "abstentions_label": "Abstentions",
+      "base_label": "Counted against",
+      "base_members": "All members entitled to vote",
+      "base_present": "Members present or voting, with abstentions",
+      "base_votes_cast": "Votes cast, without abstentions",
+      "blank_hint": "Only if your rules count them as cast. Otherwise add them to abstentions.",
+      "blank_label": "Blank votes",
+      "cta_button": "Create your secure vote now",
+      "cta_fallback": "Create the vote with Vocdoni and the result is counted for you.",
+      "cta_text_one": "This motion needs {{required}} vote in favor. Create the vote with Vocdoni and the result is counted for you.",
+      "cta_text_other": "This motion needs {{required}} votes in favor. Create the vote with Vocdoni and the result is counted for you.",
+      "disclaimer": "This tool applies the rule you choose. Your bylaws and local law decide the majority and what counts as a vote, and this is not legal advice.",
+      "error_count": "Enter a whole number of votes, 0 or more.",
+      "error_members": "Enter the members entitled to vote: a whole number, at least the total of votes and abstentions.",
+      "error_percent": "Enter a percentage above 50 and up to 100.",
+      "fraction_custom": "Another percentage",
+      "fraction_label": "Share required",
+      "fraction_three_fifths": "Three fifths (3/5)",
+      "fraction_three_quarters": "Three quarters (3/4)",
+      "fraction_two_thirds": "Two thirds (2/3)",
+      "members_hint": "Needed only to count against all members.",
+      "members_label": "Members entitled to vote",
+      "no_label": "Votes against",
+      "percent_label": "Percentage required",
+      "quick_absolute_term": "Absolute majority",
+      "quick_absolute_text": "more than half of a stated base: the votes cast, the members present or all the members entitled to vote.",
+      "quick_example": "Example: {{members}} members, {{present}} present, {{yes}} votes in favor, {{no}} against and {{abstentions}} abstentions. The same vote passes or fails depending on the rule.",
+      "quick_fails": "Fails",
+      "quick_note": "A simple majority and an absolute majority of the votes cast always agree unless blank votes count as cast: {{simple_required}} is one more than the {{no}} against, and {{absolute_cast}} is more than half of {{votes_cast}}.",
+      "quick_passes": "Passes",
+      "quick_qualified_term": "Qualified majority or supermajority",
+      "quick_qualified_text": "a higher share of a base, usually two thirds, three fifths or three quarters.",
+      "quick_row_absolute_cast": "Absolute majority of the {{votes_cast}} votes cast",
+      "quick_row_absolute_members": "Absolute majority of all {{members}} members",
+      "quick_row_absolute_present": "Absolute majority of the {{present}} present",
+      "quick_row_simple": "Simple majority",
+      "quick_row_two_thirds_cast": "Two thirds of the {{votes_cast}} votes cast",
+      "quick_separator": ": ",
+      "quick_simple_term": "Simple majority",
+      "quick_simple_text": "more votes in favor than against. Abstentions and blank votes do not count.",
+      "quick_table_required": "Votes in favor needed",
+      "quick_table_result": "With {{yes}} in favor",
+      "quick_table_rule": "Rule",
+      "quick_title": "What is the difference between a simple and an absolute majority?",
+      "result_detail": "Votes in favor needed: {{required}}. Votes in favor: {{yes}}.",
+      "result_exact": "Exactly the votes needed.",
+      "result_fails": "The motion does not pass.",
+      "result_invalid": "Check the highlighted fields to see the result.",
+      "result_passes": "The motion passes.",
+      "result_short_one": "{{short}} vote short.",
+      "result_short_other": "{{short}} votes short.",
+      "result_spare_one": "{{margin}} vote above the minimum.",
+      "result_spare_other": "{{margin}} votes above the minimum.",
+      "result_tie": "A tie is not a majority: the motion fails unless your rules give someone a casting vote.",
+      "rule_absolute": "Absolute majority (more than half)",
+      "rule_label": "Majority rule",
+      "rule_qualified": "Qualified majority (two thirds and others)",
+      "rule_simple": "Simple majority (more for than against)",
+      "subtitle": "Choose the rule your bylaws use, enter the votes and see whether the motion passes.",
+      "title": "Majority and two-thirds vote calculator: does the motion pass?",
+      "yes_label": "Votes in favor"
+    },
+    "majority_quick_table": {
+      "absolute": "Absolute majority",
+      "base": "Base",
+      "intro": "Votes in favor needed out of each base: the votes cast, the members present or all the members, whichever your rules name. Fractions are rounded up to a whole vote.",
+      "three_fifths": "Three fifths",
+      "three_quarters": "Three quarters",
+      "title": "How many votes is a majority? Quick table",
+      "two_thirds": "Two thirds"
+    },
     "quorum_calculator": {
       "cta_button": "Create your vote for free",
       "cta_fallback": "Create the vote with Vocdoni and quorum is checked automatically.",
@@ -938,6 +1127,11 @@
         "category": "Explainer",
         "description": "Why end-to-end verifiability lets anyone check a result without trusting the platform.",
         "title": "Verifiable voting explained"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "category": "Guide",
+        "title": "Simple, absolute and qualified majority",
+        "description": "The difference between simple, absolute and qualified majority, with worked examples and a calculator to check if a motion passes."
       }
     },
     "eyebrow": "Learn",
@@ -1301,6 +1495,11 @@
             "kind": "guide",
             "title": "What quorum means for an online vote",
             "description": "How quorum is calculated and tracked when members vote remotely."
+          },
+          {
+            "kind": "guide",
+            "title": "Simple, absolute and qualified majority",
+            "description": "Which majority a motion needs, how abstentions count, and a calculator to check the result."
           },
           {
             "kind": "guide",
@@ -4221,6 +4420,10 @@
       "quorum_meaning_for_online_voting": {
         "description": "A quorum is the minimum attendance a meeting needs to make valid decisions. How to calculate it, what percentage applies and who counts, also in online votes.",
         "title": "Quorum: meaning, percentage and calculator | Vocdoni"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "description": "Simple majority: more votes for than against. Absolute majority: more than half of the votes or members. Supermajority: two thirds ({{two_thirds_of_100}} of {{hundred}}) or more. Free calculator for member votes.",
+        "title": "Simple majority vs absolute majority: calculator | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "What verifiable voting and end-to-end verifiability mean, why they matter, and how voters and observers can check an election result without trusting the platform.",

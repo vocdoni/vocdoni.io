@@ -15,6 +15,7 @@ export const learnDates: Readonly<Record<string, ContentDates>> = {
   'how-to-prevent-election-fraud-online': { published: '2026-06-09', modified: '2026-08-26' },
   'how-to-run-a-legally-valid-agm-online': { published: '2026-06-09', modified: '2026-08-26' },
   'quorum-meaning-for-online-voting': { published: '2026-08-26', modified: '2026-12-14' },
+  'simple-absolute-and-qualified-majority': { published: '2026-12-14', modified: '2026-12-14' },
   'verifiable-voting-explained': { published: '2026-06-09', modified: '2026-08-26' },
 }
 

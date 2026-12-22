@@ -667,7 +667,7 @@
         {
           "heading": "Convocatoria, orden del día y quórum",
           "paragraphs": [
-            "Envía la convocatoria con el orden del día en el plazo que exijan tus reglas, y asegúrate de que la plataforma pueda verificar la asistencia y el quórum en tiempo real. Una junta digital debería facilitar la confirmación del quórum, no dificultarla: el sistema cuenta automáticamente quién está presente y es elegible. Para saber cuántos miembros necesitas antes de enviar la convocatoria, usa nuestra [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
+            "Envía la convocatoria con el orden del día en el plazo que exijan tus reglas, y asegúrate de que la plataforma pueda verificar la asistencia y el quórum en tiempo real. Una junta digital debería facilitar la confirmación del quórum, no dificultarla: el sistema cuenta automáticamente quién está presente y es elegible. Para saber cuántos miembros necesitas antes de enviar la convocatoria, usa nuestra [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator). Para comprobar qué mayoría necesita cada acuerdo y si se ha aprobado, usa la [calculadora de mayorías](/learn/simple-absolute-and-qualified-majority#majority-calculator)."
           ]
         },
         {
@@ -750,7 +750,7 @@
           "heading": "El quórum no es la mayoría de voto",
           "paragraphs": [
             "El quórum decide si el grupo puede actuar. El umbral de voto decide si una propuesta se aprueba. Son pruebas distintas.",
-            "Por ejemplo, pueden hacer falta {{majority}} presentes para el quórum y más de la mitad de los votos emitidos para una moción ordinaria. Una reforma estatutaria puede exigir más."
+            "Por ejemplo, pueden hacer falta {{majority}} presentes para el quórum y más de la mitad de los votos emitidos para una moción ordinaria. Una reforma estatutaria puede exigir más. Para comprobar si una propuesta alcanza la [mayoría simple, absoluta o cualificada](/learn/simple-absolute-and-qualified-majority) que necesita, usa la calculadora de mayorías de esa guía."
           ]
         },
         {
@@ -853,6 +853,195 @@
       "takeaways_title": "Puntos clave",
       "title": "El voto verificable, explicado"
     },
+    "simple_absolute_and_qualified_majority": {
+      "eyebrow": "Guía",
+      "title": "Mayoría absoluta, simple y cualificada: calculadora",
+      "intro": "La mayoría simple exige más votos a favor que en contra. La mayoría absoluta exige más de la mitad de una base fija, como los votos emitidos o todos los miembros. La mayoría cualificada pide una proporción más alta, como dos tercios. Esta guía explica cada regla con ejemplos, una tabla rápida y una [calculadora de mayorías](#majority-calculator).",
+      "sections": [
+        {
+          "heading": "Qué es una mayoría",
+          "paragraphs": [
+            "Una mayoría es el apoyo que necesita una propuesta para aprobarse. Toda regla de mayoría tiene dos partes: un umbral, como más de la mitad o dos tercios, y una base, el número sobre el que se mide ese umbral. Casi todas las dudas sobre mayorías vienen de la base, no del umbral.",
+            "La base pueden ser los votos emitidos a favor y en contra, todas las personas presentes o que votan, incluidas las abstenciones, o todos los miembros con derecho a voto, también los que no acuden. Tus estatutos, tu reglamento o la ley que se aplica a tu organización indican qué base vale. Si solo dicen \"por mayoría\", lo habitual es entender más de la mitad de los votos emitidos, pero confírmalo antes de abrir la votación.",
+            "Los términos no son uniformes: la [Ley Orgánica 1/2002](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12) llama mayoría cualificada a que los votos a favor superen la mitad de las personas presentes o representadas, lo que en otros contextos se llama mayoría absoluta de los presentes. Por eso esta guía indica siempre la base."
+          ]
+        },
+        {
+          "heading": "Mayoría simple",
+          "paragraphs": [
+            "La mayoría simple significa más votos a favor que en contra. Las abstenciones y los votos en blanco no cuentan en ningún sentido, así que una propuesta puede aprobarse aunque la apoye menos de la mitad de los presentes.",
+            "Con {{yes}} votos a favor, {{no}} en contra y {{abstentions}} abstenciones, la propuesta se aprueba: necesitaba {{simple_required}} votos a favor, uno más que los votos en contra. A menudo se usa como sinónimo de mayoría relativa."
+          ]
+        },
+        {
+          "heading": "Mayoría absoluta",
+          "paragraphs": [
+            "La mayoría absoluta significa más de la mitad de una base fija: la mitad de la base, redondeada hacia abajo, más uno. No depende de cuántos votan en contra, sino de cuántos votos o miembros cuenta la regla. Exactamente la mitad no basta: la mayoría absoluta de {{hundred}} votos es {{absolute_of_100}}.",
+            "La base cambia el resultado. En la votación de ejemplo, la mayoría absoluta de los {{votes_cast}} votos emitidos es {{absolute_cast}}, así que la propuesta se aprueba. Sobre los {{present}} presentes, abstenciones incluidas, es {{absolute_present}}, y los mismos {{yes}} votos a favor no llegan. Sobre los {{members}} miembros es {{absolute_members}}. Cuando una norma diga \"mayoría absoluta\", mira qué base nombra: votos emitidos, miembros presentes o miembros con derecho a voto.",
+            "Cuando una constitución pide a un parlamento mayoría absoluta, suele referirse a todos sus escaños, no a los que votan. El Congreso de los Diputados tiene [{{parliament_seats}} escaños](https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#a162), así que la mayoría absoluta son {{parliament_absolute}}, voten los que voten."
+          ]
+        },
+        {
+          "heading": "Mayoría cualificada o reforzada",
+          "paragraphs": [
+            "La mayoría cualificada, también llamada reforzada, pide más que la absoluta: al menos dos tercios, tres quintos o tres cuartos de una base. Se reserva para decisiones difíciles de deshacer o que cambian las propias reglas, como modificar los estatutos, disolver o fusionar la organización o cesar a un miembro de la junta directiva.",
+            "Redondea siempre hacia arriba hasta un voto entero: dos tercios de {{hundred}} votos son {{two_thirds_of_100}} a favor, tres quintos son {{three_fifths_of_100}} y tres cuartos son {{three_quarters_of_100}}. En la votación de ejemplo, dos tercios de los {{votes_cast}} votos emitidos son {{two_thirds_cast}} y dos tercios de los {{members}} miembros son {{two_thirds_members}}. Fíjate en la redacción: \"al menos dos tercios\" se cumple con dos tercios exactos, \"más de dos tercios\" no."
+          ]
+        },
+        {
+          "heading": "¿Qué mayoría necesita una asociación en España?",
+          "paragraphs": [
+            "Si los estatutos no dicen otra cosa, la asamblea general de una asociación decide por mayoría simple de las personas presentes o representadas: se aprueba cuando los votos afirmativos superan a los negativos ([Ley Orgánica 1/2002, artículo 12](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)).",
+            "Para disolver la asociación, modificar los estatutos, disponer o enajenar bienes o remunerar a la junta directiva, la misma ley pide mayoría cualificada de las personas presentes o representadas, que se alcanza cuando los votos afirmativos superan la mitad de ellas. Es lo que esta guía llama mayoría absoluta de los presentes: las abstenciones cuentan en la base. Con {{present}} presentes, son {{absolute_present}} votos a favor."
+          ]
+        },
+        {
+          "heading": "Mayoría relativa",
+          "paragraphs": [
+            "Cuando hay más de dos opciones, como en una elección con varias candidaturas, la mayoría relativa significa que gana la opción con más votos, aunque no llegue a la mitad. Con {{plurality_first}}, {{plurality_second}} y {{plurality_third}} votos para tres candidaturas, la primera gana por mayoría relativa pero no tiene mayoría absoluta, que serían {{absolute_of_100}}.",
+            "Las normas que exigen mayoría absoluta en una elección suelen prever una segunda vuelta entre las dos opciones más votadas, o un voto por orden de preferencia. Elige el método antes de abrir la votación y anúncialo en la convocatoria."
+          ]
+        },
+        {
+          "heading": "Abstenciones, votos en blanco y nulos",
+          "paragraphs": [
+            "Abstenerse es decidir no votar ni a favor ni en contra. Con mayoría simple o con mayoría absoluta de los votos emitidos no tiene ningún efecto. Con mayoría absoluta de los presentes, o de todos los miembros, funciona como un voto en contra, porque suma a la base sin sumar un voto a favor.",
+            "Los votos en blanco dependen de tus normas: unas los cuentan como votos emitidos, lo que sube el número necesario, y otras los tratan como abstenciones. Los votos nulos no suelen contar. Decide cómo se trata cada uno antes de votar y anótalos por separado en el acta."
+          ]
+        },
+        {
+          "heading": "Empates y voto de calidad",
+          "paragraphs": [
+            "Un empate no es una mayoría. Con {{tie_votes}} votos a favor y {{tie_votes}} en contra, la propuesta necesita {{tie_required}} votos a favor, así que no se aprueba. Algunos estatutos dan a la presidencia un voto de calidad para deshacer el empate, y otros prevén repetir la votación. Si las normas no dicen nada, en general la propuesta empatada se rechaza, aunque algunas leyes dan a la presidencia un voto de calidad."
+          ]
+        },
+        {
+          "heading": "Mayoría y quórum son pruebas distintas",
+          "paragraphs": [
+            "El quórum es la asistencia mínima que necesita una reunión para poder decidir. La mayoría es el apoyo que necesita una propuesta para aprobarse una vez que se puede decidir. Una decisión necesita las dos: una propuesta con una gran mayoría no vale si la reunión no tenía quórum. Para comprobar antes la asistencia, usa la [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator) de nuestra guía sobre el quórum.",
+            "En una votación en línea, la plataforma puede aplicar las dos pruebas por ti: sabe quién tenía derecho a voto, quién participó y cuántos votos recibió cada opción, sin revelar qué votó cada persona. La regla la eliges tú, así que déjala por escrito antes de abrir la votación. Esta guía ofrece información general, no asesoramiento jurídico."
+          ]
+        }
+      ],
+      "takeaways_title": "Puntos clave",
+      "takeaways": [
+        "La mayoría simple significa más votos a favor que en contra.",
+        "La mayoría absoluta significa más de la mitad de una base concreta: votos emitidos, miembros presentes o todos los miembros.",
+        "La mayoría cualificada pide una proporción más alta, como dos tercios, redondeada hacia arriba hasta un voto entero.",
+        "Las abstenciones solo cuentan en contra cuando la base las incluye.",
+        "Un empate nunca aprueba nada, salvo que tus normas den a alguien un voto de calidad."
+      ],
+      "faq_title": "Preguntas frecuentes",
+      "faq": [
+        {
+          "question": "¿Qué es la mayoría absoluta?",
+          "answer": "La mayoría absoluta es más de la mitad de una base fija: la mitad de la base, redondeada hacia abajo, más uno. Con {{members}} miembros con derecho a voto, la mayoría absoluta de los miembros son {{absolute_members}} votos a favor, y la de {{votes_cast}} votos emitidos, {{absolute_cast}}. En el Congreso de los Diputados, con {{parliament_seats}} escaños, son {{parliament_absolute}}."
+        },
+        {
+          "question": "¿Qué diferencia hay entre mayoría simple y mayoría absoluta?",
+          "answer": "La mayoría simple solo exige más votos a favor que en contra, así que las abstenciones no influyen. La mayoría absoluta exige más de la mitad de una base que puede incluir abstenciones o miembros ausentes. Con {{yes}} a favor, {{no}} en contra y {{abstentions}} abstenciones, la mayoría simple se alcanza porque pide {{simple_required}}, pero la mayoría absoluta de los {{present}} presentes no, porque pide {{absolute_present}}."
+        },
+        {
+          "question": "¿Qué es la mayoría cualificada?",
+          "answer": "La mayoría cualificada, o reforzada, es un umbral superior a más de la mitad, normalmente dos tercios, tres quintos o tres cuartos de los votos emitidos o de los miembros. Se reserva para decisiones importantes, como modificar los estatutos o disolver la organización. De {{hundred}} votos, dos tercios son {{two_thirds_of_100}} a favor y tres cuartos, {{three_quarters_of_100}}. En las asociaciones españolas, la ley llama cualificada a superar la mitad de los presentes o representados."
+        },
+        {
+          "question": "¿Cuántos votos son dos tercios de {{hundred}}?",
+          "answer": "Dos tercios de {{hundred}} son {{two_thirds_of_100_decimal}}, así que una mayoría de dos tercios sobre {{hundred}} votos necesita {{two_thirds_of_100}} a favor: redondea siempre hacia arriba hasta el siguiente voto entero. Con {{members}} miembros, dos tercios de los miembros son {{two_thirds_members}}."
+        },
+        {
+          "question": "¿Cuentan las abstenciones en una votación por mayoría?",
+          "answer": "Depende de la base. Con mayoría simple o mayoría de los votos emitidos, las abstenciones no cuentan. Con mayoría de los presentes o de todos los miembros, entran en la base y funcionan como votos en contra. Con {{yes}} a favor, {{no}} en contra y {{abstentions}} abstenciones, la mayoría de los votos emitidos pide {{absolute_cast}} y la de los presentes, {{absolute_present}}."
+        },
+        {
+          "question": "¿Qué es la mayoría relativa?",
+          "answer": "La mayoría relativa es el mayor número de votos entre varias opciones, aunque no llegue a la mitad. Con {{plurality_first}}, {{plurality_second}} y {{plurality_third}} votos para tres candidaturas, la primera gana por mayoría relativa pero no tiene mayoría absoluta, que serían {{absolute_of_100}}."
+        },
+        {
+          "question": "¿Qué pasa si hay un empate en una votación?",
+          "answer": "Un empate no es una mayoría, así que la propuesta no se aprueba salvo que tus normas digan otra cosa. Con {{tie_votes}} votos en cada lado, aprobarla exige {{tie_required}}. Algunos estatutos dan a la presidencia un voto de calidad o prevén repetir la votación, así que revisa los tuyos antes de la reunión."
+        },
+        {
+          "question": "¿Qué mayoría necesita una asociación en España?",
+          "answer": "Si los estatutos no dicen otra cosa, la asamblea general decide por mayoría simple de las personas presentes o representadas, cuando los síes superan a los noes. Para disolver la asociación, modificar los estatutos, disponer o enajenar bienes o remunerar a la junta directiva, los síes deben superar la mitad de esas personas (Ley Orgánica 1/2002, artículo 12)."
+        }
+      ],
+      "cta_title": "Prepara tu próxima votación de socios",
+      "cta_text": "Descubre cómo las asociaciones votan en línea con voto secreto y un resultado que cualquiera puede comprobar.",
+      "cta_label": "Ver la votación para asociaciones"
+    },
+    "majority_calculator": {
+      "abstentions_label": "Abstenciones",
+      "base_label": "Calculada sobre",
+      "base_members": "Todos los miembros con derecho a voto",
+      "base_present": "Miembros presentes o que votan, con abstenciones",
+      "base_votes_cast": "Votos emitidos, sin abstenciones",
+      "blank_hint": "Solo si tus normas los cuentan como emitidos. Si no, súmalos a las abstenciones.",
+      "blank_label": "Votos en blanco",
+      "cta_button": "Crea ahora tu votación segura",
+      "cta_fallback": "Crea la votación con Vocdoni y el resultado se calcula solo.",
+      "cta_text_one": "Esta propuesta necesita {{required}} voto a favor. Crea la votación con Vocdoni y el resultado se calcula solo.",
+      "cta_text_other": "Esta propuesta necesita {{required}} votos a favor. Crea la votación con Vocdoni y el resultado se calcula solo.",
+      "disclaimer": "Esta herramienta aplica la regla que eliges. Tus estatutos y la ley aplicable deciden la mayoría y qué cuenta como voto, y esto no es asesoramiento jurídico.",
+      "error_count": "Introduce un número entero de votos, 0 o más.",
+      "error_members": "Introduce los miembros con derecho a voto: un número entero, como mínimo el total de votos y abstenciones.",
+      "error_percent": "Introduce un porcentaje mayor que 50 y de hasta 100.",
+      "fraction_custom": "Otro porcentaje",
+      "fraction_label": "Proporción exigida",
+      "fraction_three_fifths": "Tres quintos (3/5)",
+      "fraction_three_quarters": "Tres cuartos (3/4)",
+      "fraction_two_thirds": "Dos tercios (2/3)",
+      "members_hint": "Solo hace falta para calcular sobre todos los miembros.",
+      "members_label": "Miembros con derecho a voto",
+      "no_label": "Votos en contra",
+      "percent_label": "Porcentaje exigido",
+      "quick_absolute_term": "Mayoría absoluta",
+      "quick_absolute_text": "más de la mitad de una base concreta: los votos emitidos, los miembros presentes o todos los miembros con derecho a voto.",
+      "quick_example": "Ejemplo: {{members}} miembros, {{present}} presentes, {{yes}} votos a favor, {{no}} en contra y {{abstentions}} abstenciones. La misma votación se aprueba o no según la regla.",
+      "quick_fails": "No se aprueba",
+      "quick_note": "La mayoría simple y la mayoría absoluta de los votos emitidos siempre dan el mismo resultado, salvo que los votos en blanco cuenten como emitidos: {{simple_required}} es uno más que los {{no}} en contra, y {{absolute_cast}} es más de la mitad de {{votes_cast}}.",
+      "quick_passes": "Se aprueba",
+      "quick_qualified_term": "Mayoría cualificada o reforzada",
+      "quick_qualified_text": "una proporción más alta de una base, normalmente dos tercios, tres quintos o tres cuartos.",
+      "quick_row_absolute_cast": "Mayoría absoluta de los {{votes_cast}} votos emitidos",
+      "quick_row_absolute_members": "Mayoría absoluta de los {{members}} miembros",
+      "quick_row_absolute_present": "Mayoría absoluta de los {{present}} presentes",
+      "quick_row_simple": "Mayoría simple",
+      "quick_row_two_thirds_cast": "Dos tercios de los {{votes_cast}} votos emitidos",
+      "quick_separator": ": ",
+      "quick_simple_term": "Mayoría simple",
+      "quick_simple_text": "más votos a favor que en contra. Las abstenciones y los votos en blanco no cuentan.",
+      "quick_table_required": "Votos a favor necesarios",
+      "quick_table_result": "Con {{yes}} a favor",
+      "quick_table_rule": "Regla",
+      "quick_title": "¿Qué diferencia hay entre mayoría simple y mayoría absoluta?",
+      "result_detail": "Votos a favor necesarios: {{required}}. Votos a favor: {{yes}}.",
+      "result_exact": "Justo los votos necesarios.",
+      "result_fails": "La propuesta no se aprueba.",
+      "result_invalid": "Revisa los campos marcados para ver el resultado.",
+      "result_passes": "La propuesta se aprueba.",
+      "result_short_one": "Falta {{short}} voto.",
+      "result_short_other": "Faltan {{short}} votos.",
+      "result_spare_one": "{{margin}} voto por encima del mínimo.",
+      "result_spare_other": "{{margin}} votos por encima del mínimo.",
+      "result_tie": "Un empate no es una mayoría: la propuesta no se aprueba salvo que tus normas den a alguien un voto de calidad.",
+      "rule_absolute": "Mayoría absoluta (más de la mitad)",
+      "rule_label": "Regla de mayoría",
+      "rule_qualified": "Mayoría cualificada (dos tercios u otras)",
+      "rule_simple": "Mayoría simple (más a favor que en contra)",
+      "subtitle": "Elige la regla de tus estatutos, introduce los votos y comprueba si la propuesta se aprueba.",
+      "title": "Calculadora de mayorías: ¿se aprueba la propuesta?",
+      "yes_label": "Votos a favor"
+    },
+    "majority_quick_table": {
+      "absolute": "Mayoría absoluta",
+      "base": "Base",
+      "intro": "Votos a favor necesarios sobre cada base: los votos emitidos, los miembros presentes o todos los miembros, la que digan tus normas. Las fracciones se redondean hacia arriba hasta un voto entero.",
+      "three_fifths": "Tres quintos",
+      "three_quarters": "Tres cuartos",
+      "title": "¿Cuántos votos son mayoría? Tabla rápida",
+      "two_thirds": "Dos tercios"
+    },
     "quorum_calculator": {
       "cta_button": "Crea tu votación gratis",
       "cta_fallback": "Crea la votación con Vocdoni y el quórum se comprueba automáticamente.",
@@ -938,6 +1127,11 @@
         "category": "Explicación",
         "description": "Por qué la verificabilidad de extremo a extremo permite a cualquiera comprobar un resultado sin confiar en la plataforma.",
         "title": "El voto verificable, explicado"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "category": "Guía",
+        "title": "Mayoría simple, absoluta y cualificada",
+        "description": "La diferencia entre mayoría simple, absoluta y cualificada, con ejemplos y una calculadora para saber si una propuesta se aprueba."
       }
     },
     "eyebrow": "Aprende",
@@ -1301,6 +1495,11 @@
             "kind": "guía",
             "title": "Qué significa el quórum en una votación online",
             "description": "Cómo se calcula y se sigue el quórum cuando los socios votan en remoto."
+          },
+          {
+            "kind": "guía",
+            "title": "Mayoría simple, absoluta y cualificada",
+            "description": "Qué mayoría necesita una propuesta, cómo cuentan las abstenciones y una calculadora para comprobar el resultado."
           },
           {
             "kind": "guía",
@@ -4250,6 +4449,10 @@
       "quorum_meaning_for_online_voting": {
         "description": "El quórum es la asistencia mínima que necesita una reunión para tomar decisiones válidas. Cómo calcularlo, qué porcentaje se aplica y quién cuenta, también en votaciones en línea.",
         "title": "Quórum: significado, porcentaje y calculadora | Vocdoni"
+      },
+      "simple_absolute_and_qualified_majority": {
+        "description": "Mayoría simple: más síes que noes. Absoluta: más de la mitad ({{parliament_absolute}} de {{parliament_seats}} escaños, o de tu asamblea). Cualificada: dos tercios o más. Diferencias, ejemplos y calculadora.",
+        "title": "Mayoría absoluta, simple y cualificada: calculadora | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Qué significan el voto verificable y la verificabilidad de extremo a extremo, por qué importan y cómo votantes y observadores pueden comprobar un resultado sin confiar en la plataforma.",
