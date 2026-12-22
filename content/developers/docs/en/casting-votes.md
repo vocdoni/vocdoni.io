@@ -375,17 +375,21 @@ sign and relay for you, and `@vocdoni/react-components` adds unstyled UI on top.
 (react-components 4.1.0) is the packaged voter login: an Identify button opening a modal with the
 census fields, then the one-time code step (with resend and start over) on a 2FA census, and a Logout
 button once connected. Wrap a page's identify buttons in one `<CspAuthSession>` so they all resume the
-same step:
+same step. The components throw outside a `<ComponentsProvider>` and read their labels through
+`react-i18next` - see the [SDK quickstart](/developers/docs/sdk-quickstart#building-with-react) for
+the full provider tree and the i18next setup:
 
 ```tsx
-import { CspAuth, CspAuthSession } from '@vocdoni/react-components'
+import { ComponentsProvider, CspAuth, CspAuthSession } from '@vocdoni/react-components'
 import { ElectionProvider } from '@vocdoni/react-providers'
 
-<ElectionProvider id={processId}>
-  <CspAuthSession>
-    <CspAuth requireTerms terms={<>I accept the <a href='/terms'>terms</a></>} />
-  </CspAuthSession>
-</ElectionProvider>
+<ComponentsProvider>
+  <ElectionProvider id={processId}>
+    <CspAuthSession>
+      <CspAuth requireTerms terms={<>I accept the <a href='/terms'>terms</a></>} />
+    </CspAuthSession>
+  </ElectionProvider>
+</ComponentsProvider>
 ```
 
 - A member [password](#password-censuses) is sent only as its `hashMemberPassword(orgAddress,
@@ -704,15 +708,15 @@ poll the [job](/developers/docs/jobs) first and verify once it completes.
 Public helpers let a UI show a voter where they stand without casting anything. Each identifies the
 voter by their verified `authToken`:
 
-- **POST** `/processes/{processId}/check` (`client.elections.check`) - voter status:
-  `belongsToProcess`, `weight`, and per question
-  `{ questionId, upstreamId, canVote, votableNow, reason, hasSigned, hasVoted }`
-  (see [Why a question is not votable](#why-a-question-is-not-votable)). Ineligibility is `belongsToProcess: false` with a `200`, not an error.
-- **POST** `/processes/{processId}/weight` (`client.elections.weight`) - the voter's vote weight.
-- **POST** `/processes/{processId}/sign-info` (`client.elections.signInfo`) - the voter's receipts:
-  per **voted** question its `{ questionId, upstreamId, address, nullifier, at }`. On an
-  [anonymous census](/developers/docs/census#anonymous-voting) the entries omit `address` and
-  `nullifier` - the CSP never learns them.
+- **POST** `/processes/{processId}/check`
+- **POST** `/processes/{processId}/weight`
+- **POST** `/processes/{processId}/sign-info`
+
+| Endpoint | SDK method | Answers |
+| --- | --- | --- |
+| `/check` | `client.elections.check` | The voter's status: `belongsToProcess`, `weight`, and per question `{ questionId, upstreamId, canVote, votableNow, reason, hasSigned, hasVoted }` (see [Why a question is not votable](#why-a-question-is-not-votable)). Ineligibility is `belongsToProcess: false` with a `200`, not an error. |
+| `/weight` | `client.elections.weight` | The voter's vote weight. |
+| `/sign-info` | `client.elections.signInfo` | The voter's receipts: per **voted** question its `{ questionId, upstreamId, address, nullifier, at }`. On an [anonymous census](/developers/docs/census#anonymous-voting) the entries omit `address` and `nullifier` - the CSP never learns them. |
 
 :::code-tabs
 
@@ -730,12 +734,14 @@ const receipts = await client.elections.signInfo(processId, { authToken })
 
 Looking up whether specific members voted is an admin task, not a voter one:
 
-- **GET** `/processes/{processId}/participants` (`client.elections.participants()`) - requires a
-  manager/admin of the owning organization, or a `voting:write` API key. Matches organization
-  members by one field (`email`, `phone`, `memberNumber` or `nationalId`) and reports each match's
-  per-question voted status.
-- **GET** `/processes/{processId}/participants/{participantId}` - public, but a placeholder for
-  now: it validates the ids and always returns `null`.
+- **GET** `/processes/{processId}/participants`
+- **GET** `/processes/{processId}/participants/{participantId}`
+
+The list (`client.elections.participants()`) requires a manager/admin of the owning organization, or a
+`voting:write` API key. It matches organization members by one field (`email`, `phone`,
+`memberNumber` or `nationalId`) and reports each match's per-question voted status. The
+single-participant endpoint is public, but a placeholder for now: it validates the ids and always
+returns `null`.
 
 ### Why a question is not votable
 

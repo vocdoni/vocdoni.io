@@ -27,9 +27,12 @@ browser by the SDK. The Quickstart proves the full server-side path up to readin
 > [!NOTE] One managed organization until you top up
 > Processes are paid from your integrator wallet, but this one has a single voter and no paid add-ons,
 > so publishing it is free. Until your wallet keeps a top-up you can create only **one** managed
-> organization, and deleting it does not free the slot: to rerun the Quickstart, reuse its address
-> instead of creating another, or top up first. See
-> [Billing and limits](/developers/docs/quotas-and-subscriptions).
+> organization, and deleting it does not free the slot. To rerun the Quickstart without topping up, keep
+> the organization's address and the group's id and start at
+> [Create a voting process](#create-a-voting-process). Adding the member again stores a second member
+> with the same member number, and a census refuses members who share a login (`400`, error code
+> `40037`). `GET /integrator/organizations` and `GET /organizations/{address}/groups` list both values.
+> See [Billing and limits](/developers/docs/quotas-and-subscriptions).
 
 :::steps
 

@@ -157,39 +157,62 @@ explorerVoteUrl(chainId, voteID) // a vote receipt
 
 `@vocdoni/react-providers` wraps the client in context providers and hooks that authenticate, sign and
 relay for you, and `@vocdoni/react-components` adds unstyled UI on top, including `<CspAuth />`, a
-packaged voter login. Both build on TanStack Query; check the components' other peer dependencies in
-the [SDK repository]({{SDK_URL}}):
+packaged voter login. Both build on TanStack Query, and the components read their labels through
+`react-i18next`; check the components' other peer dependencies in the [SDK repository]({{SDK_URL}}):
 
 :::code-tabs
 
 ```npm
-npm install @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query
+npm install @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query i18next react-i18next
 ```
 ```pnpm
-pnpm add @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query
+pnpm add @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query i18next react-i18next
 ```
 ```yarn
-yarn add @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query
+yarn add @vocdoni/react-providers @vocdoni/react-components @tanstack/react-query i18next react-i18next
 ```
 :::
 
 ```tsx
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { CspAuth, ElectionQuestions, Voted } from '@vocdoni/react-components'
+import {
+  ComponentsProvider,
+  CspAuth,
+  ElectionQuestions,
+  Voted,
+  reactComponentsResources,
+} from '@vocdoni/react-components'
 import { ClientProvider, ElectionProvider } from '@vocdoni/react-providers'
+import i18next from 'i18next'
+import { initReactI18next } from 'react-i18next'
 
 const queryClient = new QueryClient()
 
+// without an initialized i18next the components render their label keys, not the text
+i18next.use(initReactI18next).init({
+  lng: 'en',
+  fallbackLng: 'en',
+  resources: reactComponentsResources,
+  interpolation: { escapeValue: false },
+})
+
 <QueryClientProvider client={queryClient}>
   <ClientProvider apiUrl='{{API_BASE_URL}}'>
-    <ElectionProvider id={processId}>
-      <CspAuth />
-      <ElectionQuestions />
-      <Voted />
-    </ElectionProvider>
+    <ComponentsProvider>
+      <ElectionProvider id={processId}>
+        <CspAuth />
+        <ElectionQuestions />
+        <Voted />
+      </ElectionProvider>
+    </ComponentsProvider>
   </ClientProvider>
 </QueryClientProvider>
 ```
+
+The components must render inside a `<ComponentsProvider>` and throw outside one. It holds the slots
+they render with: pass `components` to replace any of them. `reactComponentsResources` carries the
+labels in English, Catalan and Spanish under the `react-components` namespace; an app with its own
+i18next instance adds that namespace to it instead of calling `init` again.
 
 `ElectionProvider` takes an optional `explorerUrl` and otherwise uses the explorer of the process's
 `chainId`, which `<Voted />` links each vote id to. See

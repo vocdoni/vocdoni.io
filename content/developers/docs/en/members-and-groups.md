@@ -274,13 +274,17 @@ group is a `400` (error code `40037`), as is a list of more than 100 label ids.
 
 Two more endpoints read the same filter without listing anyone:
 
-- **GET** `/organizations/{address}/members/summary` takes the same query parameters and counts the
-  members: `total` in scope (the organization, or the group when `groupId` is set), `matching` the
-  filter and, among the matching ones, how many satisfy each condition and carry each label.
-- **POST** `/organizations/{address}/members/preview` takes `{ "filter": { ... } }` and explains what
-  the filter selects: how many members are `in` and `out`, how many of the selected ones have no
-  contact, and how many members fail each criterion. With a `groupId`, `out`, `reasons` and `overlap`
-  count only members of that group. It writes nothing.
+- **GET** `/organizations/{address}/members/summary`
+- **POST** `/organizations/{address}/members/preview`
+
+The summary takes the same query parameters and counts the members: `total` in scope (the
+organization, or the group when `groupId` is set), `matching` the filter and, among the matching ones,
+how many satisfy each condition and carry each label.
+
+The preview takes `{ "filter": { ... } }` and explains what the filter selects: how many members are
+`in` and `out`, how many of the selected ones have no contact, and how many members fail each
+criterion. With a `groupId`, `out`, `reasons` and `overlap` count only members of that group. It
+writes nothing.
 
 In a JSON body the filter is an object with `labels`, `notLabels` and `conditions` as arrays, plus
 `search` and `groupId`; it has no `invert`. An empty filter (`{}`) selects every member. The same
