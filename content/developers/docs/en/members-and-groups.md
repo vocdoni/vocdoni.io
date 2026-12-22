@@ -245,16 +245,18 @@ for (let page = 1; ; page++) {
 ### Filtering members
 
 The list also takes a **member filter** in its query string. Every criterion must hold, and
-`invert=true` returns the members that fail at least one instead.
+`invert=true` returns the members that fail at least one instead. `groupId` sets the scope and is not
+a criterion: `invert` returns the group's members that fail the filter, and with no criterion it
+returns nobody.
 
 | Parameter | Description |
 | --- | --- |
-| `groupId` | Only members of this [group](#groups). The all-members group restricts nothing. |
+| `groupId` | The scope: only members of this [group](#groups) are filtered and counted. The all-members group restricts nothing. |
 | `labels` | [Label](#labels) ids every member must carry, comma-separated. |
 | `notLabels` | Label ids no member may carry, comma-separated. |
 | `conditions` | Conditions every member must satisfy, comma-separated (see below). |
 | `search` | Text matched literally, ignoring case, against the name, surname, email, member number, national id and birth date. Up to 256 characters. |
-| `invert` | `true` returns the members failing the filter. Any value but `true` or `false` is a `400` (error code `40010`). |
+| `invert` | `true` returns the members in scope failing the label, condition and search criteria. Any value but `true` or `false` is a `400` (error code `40010`). |
 
 | Condition | Members it selects |
 | --- | --- |
@@ -277,7 +279,8 @@ Two more endpoints read the same filter without listing anyone:
   filter and, among the matching ones, how many satisfy each condition and carry each label.
 - **POST** `/organizations/{address}/members/preview` takes `{ "filter": { ... } }` and explains what
   the filter selects: how many members are `in` and `out`, how many of the selected ones have no
-  contact, and how many members fail each criterion. It writes nothing.
+  contact, and how many members fail each criterion. With a `groupId`, `out`, `reasons` and `overlap`
+  count only members of that group. It writes nothing.
 
 In a JSON body the filter is an object with `labels`, `notLabels` and `conditions` as arrays, plus
 `search` and `groupId`; it has no `invert`. An empty filter (`{}`) selects every member. The same
@@ -414,7 +417,8 @@ Creating and renaming take `{ "name": "..." }` and answer the label:
   `409` (error code `40909`).
 - An organization holds at most 10 labels; creating one more is a `400` (error code `40189`). The list
   returns the limit as `max`.
-- Renaming or deleting an unknown label is a `400` (error code `40037`).
+- Renaming or deleting an unknown label is a `400` (error code `40037`); a `labelId` that is not a
+  well-formed id is a `400` (error code `40010`).
 - Deleting a label takes it off every member carrying it and answers `{ "removedFrom": N }`. The
   members themselves are kept.
 
@@ -462,7 +466,9 @@ You can also set a member's labels where you write the member, through its `labe
 - On an [update](#updating-and-deleting-members), `labels` replaces the stored set as a whole: leave
   it out or send `null` to keep it, send `[]` to clear it. An unknown label is a `400` (error code
   `40037`).
-- No list of label ids, here or in a filter or a bulk change, may hold more than 100.
+- A list of label ids holds at most 100, and every id must be well-formed. Otherwise a member update
+  answers `400` with error code `40004`, and a bulk add, a filter or a bulk label change with error
+  code `40037`.
 
 ## Groups
 
@@ -502,9 +508,10 @@ group = post(f"/organizations/{org}/groups",
 { "id": "665f...", "membersCount": 1 }   // carry forward: group id
 ```
 
-A creation names its members in exactly one of three ways:
+A creation names its members in one of three ways:
 
-- `"includeAllMembers": true` takes every member of the organization.
+- `"includeAllMembers": true` takes every member of the organization. Sent together with `memberIds`,
+  it wins and the list is ignored.
 - `memberIds` takes the members you list. `"memberIds": []` creates an empty group, to add members to
   later; leaving `memberIds` out with neither of the other two is a `400` (error code `40037`).
 - `filter` takes the members matching a [member filter](#filtering-members). It is resolved once, at
