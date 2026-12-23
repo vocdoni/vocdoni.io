@@ -117,8 +117,8 @@ const job = await client.jobs.waitFor(jobId)
 console.log('voteID:', job.result?.voteID)
 ```
 
-Repeat steps 3 and 4 for every question the voter is eligible for - the auth token and the check
-from steps 1 and 2 are reused across all of them, but each ballot needs a **fresh
+Repeat steps 3 and 4 for every question the voter answered ([skip the rest](#abstaining)) - the auth
+token and the check from steps 1 and 2 are reused across all of them, but each ballot needs a **fresh
 `EphemeralSigner`**. The returned `voteID` is the vote **nullifier** - the voter's receipt, which
 they can use to [verify their vote on chain](#verifying-a-vote-on-chain). Once a question ends,
 read its tally from [Results](/developers/docs/results).
@@ -370,6 +370,25 @@ const jobId = await voting.vote({
   refuses such a plaintext ballot with `400` (error code `40187`) - see
   [Relay ballot checks](#relay-ballot-checks) - and `encodeQuestionBallot` throws before anything is
   signed.
+
+### Abstaining
+
+There is no abstain ballot: a voter abstains on a question by not voting it. Sign and relay only the
+questions the voter answered, one by one or [in a batch](#casting-a-multi-question-process-in-one-batch);
+the others stay votable until they close.
+
+An abstention is not a [blank vote](#blank-votes). A blank vote is a ballot: it counts towards
+`voteCount` and has its own tally. An all-zero `multichoice` ballot, where `minChoices` allows it, also
+counts towards `voteCount`, but selects nothing. To let voters take part without choosing, offer a blank
+choice.
+
+> [!WARNING] In React, `[]` is not an abstention
+> The provider's `vote()` signs every question the voter can vote right now, so an open question passed
+> as `[]` gets an empty ballot and spends its one-shot signature. Name the answered questions in
+> `{ only }` instead - see [Building with React](#building-with-react). The questions form in
+> `@vocdoni/react-components` asks for an answer to every open `singlechoice` and `multichoice` question.
+
+The API returns no abstention count: see [Turnout](/developers/docs/results#turnout) to compute it.
 
 ### Building with React
 
@@ -872,8 +891,8 @@ The job carries the target `processId` and the vote `nullifier` from creation - 
 the envelope, so they are readable while the job is still pending - and the chain-assigned `voteID`
 once the vote is accepted.
 
-Repeat steps **b** and **c** for every question the voter is eligible for; the auth token from step
-**a** is reused across all of them. For a multi-question process, prefer the batch endpoints - one
+Repeat steps **b** and **c** for every question the voter answered ([skip the rest](#abstaining)); the
+auth token from step **a** is reused across all of them. For a multi-question process, prefer the batch endpoints - one
 `POST /processes/{processId}/sign-batch` for step **b** and one `POST /votes` for step **c** - so
 the questions are signed under a single authorization and relayed all or nothing (see
 [the batch flow](#casting-a-multi-question-process-in-one-batch)).
