@@ -814,6 +814,22 @@ export interface DocFrontmatter {
   // Name of the agent skill relevant to this page. When set, DocPage renders an
   // "Agent skill" button linking to the skills marketplace (DEVELOPERS_SKILLS_URL).
   skill?: string
+  // <title> and meta description for the requested locale, from the English file's `seo` map.
+  seo?: DocSeo
+}
+
+export interface DocSeo {
+  title: string
+  description: string
+}
+
+// `seo` maps a locale to its copy; a locale without its own takes English.
+function parseSeo(value: unknown, locale: Locale): DocSeo | undefined {
+  if (!value || typeof value !== 'object') return undefined
+  const map = value as Record<string, Partial<DocSeo> | undefined>
+  const seo = map[locale] ?? map[localeDefault]
+  if (typeof seo?.title !== 'string' || typeof seo.description !== 'string') return undefined
+  return { title: seo.title, description: seo.description }
 }
 
 function parseReference(value: unknown, tokens?: Record<string, string>): DocReference | undefined {
@@ -900,7 +916,8 @@ export function loadDoc(
   const byLocale = indexFiles(files)
   const localized = byLocale.get(locale)?.get(slug)
   const usedLocale: Locale = localized !== undefined ? locale : localeDefault
-  const source = localized ?? byLocale.get(localeDefault)?.get(slug)
+  const canonical = byLocale.get(localeDefault)?.get(slug)
+  const source = localized ?? canonical
   if (source === undefined) return null
 
   const { data, content } = parseFrontmatter(source)
@@ -912,6 +929,7 @@ export function loadDoc(
     order: typeof data.order === 'number' ? data.order : undefined,
     reference: parseReference(data.reference, options.tokens),
     skill: typeof data.skill === 'string' ? data.skill : undefined,
+    seo: parseSeo(source === canonical ? data.seo : parseFrontmatter(canonical ?? '').data.seo, locale),
   }
 
   return {

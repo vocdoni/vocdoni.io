@@ -1,3 +1,3 @@
-import { getMetaByKey } from '@/lib/page-meta'
+import { docTitle } from '@/lib/docs/doc-head'
 
-export default (pageContext: Vike.PageContextServer) => getMetaByKey(pageContext, 'meta.developers.overview.title')
+export default (pageContext: Vike.PageContextServer) => docTitle(pageContext)
