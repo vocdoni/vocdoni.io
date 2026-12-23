@@ -53,6 +53,14 @@ describe('resolveTokens', () => {
     })
   })
 
+  it('sends integrators to TRY for tests, never to staging', () => {
+    expect(tokenMap('try')).toMatchObject({
+      EXAMPLES_ENVIRONMENT: 'TRY',
+      API_BASE_URL: 'https://saas-api-try.vocdoni.net',
+    })
+    expect(JSON.stringify(tokenMap())).not.toMatch(/-stg\./)
+  })
+
   it('leaves no unresolved token in any shipped doc', () => {
     for (const slug of allDocSlugs()) {
       expect(loadDoc(slug, 'en')?.html, slug).not.toMatch(/\{\{\s*[A-Z0-9_]+\s*\}\}/)

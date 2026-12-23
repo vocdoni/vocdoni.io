@@ -59,28 +59,32 @@ of its release manifest. A site that answers 404 is skipped, and any other inval
 
 ## Documentation versions
 
-`/developers/docs` pages ship with the markdown baked in at build time, but the sidebar has a version selector
-(`lib/docs/versions.ts`). Every version other than `production` names a branch of the public repo, and picking one makes
-the browser fetch that branch's `content/developers/docs/**/*.md` from the GitHub tree API plus raw.githubusercontent.com
-and compile it client-side (`lib/docs/remote.ts` → `lib/docs/remote-load.ts` → `hooks/useDocsData.ts`). Both origins
-are in the CSP `connect-src`; a new one needs `buildContentSecurityPolicy` updated first.
+`/developers/docs` pages ship with the markdown baked in at build time, and the sidebar has a version selector
+(`lib/docs/versions.ts`) that also offers the docs of TRY, the public test environment. Which docs TRY runs is the newest
+`task=deploy` deployment of the `try` environment in vocdoni/vocdoni-docs, written by vocdoni-infra when it deploys TRY:
+its payload is `{ sha, api_version }`. Picking TRY makes the browser fetch `docs/` and `changelog/` of vocdoni-docs at that
+`sha` from the GitHub tree API plus raw.githubusercontent.com and compile them client-side (`lib/docs/remote.ts` →
+`lib/docs/remote-load.ts` → `hooks/useDocsData.ts`). Both origins are in the CSP `connect-src`; a new one needs
+`buildContentSecurityPolicy` updated first.
 
-- No deploy ever runs from `stage`. It is a content branch: writers merge markdown into it and reload any deploy
-  (production, dev, a preview) with the stage version selected. The turnaround is a page reload plus the ~5 minute
-  GitHub raw CDN/session cache, not a build.
-- The selection lives in the URL as `?version=<id>` (for example `/developers/docs/quickstart?version=stage`), so a link
+- The selector is hidden when there is no TRY entry to offer: the record cannot be read, it names no full 40-character
+  commit, or it names the commit already baked into the build. The reader then gets the baked docs. The `dev` and `stg`
+  sites never show it, because their baked docs are not production's. STG is internal and never listed. The record is
+  cached for ~5 minutes per session, so a TRY deploy shows after a page reload, not a build.
+- The selection lives in the URL as `?version=<id>` (for example `/developers/docs/quickstart?version=try`), so a link
   to a specific version can be shared. Opening such a link selects and persists that version; picking one in the
   selector writes the param back to the address bar (and drops it for the default), and it survives client-side
   navigation. The resolution order is query param, then the `docs-version` localStorage entry, then the default
-  (`hooks/useDocsVersion.ts`).
-- Only the markdown comes from the branch. The compiler, the `{{TOKEN}}` values (`lib/docs/tokens.ts`), the nav taxonomy
-  and every bit of UI come from the deployed build, so a stage page that uses a token or a `:::` directive added on the
-  branch renders with this build's behaviour. Ship pipeline changes to `main` before relying on them in stage content.
+  (`hooks/useDocsVersion.ts`). `?version=stage` opens TRY.
+- Only the markdown comes from the commit. The compiler, the `{{TOKEN}}` values (`lib/docs/tokens.ts`), the nav taxonomy
+  and every bit of UI come from the deployed build, so a TRY page that uses a token or a `:::` directive this
+  build does not know renders with this build's behaviour. Ship pipeline changes to `main` before relying on them in the docs.
   The environment-dependent tokens (`API_BASE_URL`, `EXAMPLES_*`) follow the selected version's `environment`
-  (`lib/docs/versions.ts`): Production shows production, Stage shows staging.
-- Stage-only pages are not navigable yet. A slug that exists on the branch but was never prerendered here has no route,
+  (`lib/docs/versions.ts`): Production shows production, TRY shows TRY. The
+  `STAGING_*` tokens name the environment integrators test on: TRY, or staging on the `stg` site.
+- TRY-only pages are not navigable yet. A slug that exists at the commit but was never prerendered here has no route,
   so the sidebar renders it as an inert entry with a "new" badge and the pager skips it. Phase 2 is a Netlify rewrite
-  that serves those URLs from the docs shell; until it lands, a new page is only readable once it reaches `main`.
+  that serves those URLs from the docs shell; until it lands, a new page is only readable once it reaches production.
 - The markdown pipeline is lazy: `lib/docs/remote-load.ts` is the only client-reachable module importing
   `lib/docs/pipeline.ts`, and it is reached through a dynamic `import()`. Readers on the baked version never download
   it. Never import `@/lib/docs/markdown` or `@/lib/docs/nav` for values from client code: both hold an eager glob of

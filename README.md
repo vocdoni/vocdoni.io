@@ -131,9 +131,7 @@ Merging to `main` publishes to vocdoni.io. It never changes the developer docs t
 
 Until the rollout of [#346](https://github.com/vocdoni/vocdoni.io/issues/346) ends, vocdoni.io is still published from the `lts` branch.
 
-### Documentation staging
-
-The `stage` branch is a content-only holding branch for `/developers/docs` markdown - it is **not** a deployment environment. No workflow deploys from it, so it has no GitHub environment, no secrets and no Netlify site of its own. Merging docs into `stage` makes them readable within minutes on any live site (production, dev, or a PR preview) that has the docs version selector set to "Stage" (or is opened with `?version=stage` in the URL, which is how you share a link to it) - the browser fetches `content/developers/docs/**` from that branch at runtime, not at build time. See [docs/deployment.md](docs/deployment.md#documentation-versions) for how that fetch works.
+The docs selector offers TRY's docs when they differ from production's: see [docs/deployment.md](docs/deployment.md#documentation-versions).
 
 ## Redirects
 
