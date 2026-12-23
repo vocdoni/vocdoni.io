@@ -131,7 +131,7 @@ export function QuorumCalculator() {
           <TextWithLinks
             text={t(
               'learn.quorum_calculator.quick_answer',
-              'There is no single percentage: your bylaws set it. It is often half or more than half of the eligible members, and a third, a quarter or 10% in large memberships. Where the bylaws say nothing, the law may set a default. In the UK, a company with more than one member needs two people at a general meeting ([Companies Act 2006, section 318](https://www.legislation.gov.uk/ukpga/2006/46/section/318)). In the US it depends on the state: Vermont asks nonprofits for 10% of the votes ([11B V.S.A. § 7.22](https://legislature.vermont.gov/statutes/section/11B/007/00007.22)).'
+              'There is no single percentage: your bylaws set it. It is often half or more than half of the eligible members, and a third, a quarter or 10% in large memberships. Where the bylaws say nothing, the law may set a default. In the UK, a company with more than one member needs two people at a general meeting ([Companies Act 2006, section 318](https://www.legislation.gov.uk/ukpga/2006/46/section/318)). In the US it depends on the state: in Vermont, a nonprofit needs members holding 10% of the votes to be present or represented ([11B V.S.A. § 7.22](https://legislature.vermont.gov/statutes/section/11B/007/00007.22)).'
             )}
           />
         </p>
