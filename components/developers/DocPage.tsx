@@ -14,7 +14,7 @@ import { Prose } from './Prose'
 
 // Renders a markdown-sourced doc inside the standard knowledge-base shell.
 // The body HTML is compiled at build time (see lib/docs/markdown.ts) - or, on a
-// branch-backed version, in the browser (see hooks/useDocsData) - and the
+// remote version, in the browser (see hooks/useDocsData) - and the
 // heading ids feed the on-this-page rail (DocsTOC) unchanged.
 export function DocPage() {
   const { doc } = useDocsData()
@@ -42,7 +42,7 @@ export function DocPage() {
             </a>
           </Button>
         ) : null}
-        {/* On a remote version this points at the branch's raw markdown - the
+        {/* On a remote version this points at the version's raw markdown - the
             local `.md` mirror only exists for pages this build prerendered. */}
         <MarkdownLinkButton href={doc.rawHref} label={t('developers.docs.common.view_markdown', 'View as markdown')} />
       </div>

@@ -137,7 +137,7 @@ function buildContentSecurityPolicy(posthogHost: string, saasUrl: string): strin
     "font-src 'self'",
     // PostHog ingestion (lib/analytics.ts), Plausible events, GA4 hits, the contact form
     // (@emailjs/browser), the Cal.com embed's data fetches, and the developer-docs version
-    // selector's dynamic stage-content fetching (raw.githubusercontent.com and api.github.com), and
+    // selector's runtime fetching of TRY's docs (raw.githubusercontent.com and api.github.com), and
     // the pricing calculator's price list (lib/pricing/api.ts).
     `connect-src 'self' ${posthogHost} ${new URL(saasUrl).origin} https://plausible.io https://api.emailjs.com ${googleAnalytics} https://*.analytics.google.com https://app.cal.com https://raw.githubusercontent.com https://api.github.com`,
     // YouTube embeds (the facade uses -nocookie), the Cal.com booking dialog, the reCAPTCHA

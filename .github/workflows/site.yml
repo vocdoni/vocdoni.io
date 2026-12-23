@@ -157,6 +157,13 @@ jobs:
           APP_URL: ${{ vars.APP_URL }}
         run: pnpm build
 
+      - name: No page names staging
+        if: steps.docs.outputs.skip != 'true' && inputs.env != 'stg'
+        run: |
+          if grep -rlE 'platform-stg\.vocdoni|saas-api-stg\.vocdoni|stg\.vocdoni\.net' dist/client --include='*.html' --include='*.md' --include='*.txt'; then
+            echo "::error::these files name the internal staging environment"; exit 1
+          fi
+
       # The CLI uploads the edge functions, which the Netlify JS client cannot.
       - name: Install Netlify CLI
         if: steps.docs.outputs.skip != 'true'
