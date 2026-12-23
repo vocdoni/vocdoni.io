@@ -70,7 +70,8 @@ Review and revoke keys in the API Dashboard of the environment you call (see
 [environments](/developers/docs/api-conventions#environments)). The same operations are
 available programmatically for multi-tenant provisioning. They are **session-only**: an API key cannot
 manage keys, so authenticate as an admin user (`POST /auth/login`) and send that session token instead
-of a `vsk_` key.
+of a `vsk_` key. Creating or deleting a key needs a session that authenticated in the last 10 minutes
+(see [step-up](/developers/docs/sessions-and-mfa#step-up)).
 
 - **GET** `/integrator/organizations/{address}/apikeys`
 - **DELETE** `/integrator/organizations/{address}/apikeys/{keyID}`
