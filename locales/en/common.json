@@ -4138,56 +4138,6 @@
       "description": "Build secure, anonymous and end-to-end verifiable elections into your software with the Vocdoni API. Quickstart, guides and full API reference for integrators.",
       "title": "Vocdoni for developers: integrate verifiable voting | Vocdoni"
     },
-    "developers": {
-      "api_keys": {
-        "description": "Create, list and revoke scoped API keys for the Vocdoni API, and follow best practices for storing and rotating secrets.",
-        "title": "API keys | Vocdoni"
-      },
-      "census": {
-        "description": "Create, populate and publish a census with the Vocdoni API, choosing authentication and two-factor fields and optional vote weighting.",
-        "title": "Census | Vocdoni"
-      },
-      "jobs": {
-        "description": "Handle long-running Vocdoni operations with the async job model: enqueue work, poll job status and react to completion or failure.",
-        "title": "Jobs and async operations | Vocdoni"
-      },
-      "managed_organizations": {
-        "description": "Provision and manage sub-organizations for your own customers as a Vocdoni integrator, pay for their processes from your wallet and cap what each one spends.",
-        "title": "Managed organizations | Vocdoni"
-      },
-      "members_and_groups": {
-        "description": "Import organization members in bulk, track async jobs, and organize members into groups you can turn into censuses.",
-        "title": "Members and groups | Vocdoni"
-      },
-      "organizations": {
-        "description": "Create and manage organizations with the Vocdoni API, including users, roles and organization settings.",
-        "title": "Organizations | Vocdoni"
-      },
-      "overview": {
-        "description": "Understand how the Vocdoni API fits together: organizations, censuses, voting processes, results and jobs, and how to integrate verifiable voting.",
-        "title": "Developer docs overview | Vocdoni"
-      },
-      "quickstart": {
-        "description": "Run your first election end to end with the Vocdoni API: authenticate, create an organization, build and publish a census, create a process and read results.",
-        "title": "API quickstart | Vocdoni"
-      },
-      "quotas_and_subscriptions": {
-        "description": "See how a Vocdoni voting process is priced and paid from a prepaid credit wallet, the fixed limits every organization has, and what an integrator account can read and cap.",
-        "title": "Billing and limits | Vocdoni"
-      },
-      "results": {
-        "description": "Read live and final results for a Vocdoni voting process, including vote counts, per-question tallies and result finality.",
-        "title": "Results | Vocdoni"
-      },
-      "sdks_and_tools": {
-        "description": "Choose between the Vocdoni REST API and the TypeScript SDK, and find the tools, references and repositories you need to integrate.",
-        "title": "SDKs and tools | Vocdoni"
-      },
-      "voting_processes": {
-        "description": "Configure and publish voting processes with the Vocdoni API: election parameters, vote types, questions, bundles and status changes.",
-        "title": "Voting processes | Vocdoni"
-      }
-    },
     "index": {
       "description": "Vocdoni is open-source online voting software for associations and organizations. Secure, legally valid, verifiable elections. Free for votes with up to 25 people, no credit card.",
       "title": "Secure, legally valid online voting for organizations | Vocdoni"

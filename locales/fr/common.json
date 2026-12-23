@@ -4147,56 +4147,6 @@
       "description": "Intégrez des élections sécurisées, anonymes et vérifiables de bout en bout à votre logiciel avec l'API Vocdoni. Démarrage rapide, guides et référence complète de l'API pour les intégrateurs.",
       "title": "Vocdoni pour les développeurs : intégrez un vote vérifiable | Vocdoni"
     },
-    "developers": {
-      "api_keys": {
-        "description": "Créez, listez et révoquez des clés d'API à portée pour l'API Vocdoni, et suivez les bonnes pratiques pour stocker et faire tourner les secrets.",
-        "title": "Clés d'API | Vocdoni"
-      },
-      "census": {
-        "description": "Créez, alimentez et publiez une liste électorale avec l'API Vocdoni, en choisissant les champs d'authentification, de double authentification et une pondération optionnelle du vote.",
-        "title": "Liste électorale | Vocdoni"
-      },
-      "jobs": {
-        "description": "Gérez des opérations Vocdoni de longue durée avec le modèle de tâches asynchrones : mettez le travail en file, vérifiez l'état de la tâche et réagissez à sa réussite ou à son échec.",
-        "title": "Tâches et opérations asynchrones | Vocdoni"
-      },
-      "managed_organizations": {
-        "description": "Créez et gérez des sous-organisations pour vos propres clients en tant qu'intégrateur Vocdoni, payez leurs processus depuis votre portefeuille et plafonnez les dépenses de chacune.",
-        "title": "Organisations gérées | Vocdoni"
-      },
-      "members_and_groups": {
-        "description": "Importez des membres d'organisation en masse, suivez les tâches asynchrones et organisez les membres en groupes que vous pouvez transformer en listes électorales.",
-        "title": "Membres et groupes | Vocdoni"
-      },
-      "organizations": {
-        "description": "Créez et gérez des organisations avec l'API Vocdoni, y compris les utilisateurs, les rôles et les paramètres d'organisation.",
-        "title": "Organisations | Vocdoni"
-      },
-      "overview": {
-        "description": "Comprenez comment l’API Vocdoni s’assemble: organisations, listes électorales, processus de vote, résultats et jobs, et comment intégrer un vote vérifiable.",
-        "title": "Aperçu de la documentation développeur | Vocdoni"
-      },
-      "quickstart": {
-        "description": "Menez votre première élection de bout en bout avec l’API Vocdoni : authentifiez-vous, créez une organisation, construisez et publiez une liste électorale, créez un processus et lisez les résultats.",
-        "title": "Démarrage rapide de l’API | Vocdoni"
-      },
-      "quotas_and_subscriptions": {
-        "description": "Découvrez comment un processus de vote Vocdoni est tarifé et payé depuis un portefeuille de crédits prépayés, les limites fixes de chaque organisation, et ce qu'un compte intégrateur peut consulter et plafonner.",
-        "title": "Facturation et limites | Vocdoni"
-      },
-      "results": {
-        "description": "Consultez les résultats en direct et définitifs d’un processus de vote Vocdoni, y compris les décomptes des votes, les totaux par question et le caractère définitif des résultats.",
-        "title": "Résultats | Vocdoni"
-      },
-      "sdks_and_tools": {
-        "description": "Choisissez entre l’API REST Vocdoni et le SDK TypeScript, et trouvez les outils, références et dépôts dont vous avez besoin pour intégrer la solution.",
-        "title": "SDK et outils | Vocdoni"
-      },
-      "voting_processes": {
-        "description": "Configurez et publiez des processus de vote avec l’API Vocdoni : paramètres d’élection, types de vote, questions, lots et changements de statut.",
-        "title": "Processus de vote | Vocdoni"
-      }
-    },
     "index": {
       "description": "Vocdoni est un logiciel de vote en ligne open source pour les associations et les organisations. Des élections sûres, vérifiables et juridiquement valides. Gratuit pour les votes jusqu'à 25 personnes, sans carte.",
       "title": "Vote en ligne sécurisé et juridiquement valide | Vocdoni"
