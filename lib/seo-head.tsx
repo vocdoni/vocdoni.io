@@ -421,7 +421,6 @@ export function HeadTags(pageContext: PageContext) {
         '@type': 'ContactPoint',
         contactType: 'customer support',
         email: 'contact@vocdoni.org',
-        availableLanguage: [...locales],
       },
     ],
     sameAs: [
