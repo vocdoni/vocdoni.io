@@ -3,9 +3,8 @@ import {
   clearCachedDocFiles,
   docFilesFromTree,
   docsCacheKey,
-  DOCS_REMOTE_CACHE_TTL_MS,
-  docsRemoteErrorKind,
-  DocsRemoteError,
+  DOCS_DEPLOYMENT_TTL_MS,
+  fetchDocsDeployment,
   fetchRemoteDocFiles,
   rawDocUrl,
   readCachedDocFiles,
@@ -16,7 +15,7 @@ import {
 } from '@/lib/docs/remote'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-const BRANCH = 'stage'
+const REF = 'abc123'
 
 const treePayload = (paths: Array<{ path: string; type?: string }>) => ({
   sha: 'abc',
@@ -62,43 +61,44 @@ afterEach(() => {
 })
 
 describe('docFilesFromTree', () => {
-  it('keeps only markdown blobs under the docs content folder', () => {
+  it('keeps only markdown blobs under docs/ and the released changelog', () => {
     const files = docFilesFromTree(
       treePayload([
-        { path: 'content/developers/docs/en/quickstart.md' },
-        { path: 'content/developers/docs/es/quickstart.md' },
-        { path: 'content/developers/docs/en', type: 'tree' },
-        { path: 'content/developers/docs/en/diagram.png' },
+        { path: 'docs/en/quickstart.md' },
+        { path: 'docs/es/quickstart.md' },
+        { path: 'docs/en', type: 'tree' },
+        { path: 'docs/en/diagram.png' },
         { path: 'content/blog/en/post.md' },
         { path: 'README.md' },
+        { path: 'changelog/v1.0.0/a.md' },
+        { path: 'changelog/unreleased/b.md' },
       ]),
-      BRANCH
+      REF
     )
 
     expect(files.map((file) => file.path)).toEqual([
-      'content/developers/docs/en/quickstart.md',
-      'content/developers/docs/es/quickstart.md',
+      'docs/en/quickstart.md',
+      'docs/es/quickstart.md',
+      'changelog/v1.0.0/a.md',
     ])
-    expect(files[0].url).toBe(
-      'https://raw.githubusercontent.com/vocdoni/vocdoni.io/stage/content/developers/docs/en/quickstart.md'
-    )
+    expect(files[0].url).toBe('https://raw.githubusercontent.com/vocdoni/vocdoni-docs/abc123/docs/en/quickstart.md')
   })
 
   it('returns an empty list for a payload without a tree', () => {
-    expect(docFilesFromTree(null, BRANCH)).toEqual([])
-    expect(docFilesFromTree({}, BRANCH)).toEqual([])
-    expect(docFilesFromTree({ tree: 'nope' }, BRANCH)).toEqual([])
+    expect(docFilesFromTree(null, REF)).toEqual([])
+    expect(docFilesFromTree({}, REF)).toEqual([])
+    expect(docFilesFromTree({ tree: 'nope' }, REF)).toEqual([])
   })
 
   it('builds urls that round-trip through remoteDocPath', () => {
-    expect(rawDocUrl(BRANCH, remoteDocPath('en', 'quickstart'))).toBe(
-      'https://raw.githubusercontent.com/vocdoni/vocdoni.io/stage/content/developers/docs/en/quickstart.md'
+    expect(rawDocUrl(REF, remoteDocPath('en', 'quickstart'))).toBe(
+      'https://raw.githubusercontent.com/vocdoni/vocdoni-docs/abc123/docs/en/quickstart.md'
     )
   })
 
-  it('escapes branch names in the tree endpoint', () => {
+  it('escapes the ref in the tree endpoint', () => {
     expect(treeUrl('feat/docs')).toBe(
-      'https://api.github.com/repos/vocdoni/vocdoni.io/git/trees/feat%2Fdocs?recursive=1'
+      'https://api.github.com/repos/vocdoni/vocdoni-docs/git/trees/feat%2Fdocs?recursive=1'
     )
   })
 })
@@ -106,8 +106,8 @@ describe('docFilesFromTree', () => {
 describe('toDocFileMap', () => {
   it('keys sources the way the build-time glob does', () => {
     const files = toDocFileMap([
-      { path: 'content/developers/docs/en/overview.md', source: 'a' },
-      { path: '/content/developers/docs/es/overview.md', source: 'b' },
+      { path: 'docs/en/overview.md', source: 'a' },
+      { path: 'docs/es/overview.md', source: 'b' },
     ])
 
     expect(Object.keys(files)).toEqual([
@@ -118,10 +118,10 @@ describe('toDocFileMap', () => {
 
   it('produces a map the pipeline can load, index and navigate', () => {
     const files = toDocFileMap([
-      { path: 'content/developers/docs/en/overview.md', source: doc('Overview', 'get_started', 0) },
-      { path: 'content/developers/docs/en/quickstart.md', source: doc('Quickstart', 'get_started', 1) },
-      { path: 'content/developers/docs/es/quickstart.md', source: doc('Inicio rápido', 'get_started', 1) },
-      { path: 'content/developers/docs/en/census.md', source: doc('Census', 'core_concepts', 0) },
+      { path: 'docs/en/overview.md', source: doc('Overview', 'get_started', 0) },
+      { path: 'docs/en/quickstart.md', source: doc('Quickstart', 'get_started', 1) },
+      { path: 'docs/es/quickstart.md', source: doc('Inicio rápido', 'get_started', 1) },
+      { path: 'docs/en/census.md', source: doc('Census', 'core_concepts', 0) },
     ])
 
     const loaded = loadDoc('quickstart', 'es', files)
@@ -149,32 +149,18 @@ describe('toDocFileMap', () => {
 })
 
 describe('docs remote cache', () => {
-  it('returns a written map back within the TTL and drops it afterwards', () => {
+  it('reads an entry written by an earlier page load (memo cold)', () => {
     const storage = memoryStorage()
-    writeCachedDocFiles(BRANCH, { '/a.md': 'a' }, { storage, now: 1_000 })
+    writeCachedDocFiles(REF, { '/a.md': 'a' }, { storage })
+    clearCachedDocFiles(REF, { storage: null })
 
-    expect(readCachedDocFiles(BRANCH, { storage, now: 1_000 })).toEqual({ '/a.md': 'a' })
-    expect(readCachedDocFiles(BRANCH, { storage, now: 1_000 + DOCS_REMOTE_CACHE_TTL_MS - 1 })).toEqual({
-      '/a.md': 'a',
-    })
-    expect(readCachedDocFiles(BRANCH, { storage, now: 1_000 + DOCS_REMOTE_CACHE_TTL_MS })).toBeNull()
-    expect(storage.store.has(docsCacheKey(BRANCH))).toBe(false)
-  })
-
-  it('reads an entry written by an earlier session (memo cold)', () => {
-    const storage = memoryStorage({
-      [docsCacheKey(BRANCH)]: JSON.stringify({ at: 500, files: { '/a.md': 'a' } }),
-    })
-
-    expect(readCachedDocFiles(BRANCH, { storage, now: 600 })).toEqual({ '/a.md': 'a' })
+    expect(readCachedDocFiles(REF, { storage })).toEqual({ '/a.md': 'a' })
   })
 
   it('treats corrupted entries as a miss', () => {
-    const storage = memoryStorage({ [docsCacheKey(BRANCH)]: '{not json' })
-    expect(readCachedDocFiles(BRANCH, { storage, now: 1 })).toBeNull()
-
-    const shaped = memoryStorage({ [docsCacheKey(BRANCH)]: JSON.stringify({ files: { '/a.md': 'a' } }) })
-    expect(readCachedDocFiles(BRANCH, { storage: shaped, now: 1 })).toBeNull()
+    for (const entry of ['{not json', 'null', '1']) {
+      expect(readCachedDocFiles(REF, { storage: memoryStorage({ [docsCacheKey(REF)]: entry }) })).toBeNull()
+    }
   })
 
   it('survives a storage that throws on read and on write', () => {
@@ -190,17 +176,17 @@ describe('docs remote cache', () => {
       },
     }
 
-    expect(() => writeCachedDocFiles(BRANCH, { '/a.md': 'a' }, { storage: throwing, now: 10 })).not.toThrow()
+    expect(() => writeCachedDocFiles(REF, { '/a.md': 'a' }, { storage: throwing })).not.toThrow()
     // The in-module memo still answers even though nothing was persisted.
-    expect(readCachedDocFiles(BRANCH, { storage: throwing, now: 10 })).toEqual({ '/a.md': 'a' })
+    expect(readCachedDocFiles(REF, { storage: throwing })).toEqual({ '/a.md': 'a' })
 
-    clearCachedDocFiles(BRANCH, { storage: null })
-    expect(readCachedDocFiles(BRANCH, { storage: throwing, now: 10 })).toBeNull()
+    clearCachedDocFiles(REF, { storage: null })
+    expect(readCachedDocFiles(REF, { storage: throwing })).toBeNull()
   })
 
   it('skips persistence entirely when no storage is available', () => {
-    expect(() => writeCachedDocFiles(BRANCH, { '/a.md': 'a' }, { storage: null, now: 10 })).not.toThrow()
-    expect(readCachedDocFiles(BRANCH, { storage: null, now: 10 })).toEqual({ '/a.md': 'a' })
+    expect(() => writeCachedDocFiles(REF, { '/a.md': 'a' }, { storage: null })).not.toThrow()
+    expect(readCachedDocFiles(REF, { storage: null })).toEqual({ '/a.md': 'a' })
   })
 })
 
@@ -209,65 +195,70 @@ describe('fetchRemoteDocFiles', () => {
     const storage = memoryStorage()
     const fetchMock = vi.fn(async (url: string) => {
       if (url.startsWith('https://api.github.com')) {
-        return okResponse(JSON.stringify(treePayload([{ path: 'content/developers/docs/en/overview.md' }])))
+        return okResponse(JSON.stringify(treePayload([{ path: 'docs/en/overview.md' }])))
       }
       return okResponse(doc('Overview', 'get_started', 0))
     })
 
-    const files = await fetchRemoteDocFiles(BRANCH, { fetch: fetchMock, storage, now: 1_000 })
+    const files = await fetchRemoteDocFiles(REF, { fetch: fetchMock, storage })
     expect(Object.keys(files)).toEqual(['/content/developers/docs/en/overview.md'])
     expect(fetchMock).toHaveBeenCalledTimes(2)
 
-    const again = await fetchRemoteDocFiles(BRANCH, { fetch: fetchMock, storage, now: 1_100 })
+    const again = await fetchRemoteDocFiles(REF, { fetch: fetchMock, storage })
     expect(again).toEqual(files)
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
-  it('reports a missing branch as not-found', async () => {
-    const fetchMock = vi.fn(async () => errorResponse(404))
-    await expect(fetchRemoteDocFiles(BRANCH, { fetch: fetchMock, storage: null })).rejects.toMatchObject({
-      kind: 'not-found',
-      status: 404,
-    })
-  })
-
-  it('reports a branch without docs as not-found', async () => {
-    const fetchMock = vi.fn(async () => okResponse(JSON.stringify(treePayload([{ path: 'README.md' }]))))
-    await expect(fetchRemoteDocFiles(BRANCH, { fetch: fetchMock, storage: null })).rejects.toMatchObject({
-      kind: 'not-found',
-    })
-  })
-
-  it('reports server and transport failures as network errors', async () => {
-    const serverError = vi.fn(async () => errorResponse(503))
-    await expect(fetchRemoteDocFiles(BRANCH, { fetch: serverError, storage: null })).rejects.toMatchObject({
-      kind: 'network',
-      status: 503,
-    })
-
-    const offline = vi.fn(async () => {
-      throw new TypeError('Failed to fetch')
-    })
-    await expect(fetchRemoteDocFiles(BRANCH, { fetch: offline, storage: null })).rejects.toMatchObject({
-      kind: 'network',
-    })
-  })
-
-  it('does not cache a failed load', async () => {
+  it('rejects when the commit is missing, has no docs or cannot be read, and caches nothing', async () => {
     const storage = memoryStorage()
-    const failing = vi.fn(async () => errorResponse(500))
-    await expect(fetchRemoteDocFiles(BRANCH, { fetch: failing, storage, now: 1 })).rejects.toBeInstanceOf(
-      DocsRemoteError
+    const load = (answer: () => Promise<Response>) => fetchRemoteDocFiles(REF, { fetch: vi.fn(answer), storage })
+
+    await expect(load(async () => errorResponse(404))).rejects.toThrow('404')
+    await expect(load(async () => okResponse(JSON.stringify(treePayload([{ path: 'README.md' }]))))).rejects.toThrow(
+      'no documentation content'
     )
-    expect(readCachedDocFiles(BRANCH, { storage, now: 1 })).toBeNull()
+    await expect(
+      load(async () => {
+        throw new TypeError('Failed to fetch')
+      })
+    ).rejects.toThrow('Failed to fetch')
+    expect(readCachedDocFiles(REF, { storage })).toBeNull()
   })
 })
 
-describe('docsRemoteErrorKind', () => {
-  it('classifies unknown rejections as network failures', () => {
-    expect(docsRemoteErrorKind(new DocsRemoteError('not-found', 'gone'))).toBe('not-found')
-    expect(docsRemoteErrorKind(new DocsRemoteError('network', 'oops'))).toBe('network')
-    expect(docsRemoteErrorKind(new Error('boom'))).toBe('network')
-    expect(docsRemoteErrorKind(undefined)).toBe('network')
+describe('fetchDocsDeployment', () => {
+  const SHA = 'c'.repeat(40)
+  const record = (payload: unknown) => vi.fn(async () => okResponse(JSON.stringify([{ payload }])))
+
+  it('reads the newest deploy record, once per session', async () => {
+    const storage = memoryStorage()
+    const fetchMock = record({ sha: SHA, api_version: 'v4.1.0' })
+    const want = { sha: SHA, apiVersion: 'v4.1.0' }
+    expect(await fetchDocsDeployment('try', { fetch: fetchMock, storage, now: 1 })).toEqual(want)
+    expect(await fetchDocsDeployment('try', { fetch: fetchMock, storage, now: 2 })).toEqual(want)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('environment=try&task=deploy&per_page=1'),
+      expect.anything()
+    )
+  })
+
+  it('answers null when there is no usable record, and asks again only after the TTL', async () => {
+    expect(await fetchDocsDeployment('try', { fetch: record({ sha: 'main' }), storage: null })).toBeNull()
+
+    const storage = memoryStorage()
+    const empty = vi.fn(async () => okResponse('[]'))
+    expect(await fetchDocsDeployment('try', { fetch: empty, storage, now: 1 })).toBeNull()
+    expect(await fetchDocsDeployment('try', { fetch: empty, storage, now: DOCS_DEPLOYMENT_TTL_MS })).toBeNull()
+    expect(empty).toHaveBeenCalledTimes(1)
+    await fetchDocsDeployment('try', { fetch: empty, storage, now: DOCS_DEPLOYMENT_TTL_MS + 1 })
+    expect(empty).toHaveBeenCalledTimes(2)
+  })
+
+  it('rejects when GitHub cannot be read, and does not cache that', async () => {
+    const storage = memoryStorage()
+    const limited = vi.fn(async () => errorResponse(403))
+    await expect(fetchDocsDeployment('try', { fetch: limited, storage })).rejects.toThrow('403')
+    expect(storage.store.size).toBe(0)
   })
 })

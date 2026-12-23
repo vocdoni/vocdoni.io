@@ -16,8 +16,21 @@ export const DEVELOPERS_DASHBOARD_URL =
 // The SaaS environments. Accounts, organizations and API keys exist in only one of them. Both
 // dashboards are literal (not PLATFORM_URL) so a CTA override can't mislabel the production row.
 export const DEVELOPERS_ENVIRONMENTS = {
-  staging: { dashboardUrl: 'https://platform-stg.vocdoni.io', apiBaseUrl: 'https://saas-api-stg.vocdoni.net' },
-  production: { dashboardUrl: 'https://platform.vocdoni.io', apiBaseUrl: 'https://saas-api-lts.vocdoni.net' },
+  staging: {
+    label: 'staging',
+    dashboardUrl: 'https://platform-stg.vocdoni.io',
+    apiBaseUrl: 'https://saas-api-stg.vocdoni.net',
+  },
+  try: {
+    label: 'TRY',
+    dashboardUrl: 'https://platform-try.vocdoni.io',
+    apiBaseUrl: 'https://saas-api-try.vocdoni.net',
+  },
+  production: {
+    label: 'production',
+    dashboardUrl: 'https://platform.vocdoni.io',
+    apiBaseUrl: 'https://saas-api-lts.vocdoni.net',
+  },
 } as const
 
 export type DevelopersEnvironment = keyof typeof DEVELOPERS_ENVIRONMENTS
@@ -28,6 +41,10 @@ export const SITE_ENVIRONMENT: string = typeof SITE_ENV !== 'undefined' ? SITE_E
 // The environment the baked docs, the landing hero samples and the API discovery files use.
 export const DEVELOPERS_DEFAULT_ENVIRONMENT: DevelopersEnvironment =
   SITE_ENVIRONMENT === 'stg' ? 'staging' : 'production'
+
+// Where the docs send integrators to test. STG is internal, so only its own site names it.
+export const DEVELOPERS_TEST_ENVIRONMENT: DevelopersEnvironment = SITE_ENVIRONMENT === 'stg' ? 'staging' : 'try'
+
 export const DEVELOPERS_API_BASE_URL = DEVELOPERS_ENVIRONMENTS[DEVELOPERS_DEFAULT_ENVIRONMENT].apiBaseUrl
 export const DEVELOPERS_EXAMPLES_DASHBOARD_URL = DEVELOPERS_ENVIRONMENTS[DEVELOPERS_DEFAULT_ENVIRONMENT].dashboardUrl
 

@@ -2,7 +2,6 @@ import { flattenDocsNav, type DocsNav } from '@/components/developers/docs-nav'
 import { useDocsVersion } from '@/hooks/useDocsVersion'
 import type { DocsPageData } from '@/lib/docs/nav'
 import type { LoadedDoc } from '@/lib/docs/pipeline'
-import { docsRemoteErrorKind, type DocsRemoteErrorKind } from '@/lib/docs/remote'
 import type { RemoteDocsData } from '@/lib/docs/remote-load'
 import { isRemoteVersion, type DocsVersion } from '@/lib/docs/versions'
 import * as React from 'react'
@@ -13,7 +12,7 @@ import { useData } from 'vike-react/useData'
 //
 // On the baked (production) version this is `useData()` with a few constant
 // extras, so nothing changes: no fetch, no markdown pipeline, no extra render.
-// On a branch-backed version it lazily loads lib/docs/remote-load (the only
+// On a remote version it lazily loads lib/docs/remote-load (the only
 // client-reachable module that imports the markdown pipeline) and swaps in the
 // freshly compiled doc + nav once they arrive, keeping the baked content on
 // screen while it loads and if it fails.
@@ -28,15 +27,15 @@ import { useData } from 'vike-react/useData'
 
 /**
  * Identity of one remote load; a result for a page, version or locale the reader already left is dropped.
- * The environment is left out because each branch-backed version's branch fixes it.
+ * The environment is left out because only one version is remote.
  */
-export const docsRequestKey = (branch: string, slug: string, locale: string): string => `${branch} ${slug} ${locale}`
+export const docsRequestKey = (ref: string, slug: string, locale: string): string => `${ref} ${slug} ${locale}`
 
 interface RemoteState {
   key: string
   loading: boolean
   data: RemoteDocsData | null
-  error: DocsRemoteErrorKind | null
+  error: boolean
 }
 
 export interface DocsData {
@@ -44,8 +43,8 @@ export interface DocsData {
   nav: DocsNav
   /** True while a remote version is being fetched and compiled. */
   loading: boolean
-  /** Set when the remote load failed; the baked content stays on screen. */
-  error: DocsRemoteErrorKind | null
+  /** The remote load failed; the baked content stays on screen. */
+  error: boolean
   /** A remote version is selected. It may still be loading, failed, or absent. */
   isRemote: boolean
   /**
@@ -56,7 +55,7 @@ export interface DocsData {
   showingRemote: boolean
   version: DocsVersion
   /**
-   * Slugs this build actually prerendered. A remote branch can introduce pages
+   * Slugs this build actually prerendered. A remote version can introduce pages
    * that have no route here yet, and linking to them would 404 - see
    * DocsSidebar for how those entries render instead.
    */
@@ -69,44 +68,44 @@ function useDocsDataValue(): DocsData {
   const baked = useData<DocsPageData>()
   const { version } = useDocsVersion()
 
-  const branch = version.branch
+  const ref = version.ref
   const environment = version.environment
   const isRemote = isRemoteVersion(version)
   const slug = baked.doc.slug
   const locale = baked.doc.locale
-  const key = branch ? docsRequestKey(branch, slug, locale) : null
+  const key = ref ? docsRequestKey(ref, slug, locale) : null
 
   const [state, setState] = React.useState<RemoteState | null>(null)
 
   React.useEffect(() => {
-    if (!branch || !key) {
+    if (!ref || !key) {
       setState(null)
       return
     }
 
     let cancelled = false
-    setState({ key, loading: true, data: null, error: null })
+    setState({ key, loading: true, data: null, error: false })
 
     // Dynamic so the markdown pipeline stays out of the entry chunk.
     import('@/lib/docs/remote-load')
-      .then(({ loadRemoteDocsData }) => loadRemoteDocsData(branch, slug, locale, environment))
+      .then(({ loadRemoteDocsData }) => loadRemoteDocsData(ref, slug, locale, environment))
       .then((data) => {
         if (cancelled) return
-        setState({ key, loading: false, data, error: null })
+        setState({ key, loading: false, data, error: false })
       })
       .catch((error: unknown) => {
         if (cancelled) return
         // The reader only ever sees "could not load"; without this the actual
         // cause (a CSP block, a Node global the pipeline should not touch, a
         // rate-limited API) is swallowed and has to be rediscovered by hand.
-        console.error('[docs-version] failed to load remote docs', { branch, slug, locale }, error)
-        setState({ key, loading: false, data: null, error: docsRemoteErrorKind(error) })
+        console.error('[docs-version] failed to load remote docs', { ref, slug, locale }, error)
+        setState({ key, loading: false, data: null, error: true })
       })
 
     return () => {
       cancelled = true
     }
-  }, [branch, environment, key, slug, locale])
+  }, [ref, environment, key, slug, locale])
 
   // Ignore anything left over from a previous slug/version/locale: at this
   // point in the render the effect that replaces it has not run yet.
@@ -124,14 +123,14 @@ function useDocsDataValue(): DocsData {
     () => ({
       doc: remote?.data?.doc ?? baked.doc,
       nav: remote?.data?.nav ?? baked.nav,
-      loading: remote?.loading ?? false,
-      error: remote?.error ?? null,
+      loading: remote?.loading ?? (isRemote && !ref),
+      error: remote?.error ?? false,
       isRemote,
       showingRemote: Boolean(remote?.data?.doc),
       version,
       bakedSlugs,
     }),
-    [remote, baked.doc, baked.nav, isRemote, version, bakedSlugs]
+    [remote, baked.doc, baked.nav, isRemote, ref, version, bakedSlugs]
   )
 }
 

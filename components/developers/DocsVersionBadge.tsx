@@ -3,12 +3,12 @@ import { useDocsData } from '@/hooks/useDocsData'
 import { Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { docsVersionLabels } from './docs-version-labels'
+import { docsVersionLabel } from './docs-version-labels'
 
 // Sits next to the article title. The badge is a claim about what is on screen,
-// so it keys off `showingRemote` (the branch content really did load) rather
+// so it keys off `showingRemote` (the version's content really did load) rather
 // than `isRemote` (the reader picked that version): while loading there is only
-// a discreet spinner, and on a failure - or when the branch does not carry this
+// a discreet spinner, and on a failure - or when the version does not carry this
 // page - the baked article shows with no badge at all.
 export function DocsVersionBadge() {
   const { t } = useTranslation()
@@ -17,7 +17,7 @@ export function DocsVersionBadge() {
   if (!isRemote) return null
   if (!showingRemote && !loading) return null
 
-  const label = docsVersionLabels(t)[version.id] ?? version.labelDefault
+  const label = docsVersionLabel(t, version)
 
   return (
     <div className='mb-3 flex flex-wrap items-center gap-2'>
