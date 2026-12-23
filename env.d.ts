@@ -24,6 +24,11 @@ declare const RECAPTCHA_SITE_KEY: string
 declare const WHATSAPP_PHONE_NUMBER: string
 // Commit SHA defined in vite.config.ts
 declare const __COMMIT_SHA__: string
+// The environment this build is for: dev, stg, lts, preview or local
+declare const SITE_ENV: string
+// The docs commit and saas-backend version baked into the build, null for a local docs checkout
+declare const __DOCS_SHA__: string | null
+declare const __API_VERSION__: string | null
 // Extend Vike types
 declare namespace Vike {
   interface Config {
