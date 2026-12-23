@@ -9,6 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { MotionPreset } from '@/components/ui/motion-preset'
+import { formatDate } from '@/lib/blog/format'
 import { getLearnGuideDates } from '@/lib/learn-guides'
 
 export type ArticleSection = { heading: string; paragraphs: string[] }
@@ -102,10 +103,6 @@ const GUIDE_HREFS: Record<GuideSlug, string> = {
 
 const asArray = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : [])
 
-// Dates are calendar days, so they are read and formatted in UTC to never shift by a time zone.
-const formatGuideDate = (date: string, locale: string) =>
-  new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
-
 export function ArticlePage({ content, currentGuide, ctaHref = '/solutions', tool }: ArticlePageProps) {
   const { t, i18n } = useTranslation()
   const dates = getLearnGuideDates(GUIDE_HREFS[currentGuide].split('/')[2])
@@ -191,7 +188,7 @@ export function ArticlePage({ content, currentGuide, ctaHref = '/solutions', too
             <p className='text-muted-foreground mt-4 text-sm'>
               <time dateTime={dates.modified}>
                 {t('learn_index.updated', 'Updated {{date}}', {
-                  date: formatGuideDate(dates.modified, i18n.language),
+                  date: formatDate(dates.modified, i18n.language),
                 })}
               </time>
             </p>
