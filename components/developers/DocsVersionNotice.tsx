@@ -1,36 +1,32 @@
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { useDocsData } from '@/hooks/useDocsData'
+import { useDocsVersion } from '@/hooks/useDocsVersion'
 import { TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { docsVersionLabels } from './docs-version-labels'
+import { docsVersionLabel } from './docs-version-labels'
 
-// Inline notice for a failed remote version load. The baked article stays on
-// screen underneath, so this only has to explain why it is not the requested
-// version.
+// Inline notice when the requested version, or the record that names its commit,
+// could not be loaded. The baked article stays on screen underneath.
 export function DocsVersionNotice() {
   const { t } = useTranslation()
   const { error, version } = useDocsData()
+  const { unavailable } = useDocsVersion()
+  const failed = error ? version : unavailable
 
-  if (!error) return null
+  if (!failed) return null
 
-  const label = docsVersionLabels(t)[version.id] ?? version.labelDefault
+  const label = docsVersionLabel(t, failed)
 
   return (
     <Alert className='mb-6 border-warning/30 bg-warning/10'>
       <TriangleAlert className='size-4 text-warning' />
       <AlertDescription>
-        {error === 'not-found'
-          ? t(
-              'developers.docs.version.error_not_found',
-              'The {{version}} branch has no documentation. Showing the published version instead.',
-              { version: label }
-            )
-          : t(
-              'developers.docs.version.error',
-              'Could not load the {{version}} content. Showing the published version instead.',
-              { version: label }
-            )}
+        {t(
+          'developers.docs.version.error',
+          'Could not load the {{version}} content. Showing the published version instead.',
+          { version: label }
+        )}
       </AlertDescription>
     </Alert>
   )

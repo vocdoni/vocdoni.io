@@ -15,11 +15,12 @@ import {
   DEVELOPERS_SDK_URL,
   DEVELOPERS_STATUS_URL,
   DEVELOPERS_SWAGGER_URL,
+  DEVELOPERS_TEST_ENVIRONMENT,
   type DevelopersEnvironment,
 } from '../developers'
 
 // `environment` drives the tokens that describe the API the examples call (API_BASE_URL, EXAMPLES_*).
-// The baked docs use the default; the Stage docs version passes staging.
+// The baked docs use the default; the TRY docs version passes `try`.
 export function tokenMap(environment: DevelopersEnvironment = DEVELOPERS_DEFAULT_ENVIRONMENT): Record<string, string> {
   return {
     API_BASE_URL: DEVELOPERS_ENVIRONMENTS[environment].apiBaseUrl,
@@ -30,12 +31,13 @@ export function tokenMap(environment: DevelopersEnvironment = DEVELOPERS_DEFAULT
     GITHUB_URL: DEVELOPERS_GITHUB_URL,
     PROTOCOL_URL: DEVELOPERS_PROTOCOL_URL,
     STATUS_URL: DEVELOPERS_STATUS_URL,
-    STAGING_DASHBOARD_URL: DEVELOPERS_ENVIRONMENTS.staging.dashboardUrl,
-    STAGING_API_BASE_URL: DEVELOPERS_ENVIRONMENTS.staging.apiBaseUrl,
+    // Named STAGING_* in the docs, but they are the environment integrators test on.
+    STAGING_DASHBOARD_URL: DEVELOPERS_ENVIRONMENTS[DEVELOPERS_TEST_ENVIRONMENT].dashboardUrl,
+    STAGING_API_BASE_URL: DEVELOPERS_ENVIRONMENTS[DEVELOPERS_TEST_ENVIRONMENT].apiBaseUrl,
     PRODUCTION_DASHBOARD_URL: DEVELOPERS_ENVIRONMENTS.production.dashboardUrl,
     PRODUCTION_API_BASE_URL: DEVELOPERS_ENVIRONMENTS.production.apiBaseUrl,
     EXAMPLES_DASHBOARD_URL: DEVELOPERS_ENVIRONMENTS[environment].dashboardUrl,
-    EXAMPLES_ENVIRONMENT: environment,
+    EXAMPLES_ENVIRONMENT: DEVELOPERS_ENVIRONMENTS[environment].label,
   }
 }
 
