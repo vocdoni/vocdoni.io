@@ -120,6 +120,15 @@ jobs:
           # Production must ship the pricing page's price list: the build fails without it.
           PRICE_LIST_REQUIRED: ${{ github.event_name == 'push' && github.ref_name == 'lts' }}
 
+      # Compute the IndexNow change list while the live site still serves the previous build.
+      # Only runs on production deploys (push to lts). A failure here must not block the deploy.
+      - name: Compute IndexNow change list
+        if: github.event_name == 'push' && github.ref_name == 'lts'
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ steps.netlify_url.outputs.site_url }}
+        run: pnpm indexnow --compute-changes dist/client "$SITE_URL" --output .indexnow-changes.json
+
       # The deploy used to run through nwtgck/actions-netlify, which uploads via the `netlify` JS
       # client. That client only hashes static files and serverless functions - it has no notion of
       # edge functions, so it can never ship `netlify/edge-functions/`. The CLI can: with
@@ -160,6 +169,19 @@ jobs:
           netlify "${args[@]}"
 
         timeout-minutes: 10
+
+      # Submit the pre-computed change list to IndexNow after a successful production deploy.
+      # The key file is public (public/<key>.txt); no new secrets are required.
+      # continue-on-error ensures an IndexNow outage never fails an already-successful deploy.
+      - name: Submit changed pages to IndexNow
+        if: github.event_name == 'push' && github.ref_name == 'lts' && steps.deploy.outcome == 'success'
+        continue-on-error: true
+        run: |
+          if [ -f .indexnow-changes.json ]; then
+            pnpm indexnow --from-file .indexnow-changes.json
+          else
+            echo "No change list found; skipping IndexNow submission."
+          fi
 
       # Replaces the PR/commit comments the action used to post. Same shape: one comment per site on
       # the PR, rewritten in place on every push instead of piling up, plus a commit comment. A

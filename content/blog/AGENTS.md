@@ -119,6 +119,8 @@ Served locales (`locales/index.ts`): `en` (default), `es`, `ca`, `de`, `el`, `eu
 
 - `pnpm dev`, then visit `/blog` (and `/keystatic` for the admin). Drafts are visible only in dev.
 - `pnpm test` runs `tests/lib/blog/*`. Run `pnpm validate` before pushing.
+- `pnpm guardrails` fails when a post's body text changes by more than 20 words and its `updatedDate` does not:
+  set it to the day of the change (`YYYY-MM-DD`). Link-only and heading-level edits do not count.
 
 ## Key files
 
