@@ -1,0 +1,212 @@
+name: Site
+
+# Builds the site with one vocdoni-docs commit and deploys it to the Netlify site of `env`. deploy-netlify.yml calls it
+# here, and ci.yml in vocdoni-docs, whose environments, secrets and variables it then reads.
+#
+# Each GitHub environment (dev, stg, lts, "pull request"), or the repository for the ones it leaves out, defines:
+#   secrets   NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID
+#   variables NETLIFY_SITE_NAME, SITE_URL (not read for previews), EMAILJS_*, GTM_ID, PLAUSIBLE_DOMAIN, POSTHOG_KEY,
+#             POSTHOG_HOST, RECAPTCHA_SITE_KEY, SAAS_URL, PLATFORM_URL, APP_URL
+on:
+  workflow_call:
+    inputs:
+      env:
+        description: dev, stg, lts or preview
+        type: string
+        required: true
+      site_ref:
+        description: vocdoni.io ref to build
+        type: string
+        default: main
+      docs_sha:
+        description: vocdoni-docs commit; empty takes main for dev and the docs already live for stg and lts
+        type: string
+        default: ''
+      api_version:
+        description: saas-backend version docs_sha describes; required with docs_sha for stg and lts
+        type: string
+        default: ''
+      docs_from:
+        description: For a preview without docs_sha, the site whose docs it takes (lts or stg)
+        type: string
+        default: lts
+      alias:
+        description: Netlify deploy alias of a preview
+        type: string
+        default: ''
+      deploy:
+        description: false only builds, without the environment or its secrets
+        type: boolean
+        default: true
+
+jobs:
+  check:
+    if: ${{ !inputs.deploy }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: site-check-${{ github.ref }}-${{ inputs.docs_from }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: vocdoni/vocdoni.io
+          ref: ${{ inputs.site_ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-site
+      - name: Resolve the docs
+        id: docs
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          DOCS_SHA: ${{ inputs.docs_sha }}
+          DOCS_FROM: ${{ inputs.docs_from }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/docs-resolve.mjs
+      - name: Build
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
+          API_VERSION: ${{ steps.docs.outputs.api_version }}
+          NOINDEX: true
+        run: pnpm build
+
+  deploy:
+    if: ${{ inputs.deploy }}
+    runs-on: ubuntu-latest
+    # Covers reading version.json, building and uploading. A site deploy is never cancelled once it runs.
+    concurrency:
+      group: site-${{ inputs.env == 'preview' && inputs.alias || inputs.env }}
+      cancel-in-progress: ${{ inputs.env == 'preview' }}
+    environment:
+      name: ${{ inputs.env == 'preview' && 'pull request' || inputs.env }}
+      url: ${{ steps.target.outputs.url }}
+    steps:
+      # The head of main when the job runs, not when it was queued, so a queued run never rolls the site back.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: vocdoni/vocdoni.io
+          ref: ${{ inputs.site_ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-site
+
+      - name: Resolve the docs
+        id: docs
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          DOCS_SHA: ${{ inputs.docs_sha }}
+          API_VERSION: ${{ inputs.api_version }}
+          DOCS_FROM: ${{ inputs.docs_from }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/docs-resolve.mjs
+
+      # A preview's URL is its alias, known before the upload, so canonical and og:image point at the host that serves them.
+      # An environment without its own values gets the repository's, which name the dev site. Checking SITE_URL alone would
+      # miss an unset id and name, so stg and lts must match both their URL and their Netlify site.
+      - name: Resolve the target
+        id: target
+        if: steps.docs.outputs.skip != 'true'
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          ALIAS: ${{ inputs.alias }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_NAME: ${{ vars.NETLIFY_SITE_NAME }}
+          SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          die() { echo "::error::$*"; exit 1; }
+          if [ -z "$SITE_NAME" ] || [ -z "$SITE_ID" ] || [ -z "$TOKEN" ]; then
+            die "environment $SITE_ENV needs NETLIFY_SITE_NAME, NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN"
+          fi
+          url=${SITE_URL%/}
+          expect() {
+            [ "$url" = "$1" ] || die "SITE_URL of $SITE_ENV is '$url', not '$1'"
+            [ "$SITE_NAME" = "$2" ] || die "NETLIFY_SITE_NAME of $SITE_ENV is '$SITE_NAME', not '$2'"
+          }
+          case $SITE_ENV in
+            preview) [ -n "$ALIAS" ] || die "a preview needs an alias"; url=https://$ALIAS--$SITE_NAME.netlify.app ;;
+            stg) expect https://stg.vocdoni.net stg-vocdoni-net ;;
+            lts) expect https://vocdoni.io vocdoni-io ;;
+            *) [ -n "$url" ] || die "SITE_URL is not set for $SITE_ENV" ;;
+          esac
+          name=$(curl -fsS -m 20 -H "Authorization: Bearer $TOKEN" "https://api.netlify.com/api/v1/sites/$SITE_ID" | jq -r .name)
+          [ "$name" = "$SITE_NAME" ] || die "NETLIFY_SITE_ID of $SITE_ENV is the site '$name', not '$SITE_NAME'"
+          echo "url=$url" >>"$GITHUB_OUTPUT"
+
+      - name: Build
+        if: steps.docs.outputs.skip != 'true'
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          SITE_URL: ${{ steps.target.outputs.url }}
+          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
+          API_VERSION: ${{ steps.docs.outputs.api_version }}
+          # Every other site is a production deploy of its own Netlify site, so Netlify does not noindex it for us.
+          NOINDEX: ${{ inputs.env != 'lts' }}
+          # Production must ship the pricing page's price list: the build fails without it.
+          PRICE_LIST_REQUIRED: ${{ inputs.env == 'lts' }}
+          EMAILJS_PUBLIC_KEY: ${{ vars.EMAILJS_PUBLIC_KEY }}
+          EMAILJS_SERVICE_ID: ${{ vars.EMAILJS_SERVICE_ID }}
+          EMAILJS_TEMPLATE_ID: ${{ vars.EMAILJS_TEMPLATE_ID }}
+          EMAILJS_PRICING_TEMPLATE_ID: ${{ vars.EMAILJS_PRICING_TEMPLATE_ID }}
+          GTM_ID: ${{ vars.GTM_ID }}
+          PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
+          # Unset disables PostHog in the browser. Crawler logging is set on Netlify (docs/deployment.md#crawler-logging).
+          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+          RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+          SAAS_URL: ${{ vars.SAAS_URL }}
+          PLATFORM_URL: ${{ vars.PLATFORM_URL }}
+          APP_URL: ${{ vars.APP_URL }}
+        run: pnpm build
+
+      # The CLI uploads the edge functions, which the Netlify JS client cannot.
+      - name: Install Netlify CLI
+        if: steps.docs.outputs.skip != 'true'
+        # Keep this temporary exact pin until @netlify/ai publishes a version matching ^1.0.1.
+        # @netlify/dev@5.0.4 currently requests that unavailable version through the CLI's caret.
+        run: npm install --global netlify-cli@27.4.0 @netlify/dev@5.0.1
+
+      - name: Deploy to Netlify
+        if: steps.docs.outputs.skip != 'true'
+        timeout-minutes: 10
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          SITE_ENV: ${{ inputs.env }}
+          ALIAS: ${{ inputs.alias }}
+        # No --json: it hides the CLI's own error output. A bare `exit 2` is the edge-function bundler; reproduce it with
+        # `netlify build --offline`, which prints the reason.
+        run: |
+          set -euo pipefail
+          args=(deploy --no-build --dir=./dist/client --message="Deploy from GitHub Actions")
+          if [ "$SITE_ENV" = preview ]; then args+=("--alias=$ALIAS"); else args+=(--prod); fi
+          netlify --version
+          netlify "${args[@]}"
+
+      - name: Check what the site serves
+        if: steps.docs.outputs.skip != 'true' && inputs.env != 'preview'
+        env:
+          URL: ${{ steps.target.outputs.url }}
+        run: |
+          want=$(git rev-parse HEAD)
+          for _ in 1 2 3 4 5 6; do
+            live=$(curl -fsS -m 20 "$URL/version.json" | jq -r .commit) || live=""
+            if [ "$live" = "$want" ]; then curl -fsS -m 20 "$URL/version.json"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::$URL serves commit ${live:-unknown}, not $want"; exit 1
+
+      # One comment per PR, rewritten on every push. A failed comment must not fail a deploy that succeeded.
+      - name: Comment the preview URL
+        if: inputs.env == 'preview'
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          URL: ${{ steps.target.outputs.url }}
+        with:
+          script: |
+            const identifier = '<!-- netlify deploy comment -->'
+            const body = `${identifier}\nPreview available at ${process.env.URL}`
+            const issue = { ...context.repo, issue_number: context.issue.number }
+            const comments = await github.paginate(github.rest.issues.listComments, issue)
+            const existing = comments.find((comment) => comment.body?.includes(identifier))
+            if (existing) await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body })
+            else await github.rest.issues.createComment({ ...issue, body })

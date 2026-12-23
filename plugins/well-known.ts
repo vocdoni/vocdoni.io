@@ -22,6 +22,7 @@ import { DEFAULT_POSTHOG_HOST } from '../lib/http-log'
  *   /.well-known/api-catalog   RFC 9727 linkset+json
  *   /llms.txt                  curated llmstxt.org index (English; see Options.llmsLocales)
  *   /llms-full.txt             complete enumeration of routes and markdown mirrors
+ *   /version.json              what the build is: environment, site commit, CI run, docs commit, API version
  *   /_headers                  Netlify Link: + security headers (X-Robots-Tag on non-production deploys)
  *
  * Agent skills are NOT hosted here: they live in vocdoni/vocdoni-integrator-sdk and are
@@ -33,6 +34,15 @@ import { DEFAULT_POSTHOG_HOST } from '../lib/http-log'
  * static files. Mirrors `plugins/docs-markdown.ts` and
  * `plugins/legacy-redirects.ts`: generated at build, never committed.
  */
+
+export interface SiteVersion {
+  env: string
+  commit: string
+  /** URL of the CI run, null for a local build. */
+  build: string | null
+  docs_sha: string | null
+  api_version: string | null
+}
 
 interface Options {
   hostname: string
@@ -50,6 +60,8 @@ interface Options {
   posthogHost?: string
   /** SaaS backend the pricing calculator fetches from, allowlisted in the CSP connect-src. */
   saasUrl?: string
+  /** What this build is: the content of /version.json, which vocdoni-infra compares with its release manifests. */
+  version?: SiteVersion
 }
 
 // --- pure builders (unit-tested) --------------------------------------------
@@ -173,7 +185,7 @@ export function buildNetlifyHeaders(
   ]
   const headers = [...links.map((l) => `  Link: ${l}`), ...securityHeaders(posthogHost, saasUrl)]
   // Dev and preview deploys are production deploys of their own Netlify site, so Netlify does not
-  // add this for us. Only the production branch is indexable.
+  // add this for us. Only the production site is indexable.
   if (noindex) headers.unshift('  X-Robots-Tag: noindex, nofollow')
 
   const blocks = [
@@ -181,6 +193,8 @@ export function buildNetlifyHeaders(
     // The catalog file is extensionless, so Netlify sniffs it as `text/plain`. RFC 9727 wants
     // `application/linkset+json`, which the dev middleware already serves.
     block('/.well-known/api-catalog', [`  Content-Type: ${API_CATALOG_TYPE}`]),
+    // The record of what a deploy serves: a cached copy would show the previous one as live.
+    block('/version.json', ['  Cache-Control: no-store']),
     // The `.md` mirrors must stay fetchable - agents consume them, and seo-head advertises them via
     // <link rel="alternate" type="text/markdown"> - but must not be indexed: search crawlers follow
     // those tags, parse the markdown as HTML and then report it as a page with no <title>.
@@ -242,6 +256,16 @@ export function artifactsFor(options: Options): Artifact[] {
       devServable: true,
       build: (root: string, content?: LlmsContent) => buildLlmsFull(context(root, options.defaultLocale, content)),
     },
+    ...(options.version
+      ? [
+          {
+            file: 'version.json',
+            contentType: 'application/json',
+            devServable: true,
+            build: () => JSON.stringify({ schema: 1, ...options.version }) + '\n',
+          },
+        ]
+      : []),
     {
       file: '_headers',
       contentType: TEXT,

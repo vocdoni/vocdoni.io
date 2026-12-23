@@ -103,36 +103,37 @@ Create a `.env.local` file to override any variable locally. All of the followin
 
 ## Deployment
 
-Everything deploys to Netlify from a single workflow (`.github/workflows/deploy-netlify.yml`). The Netlify site, its public URL and every build-time value come from the GitHub environment the trigger selects, so the workflow never hardcodes a site:
+Everything deploys to Netlify from `.github/workflows/deploy-netlify.yml`. It calls `.github/workflows/site.yml`, which builds the site with one commit of [vocdoni-docs](https://github.com/vocdoni/vocdoni-docs) and deploys it with the values of a GitHub environment:
 
-| Trigger        | Environment    | Result                                                                      |
-| -------------- | -------------- | --------------------------------------------------------------------------- |
-| Push to `lts`  | `production`   | Production deploy at `vocdoni.io`. The only indexable deploy.               |
-| Push to `main` | `develop`      | Production deploy of the dev site, shipped with `X-Robots-Tag: noindex`.    |
-| Pull request   | `pull request` | Deploy preview at `deploy-preview-<n>--<site>.netlify.app`, also noindexed. |
+| Trigger                   | Environment         | Developer docs                                                                              |
+| ------------------------- | ------------------- | ------------------------------------------------------------------------------------------- |
+| Push to `main`            | `dev`, `stg`, `lts` | `dev`: the head of vocdoni-docs `main`. `stg` and `lts`: the ones each site already serves. |
+| Dispatch by vocdoni-infra | `stg` or `lts`      | The ones its release manifest pins.                                                         |
+| Pull request              | `pull request`      | Production's. A second job only builds, with staging's.                                     |
 
-Every environment defines the `NETLIFY_SITE_ID` secret, which decides _where_ the deploy lands. Alongside it:
+`lts` is `vocdoni.io` and the only indexable deploy: the others ship `X-Robots-Tag: noindex`. A preview is served at `deploy-preview-<n>--<NETLIFY_SITE_NAME>.netlify.app`. A push skips `stg` or `lts` while its site has no `/version.json`, that is, until vocdoni-infra deploys it for the first time.
 
-- `SITE_URL` - branch pushes only (`production`, `develop`). The public base URL the build bakes into canonical tags, `og:image` and the sitemap. PR previews compute their own, so the variable is unread there.
-- `NETLIFY_SITE_NAME` - PR previews only. The site's Netlify _name_ (the `dev-vocdoni-io` in `dev-vocdoni-io.netlify.app`), used purely as a string to spell that preview's base URL: `https://deploy-preview-<n>--<NETLIFY_SITE_NAME>.netlify.app`.
+An environment that leaves a value out gets the repository's, and those name the dev site. So `stg` and `lts` must define their own:
 
-`NETLIFY_SITE_ID` and `NETLIFY_SITE_NAME` address the same site from opposite directions: the id decides which site receives the upload, the name only spells the hostname the build will advertise. Nothing cross-checks them, so pointing them at different sites still deploys successfully - the files just land on one site while every canonical tag, `og:image` and sitemap entry names another.
+- `NETLIFY_SITE_ID` (secret) - the Netlify site that receives the upload.
+- `NETLIFY_SITE_NAME` - the name of that site, the `dev-vocdoni-io` in `dev-vocdoni-io.netlify.app`.
+- `SITE_URL` - the public base URL the build bakes into canonical tags, `og:image` and the sitemap. Previews compute their own.
 
-- `GTM_ID`, `PLAUSIBLE_DOMAIN`, `POSTHOG_KEY`, `RECAPTCHA_SITE_KEY` - build-time values. Leaving any of the analytics variables unset cleanly disables that script, which is what you want outside production; `POSTHOG_HOST` is optional and defaults to the EU cluster. `RECAPTCHA_SITE_KEY` should be set everywhere or the contact form returns `config_error` on submit. `SAAS_URL` is optional and defaults to the development backend; the production environment must set it to `https://saas-api-lts.vocdoni.net`, or production quotes prices from dev.
+The workflow checks the three before it builds: the id must belong to the named site, and `stg` and `lts` must name the site and URL that `site.yml` expects. A mismatch fails the job.
 
-`NETLIFY_AUTH_TOKEN` and the `EMAILJS_*` variables are repository-wide. A missing `SITE_URL` on a branch push, or `NETLIFY_SITE_NAME` on a PR, fails the job rather than baking a wrong canonical URL.
+- `GTM_ID`, `PLAUSIBLE_DOMAIN`, `POSTHOG_KEY`, `RECAPTCHA_SITE_KEY` - build-time values. Leaving any of the analytics variables unset cleanly disables that script, which is what you want outside production; `POSTHOG_HOST` is optional and defaults to the EU cluster. `RECAPTCHA_SITE_KEY` should be set everywhere or the contact form returns `config_error` on submit. `SAAS_URL` is optional and defaults to the development backend; the `lts` environment must set it to `https://saas-api-lts.vocdoni.net`, or production quotes prices from dev. `PLATFORM_URL` and `APP_URL` are optional and default to the production dashboard and app.
+
+`NETLIFY_AUTH_TOKEN` and the `EMAILJS_*` variables are repository-wide.
 
 ### Releasing
 
-`main` is the development branch. A release is a merge of `main` into `lts`; the resulting push to `lts` is what triggers the production deploy. Everything merged into `main` since the last release ships together, so only merge work into `main` that you are willing to release next.
+Merging to `main` publishes to vocdoni.io. It never changes the developer docs there: `releases/lts.yaml` in vocdoni-infra decides them. `curl https://vocdoni.io/version.json` shows the site commit, the docs commit and the API version.
 
-Under this flow `lts` carries no commits of its own, so the merge normally fast-forwards. Guardrails run on pull requests targeting `lts` as well as `main`.
+Until the rollout of [#346](https://github.com/vocdoni/vocdoni.io/issues/346) ends, vocdoni.io is still published from the `lts` branch.
 
 ### Documentation staging
 
 The `stage` branch is a content-only holding branch for `/developers/docs` markdown - it is **not** a deployment environment. No workflow deploys from it, so it has no GitHub environment, no secrets and no Netlify site of its own. Merging docs into `stage` makes them readable within minutes on any live site (production, dev, or a PR preview) that has the docs version selector set to "Stage" (or is opened with `?version=stage` in the URL, which is how you share a link to it) - the browser fetches `content/developers/docs/**` from that branch at runtime, not at build time. See [docs/deployment.md](docs/deployment.md#documentation-versions) for how that fetch works.
-
-To ship stage content for real, promote it through the release flow above: merge it into `main`, then `main` into `lts`.
 
 ## Redirects
 

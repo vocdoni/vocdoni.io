@@ -125,7 +125,7 @@ describe('buildNetlifyHeaders', () => {
     for (const out of [buildNetlifyHeaders(), buildNetlifyHeaders(true)]) {
       expect(out.endsWith('\n')).toBe(true)
       const blocks = out.trimEnd().split('\n\n')
-      expect(blocks).toHaveLength(7)
+      expect(blocks).toHaveLength(8)
       for (const bl of blocks) {
         const [pathLine, ...headerLines] = bl.split('\n')
         expect(pathLine.startsWith('/')).toBe(true)
@@ -155,6 +155,13 @@ describe('artifactsFor', () => {
     const files = artifactsFor({ ...options, llmsLocales: ['en', 'es'] }).map((a) => a.file)
     expect(files).toContain('llms.txt')
     expect(files).toContain('llms-es.txt')
+  })
+
+  it('emits version.json with what the build is, uncached', async () => {
+    const version = { env: 'lts', commit: 'c'.repeat(40), build: null, docs_sha: 'd'.repeat(40), api_version: 'v4.1.0' }
+    const artifact = artifactsFor({ ...options, version }).find((a) => a.file === 'version.json')
+    expect(JSON.parse(await artifact!.build(''))).toEqual({ schema: 1, ...version })
+    expect(buildNetlifyHeaders()).toContain('/version.json\n  Cache-Control: no-store')
   })
 
   it('serves the text artifacts in dev but never _headers', () => {
