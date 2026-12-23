@@ -191,7 +191,8 @@ results, and the results API returns them **only** to organizers - see
 
 Mark one choice with `"blank": true` to make it the question's **blank vote**. It is an ordinary
 choice on chain, so a blank vote is an active vote that counts towards `voteCount` and has its own
-tally - not an empty ballot, and not an abstention.
+tally - not an empty ballot, and not an
+[abstention](/developers/docs/casting-votes#abstaining).
 
 ```jsonc
 // "Blank" is a choice like the others; a ballot selects it alone
