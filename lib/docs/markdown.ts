@@ -23,7 +23,7 @@ import type { Locale } from '@/locales'
 export * from '@/lib/docs/pipeline'
 
 // Eagerly loaded raw markdown sources. Keys look like
-// `/content/developers/docs/en/quickstart.md`. Server/build only.
+// `/content/developers/docs/en/quickstart.md`, filled by `scripts/docs-fetch.mjs`. Server/build only.
 const DOC_FILES = import.meta.glob('/content/developers/docs/**/*.md', {
   query: '?raw',
   import: 'default',
