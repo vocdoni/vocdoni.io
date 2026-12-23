@@ -1,4 +1,12 @@
-import { DOCS_VERSION_DEFAULT, DocsVersion, getDocsVersion } from '@/lib/docs/versions'
+import { fetchDocsDeployment } from '@/lib/docs/remote'
+import {
+  DOCS_SELECTOR_ENABLED,
+  DOCS_VERSION_DEFAULT,
+  type DocsDeployment,
+  type DocsVersion,
+  getDocsVersion,
+  selectableVersions,
+} from '@/lib/docs/versions'
 import * as React from 'react'
 import { usePageContext } from 'vike-react/usePageContext'
 
@@ -68,19 +76,20 @@ export function withDocsVersionParam(search: string, id: string): string {
  * missing or unknown.
  */
 export function resolveDocsVersionId(candidate: string | null | undefined): string {
-  if (candidate && getDocsVersion(candidate)) return candidate
-  return DOCS_VERSION_DEFAULT.id
+  return (candidate && getDocsVersion(candidate)?.id) || DOCS_VERSION_DEFAULT.id
 }
 
 interface DocsVersionContextValue {
   version: DocsVersion
+  /** What the selector offers; TRY is there only once its deployment is read. */
+  versions: DocsVersion[]
   setVersionId: (id: string) => void
 }
 
 const DocsVersionContext = React.createContext<DocsVersionContextValue | undefined>(undefined)
 
 /**
- * Provides the active docs version and a setter. Renders the default version
+ * Provides the active docs version, production or TRY, and a setter. Renders the default version
  * during SSR and initial hydration (to avoid a mismatch), then reconciles
  * with the `?version=` query param (which wins and is persisted) or the
  * stored preference in an effect.
@@ -93,23 +102,29 @@ const DocsVersionContext = React.createContext<DocsVersionContextValue | undefin
  */
 export function DocsVersionProvider({ children }: { children: React.ReactNode }) {
   const [versionId, setVersionIdState] = React.useState<string>(DOCS_VERSION_DEFAULT.id)
-  // The URL is only written once the initial read above has settled - before
-  // that the state still says "default" and the sync would strip the very
-  // param it is about to honour.
+  // The URL is only written once the initial read has settled, or the sync would strip the param it is about to honour.
   const [resolved, setResolved] = React.useState(false)
+  // Undefined while TRY's record is being read, null when there is none to show.
+  const [tryDocs, setTryDocs] = React.useState<DocsDeployment | null | undefined>(
+    DOCS_SELECTOR_ENABLED ? undefined : null
+  )
   const { urlPathname } = usePageContext()
 
   React.useEffect(() => {
-    const queryId = getQueryDocsVersionId(window.location.search)
-    if (queryId && getDocsVersion(queryId)) {
-      setStoredDocsVersionId(queryId)
-      setVersionIdState(queryId)
-    } else {
-      const storedId = getStoredDocsVersionId()
-      if (storedId && getDocsVersion(storedId)) {
-        setVersionIdState(storedId)
-      }
+    if (!DOCS_SELECTOR_ENABLED) return
+    let cancelled = false
+    fetchDocsDeployment('try').then((deployment) => {
+      if (!cancelled) setTryDocs(deployment)
+    })
+    return () => {
+      cancelled = true
     }
+  }, [])
+
+  React.useEffect(() => {
+    const queried = getDocsVersion(getQueryDocsVersionId(window.location.search) ?? '')
+    if (queried) setStoredDocsVersionId(queried.id)
+    setVersionIdState((queried ?? getDocsVersion(getStoredDocsVersionId() ?? '') ?? DOCS_VERSION_DEFAULT).id)
     setResolved(true)
   }, [])
 
@@ -125,14 +140,24 @@ export function DocsVersionProvider({ children }: { children: React.ReactNode })
   }, [resolved, versionId, urlPathname])
 
   const setVersionId = React.useCallback((id: string) => {
-    if (!getDocsVersion(id)) return
-    setVersionIdState(id)
-    setStoredDocsVersionId(id)
+    const known = getDocsVersion(id)
+    if (!known) return
+    setVersionIdState(known.id)
+    setStoredDocsVersionId(known.id)
   }, [])
 
-  const version = getDocsVersion(versionId) ?? DOCS_VERSION_DEFAULT
+  const versions = React.useMemo(() => selectableVersions(tryDocs), [tryDocs])
+  const version = React.useMemo(() => {
+    const selected = versions.find((candidate) => candidate.id === versionId)
+    // While the record loads, keep the reader's choice, with no commit to fetch yet.
+    if (!selected && tryDocs === undefined) return getDocsVersion(versionId) ?? DOCS_VERSION_DEFAULT
+    return selected ?? DOCS_VERSION_DEFAULT
+  }, [versions, versionId, tryDocs])
 
-  const value = React.useMemo<DocsVersionContextValue>(() => ({ version, setVersionId }), [version, setVersionId])
+  const value = React.useMemo<DocsVersionContextValue>(
+    () => ({ version, versions, setVersionId }),
+    [version, versions, setVersionId]
+  )
 
   return React.createElement(DocsVersionContext.Provider, { value }, children)
 }

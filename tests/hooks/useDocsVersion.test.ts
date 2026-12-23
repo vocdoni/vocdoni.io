@@ -8,6 +8,11 @@ import {
 import { DOCS_VERSION_DEFAULT } from '@/lib/docs/versions'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+vi.mock('@/lib/docs/remote', async (orig) => ({
+  ...(await orig<object>()),
+  fetchDocsDeployment: vi.fn(async () => null),
+}))
+
 function stubLocalStorage(initial: Record<string, string> = {}) {
   const store = new Map(Object.entries(initial))
   const localStorage = {
@@ -34,13 +39,17 @@ describe('resolveDocsVersionId', () => {
   })
 
   it('returns the candidate when it is a known version id', () => {
-    expect(resolveDocsVersionId('stage')).toBe('stage')
+    expect(resolveDocsVersionId('try')).toBe('try')
+  })
+
+  it('opens TRY for the old stage id', () => {
+    expect(resolveDocsVersionId('stage')).toBe('try')
   })
 })
 
 describe('getQueryDocsVersionId', () => {
   it('reads the version query param', () => {
-    expect(getQueryDocsVersionId('?version=stage')).toBe('stage')
+    expect(getQueryDocsVersionId('?version=try')).toBe('try')
   })
 
   it('returns null when the param is absent', () => {
@@ -50,22 +59,22 @@ describe('getQueryDocsVersionId', () => {
 
 describe('withDocsVersionParam', () => {
   it('adds the param for a non-default version', () => {
-    expect(withDocsVersionParam('', 'stage')).toBe('?version=stage')
-    expect(withDocsVersionParam('?foo=bar', 'stage')).toBe('?foo=bar&version=stage')
+    expect(withDocsVersionParam('', 'try')).toBe('?version=try')
+    expect(withDocsVersionParam('?foo=bar', 'try')).toBe('?foo=bar&version=try')
   })
 
   it('replaces a stale value instead of appending a second one', () => {
-    expect(withDocsVersionParam('?version=other', 'stage')).toBe('?version=stage')
+    expect(withDocsVersionParam('?version=other', 'try')).toBe('?version=try')
   })
 
   it('drops the param for the default version so the shared URL stays clean', () => {
-    expect(withDocsVersionParam('?version=stage', DOCS_VERSION_DEFAULT.id)).toBe('')
-    expect(withDocsVersionParam('?foo=bar&version=stage', DOCS_VERSION_DEFAULT.id)).toBe('?foo=bar')
+    expect(withDocsVersionParam('?version=try', DOCS_VERSION_DEFAULT.id)).toBe('')
+    expect(withDocsVersionParam('?foo=bar&version=try', DOCS_VERSION_DEFAULT.id)).toBe('?foo=bar')
     expect(withDocsVersionParam(`?version=${DOCS_VERSION_DEFAULT.id}`, DOCS_VERSION_DEFAULT.id)).toBe('')
   })
 
   it('returns the input untouched when it already matches, preserving other params verbatim', () => {
-    expect(withDocsVersionParam('?q=a%20b&version=stage', 'stage')).toBe('?q=a%20b&version=stage')
+    expect(withDocsVersionParam('?q=a%20b&version=try', 'try')).toBe('?q=a%20b&version=try')
     expect(withDocsVersionParam('?q=a%20b', DOCS_VERSION_DEFAULT.id)).toBe('?q=a%20b')
     expect(withDocsVersionParam('', DOCS_VERSION_DEFAULT.id)).toBe('')
   })
@@ -94,8 +103,8 @@ describe('docs version storage', () => {
 
   it('persists a version id on change and reads it back', () => {
     stubLocalStorage()
-    setStoredDocsVersionId('stage')
-    expect(getStoredDocsVersionId()).toBe('stage')
+    setStoredDocsVersionId('try')
+    expect(getStoredDocsVersionId()).toBe('try')
   })
 
   it('swallows write failures instead of throwing', () => {
@@ -106,7 +115,7 @@ describe('docs version storage', () => {
         },
       },
     })
-    expect(() => setStoredDocsVersionId('stage')).not.toThrow()
+    expect(() => setStoredDocsVersionId('try')).not.toThrow()
   })
 
   it('swallows read failures and reports no stored value', () => {

@@ -6,7 +6,7 @@ import { render, waitFor } from '@testing-library/react'
 import * as React from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-const version = vi.hoisted(() => ({ current: { id: 'stage', branch: 'stage', environment: 'staging' } }))
+const version = vi.hoisted(() => ({ current: { id: 'try', remote: true, ref: 'abc123', environment: 'try' } }))
 
 vi.mock('@/hooks/useDocsVersion', () => ({
   useDocsVersion: () => ({ version: version.current, setVersionId: () => {} }),
@@ -22,7 +22,7 @@ vi.mock('@/lib/docs/remote-load', () => ({
 // still current, which is what keeps a slow response for an abandoned page,
 // version or locale from replacing the one on screen.
 describe('docsRequestKey', () => {
-  it('is stable for the same branch, slug and locale', () => {
+  it('is stable for the same ref, slug and locale', () => {
     expect(docsRequestKey('stage', 'quickstart', 'en')).toBe(docsRequestKey('stage', 'quickstart', 'en'))
   })
 
@@ -40,10 +40,10 @@ describe('docsRequestKey', () => {
 
 describe('DocsDataProvider', () => {
   it('loads a remote version with the environment of that version', async () => {
-    version.current = { id: 'stage', branch: 'stage', environment: 'staging' }
+    version.current = { id: 'try', remote: true, ref: 'abc123', environment: 'try' }
 
     render(React.createElement(DocsDataProvider, null, null))
 
-    await waitFor(() => expect(loadRemoteDocsData).toHaveBeenCalledWith('stage', 'quickstart', 'en', 'staging'))
+    await waitFor(() => expect(loadRemoteDocsData).toHaveBeenCalledWith('abc123', 'quickstart', 'en', 'try'))
   })
 })

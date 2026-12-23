@@ -1,10 +1,9 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useDocsVersion } from '@/hooks/useDocsVersion'
-import { DOCS_VERSIONS } from '@/lib/docs/versions'
 import * as React from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { docsVersionLabels } from './docs-version-labels'
+import { docsVersionLabel } from './docs-version-labels'
 
 /**
  * Compact version picker for /developers/docs pages. Selecting a version only
@@ -13,10 +12,9 @@ import { docsVersionLabels } from './docs-version-labels'
  */
 export function DocsVersionSelector() {
   const { t } = useTranslation()
-  const { version, setVersionId } = useDocsVersion()
-  const labels = docsVersionLabels(t)
+  const { version, versions, setVersionId } = useDocsVersion()
 
-  if (DOCS_VERSIONS.length < 2) return null
+  if (versions.length < 2) return null
 
   return (
     <div className='mb-4 px-3'>
@@ -28,9 +26,9 @@ export function DocsVersionSelector() {
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {DOCS_VERSIONS.map((docsVersion) => (
+          {versions.map((docsVersion) => (
             <SelectItem key={docsVersion.id} value={docsVersion.id}>
-              {labels[docsVersion.id] ?? docsVersion.labelDefault}
+              {docsVersionLabel(t, docsVersion)}
             </SelectItem>
           ))}
         </SelectContent>
