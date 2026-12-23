@@ -9,6 +9,7 @@ import { ardPlugin } from './plugins/ard'
 import { blogMarkdownPlugin } from './plugins/blog-markdown'
 import { blogRssPlugin } from './plugins/blog-rss'
 import { docsMarkdownPlugin } from './plugins/docs-markdown'
+import { docsSourcePlugin } from './plugins/docs-source'
 import { keystaticApiPlugin } from './plugins/keystatic-api'
 import { legacyRedirectsPlugin } from './plugins/legacy-redirects'
 import { vikeSitemapPlugin } from './plugins/vike-sitemap'
@@ -46,6 +47,7 @@ const viteconfig = ({ mode }: ConfigEnv) => {
       vike(),
       react(),
       tailwindcss(),
+      docsSourcePlugin(),
       docsMarkdownPlugin(),
       blogMarkdownPlugin(),
       legacyRedirectsPlugin(),

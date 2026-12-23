@@ -15,8 +15,8 @@ import { DEFAULT_POSTHOG_HOST } from '../lib/http-log'
 /**
  * Emits the agent-discovery artifacts into the client build output (and serves the
  * same content in dev via middleware). All content is derived at build time from the
- * repo's single sources of truth (`lib/developers.ts`, `content/developers/docs/`,
- * `content/blog/`) so nothing can drift.
+ * repo's single sources of truth (`lib/developers.ts`, `content/developers/docs/`
+ * filled by `scripts/docs-fetch.mjs`, `content/blog/`) so nothing can drift.
  *
  * Files emitted (all under `dist/client`):
  *   /.well-known/api-catalog   RFC 9727 linkset+json

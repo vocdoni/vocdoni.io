@@ -12,11 +12,12 @@ import { localeDefault, locales } from '../locales'
  * The raw file mirrors the rendered page route + `.md`:
  *   /<locale>/developers/docs/<slug>.md   (and /<locale>/developers/docs.md for the overview)
  *
- * Sources live in `content/developers/docs/<lang>/<slug>.md`. We emit one file
- * per (locale x slug) so every page URL + `.md` works, using the localized
- * source when present and falling back to English otherwise. Each file has its
- * `{{TOKENS}}` resolved and frontmatter stripped. In dev a middleware serves the
- * same resolved markdown so the button works there too.
+ * Sources live in `content/developers/docs/<lang>/<slug>.md`, filled by
+ * `scripts/docs-fetch.mjs`. We emit one file per (locale x slug) so every page
+ * URL + `.md` works, using the localized source when present and falling back to
+ * English otherwise. Each file has its `{{TOKENS}}` resolved and frontmatter
+ * stripped. In dev a middleware serves the same resolved markdown so the button
+ * works there too.
  *
  * Mirrors `plugins/vike-sitemap.ts` / `plugins/legacy-redirects.ts`: generated
  * at build time, never committed, so it cannot drift from the source.
