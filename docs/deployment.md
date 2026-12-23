@@ -36,9 +36,26 @@ changes with `pnpm build && pnpm cf:prepare && pnpm cf:dev` or on a pull request
 ## Pricing price list
 
 The `/pricing` table is prerendered from the SaaS backend at `SAAS_URL`, one request per sample size with retries. If a
-size still fails, the build logs a warning. `PRICE_LIST_REQUIRED` makes that a build failure: the workflow sets it only on
-a push to `lts`, so production never ships the page without the table. Other CI builds get a warning annotation. After
-hydration the client refreshes the rows from the same endpoint, so a price change shows without a rebuild.
+size still fails, the build logs a warning. `PRICE_LIST_REQUIRED` makes that a build failure: the workflow sets it only for
+`lts`, so production never ships the page without the table. Other CI builds get a warning annotation.
+After hydration the client refreshes the rows from the same endpoint, so a price change shows without a rebuild.
+
+## version.json
+
+Every build emits `/version.json` (`plugins/well-known.ts`), served with `Cache-Control: no-store`:
+
+| Field         | Value                                                                    |
+| ------------- | ------------------------------------------------------------------------ |
+| `schema`      | `1`                                                                      |
+| `env`         | `SITE_ENV`: `dev`, `stg`, `lts` or `preview`, and `local` outside CI     |
+| `commit`      | vocdoni.io commit                                                        |
+| `build`       | URL of the CI run, `null` outside CI                                     |
+| `docs_sha`    | vocdoni-docs commit, `null` for a `DOCS_DIR` checkout                    |
+| `api_version` | saas-backend version those docs describe, `null` when the build has none |
+
+A push to `main` reads `docs_sha` and `api_version` from the live file of `stg` and `lts` and builds with them again
+(`scripts/docs-resolve.mjs`), so it never changes their docs. Only a dispatch from vocdoni-infra does, with the values
+of its release manifest. A site that answers 404 is skipped, and any other invalid answer fails the job.
 
 ## Documentation versions
 
@@ -78,41 +95,43 @@ whose `Accept` prefers `text/markdown` gets the markdown twin of a page), and an
 uppercase paths and, in production, for `www` and `http` requests (`CANONICAL_HOST`). Keep the Worker a thin shell over
 pure, unit-tested modules in `lib/`.
 
-| Trigger        | `wrangler.jsonc` environment | Worker                               | Address                                                 |
-| -------------- | ---------------------------- | ------------------------------------ | ------------------------------------------------------- |
-| Push to `lts`  | `lts`                        | `vocdoni-io`                         | `https://vocdoni.io`                                    |
-| Push to `main` | `dev`                        | `vocdoni-io-dev`                     | `https://vocdoni-io-dev.<subdomain>.workers.dev`        |
-| Pull request   | `dev`                        | Preview `pr-<n>` of `vocdoni-io-dev` | `https://pr-<n>-vocdoni-io-dev.<subdomain>.workers.dev` |
+| `SITE_ENV` | Worker                                 | Address                                                                                    |
+| ---------- | -------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `lts`      | `vocdoni-io`                           | `https://vocdoni.io`                                                                       |
+| `stg`      | `vocdoni-io-stg`                       | `https://stg.vocdoni.net`                                                                  |
+| `dev`      | `vocdoni-io-dev`                       | `https://vocdoni-io-dev.<subdomain>.workers.dev`                                           |
+| `preview`  | Preview of `vocdoni-io-dev`, see below | `https://pr-<n>-vocdoni-io-dev.<subdomain>.workers.dev`, `docs-pr-<n>-` for vocdoni-docs   |
 
-`<subdomain>` is the `CLOUDFLARE_WORKERS_SUBDOMAIN` variable. The production Worker also answers on
-`vocdoni-io.<subdomain>.workers.dev`, and every `workers.dev` address is served with `X-Robots-Tag: noindex`. The
-`vocdoni.io` domain is attached to the Worker outside `wrangler.jsonc`.
+`dev`, `stg` and `lts` are also the names of the `wrangler.jsonc` environments. In GitHub, `lts` uses the environment
+`production`, and `dev` and `stg` use `develop`. `<subdomain>` is the `CLOUDFLARE_WORKERS_SUBDOMAIN` variable. The `lts` and `stg` Workers also answer on their `workers.dev` address, and
+every `workers.dev` address is served with `X-Robots-Tag: noindex`. The `vocdoni.io` and `stg.vocdoni.net` domains are
+attached to their Workers outside `wrangler.jsonc`.
 
-`.github/workflows/deploy.yml` builds the site and checks the Worker on the runner with `pnpm cf:parity` on every run,
-pull requests included. A push then deploys with `wrangler deploy` and repeats the check against the Worker's
-`workers.dev` address.
+`.github/workflows/site.yml` builds the site and checks the Worker on the runner with `pnpm cf:parity` on every run,
+pull requests included. A deploy then runs `wrangler deploy`, repeats the check against the Worker's `workers.dev`
+address, and waits until the public address serves the new commit in [`/version.json`](#versionjson).
 
 The deploy needs the secret `CLOUDFLARE_API_TOKEN`, held by the `production` and `develop` environments only, never
-repository-wide. Before adding it, restrict the deployment branches of `production` to `lts` and those of `develop` to
-`main` (Settings > Environments): a pull request runs its own copy of `deploy.yml`, so without this anyone who can push
-a branch can name either environment and read its secrets. The preview job uses `develop` and always runs from `main`,
-so it satisfies the restriction.
+repository-wide. Before adding it, restrict the deployment branches of both to `main` (Settings > Environments;
+`production` also needs `lts` while that branch publishes): a pull request runs its own copy of the workflows, so
+without this anyone who can push a branch can name an environment and read its secrets. The preview job uses `develop` and always runs from `main`, so it satisfies the restriction. The same
+goes for `develop` in vocdoni-docs, which deploys the dev site and its own previews through these workflows.
 
 To run it locally: `pnpm build && pnpm cf:prepare && pnpm cf:dev`, then
 `pnpm cf:parity http://127.0.0.1:8787` (add `--noindex` for a `NOINDEX=true` build).
 
 To undo a deploy, choose Rollback on an earlier version in the dashboard (Workers & Pages, the Worker, Deployments), and
-revert the change on the branch, or the next push publishes it again.
+revert the change on `main`, or the next push publishes it again.
 
 ### Pull request previews
 
-`deploy.yml` uploads the pull request's build as an artifact, and `.github/workflows/preview.yml` publishes it with
+`site.yml` uploads the pull request's build as an artifact, and `.github/workflows/preview.yml` publishes it with
 `wrangler preview` and comments the address on the pull request.
 
 - Only pull requests from a branch of this repository get one. A fork gets the build and the runner check.
 - The address is public.
 - It serves the pull request's static build with the Worker and `wrangler.jsonc` of `main`. A change to either is
-  checked only by the runner check in `deploy.yml`, or locally with `pnpm cf:dev`.
+  checked only by the runner check in `site.yml`, or locally with `pnpm cf:dev`.
 - Closing the pull request does not remove it. Cloudflare keeps 100 previews per Worker on the free plan and deletes
   the least recently deployed one.
 
@@ -137,5 +156,5 @@ agent. The event carries `agent_category` (for example `crawler;ai` or `ai-agent
 
 Logging is on when the Worker has `POSTHOG_KEY`; `POSTHOG_HOST` is optional (default `https://eu.i.posthog.com`). The
 deploy step passes both to `wrangler deploy` as `--var` from the GitHub environment, and only `production` defines
-them, so a changed value applies from the next `lts` deploy. Reporting never changes the response, and there is no
+them, so a changed value applies from its next deploy. Reporting never changes the response, and there is no
 `status_code` by design: the event is built before the response exists.

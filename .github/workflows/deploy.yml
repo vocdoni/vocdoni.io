@@ -1,189 +1,68 @@
 name: Deploy
 
-# One deploy for every environment: the GitHub environment picked below supplies the URL and build values.
-#   push to `lts` -> `production` (vocdoni.io); push to `main` -> `develop` (dev Worker); PR -> preview.yml publishes it
+#   push to main              -> dev, stg and lts, each with its own docs (dev: vocdoni-docs main; stg, lts: the ones live)
+#   dispatch by vocdoni-infra -> stg or lts, with the docs its release manifest pins
+#   pull request              -> a build with production's docs, which preview.yml publishes, and one with staging's
 #
-# A PR can edit this file, so the token is safe only while `production` and `develop` accept deployments from
-# `lts` and `main` alone (docs/deployment.md#cloudflare-workers).
-
+# site.yml builds and deploys. A site that apply never deployed has no version.json and is skipped.
 on:
   push:
-    branches:
-      - lts
-      - main
+    branches: [main]
+  # No branch filter: retargeting a stacked PR does not start a run. preview.yml publishes only the PRs against main.
   pull_request:
-    branches:
-      - main
+  workflow_dispatch:
+    inputs:
+      env:
+        type: choice
+        options: [stg, lts]
+        required: true
+      docs_sha:
+        description: Full 40-character vocdoni-docs commit, on its main or a hotfix branch
+        required: true
+      api_version:
+        description: saas-backend version those docs describe, as in the release manifest
+        required: true
 
 permissions:
   contents: read
 
-concurrency:
-  # Never cancel a branch deploy midway; superseded PR builds are worth cancelling.
-  group: deploy-${{ github.event.pull_request.number || github.ref_name }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
+  main:
+    if: github.event_name == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [dev, stg, lts]
+    uses: ./.github/workflows/site.yml
+    with:
+      env: ${{ matrix.env }}
+    secrets: inherit
 
-    environment:
-      name: ${{ github.event_name == 'pull_request' && 'pull request' || (github.ref_name == 'lts' && 'production' || 'develop') }}
-      url: ${{ github.event_name == 'push' && steps.site.outputs.site_url || '' }}
+  # Only main's workflow deploys, so a branch cannot redefine it.
+  dispatch:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/site.yml
+    with:
+      env: ${{ inputs.env }}
+      docs_sha: ${{ inputs.docs_sha }}
+      api_version: ${{ inputs.api_version }}
+    secrets: inherit
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+  # preview.yml skips fork and Dependabot PRs, so theirs only build.
+  preview:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/site.yml
+    with:
+      env: preview
+      site_ref: ${{ github.ref }}
+      docs_from: lts
+      preview: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' && format('pr-{0}', github.event.number) || '' }}
 
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '22.22.3'
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: '10.33.3'
-
-      - name: Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - name: Setup pnpm cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      # Branch deploys use SITE_URL (main uses the dev Worker). A PR gets the preview URL preview.yml publishes,
-      # known before the build, so canonical and og:image point at the host serving it. Forks build with the default.
-      - name: Resolve the site URL
-        id: site
-        env:
-          TARGET: ${{ github.event_name == 'pull_request' && 'preview' || github.ref_name }}
-          PR: ${{ github.event.pull_request.number }}
-          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-          SITE_URL: ${{ vars.SITE_URL }}
-          SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
-          ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
-        run: |
-          set -euo pipefail
-          die() { echo "::error::$*"; exit 1; }
-          case "$TARGET" in
-            lts)
-              [ -n "$SITE_URL" ] || die "SITE_URL is not set for this environment"
-              [ "$HAS_TOKEN" = true ] || die "CLOUDFLARE_API_TOKEN is not set for this environment"
-              [ -n "$ACCOUNT_ID" ] || die "CLOUDFLARE_ACCOUNT_ID is not set for this environment"
-              [ -n "$SUBDOMAIN" ] || die "CLOUDFLARE_WORKERS_SUBDOMAIN is not set for this environment"
-              site_url="${SITE_URL%/}"
-              ;;
-            main)
-              [ "$HAS_TOKEN" = true ] || die "CLOUDFLARE_API_TOKEN is not set for this environment"
-              [ -n "$ACCOUNT_ID" ] || die "CLOUDFLARE_ACCOUNT_ID is not set for this environment"
-              [ -n "$SUBDOMAIN" ] || die "CLOUDFLARE_WORKERS_SUBDOMAIN is not set for this environment"
-              site_url="https://vocdoni-io-dev.$SUBDOMAIN.workers.dev"
-              ;;
-            preview)
-              site_url=''
-              if [ "$SAME_REPO" = true ]; then
-                [ -n "$SUBDOMAIN" ] || die "CLOUDFLARE_WORKERS_SUBDOMAIN is not set for this environment"
-                site_url="https://pr-$PR-vocdoni-io-dev.$SUBDOMAIN.workers.dev"
-              fi
-              ;;
-            *) die "no site URL is defined for $TARGET" ;;
-          esac
-          echo "site_url=${site_url}" >> "$GITHUB_OUTPUT"
-
-      - name: Resolve the docs
-        id: docs
-        env:
-          SITE_ENV: preview
-          DOCS_FROM: lts
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/docs-resolve.mjs
-
-      - name: Build project
-        run: pnpm build
-        env:
-          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
-          EMAILJS_PUBLIC_KEY: ${{ vars.EMAILJS_PUBLIC_KEY }}
-          EMAILJS_SERVICE_ID: ${{ vars.EMAILJS_SERVICE_ID }}
-          EMAILJS_TEMPLATE_ID: ${{ vars.EMAILJS_TEMPLATE_ID }}
-          EMAILJS_PRICING_TEMPLATE_ID: ${{ vars.EMAILJS_PRICING_TEMPLATE_ID }}
-          GTM_ID: ${{ vars.GTM_ID }}
-          PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
-          # Public browser-ingestion key; unset disables PostHog in the browser. Crawler logging reads it from
-          # the deploy step below (docs/deployment.md#crawler-logging).
-          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
-          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
-          RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
-          # SaaS backend the pricing calculator quotes from. Set per GitHub environment; unset or empty
-          # falls back to the development backend.
-          SAAS_URL: ${{ vars.SAAS_URL }}
-          SITE_URL: ${{ steps.site.outputs.site_url }}
-          # Only the production branch is indexable; the dev Worker and previews are noindexed by the build.
-          NOINDEX: ${{ !(github.event_name == 'push' && github.ref_name == 'lts') }}
-          # Production must ship the pricing page's price list: the build fails without it.
-          PRICE_LIST_REQUIRED: ${{ github.event_name == 'push' && github.ref_name == 'lts' }}
-
-      - name: Check the Cloudflare Worker locally
-        timeout-minutes: 5
-        env:
-          NOINDEX_FLAG: ${{ !(github.event_name == 'push' && github.ref_name == 'lts') && '--noindex' || '' }}
-        run: |
-          set -euo pipefail
-          pnpm cf:prepare
-          log="$RUNNER_TEMP/wrangler-dev.log"
-          pnpm exec wrangler dev --port 8787 >"$log" 2>&1 &
-          trap 'kill $! 2>/dev/null || true' EXIT
-          curl -fsS -o /dev/null --retry 60 --retry-delay 1 --retry-all-errors http://127.0.0.1:8787/en/ 2>/dev/null ||
-            { cat "$log"; exit 1; }
-          pnpm cf:parity http://127.0.0.1:8787 $NOINDEX_FLAG || { cat "$log"; exit 1; }
-
-      # The build is the artifact preview.yml publishes. Hidden files are needed for .well-known/ and .vite/.
-      # preview.yml skips Dependabot, so its build is not uploaded.
-      - name: Upload the site for the preview
-        if: github.event_name == 'pull_request' && steps.site.outputs.site_url != '' && github.actor != 'dependabot[bot]'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: site
-          path: dist/client
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 1
-
-      # A PR can edit this file, so the token is safe only while `production` and `develop` accept deployments from
-      # `lts` and `main` alone (docs/deployment.md#cloudflare-workers).
-      - name: Deploy to Cloudflare
-        if: github.event_name == 'push'
-        timeout-minutes: 10
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
-          WRANGLER_ENV: ${{ github.ref_name == 'lts' && 'lts' || 'dev' }}
-          WORKER: ${{ github.ref_name == 'lts' && 'vocdoni-io' || 'vocdoni-io-dev' }}
-          NOINDEX_FLAG: ${{ github.ref_name != 'lts' && '--noindex' || '' }}
-          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
-          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
-        run: |
-          set -euo pipefail
-          vars=()
-          [ -z "$POSTHOG_KEY" ] || vars+=(--var "POSTHOG_KEY:$POSTHOG_KEY")
-          [ -z "$POSTHOG_HOST" ] || vars+=(--var "POSTHOG_HOST:$POSTHOG_HOST")
-          pnpm exec wrangler deploy --env "$WRANGLER_ENV" --message "$GITHUB_SHA" "${vars[@]}"
-          # A new version takes a moment to reach every location.
-          for _ in 1 2 3; do
-            sleep 10
-            if pnpm cf:parity "https://$WORKER.$SUBDOMAIN.workers.dev" $NOINDEX_FLAG; then exit 0; fi
-          done
-          exit 1
+  # A renderer change on main reaches both sites at once, so it must also build with the docs staging serves.
+  stg-docs:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/site.yml
+    with:
+      env: preview
+      site_ref: ${{ github.ref }}
+      docs_from: stg
