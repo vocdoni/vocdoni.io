@@ -14,6 +14,7 @@ import { keystaticApiPlugin } from './plugins/keystatic-api'
 import { legacyRedirectsPlugin } from './plugins/legacy-redirects'
 import { vikeSitemapPlugin } from './plugins/vike-sitemap'
 import { DEFAULT_POSTHOG_HOST, DEFAULT_SAAS_URL, wellKnownPlugin } from './plugins/well-known'
+import { readSource } from './scripts/docs-fetch.mjs'
 
 const viteconfig = ({ mode }: ConfigEnv) => {
   process.env = { ...process.env, ...loadEnv(mode, process.cwd(), '') }
@@ -21,14 +22,20 @@ const viteconfig = ({ mode }: ConfigEnv) => {
   // Shared by the POSTHOG_HOST define and the CSP connect-src in _headers, so they cannot drift.
   const posthogHost = process.env.POSTHOG_HOST || DEFAULT_POSTHOG_HOST
 
-  let commitSha = 'unknown'
+  let commit = 'unknown'
   try {
-    commitSha = execSync('git rev-parse --short HEAD').toString().trim()
+    commit = execSync('git rev-parse HEAD').toString().trim()
   } catch {}
+
+  // dev, stg, lts or preview in CI (.github/workflows/site.yml).
+  const siteEnv = process.env.SITE_ENV || 'local'
+  const docsSource = readSource() ?? { docs_sha: null, api_version: null }
+  const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env
+  const build = GITHUB_RUN_ID ? `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}` : null
 
   // Absolute URLs (canonical, og:image, sitemap, RSS) are built from this. CI passes SITE_URL per
   // deploy: production uses the canonical domain, while the dev site and preview deploys pass their
-  // own URL (see .github/workflows/deploy-netlify.yml) so shared links resolve to the host that
+  // own URL (see .github/workflows/site.yml) so shared links resolve to the host that
   // actually serves that build's assets. Local builds fall back to prod.
   const siteUrl = process.env.SITE_URL || 'https://vocdoni.io'
 
@@ -69,6 +76,7 @@ const viteconfig = ({ mode }: ConfigEnv) => {
         noindex,
         posthogHost,
         saasUrl,
+        version: { env: siteEnv, commit, build, ...docsSource },
       }),
       ardPlugin({
         hostname: siteUrl,
@@ -113,7 +121,10 @@ const viteconfig = ({ mode }: ConfigEnv) => {
       EMAILJS_PRICING_TEMPLATE_ID: JSON.stringify(process.env.EMAILJS_PRICING_TEMPLATE_ID || ''),
       RECAPTCHA_SITE_KEY: JSON.stringify(process.env.RECAPTCHA_SITE_KEY || ''),
       WHATSAPP_PHONE_NUMBER: JSON.stringify(process.env.WHATSAPP_PHONE_NUMBER || '+34 621 501 155'),
-      __COMMIT_SHA__: JSON.stringify(commitSha),
+      SITE_ENV: JSON.stringify(siteEnv),
+      __COMMIT_SHA__: JSON.stringify(commit.slice(0, 7)),
+      __DOCS_SHA__: JSON.stringify(docsSource.docs_sha),
+      __API_VERSION__: JSON.stringify(docsSource.api_version),
     },
   })
 }

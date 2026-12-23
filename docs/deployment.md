@@ -36,9 +36,26 @@ locally.
 ## Pricing price list
 
 The `/pricing` table is prerendered from the SaaS backend at `SAAS_URL`, one request per sample size with retries. If a
-size still fails, the build logs a warning. `PRICE_LIST_REQUIRED` makes that a build failure: the workflow sets it only on
-a push to `lts`, so production never ships the page without the table. Other CI builds get a warning annotation. After
-hydration the client refreshes the rows from the same endpoint, so a price change shows without a rebuild.
+size still fails, the build logs a warning. `PRICE_LIST_REQUIRED` makes that a build failure: the workflow sets it only for
+the `lts` environment, so production never ships the page without the table. Other CI builds get a warning annotation.
+After hydration the client refreshes the rows from the same endpoint, so a price change shows without a rebuild.
+
+## version.json
+
+Every build emits `/version.json` (`plugins/well-known.ts`), served with `Cache-Control: no-store`:
+
+| Field         | Value                                                                    |
+| ------------- | ------------------------------------------------------------------------ |
+| `schema`      | `1`                                                                      |
+| `env`         | `SITE_ENV`: `dev`, `stg`, `lts` or `preview`, and `local` outside CI     |
+| `commit`      | vocdoni.io commit                                                        |
+| `build`       | URL of the CI run, `null` outside CI                                     |
+| `docs_sha`    | vocdoni-docs commit, `null` for a `DOCS_DIR` checkout                    |
+| `api_version` | saas-backend version those docs describe, `null` when the build has none |
+
+A push to `main` reads `docs_sha` and `api_version` from the live file of `stg` and `lts` and builds with them again
+(`scripts/docs-resolve.mjs`), so it never changes their docs. Only a dispatch from vocdoni-infra does, with the values
+of its release manifest. A site that answers 404 is skipped, and any other invalid answer fails the job.
 
 ## Documentation versions
 
@@ -97,6 +114,6 @@ header contains `ai-agent` or `crawler` (for example `crawler;ai` or `ai-agent;u
 `browser` and never reach it), and it skips static assets. It is enabled by setting `POSTHOG_KEY` and, optionally,
 `POSTHOG_HOST` (default `https://eu.i.posthog.com`) as environment variables on the Netlify site with the Functions scope,
 on the production site only. Netlify applies env var changes only to deploys made afterwards, so after setting or
-changing them, redeploy (or wait for the next `lts` deploy) for logging to start. The GitHub Actions build variables do
-not reach edge functions, so setting them there does nothing for crawler logging. The function never changes the
+changing them, redeploy (or wait for the next production deploy) for logging to start. The GitHub Actions build variables
+do not reach edge functions, so setting them there does nothing for crawler logging. The function never changes the
 response, and it reports no `status_code` by design: it runs before the response exists.
