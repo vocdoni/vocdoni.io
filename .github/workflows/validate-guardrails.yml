@@ -67,5 +67,15 @@ jobs:
 
           git log -1 --format=%B "${{ github.sha }}" | pnpm exec commitlint
 
+      - name: Resolve the docs
+        id: docs
+        env:
+          SITE_ENV: preview
+          DOCS_FROM: lts
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/docs-resolve.mjs
+
       - name: Validate repository
+        env:
+          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
         run: pnpm validate

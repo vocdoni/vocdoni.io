@@ -50,7 +50,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) to view the site. Other useful commands:
+Open [http://localhost:5173](http://localhost:5173) to view the site. `DOCS_DIR=../vocdoni-docs pnpm dev` serves a local docs checkout and reloads on its edits; without it `dev`, `build` and `test` use the docs production serves. Other useful commands:
 
 | Command                       | Description                                 |
 | ----------------------------- | ------------------------------------------- |

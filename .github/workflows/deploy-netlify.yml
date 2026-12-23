@@ -95,9 +95,18 @@ jobs:
           echo "alias=${alias}" >> "$GITHUB_OUTPUT"
           echo "site_url=${site_url}" >> "$GITHUB_OUTPUT"
 
+      - name: Resolve the docs
+        id: docs
+        env:
+          SITE_ENV: preview
+          DOCS_FROM: lts
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/docs-resolve.mjs
+
       - name: Build project
         run: pnpm build
         env:
+          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
           EMAILJS_PUBLIC_KEY: ${{ vars.EMAILJS_PUBLIC_KEY }}
           EMAILJS_SERVICE_ID: ${{ vars.EMAILJS_SERVICE_ID }}
           EMAILJS_TEMPLATE_ID: ${{ vars.EMAILJS_TEMPLATE_ID }}
