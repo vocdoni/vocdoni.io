@@ -300,7 +300,8 @@ already restricted to the question's
 reads as turnout share; one that fills against the leading option always shows the winner at 100%,
 which hides participation.
 
-A manager/admin can also count **abstentions**, the eligible voters who did not vote a question, as
+A manager/admin can also count [**abstentions**](/developers/docs/casting-votes#abstaining), the
+eligible voters who did not vote a question, as
 `max(totalCensus - voteCount, 0)` on that question. `totalCensus` follows the census as it is now, so
 clamp the difference at zero. Voters who selected the blank choice voted: they are in `voteCount`
 and in `blankVotes`, not among the abstentions. See [Participation counters](#participation-counters).
