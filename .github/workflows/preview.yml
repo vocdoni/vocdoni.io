@@ -1,8 +1,10 @@
 name: Preview
 
-# Publishes the PR build that deploy.yml uploaded. It runs on `main` (workflow_run uses the default branch's
-# file) and holds the Cloudflare token, so it never checks out or runs code from the PR.
+# Publishes the PR build that site.yml uploaded. It runs on `main` (workflow_run uses the default branch's
+# file) and holds the Cloudflare token, so it never checks out or runs code from the PR. vocdoni-docs calls it from
+# its own workflow_run, for the previews of its PRs.
 on:
+  workflow_call:
   workflow_run:
     workflows:
       - Deploy
@@ -38,6 +40,8 @@ jobs:
           PR: ${{ github.event.workflow_run.pull_requests[0].number }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+          # The name site.yml built the preview for.
+          PREFIX: ${{ github.repository == 'vocdoni/vocdoni.io' && 'pr' || 'docs-pr' }}
         run: |
           set -euo pipefail
           skip() { echo "::notice::$*"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; }
@@ -53,7 +57,8 @@ jobs:
           {
             echo "skip=false"
             echo "number=$PR"
-            echo "url=https://pr-$PR-vocdoni-io-dev.$SUBDOMAIN.workers.dev"
+            echo "name=$PREFIX-$PR"
+            echo "url=https://$PREFIX-$PR-vocdoni-io-dev.$SUBDOMAIN.workers.dev"
           } >> "$GITHUB_OUTPUT"
 
       # Checked out from main, so the Worker and wrangler config that publish the preview are trusted.
@@ -61,23 +66,13 @@ jobs:
         if: steps.pr.outputs.skip != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: vocdoni/vocdoni.io
+          ref: main
           persist-credentials: false
 
-      - name: Setup Node.js
+      - name: Install the site's tools
         if: steps.pr.outputs.skip != 'true'
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '22.22.3'
-
-      - name: Install pnpm
-        if: steps.pr.outputs.skip != 'true'
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: '10.33.3'
-
-      - name: Install dependencies
-        if: steps.pr.outputs.skip != 'true'
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup-site
 
       - name: Download the site
         if: steps.pr.outputs.skip != 'true'
@@ -111,11 +106,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           PR: ${{ steps.pr.outputs.number }}
+          NAME: ${{ steps.pr.outputs.name }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           PREVIEW_URL: ${{ steps.pr.outputs.url }}
         run: |
           set -euo pipefail
-          output=$(pnpm exec wrangler preview --env dev --name "pr-$PR" --tag "${HEAD_SHA:0:12}" \
+          output=$(pnpm exec wrangler preview --env dev --name "$NAME" --tag "${HEAD_SHA:0:12}" \
             --message "PR #$PR at $HEAD_SHA" --json)
           printf '%s\n' "$output"
           got=$(jq -er '.preview.urls[0]' <<<"$output")
@@ -140,7 +136,7 @@ jobs:
             const body = [
               identifier,
               `Preview of \`${HEAD_SHA.slice(0, 7)}\` available at ${PREVIEW_URL}`,
-              'The Worker and wrangler config are those of `main`; the Deploy workflow checks this PR\'s own Worker.',
+              'The Worker and wrangler config are those of vocdoni.io\'s `main`.',
             ].join('\n')
             const { owner, repo } = context.repo
             const issue_number = Number(PR)

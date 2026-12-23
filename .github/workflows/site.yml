@@ -1,0 +1,187 @@
+name: Site
+
+# Builds the site with one vocdoni-docs commit, checks its Worker on the runner and, except for previews, deploys it.
+# deploy.yml calls it here, and ci.yml in vocdoni-docs, whose environments, secrets and variables it then reads
+# (README.md, Deployment). A PR can edit its caller, so the token is safe only while the environments that hold it
+# accept deployments from main alone.
+on:
+  workflow_call:
+    inputs:
+      env:
+        description: dev, stg, lts or preview
+        type: string
+        required: true
+      site_ref:
+        description: vocdoni.io ref to build
+        type: string
+        default: main
+      docs_sha:
+        description: vocdoni-docs commit; empty takes main for dev and the docs already live for stg and lts
+        type: string
+        default: ''
+      api_version:
+        description: saas-backend version docs_sha describes; required with docs_sha for stg and lts
+        type: string
+        default: ''
+      docs_from:
+        description: For a preview without docs_sha, the site whose docs it takes; stg only builds, nothing is published
+        type: string
+        default: lts
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    # Covers reading version.json, building and uploading. A site deploy is never cancelled once it runs.
+    concurrency:
+      group: site-${{ inputs.env == 'preview' && format('{0}-{1}', github.ref, inputs.docs_from) || inputs.env }}
+      cancel-in-progress: ${{ inputs.env == 'preview' }}
+    environment:
+      name: ${{ inputs.env == 'preview' && 'pull request' || inputs.env == 'lts' && 'production' || 'develop' }}
+      url: ${{ inputs.env != 'preview' && steps.target.outputs.url || '' }}
+    steps:
+      # The head of main when the job runs, not when it was queued, so a queued run never rolls the site back.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: vocdoni/vocdoni.io
+          ref: ${{ inputs.site_ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-site
+
+      - name: Resolve the docs
+        id: docs
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          DOCS_SHA: ${{ inputs.docs_sha }}
+          API_VERSION: ${{ inputs.api_version }}
+          DOCS_FROM: ${{ inputs.docs_from }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/docs-resolve.mjs
+
+      # Known before the upload, so canonical and og:image point at the host that serves this build.
+      - name: Resolve the target
+        id: target
+        if: steps.docs.outputs.skip != 'true'
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          # The name preview.yml publishes this build under. It skips fork and Dependabot PRs, so theirs only build.
+          PREVIEW: >-
+            ${{ inputs.env == 'preview' && inputs.docs_from == 'lts' &&
+            github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' &&
+            format('{0}-{1}', github.repository == 'vocdoni/vocdoni.io' && 'pr' || 'docs-pr', github.event.number) || '' }}
+          SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+          ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          die() { echo "::error::$*"; exit 1; }
+          if [ "$SITE_ENV" != preview ]; then
+            [ "$HAS_TOKEN" = true ] || die "CLOUDFLARE_API_TOKEN is not set for $SITE_ENV"
+            [ -n "$ACCOUNT_ID" ] || die "CLOUDFLARE_ACCOUNT_ID is not set for $SITE_ENV"
+          fi
+          if [ "$SITE_ENV" != preview ] || [ -n "$PREVIEW" ]; then
+            [ -n "$SUBDOMAIN" ] || die "CLOUDFLARE_WORKERS_SUBDOMAIN is not set for $SITE_ENV"
+          fi
+          worker=vocdoni-io-$SITE_ENV
+          case $SITE_ENV in
+            dev) url=https://$worker.$SUBDOMAIN.workers.dev ;;
+            stg) url=https://stg.vocdoni.net ;;
+            lts) worker=vocdoni-io url=https://vocdoni.io ;;
+            # A build that is not published keeps the default URL.
+            preview) url=${PREVIEW:+https://$PREVIEW-vocdoni-io-dev.$SUBDOMAIN.workers.dev} ;;
+            *) die "no site for $SITE_ENV" ;;
+          esac
+          {
+            echo "url=$url"
+            echo "worker_url=https://$worker.$SUBDOMAIN.workers.dev"
+            echo "preview=$PREVIEW"
+          } >>"$GITHUB_OUTPUT"
+
+      - name: Build
+        if: steps.docs.outputs.skip != 'true'
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          SITE_URL: ${{ steps.target.outputs.url }}
+          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
+          API_VERSION: ${{ steps.docs.outputs.api_version }}
+          NOINDEX: ${{ inputs.env != 'lts' }}
+          # Production must ship the pricing page's price list: the build fails without it.
+          PRICE_LIST_REQUIRED: ${{ inputs.env == 'lts' }}
+          EMAILJS_PUBLIC_KEY: ${{ vars.EMAILJS_PUBLIC_KEY }}
+          EMAILJS_SERVICE_ID: ${{ vars.EMAILJS_SERVICE_ID }}
+          EMAILJS_TEMPLATE_ID: ${{ vars.EMAILJS_TEMPLATE_ID }}
+          EMAILJS_PRICING_TEMPLATE_ID: ${{ vars.EMAILJS_PRICING_TEMPLATE_ID }}
+          GTM_ID: ${{ vars.GTM_ID }}
+          PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
+          # Unset disables PostHog in the browser and the Worker's crawler logging.
+          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+          RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+          SAAS_URL: ${{ vars.SAAS_URL }}
+          PLATFORM_URL: ${{ vars.PLATFORM_URL }}
+          APP_URL: ${{ vars.APP_URL }}
+        run: pnpm build
+
+      - name: Check the Worker locally
+        if: steps.docs.outputs.skip != 'true'
+        timeout-minutes: 5
+        env:
+          NOINDEX_FLAG: ${{ inputs.env != 'lts' && '--noindex' || '' }}
+        run: |
+          set -euo pipefail
+          pnpm cf:prepare
+          log="$RUNNER_TEMP/wrangler-dev.log"
+          pnpm exec wrangler dev --port 8787 >"$log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          curl -fsS -o /dev/null --retry 60 --retry-delay 1 --retry-all-errors http://127.0.0.1:8787/en/ 2>/dev/null ||
+            { cat "$log"; exit 1; }
+          pnpm cf:parity http://127.0.0.1:8787 $NOINDEX_FLAG || { cat "$log"; exit 1; }
+
+      # preview.yml publishes this artifact. Hidden files are needed for .well-known/ and .vite/.
+      - name: Upload the site for the preview
+        if: steps.target.outputs.preview != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist/client
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Deploy to Cloudflare
+        if: steps.docs.outputs.skip != 'true' && inputs.env != 'preview'
+        timeout-minutes: 10
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SITE_ENV: ${{ inputs.env }}
+          WORKER_URL: ${{ steps.target.outputs.worker_url }}
+          NOINDEX_FLAG: ${{ inputs.env != 'lts' && '--noindex' || '' }}
+          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+        run: |
+          set -euo pipefail
+          vars=()
+          [ -z "$POSTHOG_KEY" ] || vars+=(--var "POSTHOG_KEY:$POSTHOG_KEY")
+          [ -z "$POSTHOG_HOST" ] || vars+=(--var "POSTHOG_HOST:$POSTHOG_HOST")
+          pnpm exec wrangler deploy --env "$SITE_ENV" --message "$(git rev-parse HEAD)" "${vars[@]}"
+          # A new version takes a moment to reach every location.
+          for _ in 1 2 3; do
+            sleep 10
+            if pnpm cf:parity "$WORKER_URL" $NOINDEX_FLAG; then exit 0; fi
+          done
+          exit 1
+
+      - name: Check what the site serves
+        if: steps.docs.outputs.skip != 'true' && inputs.env != 'preview'
+        env:
+          URL: ${{ steps.target.outputs.url }}
+          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
+          API_VERSION: ${{ steps.docs.outputs.api_version }}
+        run: |
+          want="$(git rev-parse HEAD) $DOCS_REF ${API_VERSION:-null}"
+          for _ in 1 2 3 4 5 6; do
+            live=$(curl -fsS -m 20 "$URL/version.json" | jq -r '"\(.commit) \(.docs_sha) \(.api_version)"') || live=""
+            if [ "$live" = "$want" ]; then echo "$live"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::$URL serves (commit, docs, API version) ${live:-unknown}, not $want"; exit 1

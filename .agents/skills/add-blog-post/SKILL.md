@@ -159,13 +159,13 @@ when the Agent tool is available.
 
 ## 8. Ship
 
-- `draft: false` when the PR will merge on or after the publication date (a merge to `main` then a release to `lts`
-  publishes it). Use `draft: true` only when the PR must land earlier, and drop the flag in a follow-up commit
-  ("publish the <org> story on merge").
+- `draft: false` when the PR will merge on or after the publication date (a merge to `main` publishes it). Use
+  `draft: true` only when the PR must land earlier, and drop the flag in a follow-up commit ("publish the <org> story on
+  merge").
 - Commit: `feat(blog): <Org> <what> success story`. PR body: follow `.github/pull_request_template.md` (Summary,
   Validation, Visuals with the cover attached). Under Summary add the editorial notes (vocabulary choices, where each
   figure comes from, logo origin), locale-qa and the exact cover command used.
-- After the release reaches `lts`: `pnpm indexnow https://vocdoni.io/en/blog/<slug>` (optional, see `scripts/indexnow.ts`).
+- After the merge to `main` is deployed: `pnpm indexnow https://vocdoni.io/en/blog/<slug>` (optional, see `scripts/indexnow.ts`).
 
 ## Checklist
 

@@ -103,34 +103,34 @@ Create a `.env.local` file to override any variable locally. All of the followin
 
 ## Deployment
 
-Cloudflare Workers serves the site ([details](docs/deployment.md#cloudflare-workers)). `.github/workflows/deploy.yml` builds and deploys it, and `.github/workflows/preview.yml` publishes the pull request previews. The trigger selects the GitHub environment the build-time values and the deploy secret come from:
+Cloudflare Workers serves the site ([details](docs/deployment.md#cloudflare-workers)). `.github/workflows/deploy.yml` calls `.github/workflows/site.yml`, which builds the site with one commit of [vocdoni-docs](https://github.com/vocdoni/vocdoni-docs) and deploys it. lts takes its values from the GitHub environment `production`, dev and stg from `develop`, and pull requests from `pull request`. `.github/workflows/preview.yml` publishes the pull request previews.
 
-| Trigger        | Environment    | Result                                                                                      |
-| -------------- | -------------- | ------------------------------------------------------------------------------------------- |
-| Push to `lts`  | `production`   | Production at `vocdoni.io`. The only indexable deploy.                                      |
-| Push to `main` | `develop`      | The dev site, shipped with `X-Robots-Tag: noindex`.                                         |
-| Pull request   | `pull request` | A [preview](docs/deployment.md#pull-request-previews), also noindexed, linked in a comment. |
+| Trigger                   | Deploys             | Developer docs                                                                              |
+| ------------------------- | ------------------- | ------------------------------------------------------------------------------------------- |
+| Push to `main`            | dev, stg and lts    | dev: the head of vocdoni-docs `main`. stg and lts: the ones each site already serves.       |
+| Dispatch by vocdoni-infra | stg or lts          | The ones its release manifest pins.                                                         |
+| Pull request              | a preview           | Production's. `stg-docs.yml` also builds with staging's, without publishing.                |
+
+lts is `vocdoni.io` and the only indexable deploy: the others ship `X-Robots-Tag: noindex`. A push skips stg or lts while its site has no `/version.json`, that is, until vocdoni-infra deploys it for the first time.
 
 Variables and secrets:
 
 - Repository-wide: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_WORKERS_SUBDOMAIN` (the `<subdomain>` in the account's `<worker>.<subdomain>.workers.dev` addresses) and the `EMAILJS_*` variables.
-- `production`: `SITE_URL`, the public base URL the build bakes into canonical tags, `og:image` and the sitemap. The dev site and the previews derive theirs from `CLOUDFLARE_WORKERS_SUBDOMAIN`.
-- `production`: `GTM_ID`, `PLAUSIBLE_DOMAIN`, `POSTHOG_KEY`, `POSTHOG_HOST`, `RECAPTCHA_SITE_KEY` and `SAAS_URL`. An unset analytics variable cleanly disables that script, which is what you want outside production; `POSTHOG_HOST` is optional and defaults to the EU cluster. Without `RECAPTCHA_SITE_KEY` the contact form returns `config_error` on submit. `SAAS_URL` defaults to the development backend; production must set it to `https://saas-api-lts.vocdoni.net`, or it quotes prices from dev.
-- `production` and `develop`: the secret `CLOUDFLARE_API_TOKEN`. Both environments need the [branch restriction](docs/deployment.md#cloudflare-workers); without it, a pull request can read the token. The `pull request` environment holds nothing.
+- `production` and `develop`: the secret `CLOUDFLARE_API_TOKEN`. Both need the [branch restriction](docs/deployment.md#cloudflare-workers); without it, a pull request can read the token. The `pull request` environment holds nothing.
+- `production`: `GTM_ID`, `PLAUSIBLE_DOMAIN`, `POSTHOG_KEY`, `POSTHOG_HOST`, `RECAPTCHA_SITE_KEY` and `SAAS_URL`. An unset analytics variable cleanly disables that script, which is what you want outside production; `POSTHOG_HOST` is optional and defaults to the EU cluster. Without `RECAPTCHA_SITE_KEY` the contact form returns `config_error` on submit. `SAAS_URL` defaults to the development backend; `production` must set it to `https://saas-api-lts.vocdoni.net`, or it quotes prices from dev.
+- `PLATFORM_URL` and `APP_URL` are optional and default to the production dashboard and app.
 
-A push without the token, the account id or the subdomain, or a push to `lts` without `SITE_URL`, fails the job before the build.
+A deploy without the token, the account id or the subdomain fails before the build.
 
 ### Releasing
 
-`main` is the development branch. A release is a merge of `main` into `lts`; the resulting push to `lts` is what triggers the production deploy. Everything merged into `main` since the last release ships together, so only merge work into `main` that you are willing to release next.
+Merging to `main` publishes to vocdoni.io. It never changes the developer docs there: `releases/lts.yaml` in vocdoni-infra decides them. `curl https://vocdoni.io/version.json` shows the site commit, the docs commit and the API version.
 
-Under this flow `lts` carries no commits of its own, so the merge normally fast-forwards. Guardrails run on pull requests targeting `lts` as well as `main`.
+Until the rollout of [#346](https://github.com/vocdoni/vocdoni.io/issues/346) ends, vocdoni.io is still published from the `lts` branch. Do not merge `main` into it before then: `main`'s workflows do not run on `lts`, so nothing would deploy and nothing would fail. Hotfixes go directly on `lts`.
 
 ### Documentation staging
 
 The `stage` branch is a content-only holding branch for `/developers/docs` markdown - it is **not** a deployment environment. No workflow deploys from it, so it has no GitHub environment, no secrets and no Worker of its own. Merging docs into `stage` makes them readable within minutes on any live site (production, dev, or a PR preview) that has the docs version selector set to "Stage" (or is opened with `?version=stage` in the URL, which is how you share a link to it) - the browser fetches `content/developers/docs/**` from that branch at runtime, not at build time. See [docs/deployment.md](docs/deployment.md#documentation-versions) for how that fetch works.
-
-To ship stage content for real, promote it through the release flow above: merge it into `main`, then `main` into `lts`.
 
 ## Redirects
 

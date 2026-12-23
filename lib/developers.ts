@@ -22,9 +22,12 @@ export const DEVELOPERS_ENVIRONMENTS = {
 
 export type DevelopersEnvironment = keyof typeof DEVELOPERS_ENVIRONMENTS
 
+// See vite.config.ts; the Vite config bundle has no such global, as for PLATFORM_URL above.
+export const SITE_ENVIRONMENT: string = typeof SITE_ENV !== 'undefined' ? SITE_ENV : process.env.SITE_ENV || 'local'
+
 // The environment the baked docs, the landing hero samples and the API discovery files use.
-// The Stage docs version switches its own tokens to staging (see lib/docs/tokens.ts).
-export const DEVELOPERS_DEFAULT_ENVIRONMENT: DevelopersEnvironment = 'production'
+export const DEVELOPERS_DEFAULT_ENVIRONMENT: DevelopersEnvironment =
+  SITE_ENVIRONMENT === 'stg' ? 'staging' : 'production'
 export const DEVELOPERS_API_BASE_URL = DEVELOPERS_ENVIRONMENTS[DEVELOPERS_DEFAULT_ENVIRONMENT].apiBaseUrl
 export const DEVELOPERS_EXAMPLES_DASHBOARD_URL = DEVELOPERS_ENVIRONMENTS[DEVELOPERS_DEFAULT_ENVIRONMENT].dashboardUrl
 

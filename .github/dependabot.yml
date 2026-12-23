@@ -1,7 +1,8 @@
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    # `/` covers the workflows only: an action in a folder of its own must be listed.
+    directories: ['/', '/.github/actions/setup-site']
     schedule:
       interval: weekly
     groups:
