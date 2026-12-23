@@ -8,7 +8,8 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
 - `pages/`: Vike routes (`+Page.tsx`, `+config.ts`). `layouts/`: page wrappers. `hooks/`, `lib/`: reusable logic.
 - `components/`: `ui/` holds shadcn primitives and other shared, domain-free UI primitives, `shadcn-studio/` imported or adapted studio blocks only, and custom
   sections live in stable domain folders (`app/`, `home/`, `solutions/`, `blog/`, `case-studies/`, ...).
-- `content/`: Markdoc content. The blog is `content/blog/`, the developer docs `content/developers/docs/`.
+- `content/`: Markdoc content. The blog is `content/blog/`; the developer docs come from `vocdoni/vocdoni-docs`,
+  downloaded into the git-ignored `content/developers/`.
 - `locales/<lang>/common.json`: i18n resources; the served locales are defined in `locales/index.ts`.
 - `assets/` (imported, hashed) and `public/` (copied as-is). `scripts/`: maintenance, guardrails, the blog cover
   template and the default share card (`scripts/og-image/`). `tests/`: Vitest, mirroring source domains.
@@ -16,6 +17,8 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
 ## Commands
 
 - `pnpm dev`, `pnpm build`, `pnpm preview`, `pnpm prerender`.
+- `DOCS_DIR=../vocdoni-docs pnpm dev` serves a local docs checkout and reloads on its edits; without it `dev`, `build`
+  and `test` use the docs production serves.
 - `pnpm validate` = `pnpm lint` (tsc + Prettier) + `pnpm test` (Vitest) + `pnpm guardrails`. Run it before pushing; CI
   runs the same.
 - `pnpm translations` extracts i18n keys and sorts the locale files. `pnpm shadcn add <component>` adds a shadcn/ui component.
