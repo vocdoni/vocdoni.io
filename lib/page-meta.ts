@@ -187,11 +187,11 @@ export const metaDefaults = {
   ),
   'meta.learn.quorum_meaning_for_online_voting.title': t(
     'meta.learn.quorum_meaning_for_online_voting.title',
-    'Quorum meaning: meetings and online voting | Vocdoni'
+    'Quorum: meaning, percentage and calculator | Vocdoni'
   ),
   'meta.learn.quorum_meaning_for_online_voting.description': t(
     'meta.learn.quorum_meaning_for_online_voting.description',
-    'Learn what quorum means, how to calculate it, who counts, and how associations can document quorum for online or hybrid votes.'
+    'A quorum is the minimum attendance a meeting needs to make valid decisions. How to calculate it, what percentage applies and who counts, also in online votes.'
   ),
   'meta.learn.gdpr_requirements_for_digital_voting.title': t(
     'meta.learn.gdpr_requirements_for_digital_voting.title',

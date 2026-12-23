@@ -667,7 +667,7 @@
         {
           "heading": "Avviso, ordine del giorno e quorum",
           "paragraphs": [
-            "Invia un avviso corretto con l'ordine del giorno entro i termini richiesti dalle tue norme, e assicurati che la piattaforma possa verificare la presenza e il quorum in tempo reale. Un'assemblea digitale dovrebbe rendere più semplice confermare il quorum, non più difficile: il sistema conta automaticamente chi è presente e idoneo."
+            "Invia un avviso corretto con l'ordine del giorno entro i termini richiesti dalle tue norme, e assicurati che la piattaforma possa verificare la presenza e il quorum in tempo reale. Un'assemblea digitale dovrebbe rendere più semplice confermare il quorum, non più difficile: il sistema conta automaticamente chi è presente e idoneo. Per sapere quanti soci ti servono prima di inviare l'avviso, usa il nostro [calcolatore del quorum](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
           ]
         },
         {
@@ -700,8 +700,12 @@
       "eyebrow": "Guida",
       "faq": [
         {
-          "answer": "Non esiste una percentuale universale. Statuto, regolamento e legge fissano un numero, una percentuale o una maggioranza.",
-          "question": "Quale percentuale costituisce il quorum?"
+          "answer": "Sì, se la legge applicabile non impone un minimo più alto. Per le associazioni riconosciute il Codice civile chiede la presenza di almeno la metà degli associati in prima convocazione e nessun minimo in seconda. Nelle associazioni non riconosciute decide lo statuto, che può fissare un terzo, un quarto, il 10% o un numero fisso. Con {{eligible}} aventi diritto, un terzo è {{third}}, un quarto {{quarter}} e un quinto {{fifth}}. Un quorum basso rende più facile tenere la riunione, ma lascia che meno persone decidano per tutti.",
+          "question": "Il quorum può essere inferiore alla metà dei soci?"
+        },
+        {
+          "question": "Come si calcola il quorum?",
+          "answer": "Moltiplica il numero degli aventi diritto per la percentuale prevista dalle tue regole e arrotonda per eccesso a un socio intero: un terzo di {{eligible}} è {{third}}. Per più della metà, prendi la metà degli aventi diritto, arrotonda per difetto e aggiungi uno: con {{eligible}} aventi diritto sono {{majority}}, mentre il 50% di {{eligible}} è {{half}}."
         },
         {
           "answer": "Solo se le regole lo consentono. Verifica se una delega conta per la presenza, il voto, entrambi o nessuno.",
@@ -716,7 +720,11 @@
           "question": "I partecipanti online contano per il quorum?"
         },
         {
-          "answer": "Non approvare decisioni che richiedono il quorum. Registra la carenza e segui le regole per rinvio o nuova convocazione.",
+          "question": "Cosa significa mancanza del quorum?",
+          "answer": "Significa che i soci aventi diritto presenti o rappresentati sono meno di quanti ne richiedono le tue regole, quindi l'assemblea non può prendere decisioni valide. Con {{eligible}} aventi diritto e una regola di più della metà, {{half}} presenti non bastano, {{majority}} sì."
+        },
+        {
+          "answer": "L'assemblea non può prendere validamente le decisioni che richiedono il quorum, e quelle prese comunque si possono impugnare. Se le tue regole prevedono una seconda convocazione, l'assemblea può tenersi con il quorum più basso che fissano, o senza minimo. Annota a verbale la mancanza del quorum, segui le regole per il rinvio o la nuova convocazione e invia un nuovo avviso se serve.",
           "question": "Cosa accade senza quorum?"
         }
       ],
@@ -727,20 +735,28 @@
           "heading": "Cosa significa quorum",
           "paragraphs": [
             "Il quorum è la presenza minima necessaria per trattare questioni ufficiali. Protegge i soci dalle decisioni di un gruppo troppo piccolo.",
-            "Il requisito deriva di solito da statuto, regolamento o legge. Verifica sempre la regola prima della convocazione."
+            "Il requisito deriva di solito da statuto, regolamento o legge. Verifica sempre la regola prima della convocazione. Società, cooperative e condomini hanno norme proprie, con altre cifre."
+          ]
+        },
+        {
+          "heading": "Tipi di quorum",
+          "paragraphs": [
+            "Il quorum costitutivo, per aprire la riunione, e il quorum deliberativo, per approvare una decisione, sono due verifiche diverse. Il primo è la presenza minima perché l'assemblea possa iniziare. Il secondo è il consenso che una proposta deve ottenere, una volta aperta la seduta, per essere approvata.",
+            "Il quorum deliberativo è una maggioranza: semplice (più voti favorevoli che contrari), assoluta (più della metà di una base fissa, per esempio tutti i soci aventi diritto) o qualificata (una quota più alta). Per modificare lo statuto di un'associazione riconosciuta, se lo statuto non dispone altro, servono la presenza di almeno tre quarti degli associati e il voto favorevole della maggioranza dei presenti ([art. 21 c.c.](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art21)).",
+            "Molti statuti prevedono anche una prima e una seconda convocazione. Se in prima convocazione manca il quorum, l'assemblea può riunirsi in seconda convocazione con un quorum più basso o senza alcun minimo. Per esempio, la prima può richiedere più della metà dei soci ({{majority}} su {{eligible}}) e la seconda un quinto ({{fifth}}). È così che le organizzazioni grandi riescono a riunirsi anche quando partecipano in pochi: se la seconda convocazione non richiede un minimo, l'assemblea è valida con i soci presenti o rappresentati. Vale solo se lo prevedono le tue regole o la legge. Altrimenti il quorum non si abbassa, e per aggiungere una seconda convocazione bisogna modificare lo statuto in un'assemblea che raggiunga il quorum."
           ]
         },
         {
           "heading": "Quorum e maggioranza di voto sono diversi",
           "paragraphs": [
             "Il quorum stabilisce se il gruppo può agire. La soglia di voto stabilisce se una proposta passa.",
-            "Possono servire 60 presenti per il quorum e oltre metà dei voti espressi per una mozione. Le modifiche statutarie possono richiedere di più."
+            "Possono servire {{majority}} presenti per il quorum e oltre metà dei voti espressi per una mozione. Le modifiche statutarie possono richiedere di più."
           ]
         },
         {
           "heading": "Come calcolare il quorum",
           "paragraphs": [
-            "Individua gli aventi diritto e applica il numero o la percentuale prevista. Con 120 aventi diritto e il 50%, devono partecipare almeno 60.",
+            "Individua gli aventi diritto e applica il numero o la percentuale prevista. La percentuale si calcola su tutti gli aventi diritto, non su chi partecipa: un terzo di {{eligible}} corrisponde a {{third}} soci presenti o rappresentati, anche se vengono in pochi. Con {{eligible}} aventi diritto, «il 50%» o «almeno la metà» equivalgono a {{half}}, mentre «più della metà» (50% + 1) equivale a {{majority}}. Controlla quale formula usa il tuo statuto. Se misura il quorum in voti o in quote, applica la percentuale a quel totale e non al numero di persone.",
             "Definisci frazioni, posti vacanti, sospensioni e ritardi. Non improvvisare. Chiedi assistenza qualificata se la regola non è chiara."
           ]
         },
@@ -748,7 +764,8 @@
           "heading": "Chi conta per il quorum",
           "paragraphs": [
             "Presenza e schede non sempre coincidono. Astensioni, deleghe e partecipazione remota dipendono dalle regole.",
-            "Registra separatamente aventi diritto, presenti, deleghe, astensioni e voti espressi per facilitare il controllo."
+            "Registra separatamente aventi diritto, presenti, deleghe, astensioni e voti espressi per facilitare il controllo.",
+            "Verifica anche quando si controlla il quorum. Alcune regole lo richiedono solo all'apertura della riunione, altre prima di ogni votazione. Se qualche socio va via prima, è questa regola a stabilire se le decisioni successive sono valide."
           ]
         },
         {
@@ -775,7 +792,7 @@
         "Separa le prove di presenza dalle scelte segrete."
       ],
       "takeaways_title": "Punti chiave",
-      "title": "Quorum: significato per riunioni, elezioni e votazioni online"
+      "title": "Quorum: significato, percentuale e calcolatore"
     },
     "verifiable_voting_explained": {
       "cta_label": "Scopri le soluzioni",
@@ -836,6 +853,48 @@
       ],
       "takeaways_title": "Punti chiave",
       "title": "Il voto verificabile spiegato"
+    },
+    "quorum_calculator": {
+      "cta_button": "Crea la tua votazione gratis",
+      "cta_fallback": "Crea la votazione con Vocdoni e il quorum viene verificato in automatico.",
+      "cta_text_one": "Ti serve {{required}} socio per il quorum. Crea la votazione con Vocdoni e il controllo è automatico.",
+      "cta_text_other": "Ti servono {{required}} soci per il quorum. Crea la votazione con Vocdoni e il controllo è automatico.",
+      "disclaimer": "Questo strumento applica la regola che inserisci. Statuto e legge locale decidono la regola e chi viene conteggiato; non è una consulenza legale.",
+      "eligible_label": "Aventi diritto",
+      "error_eligible": "Inserisci un numero intero di aventi diritto, pari ad almeno 1.",
+      "error_fixed": "Inserisci un numero intero di soci, pari ad almeno 1.",
+      "error_percent": "Inserisci una percentuale compresa tra 1 e 100.",
+      "error_present": "Inserisci un numero intero da 0 fino al numero di aventi diritto.",
+      "fixed_label": "Numero di soci richiesto",
+      "percent_label": "Percentuale richiesta",
+      "present_label": "Soci presenti o rappresentati",
+      "quick_answer": "Non esiste una percentuale unica: la fissa lo statuto. Spesso è la metà o più della metà degli aventi diritto, e un terzo, un quarto o il 10% nelle organizzazioni con molti soci. In Italia, per le associazioni riconosciute, il Codice civile richiede la presenza di almeno la metà degli associati e la maggioranza dei voti, mentre in seconda convocazione la deliberazione è valida qualunque sia il numero degli intervenuti ([art. 21 c.c.](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art21)).",
+      "quick_fixed": "Alcuni statuti usano invece un numero fisso, per esempio {{required}} soci, qualunque sia il totale dei soci.",
+      "quick_row_fifth": "Un quinto",
+      "quick_row_fifth_formula": "Numero di aventi diritto diviso 5, arrotondato per eccesso",
+      "quick_row_half": "Almeno la metà",
+      "quick_row_half_formula": "Numero di aventi diritto diviso 2, arrotondato per eccesso",
+      "quick_row_majority": "Più della metà",
+      "quick_row_majority_formula": "La metà degli aventi diritto, arrotondata per difetto, più uno",
+      "quick_row_quarter": "Un quarto",
+      "quick_row_quarter_formula": "Numero di aventi diritto diviso 4, arrotondato per eccesso",
+      "quick_row_third": "Un terzo",
+      "quick_row_third_formula": "Numero di aventi diritto diviso 3, arrotondato per eccesso",
+      "quick_table_formula": "Calcolo",
+      "quick_table_result": "Con {{eligible}} aventi diritto",
+      "quick_table_rule": "Regola",
+      "quick_title": "Che percentuale serve per il quorum?",
+      "result_invalid": "Controlla i campi evidenziati per vedere il risultato.",
+      "result_met": "Quorum raggiunto. Presenti o rappresentati: {{present}}.",
+      "result_missing": "Quorum non raggiunto. Soci ancora necessari: {{missing}}.",
+      "result_required": "Quorum richiesto: {{required}}",
+      "result_unreachable": "Questa regola richiede più soci del totale di {{eligible}} aventi diritto, quindi il quorum non può essere raggiunto.",
+      "rule_fixed": "Un numero fisso",
+      "rule_label": "Regola del quorum",
+      "rule_majority": "Più della metà (50% + 1)",
+      "rule_percent": "Una percentuale",
+      "subtitle": "Inserisci i tuoi numeri per vedere quanti soci servono.",
+      "title": "Calcolatore del quorum: quanti soci ti servono?"
     }
   },
   "learn_index": {
@@ -875,8 +934,8 @@
       },
       "quorum_meaning_for_online_voting": {
         "category": "Guida",
-        "description": "Significato, calcolo e documentazione del quorum per votazioni online o ibride.",
-        "title": "Il quorum nel voto online"
+        "description": "Cosa significa quorum, quale percentuale si applica e un calcolatore per sapere quanti soci servono.",
+        "title": "Quorum: significato, percentuale e calcolatore"
       },
       "verifiable_voting_explained": {
         "category": "Spiegazione",
@@ -886,7 +945,8 @@
     },
     "eyebrow": "Impara",
     "subtitle": "Guide in linguaggio semplice per chiunque debba organizzare un voto affidabile. Nessun gergo, nessun hype - solo come funziona davvero il voto digitale sicuro.",
-    "title": "Guide per un voto online sicuro e verificabile"
+    "title": "Guide per un voto online sicuro e verificabile",
+    "updated": "Aggiornato il {{date}}"
   },
   "solutions": {
     "associations": {
@@ -1375,19 +1435,11 @@
         "questions": [
           {
             "title": "Approvazione del bilancio 2025",
-            "choices": [
-              "Sì",
-              "No",
-              "Astensione"
-            ]
+            "choices": ["Sì", "No", "Astensione"]
           },
           {
             "title": "Rinnovo del consiglio: presidenza",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Scheda bianca"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Scheda bianca"]
           }
         ],
         "participants": [
@@ -1526,7 +1578,7 @@
             "question": "Possiamo applicare il voto ponderato o proporzionale?"
           },
           {
-            "answer": "Nella maggior parte delle giurisdizioni un'assemblea remota o ibrida è valida quando lo statuto consente la partecipazione elettronica o non la vieta. Vocdoni fornisce un registro completo e verificabile del voto, così la decisione è difendibile. Molte cooperative aggiornano i propri statuti per consentire esplicitamente le assemblee digitali.",
+            "answer": "Nella maggior parte delle giurisdizioni un'assemblea remota o ibrida è valida quando lo statuto consente la partecipazione elettronica o non la vieta. Vocdoni fornisce un registro completo e verificabile del voto, così la decisione è difendibile. Molte cooperative aggiornano i propri statuti per consentire esplicitamente le assemblee digitali. Lo statuto fissa anche il quorum, e il nostro [calcolatore del quorum](/learn/quorum-meaning-for-online-voting#quorum-calculator) ti mostra quanti soci servono.",
             "question": "Un'assemblea remota è legalmente valida per una cooperativa?"
           },
           {
@@ -1595,12 +1647,7 @@
         "intro": "Privacy, auditabilità e difendibilità legale non sono opzionali. Sono le fondamenta di ogni voto che gestisci con Vocdoni.",
         "title": "Decisioni che i tuoi membri accetteranno"
       },
-      "trust_badges": [
-        "Conforme al GDPR",
-        "Verificabile end-to-end",
-        "Un membro, un voto",
-        "Open source"
-      ],
+      "trust_badges": ["Conforme al GDPR", "Verificabile end-to-end", "Un membro, un voto", "Open source"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato, e chiunque può verificare il risultato finale. La fiducia nasce dalla prova, non dalla nostra parola.",
@@ -1707,12 +1754,7 @@
         "intro": "Privacy, auditabilità e difendibilità legale non sono opzionali. Sono la base di ogni voto che gestisci con Vocdoni.",
         "title": "Integrità: i cittadini possono verificare da soli"
       },
-      "trust_badges": [
-        "Auditabile pubblicamente",
-        "Conforme al GDPR",
-        "Accessibile (WCAG)",
-        "Verificabile end-to-end"
-      ],
+      "trust_badges": ["Auditabile pubblicamente", "Conforme al GDPR", "Accessibile (WCAG)", "Verificabile end-to-end"],
       "trust_points": [
         {
           "description": "Ogni votante può verificare che il proprio voto sia stato conteggiato, e chiunque può controllare il risultato finale. La fiducia nasce dalla prova, non dalla nostra parola.",
@@ -1820,12 +1862,7 @@
         "intro": "Privacy, verificabilità e difendibilità legale non sono extra. Sono la base di ogni voto che gestisci con Vocdoni.",
         "title": "Decisioni di cui la tua comunità si fiderà"
       },
-      "trust_badges": [
-        "Verificabile end-to-end",
-        "Scrutinio segreto",
-        "Conforme al GDPR",
-        "Open source"
-      ],
+      "trust_badges": ["Verificabile end-to-end", "Scrutinio segreto", "Conforme al GDPR", "Open source"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato e chiunque può verificare il totale finale. La fiducia nasce dalle prove, non dalle nostre parole.",
@@ -1932,12 +1969,7 @@
         "intro": "Privacy, verificabilità e tutela legale non sono extra. Sono la base di ogni processo di voto che gestisci con Vocdoni.",
         "title": "Un processo che supera anche il risultato più contestato"
       },
-      "trust_badges": [
-        "Verificabile end-to-end",
-        "Voto segreto",
-        "Resistente alle pressioni",
-        "Open source"
-      ],
+      "trust_badges": ["Verificabile end-to-end", "Voto segreto", "Resistente alle pressioni", "Open source"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato e chiunque può verificare il totale finale. La fiducia nasce dalla prova, non dalle nostre parole.",
@@ -2443,19 +2475,11 @@
         "questions": [
           {
             "title": "Presidente dell'ordine, mandato 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Scheda bianca"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Scheda bianca"]
           },
           {
             "title": "Modifica del regolamento elettorale",
-            "choices": [
-              "Sì",
-              "No",
-              "Astensione"
-            ]
+            "choices": ["Sì", "No", "Astensione"]
           }
         ],
         "participants": [
@@ -2554,12 +2578,7 @@
         "intro": "Privacy, verificabilità e tutela legale non sono extra. Sono la base di ogni processo di voto che gestisci con Vocdoni.",
         "title": "Un risultato che supera la prova dei riflettori"
       },
-      "trust_badges": [
-        "Verificabile da capo a coda",
-        "Voto segreto",
-        "Scala fino a 100k+ membri",
-        "Conforme al GDPR"
-      ],
+      "trust_badges": ["Verificabile da capo a coda", "Voto segreto", "Scala fino a 100k+ membri", "Conforme al GDPR"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato, e chiunque può verificare il totale finale. La fiducia nasce dalle prove, non dalle nostre parole.",
@@ -2663,12 +2682,7 @@
         "intro": "La privacy, la verificabilità e la difendibilità legale non sono optional. Sono la base di ogni voto che organizzi con Vocdoni.",
         "title": "Un mandato che nessuno può mettere seriamente in discussione"
       },
-      "trust_badges": [
-        "Voto segreto",
-        "Resistente alle coercizioni",
-        "Verificabile end-to-end",
-        "Conforme al GDPR"
-      ],
+      "trust_badges": ["Voto segreto", "Resistente alle coercizioni", "Verificabile end-to-end", "Conforme al GDPR"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato e chiunque può verificare il totale finale. La fiducia nasce dalle prove, non dalle nostre parole.",
@@ -2772,12 +2786,7 @@
         "intro": "Privacy, verificabilità e tutela legale non sono optional. Sono la base di ogni elezione che gestisci con Vocdoni.",
         "title": "Equità che gli studenti possono verificare"
       },
-      "trust_badges": [
-        "Verificabile end-to-end",
-        "Voto segreto",
-        "Accessibile (WCAG)",
-        "Conforme al GDPR"
-      ],
+      "trust_badges": ["Verificabile end-to-end", "Voto segreto", "Accessibile (WCAG)", "Conforme al GDPR"],
       "trust_points": [
         {
           "description": "Ogni votante può controllare che il suo voto sia stato conteggiato e chiunque può verificare il conteggio finale. La fiducia nasce dalla prova, non dalle nostre parole.",
@@ -2809,20 +2818,12 @@
         "eyebrow": "Partner ufficiale di Decidim",
         "title": "Il modulo che Decidim consiglia per le votazioni che richiedono garanzie reali",
         "description": "Nelle note di rilascio della 0.31 il team di Decidim ha spiegato che il proprio componente per le elezioni funziona senza un livello crittografico, e che le organizzazioni con esigenze di garanzia più forti dovrebbero guardare al modulo della community costruito sul protocollo Vocdoni. È il caso della maggior parte delle votazioni vincolanti di cooperative, comuni, partiti politici, associazioni e federazioni, che devono rispettare la normativa nazionale e regionale oltre al proprio statuto. Decidim Secure Elections è quel modulo.",
-        "points": [
-          "Software libero sotto licenza AGPL-3.0",
-          "Costruito per Decidim 0.33",
-          "Mantenuto da Vocdoni"
-        ],
+        "points": ["Software libero sotto licenza AGPL-3.0", "Costruito per Decidim 0.33", "Mantenuto da Vocdoni"],
         "cta": "Leggi le note di rilascio di Decidim 0.31"
       },
       "trust": {
         "logos_label": "organizzazioni che votano già sull'infrastruttura Vocdoni",
-        "badges": [
-          "software open source",
-          "voto verificabile end-to-end",
-          "costruito per Decidim 0.33"
-        ]
+        "badges": ["software open source", "voto verificabile end-to-end", "costruito per Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "che cosa aggiunge il modulo",
@@ -3149,19 +3150,11 @@
         "questions": [
           {
             "title": "Consiglio di amministrazione, mandato 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Scheda bianca"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Scheda bianca"]
           },
           {
             "title": "Approvazione del bilancio 2025",
-            "choices": [
-              "Sì",
-              "No",
-              "Astensione"
-            ]
+            "choices": ["Sì", "No", "Astensione"]
           }
         ]
       }
@@ -4233,8 +4226,8 @@
         "title": "Come gestire un'AGM online valida dal punto di vista legale | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Scopri cosa significa quorum, come calcolarlo, chi conta e come documentarlo nelle votazioni online o ibride.",
-        "title": "Quorum: riunioni e voto online | Vocdoni"
+        "description": "Il quorum è la presenza minima perché una riunione prenda decisioni valide. Quale percentuale si applica, come calcolarlo e chi viene conteggiato, anche online.",
+        "title": "Quorum: significato, percentuale e calcolatore | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Cosa significano voto verificabile e verificabilità end-to-end, perché sono importanti e come votanti e osservatori possono controllare il risultato di un'elezione senza fidarsi della piattaforma.",
@@ -4761,20 +4754,12 @@
         },
         "city_councils": {
           "description": "Gestisci referendum vincolanti, bilanci partecipativi e consultazioni pubbliche che qualsiasi residente può verificare. I risultati vengono pubblicati su un registro pubblico inalterabile - nessuna parte, inclusa Vocdoni, può modificarli.",
-          "features": [
-            "Referendum locali e votazioni vincolanti",
-            "Bilanci partecipativi",
-            "Consultazioni pubbliche"
-          ],
+          "features": ["Referendum locali e votazioni vincolanti", "Bilanci partecipativi", "Consultazioni pubbliche"],
           "title": "Comuni e governance municipale"
         },
         "integrators": {
           "description": "Integra il voto verificabile in modo indipendente nella tua piattaforma tramite SDK o API REST. Vocdoni si occupa di sicurezza, privacy e conformità. Il tuo team si concentra sull'esperienza utente.",
-          "features": [
-            "SDK JavaScript e API REST",
-            "Componenti UI già pronti",
-            "Conformità al GDPR fin da subito"
-          ],
+          "features": ["SDK JavaScript e API REST", "Componenti UI già pronti", "Conformità al GDPR fin da subito"],
           "title": "Integratori software e fornitori di piattaforme"
         },
         "political_parties": {

@@ -667,7 +667,7 @@
         {
           "heading": "Convocação, pauta e quórum",
           "paragraphs": [
-            "Envie uma convocação adequada com a pauta dentro do prazo que suas regras exigem e garanta que a plataforma consiga verificar presença e quórum em tempo real. Uma AGA digital deve facilitar a confirmação do quórum, e não dificultá-la - o sistema conta automaticamente quem está presente e quem é elegível."
+            "Envie uma convocação adequada com a pauta dentro do prazo que suas regras exigem e garanta que a plataforma consiga verificar presença e quórum em tempo real. Uma AGA digital deve facilitar a confirmação do quórum, e não dificultá-la - o sistema conta automaticamente quem está presente e quem é elegível. Para saber de quantos associados você precisa antes de enviar a convocação, use a nossa [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
           ]
         },
         {
@@ -700,8 +700,12 @@
       "eyebrow": "Guia",
       "faq": [
         {
-          "answer": "Não existe uma porcentagem universal. Estatuto, regras da reunião e legislação definem um número, porcentagem ou maioria.",
-          "question": "Qual porcentagem constitui quórum?"
+          "answer": "Sim, a menos que a lei aplicável fixe um mínimo maior. O estatuto pode exigir um terço, um quarto, 10% ou um número fixo. Com {{eligible}} associados com direito a participar, um terço são {{third}}, um quarto {{quarter}} e um quinto {{fifth}}. Um quórum baixo facilita a realização da reunião, mas deixa que menos pessoas decidam por todas.",
+          "question": "O quórum pode ser menor que a metade dos associados?"
+        },
+        {
+          "question": "Como se calcula o quórum?",
+          "answer": "Multiplique o número de associados com direito a participar pela porcentagem prevista nas suas regras e arredonde para cima até um associado inteiro: um terço de {{eligible}} são {{third}}. Para mais da metade, pegue a metade desses associados, arredonde para baixo e some um: com {{eligible}} associados são {{majority}}, enquanto 50% de {{eligible}} são {{half}}."
         },
         {
           "answer": "Somente se as regras permitirem. Confira se uma procuração conta para presença, voto, ambos ou nenhum.",
@@ -716,31 +720,43 @@
           "question": "Participantes online contam para o quórum?"
         },
         {
-          "answer": "Não aprove decisões que exijam quórum. Registre a falta e siga as regras de adiamento ou nova convocação.",
+          "question": "O que significa falta de quórum?",
+          "answer": "Significa que há menos associados com direito a participar presentes ou representados do que as suas regras exigem, então a reunião não pode tomar decisões válidas. Com {{eligible}} associados com direito a participar e uma regra de mais da metade, {{half}} presentes é falta de quórum e {{majority}} bastam."
+        },
+        {
+          "answer": "A assembleia não pode tomar validamente as decisões que exigem quórum, e as que tomar podem ser contestadas. Se as suas regras preveem uma segunda convocação, a assembleia pode ser instalada com o quórum menor que essas regras fixarem, ou sem mínimo. Registre a falta de quórum em ata, siga as suas regras de adiamento ou nova convocação e envie novo aviso se necessário.",
           "question": "O que acontece sem quórum?"
         }
       ],
       "faq_title": "Perguntas frequentes",
-      "intro": "Quórum é o número mínimo de associados elegíveis que devem participar para um grupo tomar decisões válidas. Este guia explica como calcular, confirmar e documentar o quórum em votações presenciais, híbridas e online.",
+      "intro": "Quórum é o número mínimo de associados com direito a participar que precisam estar presentes ou representados para um grupo tomar decisões válidas. Este guia explica como calcular, confirmar e documentar o quórum em votações presenciais, híbridas e online.",
       "sections": [
         {
           "heading": "O que significa quórum",
           "paragraphs": [
             "Quórum é a presença mínima necessária para tratar assuntos oficiais. Ele protege os associados de decisões tomadas por um grupo pequeno demais.",
-            "A regra costuma vir do estatuto, regulamento ou legislação. Confira-a antes de enviar a convocação."
+            "A regra costuma vir do estatuto, do regulamento ou da legislação. Confira-a antes de enviar a convocação. Empresas, cooperativas e condomínios têm leis próprias, com outros números."
+          ]
+        },
+        {
+          "heading": "Tipos de quórum",
+          "paragraphs": [
+            "O quórum de instalação e o quórum de deliberação são verificações diferentes. O quórum de instalação é a presença mínima para a assembleia começar. O quórum de deliberação é o número de votos de que uma proposta precisa para ser aprovada depois de aberta a reunião. Em sentido estrito, só o primeiro é um quórum: o segundo é uma maioria.",
+            "O quórum de deliberação é uma maioria. Ela pode ser simples (mais votos a favor do que contra), absoluta (mais da metade de uma base definida, como todos os associados) ou qualificada (uma proporção maior, muitas vezes dois terços, para decisões como a alteração do estatuto). Essa última exigência é o que se costuma chamar de quórum qualificado.",
+            "Muitos estatutos e convenções de condomínio também preveem primeira e segunda convocação. Se não houver quórum na primeira, a assembleia pode ser instalada em segunda convocação, em geral meia hora ou uma hora depois, com um quórum menor ou sem mínimo. Por exemplo, a primeira convocação pode exigir mais da metade dos associados ({{majority}} de {{eligible}}) e a segunda um quinto ({{fifth}}). É assim que entidades grandes conseguem se reunir mesmo com pouca gente: se a segunda convocação não exigir um mínimo, a assembleia é válida com os associados presentes ou representados. Isso só vale quando as suas regras ou a lei preveem essa possibilidade. Caso contrário, o quórum não diminui, e para incluir uma segunda convocação é preciso alterar o estatuto em uma assembleia que atinja o quórum."
           ]
         },
         {
           "heading": "Quórum e maioria de votos são diferentes",
           "paragraphs": [
             "O quórum define se o grupo pode agir. O limite de votos define se uma proposta passa.",
-            "Podem ser necessários 60 presentes para quórum e mais da metade dos votos para uma moção. Alterações estatutárias podem exigir mais."
+            "Podem ser necessários {{majority}} presentes para quórum e mais da metade dos votos para uma moção. Alterações estatutárias podem exigir mais."
           ]
         },
         {
           "heading": "Como calcular o quórum",
           "paragraphs": [
-            "Identifique os elegíveis e aplique o número ou porcentagem prevista. Com 120 elegíveis e 50%, pelo menos 60 devem participar.",
+            "Identifique os associados com direito a participar e aplique o número ou a porcentagem prevista. A porcentagem é calculada sobre todos os associados com direito a participar, e não sobre os que comparecem: um terço de {{eligible}} são {{third}} presentes ou representados, mesmo que apareça pouca gente. Com {{eligible}} associados, “50%” ou “pelo menos metade” são {{half}}, e “mais da metade” (50% + 1) são {{majority}}. Confira qual formulação o seu estatuto usa. Se ele medir o quórum em votos ou em frações ideais, aplique a porcentagem a esse total, e não ao número de pessoas.",
             "Defina frações, vagas, suspensões e atrasos. Não improvise. Busque orientação qualificada se a regra não estiver clara."
           ]
         },
@@ -748,7 +764,8 @@
           "heading": "Quem conta para o quórum",
           "paragraphs": [
             "Presença e cédulas nem sempre coincidem. Abstenções, procurações e participação remota dependem das regras.",
-            "Registre separadamente elegíveis, presença, procurações, abstenções e votos para facilitar a revisão."
+            "Registre separadamente o total de associados com direito a participar, as presenças confirmadas, as procurações, as abstenções e os votos para facilitar a revisão.",
+            "Confira também quando o quórum é verificado. Algumas regras o exigem só na abertura da reunião, outras antes de cada votação. Se associados saírem mais cedo, é essa regra que define se as decisões seguintes são válidas."
           ]
         },
         {
@@ -775,7 +792,7 @@
         "Separe a prova de presença das escolhas secretas."
       ],
       "takeaways_title": "Pontos principais",
-      "title": "Significado de quórum: reuniões, eleições e votações online"
+      "title": "O que é quórum? Significado e como calcular"
     },
     "verifiable_voting_explained": {
       "cta_label": "Explore soluções",
@@ -836,6 +853,48 @@
       ],
       "takeaways_title": "Principais pontos",
       "title": "Votação verificável: explicada"
+    },
+    "quorum_calculator": {
+      "cta_button": "Crie sua votação grátis",
+      "cta_fallback": "Crie a votação com a Vocdoni e o quórum é verificado automaticamente.",
+      "cta_text_one": "Você precisa de {{required}} associado para o quórum. Crie a votação com a Vocdoni e ele é verificado automaticamente.",
+      "cta_text_other": "Você precisa de {{required}} associados para o quórum. Crie a votação com a Vocdoni e ele é verificado automaticamente.",
+      "disclaimer": "Esta ferramenta aplica a regra que você inserir. O estatuto e a legislação local definem a regra e quem conta, e isto não é aconselhamento jurídico.",
+      "eligible_label": "Associados com direito a participar",
+      "error_eligible": "Informe um número inteiro de associados com direito a participar, igual ou maior que 1.",
+      "error_fixed": "Informe um número inteiro de associados, igual ou maior que 1.",
+      "error_percent": "Informe uma porcentagem entre 1 e 100.",
+      "error_present": "Informe um número inteiro entre 0 e o total de associados com direito a participar.",
+      "fixed_label": "Número de associados exigido",
+      "percent_label": "Porcentagem exigida",
+      "present_label": "Associados presentes ou representados",
+      "quick_answer": "Não existe uma porcentagem única: quem a define é o estatuto. Muitas vezes é metade ou mais da metade dos associados com direito a participar, e um terço, um quarto ou 10% em entidades com muitos associados. No Brasil, o Código Civil deixa para o estatuto da associação o quórum para alterá-lo ou destituir administradores ([art. 59](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm)). Nos condomínios, salvo quórum especial, a assembleia delibera em primeira convocação por maioria dos votos dos condôminos presentes que representem pelo menos metade das frações ideais e, em segunda convocação, por maioria dos votos dos presentes ([arts. 1.352 e 1.353](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm)).",
+      "quick_fixed": "Alguns estatutos usam um número fixo, como {{required}} associados, seja qual for o total de associados.",
+      "quick_row_fifth": "Um quinto",
+      "quick_row_fifth_formula": "Número de associados com direito a participar dividido por 5, arredondado para cima",
+      "quick_row_half": "Pelo menos metade",
+      "quick_row_half_formula": "Número de associados com direito a participar dividido por 2, arredondado para cima",
+      "quick_row_majority": "Mais da metade",
+      "quick_row_majority_formula": "A metade dos associados com direito a participar, arredondada para baixo, mais um",
+      "quick_row_quarter": "Um quarto",
+      "quick_row_quarter_formula": "Número de associados com direito a participar dividido por 4, arredondado para cima",
+      "quick_row_third": "Um terço",
+      "quick_row_third_formula": "Número de associados com direito a participar dividido por 3, arredondado para cima",
+      "quick_table_formula": "Cálculo",
+      "quick_table_result": "Com {{eligible}} associados",
+      "quick_table_rule": "Regra",
+      "quick_title": "Qual é a porcentagem necessária para o quórum?",
+      "result_invalid": "Confira os campos destacados para ver o resultado.",
+      "result_met": "Quórum atingido. Presentes ou representados: {{present}}.",
+      "result_missing": "Quórum não atingido. Associados que ainda faltam: {{missing}}.",
+      "result_required": "Quórum necessário: {{required}}",
+      "result_unreachable": "Esta regra exige mais associados do que o total com direito a participar ({{eligible}}), então o quórum não pode ser atingido.",
+      "rule_fixed": "Um número fixo",
+      "rule_label": "Regra de quórum",
+      "rule_majority": "Mais da metade (50% + 1)",
+      "rule_percent": "Uma porcentagem",
+      "subtitle": "Informe seus números para ver quantos associados são necessários.",
+      "title": "Calculadora de quórum: de quantos associados você precisa?"
     }
   },
   "learn_index": {
@@ -875,8 +934,8 @@
       },
       "quorum_meaning_for_online_voting": {
         "category": "Guia",
-        "description": "Significado, cálculo e documentação do quórum em votações online ou híbridas.",
-        "title": "O quórum na votação online"
+        "description": "O que significa quórum, qual porcentagem se aplica e uma calculadora para saber de quantos associados você precisa.",
+        "title": "O que é quórum? Significado e como calcular"
       },
       "verifiable_voting_explained": {
         "category": "Explicação",
@@ -886,7 +945,8 @@
     },
     "eyebrow": "Aprenda",
     "subtitle": "Guias em linguagem simples para quem precisa organizar uma votação confiável. Sem termos complicados, sem exageros - só como a votação digital segura realmente funciona.",
-    "title": "Guias para uma votação online segura e verificável"
+    "title": "Guias para uma votação online segura e verificável",
+    "updated": "Atualizado em {{date}}"
   },
   "solutions": {
     "associations": {
@@ -1375,19 +1435,11 @@
         "questions": [
           {
             "title": "Aprovação das contas anuais de 2025",
-            "choices": [
-              "Sim",
-              "Não",
-              "Abstenção"
-            ]
+            "choices": ["Sim", "Não", "Abstenção"]
           },
           {
             "title": "Renovação da diretoria: presidência",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Voto em branco"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Voto em branco"]
           }
         ],
         "participants": [
@@ -1526,7 +1578,7 @@
             "question": "Podemos aplicar votação ponderada ou proporcional?"
           },
           {
-            "answer": "Na maioria das jurisdições, uma assembleia remota ou híbrida é válida quando o seu estatuto permite a participação eletrônica ou não a proíbe. A Vocdoni fornece um registro completo e verificável da votação, para que a decisão seja defensável. Muitas cooperativas atualizam seus estatutos para permitir explicitamente assembleias digitais.",
+            "answer": "Na maioria das jurisdições, uma assembleia remota ou híbrida é válida quando o seu estatuto permite a participação eletrônica ou não a proíbe. A Vocdoni fornece um registro completo e verificável da votação, para que a decisão seja defensável. Muitas cooperativas atualizam seus estatutos para permitir explicitamente assembleias digitais. O estatuto também define o quórum, e a nossa [calculadora de quórum](/learn/quorum-meaning-for-online-voting#quorum-calculator) mostra de quantos cooperados você precisa.",
             "question": "Uma assembleia remota é juridicamente válida para uma cooperativa?"
           },
           {
@@ -1820,12 +1872,7 @@
         "intro": "Privacidade, auditabilidade e defesa legal não são complementos. Elas são a base de cada voto que você realiza com o Vocdoni.",
         "title": "Decisões que sua comunidade vai confiar"
       },
-      "trust_badges": [
-        "Verificável do início ao fim",
-        "Voto secreto",
-        "Em conformidade com o GDPR",
-        "Código aberto"
-      ],
+      "trust_badges": ["Verificável do início ao fim", "Voto secreto", "Em conformidade com o GDPR", "Código aberto"],
       "trust_points": [
         {
           "description": "Cada eleitor(a) pode verificar que seu voto foi contado, e qualquer pessoa pode conferir a apuração final. A confiança vem da evidência, não apenas da nossa palavra.",
@@ -1932,12 +1979,7 @@
         "intro": "Privacidade, auditabilidade e defesa jurídica não são complementos. Elas são a base de cada voto que você realiza com a Vocdoni.",
         "title": "Um processo que resiste ao resultado mais apertado"
       },
-      "trust_badges": [
-        "Verificável de ponta a ponta",
-        "Voto secreto",
-        "Resistente à coerção",
-        "Código aberto"
-      ],
+      "trust_badges": ["Verificável de ponta a ponta", "Voto secreto", "Resistente à coerção", "Código aberto"],
       "trust_points": [
         {
           "description": "Cada eleitor pode verificar que seu voto foi contabilizado, e qualquer pessoa pode conferir a contagem final. A confiança vem da prova, não da nossa palavra.",
@@ -2443,19 +2485,11 @@
         "questions": [
           {
             "title": "Presidente do conselho, mandato 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Voto em branco"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Voto em branco"]
           },
           {
             "title": "Alteração do regulamento eleitoral",
-            "choices": [
-              "Sim",
-              "Não",
-              "Abstenção"
-            ]
+            "choices": ["Sim", "Não", "Abstenção"]
           }
         ],
         "participants": [
@@ -2772,12 +2806,7 @@
         "intro": "Privacidade, auditabilidade e defesa jurídica não são recursos extras. Elas são a base de cada voto que você realiza com a Vocdoni.",
         "title": "Justiça que os estudantes conseguem verificar"
       },
-      "trust_badges": [
-        "Verificável ponta a ponta",
-        "Voto secreto",
-        "Acessível (WCAG)",
-        "Em conformidade com o GDPR"
-      ],
+      "trust_badges": ["Verificável ponta a ponta", "Voto secreto", "Acessível (WCAG)", "Em conformidade com o GDPR"],
       "trust_points": [
         {
           "description": "Cada eleitor(a) pode verificar que seu voto foi contabilizado, e qualquer pessoa pode conferir a contagem final. A confiança vem de provas, não da nossa palavra.",
@@ -2809,20 +2838,12 @@
         "eyebrow": "Parceira oficial do Decidim",
         "title": "O módulo que o Decidim recomenda para votações que precisam de garantias reais",
         "description": "Nas notas da versão 0.31, o time do Decidim explicou que seu próprio componente de eleições funciona sem uma camada criptográfica, e que as organizações que precisam de garantias mais fortes deveriam olhar o módulo da comunidade construído sobre o protocolo Vocdoni. É o caso da maioria das votações vinculantes conduzidas por cooperativas, municípios, partidos políticos, associações e federações, que precisam atender à regulação nacional e regional e também aos próprios estatutos. O Decidim Secure Elections é esse módulo.",
-        "points": [
-          "Software livre sob AGPL-3.0",
-          "Feito para o Decidim 0.33",
-          "Mantido pela Vocdoni"
-        ],
+        "points": ["Software livre sob AGPL-3.0", "Feito para o Decidim 0.33", "Mantido pela Vocdoni"],
         "cta": "Ler as notas da versão 0.31 do Decidim"
       },
       "trust": {
         "logos_label": "organizações que já votam na infraestrutura da Vocdoni",
-        "badges": [
-          "software de código aberto",
-          "votação verificável ponta a ponta",
-          "feito para o Decidim 0.33"
-        ]
+        "badges": ["software de código aberto", "votação verificável ponta a ponta", "feito para o Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "o que o módulo acrescenta",
@@ -3149,19 +3170,11 @@
         "questions": [
           {
             "title": "Conselho diretor, mandato 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Voto em branco"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Voto em branco"]
           },
           {
             "title": "Aprovação das contas anuais de 2025",
-            "choices": [
-              "Sim",
-              "Não",
-              "Abstenção"
-            ]
+            "choices": ["Sim", "Não", "Abstenção"]
           }
         ]
       }
@@ -4233,8 +4246,8 @@
         "title": "Como realizar uma AGM válida por lei online | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Saiba o que significa quórum, como calcular, quem conta e como documentar em votações online ou híbridas.",
-        "title": "Quórum: reuniões e votação online | Vocdoni"
+        "description": "Quórum é a presença mínima para uma reunião tomar decisões válidas. Veja qual porcentagem se aplica, como calcular e quem conta, também em votações online.",
+        "title": "O que é quórum? Significado e como calcular | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "O que significam votação verificável e verificabilidade ponta a ponta, por que elas importam e como eleitores e observadores podem conferir um resultado sem confiar na plataforma.",
@@ -4761,11 +4774,7 @@
         },
         "city_councils": {
           "description": "Realize referendos vinculantes, orçamentos participativos e consultas cidadãs que qualquer morador possa verificar. Os resultados são publicados em um registro público à prova de adulteração - nenhuma parte, incluindo a Vocdoni, pode alterá-los.",
-          "features": [
-            "Referendos locais e consultas vinculantes",
-            "Orçamento participativo",
-            "Consultas cidadãs"
-          ],
+          "features": ["Referendos locais e consultas vinculantes", "Orçamento participativo", "Consultas cidadãs"],
           "title": "Prefeituras e governança municipal"
         },
         "integrators": {

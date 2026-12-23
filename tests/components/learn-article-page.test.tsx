@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { ArticlePage, type ArticleContent } from '@/components/learn/ArticlePage'
 import { LearnHub } from '@/components/learn/LearnHub'
+import { quorumExampleFigures } from '@/lib/quorum'
 import caCommon from '@/locales/ca/common.json'
 import deCommon from '@/locales/de/common.json'
 import elCommon from '@/locales/el/common.json'
@@ -28,6 +29,7 @@ function getByPath(source: unknown, path: string) {
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, fallback?: string) => getByPath(enCommon, key) ?? fallback ?? key,
+    i18n: { language: 'en' },
   }),
 }))
 
@@ -58,7 +60,7 @@ describe('Learn article related guides', () => {
     const html = renderToStaticMarkup(<LearnHub />)
 
     expect(html).toContain('/learn/quorum-meaning-for-online-voting')
-    expect(html).toContain('Quorum meaning for online voting')
+    expect(html).toContain('Quorum: meaning, percentage and calculator')
   })
 
   it('has complete quorum guide content and metadata in every supported locale', () => {
@@ -82,9 +84,9 @@ describe('Learn article related guides', () => {
       const meta = locale.meta.learn.quorum_meaning_for_online_voting
 
       expect(guide.title).toBeTruthy()
-      expect(guide.sections).toHaveLength(6)
+      expect(guide.sections).toHaveLength(7)
       expect(guide.takeaways).toHaveLength(5)
-      expect(guide.faq).toHaveLength(5)
+      expect(guide.faq).toHaveLength(7)
       expect(guide.cta_label).toBeTruthy()
       expect(card.title).toBeTruthy()
       expect(meta.title).toBeTruthy()
@@ -120,6 +122,31 @@ describe('Learn article related guides', () => {
     expect(html).not.toContain('/en/learn/how-to-prevent-election-fraud-online')
     const relatedGuides = html.match(/<aside[\s\S]*?<\/aside>/)?.[0] ?? ''
     expect(relatedGuides.match(/<a /g) ?? []).toHaveLength(3)
+  })
+
+  it('only interpolates figures that lib/quorum.ts provides, in every locale', () => {
+    const known = new Set(Object.keys(quorumExampleFigures()))
+    const locales = [caCommon, deCommon, elCommon, enCommon, esCommon, euCommon, frCommon, hiCommon, itCommon]
+    for (const locale of [...locales, ptCommon, ptBrCommon]) {
+      const text = JSON.stringify(locale.learn.quorum_meaning_for_online_voting)
+      const names = [...text.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map((match) => match[1])
+      expect(names.length).toBeGreaterThan(0)
+      expect(names.filter((name) => !known.has(name))).toEqual([])
+    }
+  })
+
+  it('shows the update date of a dated guide', () => {
+    const html = renderToStaticMarkup(<ArticlePage content={content} currentGuide='quorum_meaning_for_online_voting' />)
+
+    expect(html).toContain('<time dateTime="2026-12-23">')
+  })
+
+  it('renders markdown links in section paragraphs as localized links', () => {
+    const linked = { ...content, sections: [{ heading: 'Notice', paragraphs: ['Use our [calculator](/learn/x).'] }] }
+    const html = renderToStaticMarkup(<ArticlePage content={linked} currentGuide='how_secure_online_voting_works' />)
+
+    expect(html).toMatch(/<a [^>]*href="\/en\/learn\/x\/"[^>]*>calculator<\/a>/)
+    expect(html).not.toContain('[calculator]')
   })
 
   it('links the quorum guide to the closest practical guides', () => {

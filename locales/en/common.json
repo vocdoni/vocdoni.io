@@ -667,7 +667,7 @@
         {
           "heading": "Notice, agenda and quorum",
           "paragraphs": [
-            "Send proper notice with the agenda within the timeframe your rules require, and make sure the platform can verify attendance and quorum in real time. A digital AGM should make quorum easier to confirm, not harder - the system counts who is present and eligible automatically."
+            "Send proper notice with the agenda within the timeframe your rules require, and make sure the platform can verify attendance and quorum in real time. A digital AGM should make quorum easier to confirm, not harder - the system counts who is present and eligible automatically. To work out how many members you need before you send the notice, use our [quorum calculator](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
           ]
         },
         {
@@ -700,8 +700,12 @@
       "eyebrow": "Guide",
       "faq": [
         {
-          "answer": "There is no universal percentage. Your bylaws, charter, meeting rules, and local law set the requirement. It may be a fixed number, a percentage, or a majority of eligible members.",
-          "question": "What percentage is a quorum?"
+          "answer": "Yes, unless the law that applies to you sets a higher minimum. Bylaws can ask for a third, a quarter, 10% or a fixed number. With {{eligible}} eligible members, one third is {{third}}, one quarter is {{quarter}} and one fifth is {{fifth}}. A low quorum makes meetings easier to hold, but it lets fewer people decide for everyone.",
+          "question": "Can a quorum be less than half of the members?"
+        },
+        {
+          "question": "How do you calculate quorum?",
+          "answer": "Multiply the number of eligible members by the percentage in your rules and round up to a whole member: one third of {{eligible}} is {{third}}. For more than half, take half of the eligible members, round down and add one: with {{eligible}} eligible members that is {{majority}}, while 50% of {{eligible}} is {{half}}."
         },
         {
           "answer": "Only if the rules that govern your organization allow it. Check whether a proxy counts for attendance, voting, both, or neither before the meeting starts.",
@@ -716,7 +720,11 @@
           "question": "Do online participants count toward quorum?"
         },
         {
-          "answer": "Do not pass official decisions that require a quorum. Record the shortfall, follow your rules for adjournment or reconvening, and give any required new notice.",
+          "question": "What does lack of quorum mean?",
+          "answer": "It means fewer eligible members are present or represented than your rules require, so the meeting cannot take valid decisions. With {{eligible}} eligible members and a more-than-half rule, {{half}} present is a lack of quorum and {{majority}} is enough."
+        },
+        {
+          "answer": "The meeting cannot validly take the decisions that need a quorum, and any it takes can be challenged. If your rules set a second call, it can go ahead with the lower quorum they ask for, or with no minimum. Record the shortfall in the minutes, follow your rules for adjourning or reconvening, and give any new notice they require.",
           "question": "What happens if there is no quorum?"
         }
       ],
@@ -727,20 +735,28 @@
           "heading": "What quorum means",
           "paragraphs": [
             "Quorum means the minimum attendance required before a meeting can conduct official business. The rule protects the wider membership from decisions made by a group that is too small to represent it.",
-            "The exact requirement usually comes from an organization's bylaws, charter, meeting rules, or applicable law. It may use a fixed number, a percentage, or a majority. Always check the rule that governs your organization before issuing the meeting notice."
+            "The exact requirement usually comes from an organization's bylaws, charter, meeting rules, or applicable law. It may use a fixed number, a percentage, or a majority. Always check the rule that governs your organization before issuing the meeting notice. Companies, cooperatives and condominiums usually have their own statute, with different figures. If your bylaws adopt [Robert's Rules of Order](https://www.gutenberg.org/ebooks/9097), the default is a majority of all the members, although its early editions already noted that permanent societies usually set a much smaller number."
+          ]
+        },
+        {
+          "heading": "Types of quorum",
+          "paragraphs": [
+            "Strictly speaking, quorum is about attendance: how many members a meeting needs before it can start. Some bylaws also speak of a voting quorum, the support a proposal needs to pass once the meeting is open. That second test is a majority, not a quorum.",
+            "The majority can be simple (more votes in favor than against), absolute (more than half of a fixed base, such as all eligible members) or qualified (a higher share, often two thirds, for decisions such as amending the bylaws).",
+            "Some bylaws also set a first and a second call. A second call is a fallback session, usually announced in the same notice for half an hour or an hour later, that can open with a lower quorum if the first one does not reach it. For example, a first call may need more than half of the members ({{majority}} of {{eligible}}) and a second call one fifth ({{fifth}}) or no minimum at all. This is what lets large organizations meet when few members attend: with no minimum on the second call, the meeting is valid with whoever is present or represented. It only applies when your rules or the law provide for it. Otherwise the quorum does not drop, and adding a second call means amending the bylaws at a meeting that does reach quorum."
           ]
         },
         {
           "heading": "Quorum is not the same as a voting majority",
           "paragraphs": [
             "Quorum decides whether the group may act. A voting threshold decides whether a proposal passes. These are separate tests.",
-            "For example, an association may need 60 members present to reach quorum. Its rules may then require more than half of the votes cast to approve an ordinary motion. A higher threshold may apply to changes such as amending bylaws."
+            "For example, an association may need {{majority}} members present to reach quorum. Its rules may then require more than half of the votes cast to approve an ordinary motion. A higher threshold may apply to changes such as amending bylaws."
           ]
         },
         {
           "heading": "How to calculate quorum",
           "paragraphs": [
-            "First, identify the eligible membership for that meeting. Then apply the fixed number or percentage stated in your rules. If 120 members are eligible and the quorum is 50 percent, at least 60 must attend.",
+            "First, identify the eligible membership for that meeting. Then apply the fixed number or percentage stated in your rules. The percentage is taken from all eligible members, not from those who turn up: a third of {{eligible}} is {{third}} present or represented, however few attend. With {{eligible}} eligible members, \"50 percent\" or \"at least half\" means {{half}}, and \"more than half\" (50% + 1) means {{majority}}. Check which wording your bylaws use. If they measure quorum in votes or ownership shares, apply the percentage to that total, not to the number of people.",
             "Write down how you will handle fractions, vacancies, suspended memberships, and late arrivals. Do not improvise these choices during the meeting. If the rule is unclear, get qualified advice before the vote opens."
           ]
         },
@@ -748,7 +764,8 @@
           "heading": "Who counts toward quorum",
           "paragraphs": [
             "Attendance and ballot count are not always the same. A member may attend and abstain. A proxy may count under one organization's rules and not another's. Some rules count remote participants as present, while others require a specific form of participation.",
-            "Record each category separately. Keep the eligible-member total, confirmed attendance, proxies, abstentions, and ballots cast. This makes the final quorum record easier to review."
+            "Record each category separately. Keep the eligible-member total, confirmed attendance, proxies, abstentions, and ballots cast. This makes the final quorum record easier to review.",
+            "Check also when quorum is measured. Some rules test it only when the meeting opens, others before each vote. If members leave early, that rule decides whether the later decisions stand."
           ]
         },
         {
@@ -775,7 +792,7 @@
         "Keep attendance evidence separate from secret ballot choices."
       ],
       "takeaways_title": "Key takeaways",
-      "title": "Quorum meaning: meetings, elections, and online voting"
+      "title": "Quorum: meaning, percentage and calculator"
     },
     "verifiable_voting_explained": {
       "cta_label": "Explore solutions",
@@ -836,6 +853,48 @@
       ],
       "takeaways_title": "Key takeaways",
       "title": "Verifiable voting explained"
+    },
+    "quorum_calculator": {
+      "cta_button": "Create your vote for free",
+      "cta_fallback": "Create the vote with Vocdoni and quorum is checked automatically.",
+      "cta_text_one": "You need {{required}} member for quorum. Create the vote with Vocdoni and it is checked automatically.",
+      "cta_text_other": "You need {{required}} members for quorum. Create the vote with Vocdoni and it is checked automatically.",
+      "disclaimer": "This tool applies the rule you enter. Your bylaws and local law decide the rule and who counts, and this is not legal advice.",
+      "eligible_label": "Eligible members",
+      "error_eligible": "Enter a whole number of eligible members, 1 or more.",
+      "error_fixed": "Enter a whole number of members, 1 or more.",
+      "error_percent": "Enter a percentage between 1 and 100.",
+      "error_present": "Enter a whole number from 0 up to the number of eligible members.",
+      "fixed_label": "Number of members required",
+      "percent_label": "Percentage required",
+      "present_label": "Members present or represented",
+      "quick_answer": "There is no single percentage: your bylaws set it. It is often half or more than half of the eligible members, and a third, a quarter or 10% in large memberships. Where the bylaws say nothing, the law may set a default. In the UK, a company with more than one member needs two people at a general meeting ([Companies Act 2006, section 318](https://www.legislation.gov.uk/ukpga/2006/46/section/318)). In the US it depends on the state: in Vermont, a nonprofit needs members holding 10% of the votes to be present or represented ([11B V.S.A. § 7.22](https://legislature.vermont.gov/statutes/section/11B/007/00007.22)).",
+      "quick_fixed": "Some bylaws use a fixed number instead, for example {{required}} members, whatever the size of the membership.",
+      "quick_row_fifth": "One fifth",
+      "quick_row_fifth_formula": "Eligible members divided by 5, rounded up",
+      "quick_row_half": "At least half",
+      "quick_row_half_formula": "Eligible members divided by 2, rounded up",
+      "quick_row_majority": "More than half",
+      "quick_row_majority_formula": "Half of the eligible members, rounded down, plus one",
+      "quick_row_quarter": "One quarter",
+      "quick_row_quarter_formula": "Eligible members divided by 4, rounded up",
+      "quick_row_third": "One third",
+      "quick_row_third_formula": "Eligible members divided by 3, rounded up",
+      "quick_table_formula": "Formula",
+      "quick_table_result": "With {{eligible}} eligible members",
+      "quick_table_rule": "Rule",
+      "quick_title": "What percentage is a quorum?",
+      "result_invalid": "Check the highlighted fields to see the result.",
+      "result_met": "Quorum reached. Present or represented: {{present}}.",
+      "result_missing": "Quorum not reached. Members still needed: {{missing}}.",
+      "result_required": "Quorum required: {{required}}",
+      "result_unreachable": "This rule asks for more members than the eligible total of {{eligible}}, so quorum cannot be reached.",
+      "rule_fixed": "A fixed number",
+      "rule_label": "Quorum rule",
+      "rule_majority": "More than half (50% + 1)",
+      "rule_percent": "A percentage",
+      "subtitle": "Enter your numbers to see how many members you need.",
+      "title": "Quorum calculator: how many members do you need?"
     }
   },
   "learn_index": {
@@ -875,8 +934,8 @@
       },
       "quorum_meaning_for_online_voting": {
         "category": "Guide",
-        "description": "What quorum means, how to calculate it, and how to document it for online or hybrid votes.",
-        "title": "Quorum meaning for online voting"
+        "description": "What quorum means, what percentage applies, and a calculator to work out how many members you need.",
+        "title": "Quorum: meaning, percentage and calculator"
       },
       "verifiable_voting_explained": {
         "category": "Explainer",
@@ -886,7 +945,8 @@
     },
     "eyebrow": "Learn",
     "subtitle": "Plain-language guides for anyone who has to organize a trustworthy vote. No jargon, no hype - just how secure digital voting actually works.",
-    "title": "Guides to secure and verifiable online voting"
+    "title": "Guides to secure and verifiable online voting",
+    "updated": "Updated {{date}}"
   },
   "solutions": {
     "associations": {
@@ -1375,19 +1435,11 @@
         "questions": [
           {
             "title": "Approval of the 2025 annual accounts",
-            "choices": [
-              "Yes",
-              "No",
-              "Abstention"
-            ]
+            "choices": ["Yes", "No", "Abstention"]
           },
           {
             "title": "Renewal of the board: presidency",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Blank vote"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Blank vote"]
           }
         ],
         "participants": [
@@ -1486,12 +1538,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Governance that satisfies auditors"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Weighted shareholder votes",
-        "GDPR compliant",
-        "Full audit trail"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Weighted shareholder votes", "GDPR compliant", "Full audit trail"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -1526,7 +1573,7 @@
             "question": "Can we apply weighted or proportional voting?"
           },
           {
-            "answer": "In most jurisdictions a remote or hybrid assembly is valid when your bylaws allow electronic participation, or do not prohibit it. Vocdoni provides a complete, verifiable record of the vote so the decision is defensible. Many cooperatives update their statutes to explicitly allow digital assemblies.",
+            "answer": "In most jurisdictions a remote or hybrid assembly is valid when your bylaws allow electronic participation, or do not prohibit it. Vocdoni provides a complete, verifiable record of the vote so the decision is defensible. Many cooperatives update their statutes to explicitly allow digital assemblies. Your statutes also set the quorum, and our [quorum calculator](/learn/quorum-meaning-for-online-voting#quorum-calculator) shows how many members you need.",
             "question": "Is a remote assembly legally valid for a cooperative?"
           },
           {
@@ -1595,12 +1642,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Decisions your members will accept"
       },
-      "trust_badges": [
-        "GDPR compliant",
-        "End-to-end verifiable",
-        "One member, one vote",
-        "Open source"
-      ],
+      "trust_badges": ["GDPR compliant", "End-to-end verifiable", "One member, one vote", "Open source"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -1707,12 +1749,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Integrity citizens can check for themselves"
       },
-      "trust_badges": [
-        "Publicly auditable",
-        "GDPR compliant",
-        "Accessible (WCAG)",
-        "End-to-end verifiable"
-      ],
+      "trust_badges": ["Publicly auditable", "GDPR compliant", "Accessible (WCAG)", "End-to-end verifiable"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -1820,12 +1857,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Decisions your community will trust"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Secret ballot",
-        "GDPR compliant",
-        "Open source"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Secret ballot", "GDPR compliant", "Open source"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -1932,12 +1964,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "A process that survives the closest result"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Secret ballot",
-        "Coercion-resistant",
-        "Open source"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Secret ballot", "Coercion-resistant", "Open source"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -2444,19 +2471,11 @@
         "questions": [
           {
             "title": "Dean of the college, 2026-2030 term",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Blank vote"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Blank vote"]
           },
           {
             "title": "Amendment of the electoral regulations",
-            "choices": [
-              "Yes",
-              "No",
-              "Abstention"
-            ]
+            "choices": ["Yes", "No", "Abstention"]
           }
         ],
         "participants": [
@@ -2555,12 +2574,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "A result that survives the spotlight"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Secret ballot",
-        "Scales to 100k+ members",
-        "GDPR compliant"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Secret ballot", "Scales to 100k+ members", "GDPR compliant"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -2664,12 +2678,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "A mandate no one can credibly question"
       },
-      "trust_badges": [
-        "Secret ballot",
-        "Coercion-resistant",
-        "End-to-end verifiable",
-        "GDPR compliant"
-      ],
+      "trust_badges": ["Secret ballot", "Coercion-resistant", "End-to-end verifiable", "GDPR compliant"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -2773,12 +2782,7 @@
         "intro": "Privacy, auditability and legal defensibility are not add-ons. They are the foundation of every vote you run with Vocdoni.",
         "title": "Fairness students can verify"
       },
-      "trust_badges": [
-        "End-to-end verifiable",
-        "Secret ballot",
-        "Accessible (WCAG)",
-        "GDPR compliant"
-      ],
+      "trust_badges": ["End-to-end verifiable", "Secret ballot", "Accessible (WCAG)", "GDPR compliant"],
       "trust_points": [
         {
           "description": "Every voter can check that their vote was counted, and anyone can verify the final tally. Trust comes from proof, not from our word.",
@@ -2810,20 +2814,12 @@
         "eyebrow": "Official Decidim partner",
         "title": "The module Decidim recommends for votes that need real guarantees",
         "description": "In its 0.31 release notes, the Decidim team explained that its own elections component runs without a cryptographic layer, and that organizations needing stronger guarantees should look at the community module built on the Vocdoni protocol. That is the case for most binding votes run by cooperatives, municipalities, political parties, associations and federations, which have to satisfy national and regional regulation as well as their own statutes. Decidim Secure Elections is that module.",
-        "points": [
-          "Free software under AGPL-3.0",
-          "Built for Decidim 0.33",
-          "Maintained by Vocdoni"
-        ],
+        "points": ["Free software under AGPL-3.0", "Built for Decidim 0.33", "Maintained by Vocdoni"],
         "cta": "Read Decidim's 0.31 release notes"
       },
       "trust": {
         "logos_label": "organizations already voting on Vocdoni infrastructure",
-        "badges": [
-          "open source software",
-          "e2e verifiable voting",
-          "built for Decidim 0.33"
-        ]
+        "badges": ["open source software", "e2e verifiable voting", "built for Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "what the module adds",
@@ -3150,19 +3146,11 @@
         "questions": [
           {
             "title": "Governing council, 2026-2030 term",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Blank vote"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Blank vote"]
           },
           {
             "title": "Approval of the 2025 annual accounts",
-            "choices": [
-              "Yes",
-              "No",
-              "Abstention"
-            ]
+            "choices": ["Yes", "No", "Abstention"]
           }
         ]
       }
@@ -4234,8 +4222,8 @@
         "title": "How to run a legally valid AGM online | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Learn what quorum means, how to calculate it, who counts, and how associations can document quorum for online or hybrid votes.",
-        "title": "Quorum meaning: meetings and online voting | Vocdoni"
+        "description": "A quorum is the minimum attendance a meeting needs to make valid decisions. How to calculate it, what percentage applies and who counts, also in online votes.",
+        "title": "Quorum: meaning, percentage and calculator | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "What verifiable voting and end-to-end verifiability mean, why they matter, and how voters and observers can check an election result without trusting the platform.",
@@ -4753,29 +4741,17 @@
       "items": {
         "associations": {
           "description": "Run board elections, bylaw amendments and statutory assemblies that comply with your organization's rules. Every member receives a link to verify their vote was counted - without revealing how they voted.",
-          "features": [
-            "Board member elections",
-            "Bylaws amendments",
-            "Major initiative approvals"
-          ],
+          "features": ["Board member elections", "Bylaws amendments", "Major initiative approvals"],
           "title": "Associations & member organizations"
         },
         "city_councils": {
           "description": "Run binding referenda, participatory budgets and citizen consultations that any resident can verify. Results are published on a tamper-proof public record - no single party, including Vocdoni, can alter them.",
-          "features": [
-            "Local referenda & binding polls",
-            "Participatory budgeting",
-            "Citizen consultations"
-          ],
+          "features": ["Local referenda & binding polls", "Participatory budgeting", "Citizen consultations"],
           "title": "City councils & municipal governance"
         },
         "integrators": {
           "description": "Embed independently verifiable voting into your platform via SDK or REST API. Vocdoni handles security, privacy and compliance. Your team focuses on user experience.",
-          "features": [
-            "JavaScript SDK & REST API",
-            "Pre-built UI components",
-            "GDPR compliance out-of-the-box"
-          ],
+          "features": ["JavaScript SDK & REST API", "Pre-built UI components", "GDPR compliance out-of-the-box"],
           "title": "Software integrators & platform providers"
         },
         "political_parties": {
@@ -4789,20 +4765,12 @@
         },
         "professional_bodies": {
           "description": "Meet your statutory election obligations and reduce the risk of a disputed result. Online voting increases participation by up to 100% compared to postal ballots - and the result is independently verifiable by any member.",
-          "features": [
-            "Board & committee elections",
-            "AGM votes",
-            "Professional standards decisions"
-          ],
+          "features": ["Board & committee elections", "AGM votes", "Professional standards decisions"],
           "title": "Professional associations & colleges"
         },
         "sports_clubs": {
           "description": "Run club elections and member decisions for thousands of fans worldwide. Any international member can vote from any device. Results are publicly auditable - one link, anyone can check.",
-          "features": [
-            "Club official elections",
-            "Major expenditure approvals",
-            "Policy changes & amendments"
-          ],
+          "features": ["Club official elections", "Major expenditure approvals", "Policy changes & amendments"],
           "title": "Sports clubs & fan organizations"
         }
       },

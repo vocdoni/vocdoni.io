@@ -667,7 +667,7 @@
         {
           "heading": "Convocatòria, ordre del dia i quòrum",
           "paragraphs": [
-            "Envieu la convocatòria amb l'ordre del dia en el termini que exigeixin les vostres regles, i assegureu-vos que la plataforma pugui verificar l'assistència i el quòrum en temps real. Una junta digital hauria de facilitar la confirmació del quòrum, no dificultar-la: el sistema compta automàticament qui és present i elegible."
+            "Envieu la convocatòria amb l'ordre del dia en el termini que exigeixin les vostres regles, i assegureu-vos que la plataforma pugui verificar l'assistència i el quòrum en temps real. Una junta digital hauria de facilitar la confirmació del quòrum, no dificultar-la: el sistema compta automàticament qui és present i elegible. Per saber quants membres necessiteu abans d'enviar la convocatòria, feu servir la nostra [calculadora de quòrum](/learn/quorum-meaning-for-online-voting#quorum-calculator)."
           ]
         },
         {
@@ -700,8 +700,12 @@
       "eyebrow": "Guia",
       "faq": [
         {
-          "answer": "No hi ha cap percentatge universal. Els estatuts, la carta fundacional, les normes de la reunió i la legislació local fixen el requisit. Pot ser un nombre fix, un percentatge o la majoria dels membres amb dret a participar.",
-          "question": "Quin percentatge constitueix quòrum?"
+          "answer": "Sí, tret que la llei que se us apliqui fixi un mínim més alt. Els estatuts poden demanar un terç, un quart, el 10 % o un nombre fix. Amb {{eligible}} membres amb dret a participar, un terç són {{third}}, un quart són {{quarter}} i una cinquena part són {{fifth}}. Un quòrum baix facilita fer la reunió, però deixa que menys persones decideixin per totes.",
+          "question": "El quòrum pot ser inferior a la meitat dels membres?"
+        },
+        {
+          "question": "Com es calcula el quòrum?",
+          "answer": "Multipliqueu el nombre de membres amb dret a participar pel percentatge de les vostres normes i arrodoniu cap amunt fins a un membre sencer: un terç de {{eligible}} són {{third}}. Per a més de la meitat, agafeu la meitat dels membres amb dret a participar, arrodoniu cap avall i sumeu-hi un: amb {{eligible}} membres són {{majority}}, mentre que el 50 % de {{eligible}} són {{half}}."
         },
         {
           "answer": "Només si ho permeten les normes que regeixen l'organització. Abans de la reunió, comproveu si una representació compta per a l'assistència, per al vot, per a tots dos o per a cap.",
@@ -716,7 +720,11 @@
           "question": "Els participants en línia compten per al quòrum?"
         },
         {
-          "answer": "No aproveu decisions oficials que exigeixin quòrum. Registreu la manca d'assistència, seguiu les normes per ajornar o tornar a convocar i envieu qualsevol nova convocatòria necessària.",
+          "question": "Què vol dir manca de quòrum?",
+          "answer": "Vol dir que hi ha menys membres amb dret a participar presents o representats dels que exigeixen les vostres normes, i per tant la reunió no pot prendre decisions vàlides. Amb {{eligible}} membres i una regla de més de la meitat, {{half}} presents és manca de quòrum i {{majority}} és suficient."
+        },
+        {
+          "answer": "La reunió no pot prendre vàlidament les decisions que exigeixen quòrum, i les que prengui es poden impugnar. Si les vostres normes preveuen una segona convocatòria, es pot fer amb el quòrum més baix que fixin, o sense mínim. Feu constar la manca de quòrum a l'acta, seguiu les vostres normes per ajornar o tornar a convocar i envieu una nova convocatòria si cal.",
           "question": "Què passa si no hi ha quòrum?"
         }
       ],
@@ -727,20 +735,28 @@
           "heading": "Què significa quòrum",
           "paragraphs": [
             "El quòrum és l'assistència mínima necessària perquè una reunió pugui tractar assumptes oficials. La norma protegeix el conjunt dels membres davant decisions preses per un grup massa petit per representar-los.",
-            "El requisit exacte sol provenir dels estatuts, la carta fundacional, les normes de la reunió o la legislació aplicable. Pot ser un nombre fix, un percentatge o una majoria. Comproveu sempre la norma que regeix l'organització abans d'enviar la convocatòria."
+            "El requisit exacte sol provenir dels estatuts, l'acta fundacional, les normes de la reunió o la legislació aplicable. Pot ser un nombre fix, un percentatge o una majoria. Comproveu sempre la norma que regeix l'organització abans d'enviar la convocatòria. Les societats, les cooperatives i les comunitats de propietaris tenen la seva pròpia llei, amb altres xifres."
+          ]
+        },
+        {
+          "heading": "Tipus de quòrum",
+          "paragraphs": [
+            "El quòrum d'assistència, o de constitució, és el nombre mínim de membres que han d'assistir perquè la reunió pugui començar. El quòrum de votació és el suport que necessita una proposta per aprovar-se un cop oberta la sessió. En sentit estricte, només el primer és un quòrum: el segon és una majoria.",
+            "Aquesta majoria pot ser simple (més vots a favor que en contra), absoluta (més de la meitat d'una base fixa, com ara tots els membres amb dret a vot) o qualificada (una proporció més alta, sovint dos terços). A les associacions catalanes, si els estatuts no diuen el contrari, els acords ordinaris s'aproven per majoria simple dels presents o representats ([Codi civil de Catalunya, article 322-8](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3228)). Per modificar els estatuts també n'hi ha prou quan hi ha presents o representats almenys la meitat dels vots socials. Si no s'hi arriba, en segona convocatòria calen dos terços dels vots presents o representats ([article 324-1](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3241)).",
+            "Molts estatuts fixen també una primera i una segona convocatòria. Si en la primera no hi ha quòrum, la reunió es pot fer en segona convocatòria, normalment mitja hora o una hora després, amb un quòrum més baix o sense mínim. Per exemple, la primera pot exigir més de la meitat dels membres ({{majority}} de {{eligible}}) i la segona una cinquena part ({{fifth}}). Així es poden reunir les entitats grans encara que hi vagi poca gent: si la segona convocatòria no demana cap mínim, la reunió és vàlida amb els membres que hi hagi presents o representats. Només s'aplica si ho preveuen les vostres normes o la llei. Si no, el quòrum no baixa, i per afegir una segona convocatòria cal modificar els estatuts en una assemblea que sí que arribi al quòrum."
           ]
         },
         {
           "heading": "El quòrum no és el mateix que la majoria de vot",
           "paragraphs": [
             "El quòrum decideix si el grup pot actuar. El llindar de vot decideix si una proposta s'aprova. Són dues proves diferents.",
-            "Per exemple, una associació pot necessitar 60 membres presents per assolir el quòrum. Després, les normes poden exigir més de la meitat dels vots emesos per aprovar una moció ordinària. Canvis com modificar els estatuts poden requerir un llindar superior."
+            "Per exemple, una associació pot necessitar {{majority}} membres presents per assolir el quòrum. Després, les normes poden exigir més de la meitat dels vots emesos per aprovar una moció ordinària. Canvis com modificar els estatuts poden requerir un llindar superior."
           ]
         },
         {
           "heading": "Com calcular el quòrum",
           "paragraphs": [
-            "Primer, identifiqueu els membres amb dret a participar en aquella reunió. Després, apliqueu el nombre fix o el percentatge dels estatuts. Si hi ha 120 membres elegibles i el quòrum és del 50 %, n'han d'assistir almenys 60.",
+            "Primer, identifiqueu els membres amb dret a participar en aquella reunió. Després, apliqueu el nombre fix o el percentatge dels estatuts. El percentatge es calcula sobre tots els membres amb dret a participar, no sobre els que hi assisteixen: un terç de {{eligible}} són {{third}} presents o representats, per poca gent que hi vagi. Amb {{eligible}} membres, «el 50 %» o «almenys la meitat» són {{half}}, i «més de la meitat» (50 % + 1) són {{majority}}. Comproveu quina fórmula fan servir els vostres estatuts. Si mesuren el quòrum en vots o en quotes de participació, apliqueu el percentatge a aquest total i no al nombre de persones.",
             "Definiu com tractareu les fraccions, les vacants, les afiliacions suspeses i les arribades tardanes. No improviseu aquestes decisions durant la reunió. Si la norma no és clara, demaneu assessorament qualificat abans d'obrir la votació."
           ]
         },
@@ -748,14 +764,15 @@
           "heading": "Qui compta per al quòrum",
           "paragraphs": [
             "L'assistència i el nombre de vots no sempre coincideixen. Un membre pot assistir i abstenir-se. Una representació pot comptar en una organització i no en una altra. Algunes normes consideren presents els participants remots, mentre que altres exigeixen una forma concreta de participació.",
-            "Registreu cada categoria per separat. Conserveu el total de membres elegibles, l'assistència confirmada, les representacions, les abstencions i els vots emesos. Això facilita la revisió del registre final de quòrum."
+            "Registreu cada categoria per separat. Conserveu el total de membres amb dret a participar, l'assistència confirmada, les representacions, les abstencions i els vots emesos. Això facilita la revisió del registre final de quòrum.",
+            "Comproveu també quan es mesura el quòrum. Algunes normes l'exigeixen només en obrir la reunió i d'altres abans de cada votació. Si hi ha membres que marxen abans, aquesta regla decideix si els acords posteriors són vàlids."
           ]
         },
         {
           "heading": "Com funciona el quòrum en el vot en línia",
           "paragraphs": [
             "Un procés en línia ha de convertir la norma escrita de quòrum en un senyal digital clar. Decidiu si ser present significa connectar-se a una reunió en directe, autenticar-se durant un període o emetre un vot. Els estatuts i la legislació local han d'admetre aquesta definició.",
-            "Abans de començar, prepareu la llista de membres elegibles i proveu els controls d'identitat. Durant la reunió, registreu les dades de participació exigides. Després del tancament, conserveu el registre d'assistència separat de les opcions del vot secret.",
+            "Abans de començar, prepareu la llista de membres amb dret a participar i proveu els controls d'identitat. Durant la reunió, registreu les dades de participació exigides. Després del tancament, conserveu el registre d'assistència separat de les opcions del vot secret.",
             "Un sistema de vot verificable pot oferir un recompte comprovable sense revelar el vot de cada membre. No decideix la norma legal de quòrum. L'organitzador continua sent responsable d'aplicar la norma correcta i conservar els registres exigits."
           ]
         },
@@ -775,7 +792,7 @@
         "Conserveu les proves d'assistència separades de les opcions del vot secret."
       ],
       "takeaways_title": "Punts clau",
-      "title": "Quòrum: significat en reunions, eleccions i votacions en línia"
+      "title": "Quòrum: significat, percentatge i calculadora"
     },
     "verifiable_voting_explained": {
       "cta_label": "Veure solucions",
@@ -836,6 +853,48 @@
       ],
       "takeaways_title": "Punts clau",
       "title": "El vot verificable, explicat"
+    },
+    "quorum_calculator": {
+      "cta_button": "Creeu la vostra votació gratis",
+      "cta_fallback": "Creeu la votació amb Vocdoni i el quòrum es comprova automàticament.",
+      "cta_text_one": "Necessiteu {{required}} membre per al quòrum. Creeu la votació amb Vocdoni i es comprova automàticament.",
+      "cta_text_other": "Necessiteu {{required}} membres per al quòrum. Creeu la votació amb Vocdoni i es comprova automàticament.",
+      "disclaimer": "Aquesta eina aplica la regla que introduïu. Els vostres estatuts i la legislació local decideixen la regla i qui compta, i això no és assessorament jurídic.",
+      "eligible_label": "Membres amb dret a participar",
+      "error_eligible": "Introduïu un nombre enter de membres amb dret a participar, d'1 o més.",
+      "error_fixed": "Introduïu un nombre enter de membres, d'1 o més.",
+      "error_percent": "Introduïu un percentatge entre 1 i 100.",
+      "error_present": "Introduïu un nombre enter entre 0 i el total de membres amb dret a participar.",
+      "fixed_label": "Nombre de membres requerit",
+      "percent_label": "Percentatge requerit",
+      "present_label": "Membres presents o representats",
+      "quick_answer": "No hi ha un percentatge únic: el fixen els estatuts. Sovint és la meitat o més de la meitat dels membres amb dret a participar, i un terç, un quart o el 10 % en entitats amb molts socis. A Catalunya, si els estatuts no diuen el contrari, l'assemblea general d'una associació es constitueix vàlidament, en general, sigui quin sigui el nombre d'associats presents o representats ([Codi civil de Catalunya, article 322-6](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3226)). A les associacions d'àmbit estatal, la llei demana per defecte que hi hagi un terç del total d'associats, presents o representats, per constituir l'assemblea ([Llei orgànica 1/2002, article 12](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)). Molts estatuts admeten qualsevol nombre en segona convocatòria.",
+      "quick_fixed": "Alguns estatuts fan servir en canvi un nombre fix, com ara {{required}} membres, sigui quin sigui el nombre total de membres.",
+      "quick_row_fifth": "Una cinquena part",
+      "quick_row_fifth_formula": "Nombre de membres amb dret a participar dividit entre 5, arrodonit cap amunt",
+      "quick_row_half": "Almenys la meitat",
+      "quick_row_half_formula": "Nombre de membres amb dret a participar dividit entre 2, arrodonit cap amunt",
+      "quick_row_majority": "Més de la meitat",
+      "quick_row_majority_formula": "La meitat dels membres amb dret a participar, arrodonida cap avall, més un",
+      "quick_row_quarter": "Un quart",
+      "quick_row_quarter_formula": "Nombre de membres amb dret a participar dividit entre 4, arrodonit cap amunt",
+      "quick_row_third": "Un terç",
+      "quick_row_third_formula": "Nombre de membres amb dret a participar dividit entre 3, arrodonit cap amunt",
+      "quick_table_formula": "Fórmula",
+      "quick_table_result": "Amb {{eligible}} membres",
+      "quick_table_rule": "Regla",
+      "quick_title": "Quin percentatge cal per al quòrum?",
+      "result_invalid": "Reviseu els camps marcats per veure el resultat.",
+      "result_met": "Quòrum assolit. Presents o representats: {{present}}.",
+      "result_missing": "Quòrum no assolit. Membres que falten: {{missing}}.",
+      "result_required": "Quòrum necessari: {{required}}",
+      "result_unreachable": "Aquesta regla demana més membres que el total amb dret a participar ({{eligible}}), així que no es pot assolir el quòrum.",
+      "rule_fixed": "Un nombre fix",
+      "rule_label": "Regla de quòrum",
+      "rule_majority": "Més de la meitat (50 % + 1)",
+      "rule_percent": "Un percentatge",
+      "subtitle": "Introduïu les vostres xifres per veure quants membres necessiteu.",
+      "title": "Calculadora de quòrum: quants membres necessiteu?"
     }
   },
   "learn_index": {
@@ -875,8 +934,8 @@
       },
       "quorum_meaning_for_online_voting": {
         "category": "Guia",
-        "description": "Què significa el quòrum, com calcular-lo i com documentar-lo en votacions en línia o híbrides.",
-        "title": "Significat del quòrum en el vot en línia"
+        "description": "Què significa el quòrum, quin percentatge s'aplica i una calculadora per saber quants membres necessiteu.",
+        "title": "Quòrum: significat, percentatge i calculadora"
       },
       "verifiable_voting_explained": {
         "category": "Explicació",
@@ -886,7 +945,8 @@
     },
     "eyebrow": "Aprenentatge",
     "subtitle": "Guies en llenguatge clar per a qualsevol que hagi d'organitzar una votació fiable. Sense argot ni fum: com funciona de debò el vot digital segur.",
-    "title": "Guies sobre vot en línia segur i verificable"
+    "title": "Guies sobre vot en línia segur i verificable",
+    "updated": "Actualitzat el {{date}}"
   },
   "solutions": {
     "associations": {
@@ -1375,19 +1435,11 @@
         "questions": [
           {
             "title": "Aprovació dels comptes anuals 2025",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstenció"
-            ]
+            "choices": ["Sí", "No", "Abstenció"]
           },
           {
             "title": "Renovació de la junta: presidència",
-            "choices": [
-              "Laia Soler Grau",
-              "Marc Puig Font",
-              "Vot en blanc"
-            ]
+            "choices": ["Laia Soler Grau", "Marc Puig Font", "Vot en blanc"]
           }
         ],
         "participants": [
@@ -1526,7 +1578,7 @@
             "question": "Podem aplicar vot ponderat o proporcional?"
           },
           {
-            "answer": "En la majoria dels marcs legals, una assemblea remota o híbrida és vàlida quan els vostres estatuts permeten la participació electrònica, o no la prohibeixen. Vocdoni aporta un registre verificable del vot perquè la decisió sigui defensable. Moltes cooperatives actualitzen els estatuts per permetre assemblees digitals.",
+            "answer": "En la majoria dels marcs legals, una assemblea remota o híbrida és vàlida quan els vostres estatuts permeten la participació electrònica, o no la prohibeixen. Vocdoni aporta un registre verificable del vot perquè la decisió sigui defensable. Moltes cooperatives actualitzen els estatuts per permetre assemblees digitals. Els estatuts també fixen el quòrum, i la nostra [calculadora de quòrum](/learn/quorum-meaning-for-online-voting#quorum-calculator) us mostra quantes persones sòcies necessiteu.",
             "question": "És legalment vàlida una assemblea remota per a una cooperativa?"
           },
           {
@@ -1595,12 +1647,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Decisions que els vostres socis acceptaran"
       },
-      "trust_badges": [
-        "Compleix el RGPD",
-        "Verificable d'extrem a extrem",
-        "Un soci, un vot",
-        "Codi obert"
-      ],
+      "trust_badges": ["Compleix el RGPD", "Verificable d'extrem a extrem", "Un soci, un vot", "Codi obert"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -1820,12 +1867,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Decisions en què confiarà la vostra comunitat"
       },
-      "trust_badges": [
-        "Verificable d'extrem a extrem",
-        "Vot secret",
-        "Compleix el RGPD",
-        "Codi obert"
-      ],
+      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Compleix el RGPD", "Codi obert"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -1932,12 +1974,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Un procés que sobreviu al resultat més ajustat"
       },
-      "trust_badges": [
-        "Verificable d'extrem a extrem",
-        "Vot secret",
-        "Resistent a la coacció",
-        "Codi obert"
-      ],
+      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Resistent a la coacció", "Codi obert"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2443,19 +2480,11 @@
         "questions": [
           {
             "title": "Degà o degana del col·legi, mandat 2026-2030",
-            "choices": [
-              "Marta Vidal Puig",
-              "Jordi Serra Camps",
-              "Vot en blanc"
-            ]
+            "choices": ["Marta Vidal Puig", "Jordi Serra Camps", "Vot en blanc"]
           },
           {
             "title": "Modificació del reglament electoral",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstenció"
-            ]
+            "choices": ["Sí", "No", "Abstenció"]
           }
         ],
         "participants": [
@@ -2663,12 +2692,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Un mandat que ningú pot qüestionar de manera creïble"
       },
-      "trust_badges": [
-        "Vot secret",
-        "Resistent a la coacció",
-        "Verificable d'extrem a extrem",
-        "Compleix el RGPD"
-      ],
+      "trust_badges": ["Vot secret", "Resistent a la coacció", "Verificable d'extrem a extrem", "Compleix el RGPD"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2772,12 +2796,7 @@
         "intro": "La privadesa, l'auditabilitat i la defensa legal no són complements. Són la base de cada votació que organitzeu amb Vocdoni.",
         "title": "Una netedat que els estudiants poden verificar"
       },
-      "trust_badges": [
-        "Verificable d'extrem a extrem",
-        "Vot secret",
-        "Accessible (WCAG)",
-        "Compleix el RGPD"
-      ],
+      "trust_badges": ["Verificable d'extrem a extrem", "Vot secret", "Accessible (WCAG)", "Compleix el RGPD"],
       "trust_points": [
         {
           "description": "Cada votant pot comprovar que el seu vot s'ha comptat, i qualsevol pot verificar el recompte final. La confiança neix de la prova, no de la nostra paraula.",
@@ -2809,20 +2828,12 @@
         "eyebrow": "Soci oficial de Decidim",
         "title": "El mòdul que Decidim recomana per a votacions que necessiten garanties reals",
         "description": "A les notes de la versió 0.31, l'equip de Decidim va explicar que el seu component d'eleccions funciona sense capa criptogràfica, i que les organitzacions que necessitin garanties més fortes s'haurien de fixar en el mòdul comunitari construït sobre el protocol de Vocdoni. És el cas de la majoria de votacions vinculants que fan cooperatives, ajuntaments, partits polítics, associacions i federacions, que han de complir la normativa estatal i autonòmica a més dels seus propis estatuts. Decidim Secure Elections és aquest mòdul.",
-        "points": [
-          "Programari lliure sota AGPL-3.0",
-          "Fet per a Decidim 0.33",
-          "Mantingut per Vocdoni"
-        ],
+        "points": ["Programari lliure sota AGPL-3.0", "Fet per a Decidim 0.33", "Mantingut per Vocdoni"],
         "cta": "Llegiu les notes de la versió 0.31 de Decidim"
       },
       "trust": {
         "logos_label": "organitzacions que ja voten amb la infraestructura de Vocdoni",
-        "badges": [
-          "programari de codi obert",
-          "vot verificable de punta a punta",
-          "fet per a Decidim 0.33"
-        ]
+        "badges": ["programari de codi obert", "vot verificable de punta a punta", "fet per a Decidim 0.33"]
       },
       "guarantees": {
         "eyebrow": "el que hi afegeix el mòdul",
@@ -3149,19 +3160,11 @@
         "questions": [
           {
             "title": "Consell rector, mandat 2026-2030",
-            "choices": [
-              "Laia Bosch Vila",
-              "Oriol Mas Puig",
-              "Vot en blanc"
-            ]
+            "choices": ["Laia Bosch Vila", "Oriol Mas Puig", "Vot en blanc"]
           },
           {
             "title": "Aprovació dels comptes anuals del 2025",
-            "choices": [
-              "Sí",
-              "No",
-              "Abstenció"
-            ]
+            "choices": ["Sí", "No", "Abstenció"]
           }
         ]
       }
@@ -4233,8 +4236,8 @@
         "title": "Com celebrar una junta general vàlida en línia | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Apreneu què significa quòrum, com calcular-lo, qui compta i com documentar-lo en votacions en línia o híbrides.",
-        "title": "Quòrum: reunions i vot en línia | Vocdoni"
+        "description": "El quòrum és l'assistència mínima perquè una reunió prengui decisions vàlides. Quin percentatge s'aplica, com calcular-lo i qui compta, també en línia.",
+        "title": "Quòrum: significat, percentatge i calculadora | Vocdoni"
       },
       "verifiable_voting_explained": {
         "description": "Què signifiquen el vot verificable i la verificabilitat d'extrem a extrem, per què importen i com votants i observadors poden comprovar un resultat sense confiar en la plataforma.",
@@ -4752,11 +4755,7 @@
       "items": {
         "associations": {
           "description": "Celebreu eleccions de junta, esmenes als estatuts i assemblees estatutàries d'acord amb les normes de la vostra organització. Cada membre rep un enllaç per verificar que el seu vot ha estat comptat, sense revelar què ha votat.",
-          "features": [
-            "Eleccions de membres de junta",
-            "Esmenes als estatuts",
-            "Aprovació d'iniciatives importants"
-          ],
+          "features": ["Eleccions de membres de junta", "Esmenes als estatuts", "Aprovació d'iniciatives importants"],
           "title": "Associacions i organitzacions de membres"
         },
         "city_councils": {

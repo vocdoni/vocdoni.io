@@ -1,5 +1,8 @@
 import { stripBrandSuffix } from '@/lib/brand'
+import { getContentDates } from '@/lib/content-dates'
 import { DEVELOPERS_SKILLS_URL, DEVELOPERS_SWAGGER_URL } from '@/lib/developers'
+import { stripInlineLinks } from '@/lib/inline-links'
+import { getLearnGuideSlug, getLearnGuideValues, interpolate } from '@/lib/learn-guides'
 import { getCompatibilityRedirectTarget } from '@/lib/localeRedirect'
 import { withTrailingSlash } from '@/lib/url-form'
 import { localeDefault, locales } from '@/locales'
@@ -161,9 +164,11 @@ const getFaqItemsKey = (urlLogical: string) => {
   return null
 }
 
-const buildFaqSchema = (pageContext: PageContext, locale: string, itemsKey: string) => {
+// The raw locale strings skip i18next, so the FAQ text gets the page's interpolation values and loses link markup here.
+const buildFaqSchema = (pageContext: PageContext, locale: string, itemsKey: string, values: Record<string, string>) => {
   const items = getLocalizedValue(pageContext, locale, itemsKey)
   if (!Array.isArray(items)) return null
+  const plain = (text: string) => stripInlineLinks(interpolate(text, values))
 
   const mainEntity = items
     .map((item) => {
@@ -174,10 +179,10 @@ const buildFaqSchema = (pageContext: PageContext, locale: string, itemsKey: stri
 
       return {
         '@type': 'Question',
-        name: question,
+        name: plain(question),
         acceptedAnswer: {
           '@type': 'Answer',
-          text: answer,
+          text: plain(answer),
         },
       }
     })
@@ -192,8 +197,18 @@ const buildFaqSchema = (pageContext: PageContext, locale: string, itemsKey: stri
   }
 }
 
+const toIsoDate = (value?: string) => {
+  if (!value) return undefined
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
+}
+
 // Named, not positional: the page image and the publisher logo are both optional URLs, and swapping them type-checks.
 type SchemaImages = { image?: string; logo?: string }
+
+const isArticlePage = (urlLogical: string) =>
+  (urlLogical.startsWith('/learn/') && urlLogical !== '/learn') ||
+  (urlLogical.startsWith('/case-studies/') && urlLogical !== '/case-studies')
 
 const buildArticleSchema = (
   urlLogical: string,
@@ -204,7 +219,11 @@ const buildArticleSchema = (
   description?: string,
   { image, logo }: SchemaImages = {}
 ) => {
-  if (!urlLogical.startsWith('/learn/') || urlLogical === '/learn') return null
+  if (!isArticlePage(urlLogical)) return null
+
+  const dates = getContentDates(urlLogical)
+  const published = dates ? toIsoDate(dates.published) : undefined
+  const modified = dates ? toIsoDate(dates.modified) : undefined
 
   return {
     '@context': 'https://schema.org',
@@ -213,6 +232,8 @@ const buildArticleSchema = (
     inLanguage: locale,
     mainEntityOfPage: canonicalUrl,
     url: canonicalUrl,
+    ...(published ? { datePublished: published } : {}),
+    ...(modified ? { dateModified: modified } : {}),
     ...(description ? { description } : {}),
     ...(image ? { image } : {}),
     author: { '@type': 'Organization', name: 'Vocdoni', url: siteUrl },
@@ -237,12 +258,6 @@ interface BlogPostSeo {
   authors: { name: string; website?: string }[]
   usedLocale: string
   availableLocales: string[]
-}
-
-const toIsoDate = (value?: string) => {
-  if (!value) return undefined
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
 }
 
 const buildBlogPostingSchema = (
@@ -324,7 +339,9 @@ export function HeadTags(pageContext: PageContext) {
   // The brand logo, NOT the page's social image: a case study's cover art is not
   // Vocdoni's logo, and telling search engines otherwise changes the logo per page.
   const organizationLogoUrl = toAbsoluteUrl(siteUrl, organizationLogo) || undefined
-  const ogType = isBlogPost ? 'article' : 'website'
+  const contentDates = getContentDates(urlLogical)
+  const isArticle = isBlogPost || isArticlePage(urlLogical)
+  const ogType = isArticle ? 'article' : 'website'
 
   // Raw-markdown companion for agents, emitted by plugins/blog-markdown.ts and
   // plugins/docs-markdown.ts. Advertised at the same locale as the canonical URL so it
@@ -391,6 +408,21 @@ export function HeadTags(pageContext: PageContext) {
     ...(organizationLogoUrl
       ? { logo: { '@type': 'ImageObject', '@id': `${siteUrl}/#logo`, url: organizationLogoUrl } }
       : {}),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Jaume I, 65 (Local Esquerra)',
+      postalCode: '08470',
+      addressLocality: 'Sant Celoni',
+      addressRegion: 'Barcelona',
+      addressCountry: 'ES',
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'contact@vocdoni.org',
+      },
+    ],
     sameAs: [
       'https://github.com/vocdoni',
       'https://x.com/vocdoni',
@@ -519,7 +551,9 @@ export function HeadTags(pageContext: PageContext) {
     appSchema,
     moduleSourceSchema,
     moduleAppSchema,
-    faqItemsKey ? buildFaqSchema(pageContext, locale, faqItemsKey) : null,
+    faqItemsKey
+      ? buildFaqSchema(pageContext, locale, faqItemsKey, getLearnGuideValues(getLearnGuideSlug(urlLogical), locale))
+      : null,
     buildArticleSchema(urlLogical, siteUrl, canonicalUrl, locale, title ?? undefined, description ?? undefined, {
       image: ogImageUrl,
       logo: organizationLogoUrl,
@@ -640,6 +674,12 @@ export function HeadTags(pageContext: PageContext) {
         blogPost!.authors.map((author, index) => (
           <meta key={`${author.name}-${index}`} property='article:author' content={author.name} />
         ))}
+      {!isBlogPost && contentDates && toIsoDate(contentDates.published) && (
+        <meta property='article:published_time' content={toIsoDate(contentDates.published)} />
+      )}
+      {!isBlogPost && contentDates && toIsoDate(contentDates.modified) && (
+        <meta property='article:modified_time' content={toIsoDate(contentDates.modified)} />
+      )}
       {title && <meta property='og:title' content={title} />}
       {description && <meta property='og:description' content={description} />}
       <meta property='og:url' content={canonicalUrl} />
