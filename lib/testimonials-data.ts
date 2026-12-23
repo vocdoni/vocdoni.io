@@ -30,6 +30,7 @@ import logoUstecRound from '@/assets/logos/logo_ustec_round.webp'
 import logoFoodcoopRound from '@/assets/logos/logo_foodcoop_round.webp'
 import logoAfaCollserolaRound from '@/assets/logos/logo_afa_collserola_round.webp'
 import logoHenzaRound from '@/assets/logos/logo_henza_round.webp'
+import logoGobRound from '@/assets/logos/logo_gob_round.webp'
 
 export type Testimonial = {
   name: string
@@ -296,6 +297,19 @@ export function getTestimonialsData(t: TFunction): Testimonial[] {
       platformName: 'Henza',
       platformImage: logoHenzaRound,
       logo: logoHenzaRound,
+    },
+    {
+      name: 'Tonina Siquier',
+      handle: t('testimonials_marquee.items.19.handle', 'Vice-president · GOB Mallorca'),
+      rating: 5,
+      title: t('testimonials_marquee.items.19.title', 'A first hybrid general assembly with first-rate support'),
+      content: t(
+        'testimonials_marquee.items.19.content',
+        'At GOB it was the first time we enabled online voting for the general assembly. We ran a hybrid vote: members could vote online in the days before or in person on the day of the assembly. Vocdoni made both the logistics and participation easier for us, and the technical support was first-rate. The experience has been very positive and we will do it again.'
+      ),
+      platformName: 'GOB Mallorca',
+      platformImage: logoGobRound,
+      logo: logoGobRound,
     },
   ]
 }
