@@ -67,7 +67,6 @@ const requiredFor = (eligible: number, input: { rule: QuorumRule; percent?: numb
 
 /**
  * Every figure the quorum guide quotes, so its copy interpolates numbers instead of hardcoding them.
- * The vote counts illustrate a simple majority; everything else is derived from `eligible`.
  */
 export function quorumExampleFigures(eligible: number = QUORUM_EXAMPLE_ELIGIBLE) {
   return {
@@ -77,11 +76,7 @@ export function quorumExampleFigures(eligible: number = QUORUM_EXAMPLE_ELIGIBLE)
     third: requiredFor(eligible, { rule: 'percent', percent: 100 / 3 }),
     quarter: requiredFor(eligible, { rule: 'percent', percent: 25 }),
     fifth: requiredFor(eligible, { rule: 'percent', percent: 20 }),
-    two_thirds: requiredFor(eligible, { rule: 'percent', percent: 200 / 3 }),
     fixed: requiredFor(eligible, { rule: 'fixed', fixed: 30 }),
-    votes_for: 40,
-    votes_against: 35,
-    abstentions: 15,
   }
 }
 

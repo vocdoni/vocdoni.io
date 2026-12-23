@@ -13,8 +13,8 @@ export const learnDates: Readonly<Record<string, ContentDates>> = {
   'gdpr-requirements-for-digital-voting': { published: '2026-06-09', modified: '2026-08-26' },
   'how-secure-online-voting-works': { published: '2026-06-09', modified: '2026-08-26' },
   'how-to-prevent-election-fraud-online': { published: '2026-06-09', modified: '2026-08-26' },
-  'how-to-run-a-legally-valid-agm-online': { published: '2026-06-09', modified: '2026-08-26' },
-  'quorum-meaning-for-online-voting': { published: '2026-08-26', modified: '2026-12-14' },
+  'how-to-run-a-legally-valid-agm-online': { published: '2026-06-09', modified: '2026-12-23' },
+  'quorum-meaning-for-online-voting': { published: '2026-08-26', modified: '2026-12-23' },
   'verifiable-voting-explained': { published: '2026-06-09', modified: '2026-08-26' },
 }
 

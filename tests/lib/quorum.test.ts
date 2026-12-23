@@ -79,12 +79,6 @@ describe('quorumExampleFigures', () => {
       third: 40,
       quarter: 30,
       fifth: 24,
-      two_thirds: 80,
     })
-  })
-
-  it('keeps the simple majority example a pass: more votes in favor than against', () => {
-    const { votes_for, votes_against } = quorumExampleFigures()
-    expect(votes_for).toBeGreaterThan(votes_against)
   })
 })

@@ -700,8 +700,8 @@
       "eyebrow": "Leitfaden",
       "faq": [
         {
-          "answer": "Es gibt keinen einheitlichen Prozentsatz. Die meisten Satzungen legen das Quorum auf mehr als die Hälfte der teilnahmeberechtigten Mitglieder fest, große Mitgliederorganisationen nutzen oft ein Drittel, ein Viertel, 10 % oder eine feste Zahl. Bei {{eligible}} teilnahmeberechtigten Mitgliedern sind mehr als die Hälfte {{majority}}, ein Drittel {{third}}, ein Viertel {{quarter}} und ein Fünftel {{fifth}}. Satzung, Geschäftsordnung oder örtliches Recht legen die Vorgabe fest.",
-          "question": "Wie hoch ist das Quorum in Prozent?"
+          "answer": "Ja, sofern das für dich geltende Recht keinen höheren Mindestwert vorgibt. Die Satzung kann ein Drittel, ein Viertel, 10 % oder eine feste Zahl verlangen. Bei {{eligible}} teilnahmeberechtigten Mitgliedern sind ein Drittel {{third}}, ein Viertel {{quarter}} und ein Fünftel {{fifth}}. Ein niedriges Quorum macht es leichter, eine Versammlung abzuhalten, aber dann entscheiden weniger Menschen für alle.",
+          "question": "Darf das Quorum unter der Hälfte der Mitglieder liegen?"
         },
         {
           "question": "Wie berechnet man das Quorum?",
@@ -724,7 +724,7 @@
           "answer": "Es sind weniger teilnahmeberechtigte Mitglieder anwesend oder vertreten, als deine Regeln verlangen, daher kann die Versammlung keine gültigen Beschlüsse fassen. Bei {{eligible}} Mitgliedern und der Regel „mehr als die Hälfte“ reichen {{half}} Anwesende nicht, {{majority}} schon."
         },
         {
-          "answer": "Fasse keine offiziellen Beschlüsse, die ein Quorum erfordern. Dokumentiere die Unterschreitung, befolge die Regeln für Vertagung oder erneute Einberufung und versende gegebenenfalls eine neue Einladung.",
+          "answer": "Die Versammlung kann Beschlüsse, die ein Quorum erfordern, nicht wirksam fassen, und trotzdem gefasste Beschlüsse können für unwirksam erklärt werden. Halte die fehlende Beschlussfähigkeit im Protokoll fest, befolge deine Regeln für Vertagung oder erneute Einberufung und versende gegebenenfalls eine neue Einladung.",
           "question": "Was passiert ohne Quorum?"
         }
       ],
@@ -734,16 +734,16 @@
         {
           "heading": "Was Quorum bedeutet",
           "paragraphs": [
-            "Das Quorum bezeichnet die Mindestanwesenheit, bevor eine Versammlung offizielle Geschäfte behandeln darf. Die Regel schützt die gesamte Mitgliedschaft vor Entscheidungen einer zu kleinen, nicht repräsentativen Gruppe.",
-            "Die genaue Vorgabe steht meist in der Satzung, Geschäftsordnung oder im geltenden Recht. Sie kann eine feste Zahl, einen Prozentsatz oder eine Mehrheit verlangen. Prüfe vor der Einladung immer die für deine Organisation geltende Regel. In Deutschland schreibt das BGB für die Mitgliederversammlung eines Vereins keine Mindestanwesenheit vor: Es entscheidet die Mehrheit der abgegebenen Stimmen ([§ 32 BGB](https://www.gesetze-im-internet.de/bgb/__32.html)), und die Satzung kann davon abweichen, etwa mit einem Quorum (§ 40 BGB)."
+            "Das Quorum ist die Mindestanwesenheit, die erforderlich ist, damit eine Versammlung wirksam Beschlüsse fassen kann. Die Regel schützt die gesamte Mitgliedschaft vor Entscheidungen einer zu kleinen, nicht repräsentativen Gruppe. In Satzungen steht dafür meist das Wort Beschlussfähigkeit.",
+            "Die genaue Vorgabe steht meist in der Satzung, Geschäftsordnung oder im geltenden Recht. Sie kann eine feste Zahl, einen Prozentsatz oder eine Mehrheit verlangen. Prüfe vor der Einladung immer die für deine Organisation geltende Regel. Für Unternehmen, Genossenschaften und Wohnungseigentümergemeinschaften gelten eigene Gesetze mit anderen Vorgaben."
           ]
         },
         {
           "heading": "Arten von Quorum",
           "paragraphs": [
             "Das Quorum, mit dem eine Versammlung beginnen darf, und die Mehrheit, mit der sie einen Beschluss fasst, sind zwei verschiedene Prüfungen. Das Quorum ist die Mindestanwesenheit, ohne die die Versammlung nicht beschlussfähig ist. Die Mehrheit ist die Zustimmung, die ein Antrag nach Eröffnung der Versammlung braucht.",
-            "Beschlüsse brauchen meist eine von drei Mehrheiten. Die einfache Mehrheit verlangt mehr Ja- als Nein-Stimmen: Bei {{votes_for}} Ja-Stimmen, {{votes_against}} Nein-Stimmen und {{abstentions}} Enthaltungen ist der Antrag angenommen. Die absolute Mehrheit verlangt mehr als die Hälfte einer festen Bezugsgröße, etwa aller stimmberechtigten Mitglieder: Bei {{eligible}} Mitgliedern sind das {{majority}} Ja-Stimmen. Die qualifizierte Mehrheit ist ein höherer Anteil, oft zwei Drittel, etwa für Satzungsänderungen: Zwei Drittel von {{eligible}} sind {{two_thirds}}.",
-            "Viele Satzungen sehen außerdem eine erste und eine zweite Einberufung vor. Die zweite Einberufung ist eine Ersatzversammlung, die mit einem niedrigeren Quorum beginnen darf, wenn die erste nicht beschlussfähig war. Zum Beispiel kann die erste Einberufung mehr als die Hälfte der Mitglieder verlangen ({{majority}} von {{eligible}}) und die zweite ein Fünftel ({{fifth}}) oder gar kein Minimum. Das gilt nur, wenn deine Satzung es vorsieht."
+            "Die Mehrheit kann einfach sein (mehr Ja- als Nein-Stimmen), absolut (mehr als die Hälfte einer festen Bezugsgröße, etwa aller stimmberechtigten Mitglieder) oder qualifiziert (ein höherer Anteil). Für Satzungsänderungen verlangt das BGB bei Vereinen drei Viertel der abgegebenen Stimmen, sofern die Satzung nichts anderes bestimmt ([§ 33 BGB](https://www.gesetze-im-internet.de/bgb/__33.html)).",
+            "Manche Satzungen sehen außerdem eine erste und eine zweite Einberufung vor. Die zweite Einberufung gilt einer Ersatzversammlung, die mit einem niedrigeren Quorum beginnen darf, wenn die erste Versammlung nicht beschlussfähig war. Zum Beispiel kann die erste Einberufung mehr als die Hälfte der Mitglieder verlangen ({{majority}} von {{eligible}}) und die zweite ein Fünftel ({{fifth}}) oder gar kein Minimum. Das gilt nur, wenn deine Satzung es vorsieht."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "So berechnest du das Quorum",
           "paragraphs": [
-            "Ermittle zuerst alle für diese Sitzung teilnahmeberechtigten Mitglieder. Wende dann die feste Zahl oder den Prozentsatz aus deinen Regeln an. Bei {{eligible}} Berechtigten und einem Quorum von 50 Prozent müssen mindestens {{half}} teilnehmen. 50 % von {{eligible}} sind {{half}}; mehr als die Hälfte (50 % + 1) sind {{majority}}. Prüfe, welche Formulierung deine Satzung verwendet.",
+            "Ermittle zuerst alle für diese Versammlung teilnahmeberechtigten Mitglieder. Wende dann die feste Zahl oder den Prozentsatz aus deinen Regeln an. Bei {{eligible}} Berechtigten bedeuten „50 Prozent“ oder „mindestens die Hälfte“ {{half}}, „mehr als die Hälfte“ (50 % + 1) dagegen {{majority}}. Prüfe, welche Formulierung deine Satzung verwendet. Bemisst sie das Quorum nach Stimmen oder Anteilen, beziehe den Prozentsatz auf diese Gesamtzahl und nicht auf die Zahl der Personen.",
             "Lege den Umgang mit Bruchteilen, freien Sitzen, ruhenden Mitgliedschaften und verspäteter Teilnahme fest. Improvisiere diese Entscheidungen nicht während der Sitzung. Hole qualifizierten Rat ein, wenn die Regel vor Beginn unklar ist."
           ]
         },
@@ -764,7 +764,8 @@
           "heading": "Wer zum Quorum zählt",
           "paragraphs": [
             "Anwesenheit und Zahl der Stimmzettel sind nicht immer gleich. Ein Mitglied kann teilnehmen und sich enthalten. Vollmachten zählen je nach Organisation unterschiedlich. Manche Regeln betrachten Online-Teilnehmende als anwesend, andere verlangen eine bestimmte Teilnahmeform.",
-            "Erfasse jede Kategorie getrennt: alle Berechtigten, bestätigte Anwesenheit, Vollmachten, Enthaltungen und abgegebene Stimmen. So lässt sich der abschließende Quorumsnachweis leichter prüfen."
+            "Erfasse jede Kategorie getrennt: alle Berechtigten, bestätigte Anwesenheit, Vollmachten, Enthaltungen und abgegebene Stimmen. So lässt sich der abschließende Quorumsnachweis leichter prüfen.",
+            "Kläre auch, wann das Quorum geprüft wird. Manche Regeln verlangen es nur zu Beginn der Versammlung, andere vor jeder Abstimmung. Gehen Mitglieder früher, entscheidet diese Regel darüber, ob spätere Beschlüsse gültig sind."
           ]
         },
         {
@@ -867,10 +868,12 @@
       "fixed_label": "Erforderliche Mitgliederzahl",
       "percent_label": "Erforderlicher Prozentsatz",
       "present_label": "Anwesende oder vertretene Mitglieder",
-      "quick_answer": "Es gibt keinen einheitlichen Prozentsatz: Die meisten Satzungen legen das Quorum auf mehr als die Hälfte der teilnahmeberechtigten Mitglieder fest, große Mitgliederorganisationen nutzen oft ein Drittel, ein Viertel, 10 % oder eine feste Zahl.",
+      "quick_answer": "Es gibt keinen einheitlichen Prozentsatz: Ihn legt die Satzung fest. Verlangt sie ein Quorum, ist es oft die Hälfte oder mehr als die Hälfte der teilnahmeberechtigten Mitglieder, in großen Organisationen ein Drittel, ein Viertel oder 10 %. In Deutschland schreibt das BGB für die Mitgliederversammlung eines Vereins keine Mindestanwesenheit vor: Es entscheidet die Mehrheit der abgegebenen Stimmen ([§ 32 BGB](https://www.gesetze-im-internet.de/bgb/__32.html)). Die Satzung kann davon abweichen, etwa mit einem Quorum ([§ 40 BGB](https://www.gesetze-im-internet.de/bgb/__40.html)).",
       "quick_fixed": "Manche Satzungen legen stattdessen eine feste Zahl fest, zum Beispiel {{required}} Mitglieder, unabhängig von der Gesamtzahl der Mitglieder.",
-      "quick_row_fifth": "Ein Fünftel, häufig bei einer zweiten Einberufung",
+      "quick_row_fifth": "Ein Fünftel",
       "quick_row_fifth_formula": "Teilnahmeberechtigte Mitglieder geteilt durch 5, aufgerundet",
+      "quick_row_half": "Mindestens die Hälfte",
+      "quick_row_half_formula": "Teilnahmeberechtigte Mitglieder geteilt durch 2, aufgerundet",
       "quick_row_majority": "Mehr als die Hälfte",
       "quick_row_majority_formula": "Die Hälfte der teilnahmeberechtigten Mitglieder, abgerundet, plus eins",
       "quick_row_quarter": "Ein Viertel",
@@ -880,7 +883,7 @@
       "quick_table_formula": "Berechnung",
       "quick_table_result": "Bei {{eligible}} teilnahmeberechtigten Mitgliedern",
       "quick_table_rule": "Regel",
-      "quick_title": "Wie viel Prozent sind ein Quorum?",
+      "quick_title": "Wie viel Prozent braucht man für die Beschlussfähigkeit?",
       "result_invalid": "Prüfe die markierten Felder, um das Ergebnis zu sehen.",
       "result_met": "Quorum erreicht. Anwesend oder vertreten: {{present}}.",
       "result_missing": "Quorum nicht erreicht. Noch fehlende Mitglieder: {{missing}}.",
@@ -931,8 +934,8 @@
       },
       "quorum_meaning_for_online_voting": {
         "category": "Leitfaden",
-        "description": "Was Quorum bedeutet und wie du es für Online- oder Hybridabstimmungen berechnest und dokumentierst.",
-        "title": "Quorum bei Online-Abstimmungen"
+        "description": "Was Quorum bedeutet, welcher Prozentsatz gilt und ein Rechner für die nötige Zahl an Mitgliedern.",
+        "title": "Quorum: Bedeutung, Prozentsatz und Rechner"
       },
       "verifiable_voting_explained": {
         "category": "Erklärung",
@@ -4228,7 +4231,7 @@
         "title": "So führst du eine rechtlich gültige Online-Hauptversammlung durch | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Das Quorum ist die Mindestanwesenheit, die eine Versammlung für gültige Beschlüsse braucht. Wie du es berechnest, welcher Prozentsatz gilt und wer zählt, auch bei Online-Abstimmungen.",
+        "description": "Das Quorum ist die Mindestanwesenheit für gültige Beschlüsse. Welcher Prozentsatz gilt, wie du es berechnest und wer mitzählt, auch bei Online-Abstimmungen.",
         "title": "Quorum: Bedeutung, Prozentsatz und Rechner | Vocdoni"
       },
       "verifiable_voting_explained": {

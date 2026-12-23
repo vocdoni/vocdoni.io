@@ -12,7 +12,7 @@ describe('learn guides', () => {
   it('dates the quorum guide and no unknown guide', () => {
     expect(getLearnGuideDates('quorum-meaning-for-online-voting')).toEqual({
       published: '2026-08-26',
-      modified: '2026-12-14',
+      modified: '2026-12-23',
     })
     expect(getLearnGuideDates('unknown')).toBeUndefined()
   })

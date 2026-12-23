@@ -700,8 +700,8 @@
       "eyebrow": "Mode d’emploi",
       "faq": [
         {
-          "answer": "Il n'existe pas de pourcentage unique. La plupart des statuts fixent le quorum à plus de la moitié des membres habilités, et les grandes organisations de membres utilisent souvent un tiers, un quart, 10 % ou un nombre fixe. Avec {{eligible}} membres habilités, plus de la moitié, c'est {{majority}}, un tiers {{third}}, un quart {{quarter}} et un cinquième {{fifth}}. Ce sont les statuts, le règlement ou la loi locale qui fixent l'exigence.",
-          "question": "Quel pourcentage constitue un quorum ?"
+          "answer": "Oui, sauf si la loi qui vous concerne impose un minimum plus élevé. Les statuts peuvent prévoir un tiers, un quart, 10 % ou un nombre fixe. Avec {{eligible}} membres habilités, un tiers, c'est {{third}}, un quart {{quarter}} et un cinquième {{fifth}}. Un quorum bas facilite la tenue de la réunion, mais laisse moins de personnes décider pour tous.",
+          "question": "Le quorum peut-il être inférieur à la moitié des membres ?"
         },
         {
           "question": "Comment calcule-t-on le quorum ?",
@@ -724,7 +724,7 @@
           "answer": "Cela signifie que moins de membres habilités sont présents ou représentés que ne l'exigent vos règles : l'assemblée ne peut donc pas prendre de décisions valables. Avec {{eligible}} membres habilités et une règle de plus de la moitié, {{half}} présents, c'est un défaut de quorum, et {{majority}} suffisent."
         },
         {
-          "answer": "Ne prenez aucune décision exigeant un quorum. Notez le manque, puis appliquez les règles d'ajournement ou de nouvelle convocation.",
+          "answer": "L'assemblée ne peut pas prendre valablement les décisions qui exigent un quorum, et celles qu'elle prendrait peuvent être contestées. Notez le défaut de quorum au procès-verbal, suivez vos règles d'ajournement ou de nouvelle convocation et envoyez une nouvelle convocation si elles l'exigent.",
           "question": "Que se passe-t-il sans quorum ?"
         }
       ],
@@ -735,15 +735,15 @@
           "heading": "Définition du quorum",
           "paragraphs": [
             "Le quorum est la présence minimale nécessaire avant de traiter des affaires officielles. Il protège les membres contre les décisions d'un groupe trop petit.",
-            "La règle vient généralement des statuts, du règlement ou de la loi. Vérifiez-la avant d'envoyer la convocation. En France, pour une association loi 1901, ce sont les statuts ou le règlement intérieur qui fixent les conditions de convocation, de vote et de quorum de l'assemblée générale ([Service-Public.fr](https://www.service-public.gouv.fr/associations/vosdroits/F1121))."
+            "La règle vient généralement des statuts, du règlement ou de la loi. Vérifiez-la avant d'envoyer la convocation. Les sociétés, les coopératives et les copropriétés relèvent de leurs propres textes, avec d'autres chiffres."
           ]
         },
         {
           "heading": "Types de quorum",
           "paragraphs": [
             "Le quorum pour ouvrir une réunion et la majorité pour prendre une décision sont deux contrôles différents. Le premier est la présence minimale pour que la réunion puisse commencer. La seconde est le soutien dont une proposition a besoin pour être adoptée une fois la séance ouverte.",
-            "Les décisions exigent généralement l'une de trois majorités. La majorité simple demande plus de voix pour que contre : avec {{votes_for}} voix pour, {{votes_against}} contre et {{abstentions}} abstentions, la proposition est adoptée. La majorité absolue demande plus de la moitié d'une base fixe, par exemple tous les membres habilités : avec {{eligible}} membres, cela fait {{majority}} voix pour. La majorité qualifiée est une proportion plus élevée, souvent les deux tiers, réservée à des décisions comme la modification des statuts : les deux tiers de {{eligible}}, c'est {{two_thirds}}.",
-            "De nombreux statuts prévoient aussi une première et une seconde convocation. Si le quorum n'est pas atteint à la première, l'assemblée peut se réunir sur seconde convocation avec un quorum plus bas, voire sans minimum. Par exemple, la première peut exiger plus de la moitié des membres ({{majority}} sur {{eligible}}) et la seconde un cinquième ({{fifth}}). Cela ne s'applique que si vos règles le prévoient."
+            "La majorité peut être simple (plus de voix pour que contre), absolue (plus de la moitié d'une base fixe, par exemple tous les membres habilités) ou qualifiée (une proportion plus élevée, souvent les deux tiers, pour des décisions comme la modification des statuts).",
+            "Certains statuts prévoient aussi une première et une seconde convocation. Si le quorum n'est pas atteint à la première, l'assemblée peut se réunir sur seconde convocation avec un quorum plus bas, voire sans minimum. Par exemple, la première peut exiger plus de la moitié des membres ({{majority}} sur {{eligible}}) et la seconde un cinquième ({{fifth}}). Cela ne s'applique que si vos règles le prévoient."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "Comment calculer le quorum",
           "paragraphs": [
-            "Identifiez les membres habilités, puis appliquez le nombre ou pourcentage prévu. Avec {{eligible}} membres et 50 %, au moins {{half}} doivent participer. 50 % de {{eligible}}, c'est {{half}} ; plus de la moitié (50 % + 1), c'est {{majority}}. Vérifiez la formulation de vos statuts.",
+            "Identifiez les membres habilités, puis appliquez le nombre ou le pourcentage prévu. Avec {{eligible}} membres, « 50 % » ou « au moins la moitié » donnent {{half}}, et « plus de la moitié » (50 % + 1) donne {{majority}}. Vérifiez la formulation de vos statuts. S'ils calculent le quorum en voix ou en parts, appliquez le pourcentage à ce total et non au nombre de personnes.",
             "Définissez le traitement des fractions, sièges vacants, suspensions et arrivées tardives. Demandez un conseil qualifié si la règle reste ambiguë."
           ]
         },
@@ -764,7 +764,8 @@
           "heading": "Qui compte pour le quorum",
           "paragraphs": [
             "Présence et bulletins ne coïncident pas toujours. Abstentions, procurations et participation à distance dépendent de vos règles.",
-            "Enregistrez séparément membres habilités, présence, procurations, abstentions et votes. Le contrôle final sera plus simple."
+            "Enregistrez séparément membres habilités, présence, procurations, abstentions et votes. Le contrôle final sera plus simple.",
+            "Vérifiez aussi à quel moment le quorum est contrôlé. Certaines règles l'exigent seulement à l'ouverture de la réunion, d'autres avant chaque vote. Si des membres partent plus tôt, c'est cette règle qui détermine si les décisions suivantes sont valables."
           ]
         },
         {
@@ -867,20 +868,22 @@
       "fixed_label": "Nombre de membres requis",
       "percent_label": "Pourcentage requis",
       "present_label": "Membres présents ou représentés",
-      "quick_answer": "Il n'existe pas de pourcentage unique : la plupart des statuts fixent le quorum à plus de la moitié des membres habilités, et les grandes organisations de membres utilisent souvent un tiers, un quart, 10 % ou un nombre fixe.",
+      "quick_answer": "Il n'existe pas de pourcentage unique : il dépend des statuts. C'est souvent la moitié ou plus de la moitié des membres habilités, et un tiers, un quart ou 10 % dans les grandes organisations. En France, une association loi 1901 fixe elle-même les conditions de convocation, de vote et de quorum de son assemblée générale, dans ses statuts ou son règlement intérieur ([Service-Public.fr](https://www.service-public.gouv.fr/associations/vosdroits/F1121)).",
       "quick_fixed": "Certains statuts prévoient plutôt un nombre fixe, par exemple {{required}} membres, quel que soit l'effectif total.",
-      "quick_row_fifth": "Un cinquième, fréquent sur seconde convocation",
-      "quick_row_fifth_formula": "Membres habilités divisés par 5, arrondi au supérieur",
+      "quick_row_fifth": "Un cinquième",
+      "quick_row_fifth_formula": "Nombre de membres habilités divisé par 5, arrondi au supérieur",
+      "quick_row_half": "Au moins la moitié",
+      "quick_row_half_formula": "Nombre de membres habilités divisé par 2, arrondi au supérieur",
       "quick_row_majority": "Plus de la moitié",
       "quick_row_majority_formula": "La moitié des membres habilités, arrondie à l'inférieur, plus un",
       "quick_row_quarter": "Un quart",
-      "quick_row_quarter_formula": "Membres habilités divisés par 4, arrondi au supérieur",
+      "quick_row_quarter_formula": "Nombre de membres habilités divisé par 4, arrondi au supérieur",
       "quick_row_third": "Un tiers",
-      "quick_row_third_formula": "Membres habilités divisés par 3, arrondi au supérieur",
+      "quick_row_third_formula": "Nombre de membres habilités divisé par 3, arrondi au supérieur",
       "quick_table_formula": "Calcul",
       "quick_table_result": "Avec {{eligible}} membres habilités",
       "quick_table_rule": "Règle",
-      "quick_title": "Quel pourcentage pour un quorum ?",
+      "quick_title": "Quel pourcentage faut-il pour le quorum ?",
       "result_invalid": "Vérifiez les champs signalés pour voir le résultat.",
       "result_met": "Quorum atteint. Présents ou représentés : {{present}}.",
       "result_missing": "Quorum non atteint. Membres manquants : {{missing}}.",
@@ -931,8 +934,8 @@
       },
       "quorum_meaning_for_online_voting": {
         "category": "Mode d’emploi",
-        "description": "Définition, calcul et documentation du quorum pour les votes en ligne ou hybrides.",
-        "title": "Le quorum dans le vote en ligne"
+        "description": "Ce que signifie le quorum, quel pourcentage s'applique et un calculateur pour savoir combien de membres il vous faut.",
+        "title": "Quorum : définition, pourcentage et calculateur"
       },
       "verifiable_voting_explained": {
         "category": "Explication",
@@ -4228,7 +4231,7 @@
         "title": "Comment organiser une assemblée générale légalement valide en ligne | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Le quorum est la présence minimale dont une réunion a besoin pour prendre des décisions valables. Comment le calculer, quel pourcentage s'applique et qui compte, y compris pour les votes en ligne.",
+        "description": "Le quorum est la présence minimale pour décider valablement en réunion. Quel pourcentage s'applique, comment le calculer et qui est compté, y compris en ligne.",
         "title": "Quorum : définition, pourcentage et calculateur | Vocdoni"
       },
       "verifiable_voting_explained": {

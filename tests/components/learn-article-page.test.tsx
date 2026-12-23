@@ -60,7 +60,7 @@ describe('Learn article related guides', () => {
     const html = renderToStaticMarkup(<LearnHub />)
 
     expect(html).toContain('/learn/quorum-meaning-for-online-voting')
-    expect(html).toContain('Quorum meaning for online voting')
+    expect(html).toContain('Quorum: meaning, percentage and calculator')
   })
 
   it('has complete quorum guide content and metadata in every supported locale', () => {
@@ -138,7 +138,7 @@ describe('Learn article related guides', () => {
   it('shows the update date of a dated guide', () => {
     const html = renderToStaticMarkup(<ArticlePage content={content} currentGuide='quorum_meaning_for_online_voting' />)
 
-    expect(html).toContain('<time dateTime="2026-12-14">')
+    expect(html).toContain('<time dateTime="2026-12-23">')
   })
 
   it('renders markdown links in section paragraphs as localized links', () => {

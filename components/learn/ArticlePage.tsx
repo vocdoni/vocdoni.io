@@ -135,7 +135,7 @@ export function ArticlePage({ content, currentGuide, ctaHref = '/solutions', too
     ),
     quorum_meaning_for_online_voting: t(
       'learn_index.cards.quorum_meaning_for_online_voting.title',
-      'Quorum meaning for online voting'
+      'Quorum: meaning, percentage and calculator'
     ),
     verifiable_voting_explained: t(
       'learn_index.cards.verifiable_voting_explained.title',

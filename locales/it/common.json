@@ -700,8 +700,8 @@
       "eyebrow": "Guida",
       "faq": [
         {
-          "answer": "Non esiste una percentuale unica. La maggior parte degli statuti fissa il quorum a più della metà degli aventi diritto, e le organizzazioni con molti soci usano spesso un terzo, un quarto, il 10% o un numero fisso. Con {{eligible}} aventi diritto, più della metà sono {{majority}}, un terzo {{third}}, un quarto {{quarter}} e un quinto {{fifth}}. Sono lo statuto, il regolamento o la legge locale a fissare il requisito.",
-          "question": "Quale percentuale costituisce il quorum?"
+          "answer": "Sì, se la legge applicabile non impone un minimo più alto. Per le associazioni riconosciute il Codice civile chiede la presenza di almeno la metà degli associati in prima convocazione e nessun minimo in seconda. Nelle associazioni non riconosciute decide lo statuto, che può fissare un terzo, un quarto, il 10% o un numero fisso. Con {{eligible}} aventi diritto, un terzo è {{third}}, un quarto {{quarter}} e un quinto {{fifth}}. Un quorum basso rende più facile tenere la riunione, ma lascia che meno persone decidano per tutti.",
+          "question": "Il quorum può essere inferiore alla metà dei soci?"
         },
         {
           "question": "Come si calcola il quorum?",
@@ -724,7 +724,7 @@
           "answer": "Significa che i soci aventi diritto presenti o rappresentati sono meno di quanti ne richiedono le tue regole, quindi l'assemblea non può prendere decisioni valide. Con {{eligible}} aventi diritto e una regola di più della metà, {{half}} presenti non bastano, {{majority}} sì."
         },
         {
-          "answer": "Non approvare decisioni che richiedono il quorum. Registra la carenza e segui le regole per rinvio o nuova convocazione.",
+          "answer": "L'assemblea non può prendere validamente le decisioni che richiedono il quorum, e quelle prese comunque si possono impugnare. Annota la mancanza a verbale, segui le regole per il rinvio o la nuova convocazione e invia un nuovo avviso se serve.",
           "question": "Cosa accade senza quorum?"
         }
       ],
@@ -735,14 +735,14 @@
           "heading": "Cosa significa quorum",
           "paragraphs": [
             "Il quorum è la presenza minima necessaria per trattare questioni ufficiali. Protegge i soci dalle decisioni di un gruppo troppo piccolo.",
-            "Il requisito deriva di solito da statuto, regolamento o legge. Verifica sempre la regola prima della convocazione. In Italia, per le associazioni riconosciute, il Codice civile richiede la presenza di almeno la metà degli associati e la maggioranza dei voti, mentre in seconda convocazione la deliberazione è valida qualunque sia il numero degli intervenuti ([art. 21 c.c.](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art21))."
+            "Il requisito deriva di solito da statuto, regolamento o legge. Verifica sempre la regola prima della convocazione. Società, cooperative e condomini hanno norme proprie, con altre cifre."
           ]
         },
         {
           "heading": "Tipi di quorum",
           "paragraphs": [
             "Il quorum costitutivo, per aprire la riunione, e il quorum deliberativo, per approvare una decisione, sono due verifiche diverse. Il primo è la presenza minima perché l'assemblea possa iniziare. Il secondo è il consenso che una proposta deve ottenere, una volta aperta la seduta, per essere approvata.",
-            "Le decisioni richiedono di solito una di tre maggioranze. La maggioranza semplice chiede più voti favorevoli che contrari: con {{votes_for}} favorevoli, {{votes_against}} contrari e {{abstentions}} astenuti, la proposta passa. La maggioranza assoluta chiede più della metà di una base fissa, per esempio tutti i soci aventi diritto: con {{eligible}} soci, servono {{majority}} voti favorevoli. La maggioranza qualificata è una quota più alta, spesso due terzi, riservata a decisioni come la modifica dello statuto: due terzi di {{eligible}} sono {{two_thirds}}.",
+            "Il quorum deliberativo è una maggioranza: semplice (più voti favorevoli che contrari), assoluta (più della metà di una base fissa, per esempio tutti i soci aventi diritto) o qualificata (una quota più alta). Per modificare lo statuto di un'associazione riconosciuta, se lo statuto non dispone altro, servono la presenza di almeno tre quarti degli associati e il voto favorevole della maggioranza dei presenti ([art. 21 c.c.](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art21)).",
             "Molti statuti prevedono anche una prima e una seconda convocazione. Se in prima convocazione manca il quorum, l'assemblea può riunirsi in seconda convocazione con un quorum più basso o senza alcun minimo. Per esempio, la prima può richiedere più della metà dei soci ({{majority}} su {{eligible}}) e la seconda un quinto ({{fifth}}). Vale solo se le tue regole lo prevedono."
           ]
         },
@@ -756,7 +756,7 @@
         {
           "heading": "Come calcolare il quorum",
           "paragraphs": [
-            "Individua gli aventi diritto e applica il numero o la percentuale prevista. Con {{eligible}} aventi diritto e il 50%, devono partecipare almeno {{half}}. Il 50% di {{eligible}} è {{half}}; più della metà (50% + 1) è {{majority}}. Controlla quale formula usa il tuo statuto.",
+            "Individua gli aventi diritto e applica il numero o la percentuale prevista. Con {{eligible}} aventi diritto, «il 50%» o «almeno la metà» equivalgono a {{half}}, mentre «più della metà» (50% + 1) equivale a {{majority}}. Controlla quale formula usa il tuo statuto. Se misura il quorum in voti o in quote, applica la percentuale a quel totale e non al numero di persone.",
             "Definisci frazioni, posti vacanti, sospensioni e ritardi. Non improvvisare. Chiedi assistenza qualificata se la regola non è chiara."
           ]
         },
@@ -764,7 +764,8 @@
           "heading": "Chi conta per il quorum",
           "paragraphs": [
             "Presenza e schede non sempre coincidono. Astensioni, deleghe e partecipazione remota dipendono dalle regole.",
-            "Registra separatamente aventi diritto, presenti, deleghe, astensioni e voti espressi per facilitare il controllo."
+            "Registra separatamente aventi diritto, presenti, deleghe, astensioni e voti espressi per facilitare il controllo.",
+            "Verifica anche quando si controlla il quorum. Alcune regole lo richiedono solo all'apertura della riunione, altre prima di ogni votazione. Se qualche socio va via prima, è questa regola a stabilire se le decisioni successive sono valide."
           ]
         },
         {
@@ -867,20 +868,22 @@
       "fixed_label": "Numero di soci richiesto",
       "percent_label": "Percentuale richiesta",
       "present_label": "Soci presenti o rappresentati",
-      "quick_answer": "Non esiste una percentuale unica: la maggior parte degli statuti fissa il quorum a più della metà degli aventi diritto, e le organizzazioni con molti soci usano spesso un terzo, un quarto, il 10% o un numero fisso.",
+      "quick_answer": "Non esiste una percentuale unica: la fissa lo statuto. Spesso è la metà o più della metà degli aventi diritto, e un terzo, un quarto o il 10% nelle organizzazioni con molti soci. In Italia, per le associazioni riconosciute, il Codice civile richiede la presenza di almeno la metà degli associati e la maggioranza dei voti, mentre in seconda convocazione la deliberazione è valida qualunque sia il numero degli intervenuti ([art. 21 c.c.](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art21)).",
       "quick_fixed": "Alcuni statuti usano invece un numero fisso, per esempio {{required}} soci, qualunque sia il totale dei soci.",
-      "quick_row_fifth": "Un quinto, frequente in seconda convocazione",
-      "quick_row_fifth_formula": "Aventi diritto diviso 5, arrotondato per eccesso",
+      "quick_row_fifth": "Un quinto",
+      "quick_row_fifth_formula": "Numero di aventi diritto diviso 5, arrotondato per eccesso",
+      "quick_row_half": "Almeno la metà",
+      "quick_row_half_formula": "Numero di aventi diritto diviso 2, arrotondato per eccesso",
       "quick_row_majority": "Più della metà",
       "quick_row_majority_formula": "La metà degli aventi diritto, arrotondata per difetto, più uno",
       "quick_row_quarter": "Un quarto",
-      "quick_row_quarter_formula": "Aventi diritto diviso 4, arrotondato per eccesso",
+      "quick_row_quarter_formula": "Numero di aventi diritto diviso 4, arrotondato per eccesso",
       "quick_row_third": "Un terzo",
-      "quick_row_third_formula": "Aventi diritto diviso 3, arrotondato per eccesso",
+      "quick_row_third_formula": "Numero di aventi diritto diviso 3, arrotondato per eccesso",
       "quick_table_formula": "Calcolo",
       "quick_table_result": "Con {{eligible}} aventi diritto",
       "quick_table_rule": "Regola",
-      "quick_title": "Qual è la percentuale del quorum?",
+      "quick_title": "Che percentuale serve per il quorum?",
       "result_invalid": "Controlla i campi evidenziati per vedere il risultato.",
       "result_met": "Quorum raggiunto. Presenti o rappresentati: {{present}}.",
       "result_missing": "Quorum non raggiunto. Soci ancora necessari: {{missing}}.",
@@ -931,8 +934,8 @@
       },
       "quorum_meaning_for_online_voting": {
         "category": "Guida",
-        "description": "Significato, calcolo e documentazione del quorum per votazioni online o ibride.",
-        "title": "Il quorum nel voto online"
+        "description": "Cosa significa quorum, quale percentuale si applica e un calcolatore per sapere quanti soci servono.",
+        "title": "Quorum: significato, percentuale e calcolatore"
       },
       "verifiable_voting_explained": {
         "category": "Spiegazione",
@@ -4223,7 +4226,7 @@
         "title": "Come gestire un'AGM online valida dal punto di vista legale | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Il quorum è la presenza minima di cui una riunione ha bisogno per prendere decisioni valide. Come calcolarlo, quale percentuale si applica e chi viene conteggiato, anche nelle votazioni online.",
+        "description": "Il quorum è la presenza minima perché una riunione prenda decisioni valide. Quale percentuale si applica, come calcolarlo e chi viene conteggiato, anche online.",
         "title": "Quorum: significato, percentuale e calcolatore | Vocdoni"
       },
       "verifiable_voting_explained": {

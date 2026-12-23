@@ -700,8 +700,8 @@
       "eyebrow": "Guide",
       "faq": [
         {
-          "answer": "There is no single percentage. Most bylaws set quorum at more than half of the eligible members, and large membership bodies often use one third, one quarter, 10% or a fixed number. With {{eligible}} eligible members, more than half is {{majority}}, one third is {{third}}, one quarter is {{quarter}} and one fifth is {{fifth}}. Your bylaws, charter, meeting rules or local law set the requirement.",
-          "question": "What percentage is a quorum?"
+          "answer": "Yes, unless the law that applies to you sets a higher minimum. Bylaws can ask for a third, a quarter, 10% or a fixed number. With {{eligible}} eligible members, one third is {{third}}, one quarter is {{quarter}} and one fifth is {{fifth}}. A low quorum makes meetings easier to hold, but it lets fewer people decide for everyone.",
+          "question": "Can a quorum be less than half of the members?"
         },
         {
           "question": "How do you calculate quorum?",
@@ -724,7 +724,7 @@
           "answer": "It means fewer eligible members are present or represented than your rules require, so the meeting cannot take valid decisions. With {{eligible}} eligible members and a more-than-half rule, {{half}} present is a lack of quorum and {{majority}} is enough."
         },
         {
-          "answer": "Do not pass official decisions that require a quorum. Record the shortfall, follow your rules for adjournment or reconvening, and give any required new notice.",
+          "answer": "The meeting cannot validly take the decisions that need a quorum, and any it takes can be challenged. Record the shortfall in the minutes, follow your rules for adjourning or reconvening, and give any new notice they require.",
           "question": "What happens if there is no quorum?"
         }
       ],
@@ -735,15 +735,15 @@
           "heading": "What quorum means",
           "paragraphs": [
             "Quorum means the minimum attendance required before a meeting can conduct official business. The rule protects the wider membership from decisions made by a group that is too small to represent it.",
-            "The exact requirement usually comes from an organization's bylaws, charter, meeting rules, or applicable law. It may use a fixed number, a percentage, or a majority. Always check the rule that governs your organization before issuing the meeting notice. Where the bylaws say nothing, many organizations follow [Robert's Rules of Order](https://www.gutenberg.org/ebooks/9097), which is not law but sets the quorum at a majority of all the members unless a special rule says otherwise."
+            "The exact requirement usually comes from an organization's bylaws, charter, meeting rules, or applicable law. It may use a fixed number, a percentage, or a majority. Always check the rule that governs your organization before issuing the meeting notice. Companies, cooperatives and condominiums usually have their own statute, with different figures. If your bylaws adopt [Robert's Rules of Order](https://www.gutenberg.org/ebooks/9097), the default is a majority of all the members, although its early editions already noted that permanent societies usually set a much smaller number."
           ]
         },
         {
           "heading": "Types of quorum",
           "paragraphs": [
-            "Quorum to open a meeting and quorum to take a decision are different tests. The first is the attendance a meeting needs before it can start. The second is the support a proposal needs to pass once the meeting is open, which many rules call a voting majority.",
-            "Decisions usually need one of three majorities. A simple majority means more votes in favor than against: with {{votes_for}} in favor, {{votes_against}} against and {{abstentions}} abstentions, the motion passes. An absolute majority means more than half of a fixed base, such as all eligible members: with {{eligible}} eligible members, that is {{majority}} votes in favor. A qualified majority is a higher share, often two thirds, kept for decisions such as amending the bylaws: two thirds of {{eligible}} is {{two_thirds}}.",
-            "Many bylaws also set a first and a second call. A second call is a fallback session, usually announced in the same notice for half an hour or an hour later, that can open with a lower quorum if the first one does not reach it. For example, a first call may need more than half of the members ({{majority}} of {{eligible}}) and a second call one fifth ({{fifth}}) or no minimum at all. It only applies when your rules provide for it."
+            "Strictly speaking, quorum is about attendance: how many members a meeting needs before it can start. Some bylaws also speak of a voting quorum, the support a proposal needs to pass once the meeting is open. That second test is a majority, not a quorum.",
+            "The majority can be simple (more votes in favor than against), absolute (more than half of a fixed base, such as all eligible members) or qualified (a higher share, often two thirds, for decisions such as amending the bylaws).",
+            "Some bylaws also set a first and a second call. A second call is a fallback session, usually announced in the same notice for half an hour or an hour later, that can open with a lower quorum if the first one does not reach it. For example, a first call may need more than half of the members ({{majority}} of {{eligible}}) and a second call one fifth ({{fifth}}) or no minimum at all. It only applies when your rules provide for it."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "How to calculate quorum",
           "paragraphs": [
-            "First, identify the eligible membership for that meeting. Then apply the fixed number or percentage stated in your rules. If {{eligible}} members are eligible and the quorum is 50 percent, at least {{half}} must attend. 50% of {{eligible}} is {{half}}; more than half (50% + 1) is {{majority}}. Check which wording your bylaws use.",
+            "First, identify the eligible membership for that meeting. Then apply the fixed number or percentage stated in your rules. With {{eligible}} eligible members, \"50 percent\" or \"at least half\" means {{half}}, and \"more than half\" (50% + 1) means {{majority}}. Check which wording your bylaws use. If they measure quorum in votes or ownership shares, apply the percentage to that total, not to the number of people.",
             "Write down how you will handle fractions, vacancies, suspended memberships, and late arrivals. Do not improvise these choices during the meeting. If the rule is unclear, get qualified advice before the vote opens."
           ]
         },
@@ -764,7 +764,8 @@
           "heading": "Who counts toward quorum",
           "paragraphs": [
             "Attendance and ballot count are not always the same. A member may attend and abstain. A proxy may count under one organization's rules and not another's. Some rules count remote participants as present, while others require a specific form of participation.",
-            "Record each category separately. Keep the eligible-member total, confirmed attendance, proxies, abstentions, and ballots cast. This makes the final quorum record easier to review."
+            "Record each category separately. Keep the eligible-member total, confirmed attendance, proxies, abstentions, and ballots cast. This makes the final quorum record easier to review.",
+            "Check also when quorum is measured. Some rules test it only when the meeting opens, others before each vote. If members leave early, that rule decides whether the later decisions stand."
           ]
         },
         {
@@ -867,10 +868,12 @@
       "fixed_label": "Number of members required",
       "percent_label": "Percentage required",
       "present_label": "Members present or represented",
-      "quick_answer": "There is no single percentage: most bylaws set quorum at more than half of the eligible members, and large membership bodies often use one third, one quarter, 10% or a fixed number.",
+      "quick_answer": "There is no single percentage: your bylaws set it. It is often half or more than half of the eligible members, and a third, a quarter or 10% in large memberships. Where the bylaws say nothing, the law may set a default. In the UK, a company with more than one member needs two people at a general meeting ([Companies Act 2006, section 318](https://www.legislation.gov.uk/ukpga/2006/46/section/318)). In the US it depends on the state: Vermont asks nonprofits for 10% of the votes ([11B V.S.A. § 7.22](https://legislature.vermont.gov/statutes/section/11B/007/00007.22)).",
       "quick_fixed": "Some bylaws use a fixed number instead, for example {{required}} members, whatever the size of the membership.",
-      "quick_row_fifth": "One fifth, common on a second call",
+      "quick_row_fifth": "One fifth",
       "quick_row_fifth_formula": "Eligible members divided by 5, rounded up",
+      "quick_row_half": "At least half",
+      "quick_row_half_formula": "Eligible members divided by 2, rounded up",
       "quick_row_majority": "More than half",
       "quick_row_majority_formula": "Half of the eligible members, rounded down, plus one",
       "quick_row_quarter": "One quarter",
@@ -931,8 +934,8 @@
       },
       "quorum_meaning_for_online_voting": {
         "category": "Guide",
-        "description": "What quorum means, how to calculate it, and how to document it for online or hybrid votes.",
-        "title": "Quorum meaning for online voting"
+        "description": "What quorum means, what percentage applies, and a calculator to work out how many members you need.",
+        "title": "Quorum: meaning, percentage and calculator"
       },
       "verifiable_voting_explained": {
         "category": "Explainer",

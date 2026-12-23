@@ -700,8 +700,8 @@
       "eyebrow": "Gida",
       "faq": [
         {
-          "answer": "Ez dago ehuneko bakarrik. Estatutu gehienek eskubidedun bazkideen erdia baino gehiagotan ezartzen dute quoruma, eta bazkide asko dituzten erakundeek askotan heren bat, laurden bat, % 10 edo kopuru finko bat erabiltzen dute. {{eligible}} eskubidedun bazkiderekin, erdia baino gehiago {{majority}} dira, heren bat {{third}}, laurden bat {{quarter}} eta bosten bat {{fifth}}. Estatutuek, bilera-arauek edo tokiko legeak ezartzen dute baldintza.",
-          "question": "Zein ehunekok osatzen du quoruma?"
+          "answer": "Bai, dagokizun legeak gutxieneko kopuru handiagorik ezartzen ez badu. Estatutuek heren bat, laurden bat, % 10 edo kopuru finko bat eska dezakete. {{eligible}} eskubidedun bazkiderekin, heren bat {{third}} da, laurden bat {{quarter}} eta bosten bat {{fifth}}. Quorum txikiak bilera egitea errazten du, baina jende gutxiagok erabakitzen du guztien izenean.",
+          "question": "Quoruma bazkideen erdia baino txikiagoa izan daiteke?"
         },
         {
           "question": "Nola kalkulatzen da quoruma?",
@@ -724,8 +724,8 @@
           "answer": "Zure arauek eskatzen dituztenak baino eskubidedun bazkide gutxiago daudela bertan edo ordezkatuta, eta, beraz, bilerak ezin duela erabaki baliozkorik hartu. {{eligible}} eskubidedun bazkiderekin eta erdia baino gehiagoko arauarekin, {{half}} bertaratuta ez da nahikoa, eta {{majority}} bai."
         },
         {
-          "answer": "Ez onartu quoruma behar duten erabakirik. Erregistratu gabezia eta jarraitu atzeratzeko edo berriz deitzeko arauak.",
-          "question": "Zer gertatzen da quorumrik ez badago?"
+          "answer": "Bilerak ezin ditu baliozkotasunez hartu quoruma eskatzen duten erabakiak, eta hartzen dituenak inpugnatu egin daitezke. Jaso quorum-falta aktan, jarraitu atzeratzeko edo berriz deitzeko zure arauei eta bidali deialdi berria, behar izanez gero.",
+          "question": "Zer gertatzen da quorumik ez badago?"
         }
       ],
       "faq_title": "Ohiko galderak",
@@ -735,14 +735,14 @@
           "heading": "Quorumaren esanahia",
           "paragraphs": [
             "Quoruma gai ofizialak lantzeko behar den gutxieneko presentzia da. Bazkideak talde txikiegi batek hartutako erabakietatik babesten ditu.",
-            "Betekizuna estatutuetan, arauetan edo legean egon ohi da. Egiaztatu deialdia bidali aurretik. Euskadin, elkarteen estatutuek zehaztu behar dituzte batzar nagusia baliozko eratzeko baldintzak eta erabakiak hartzeko arauak ([Euskadiko Elkarteei buruzko 7/2007 Legea, 9. artikulua](https://www.boe.es/buscar/act.php?id=BOE-A-2011-16287#a9))."
+            "Betekizuna estatutuetan, arauetan edo legean egon ohi da. Egiaztatu deialdia bidali aurretik. Sozietateek, kooperatibek eta jabeen erkidegoek beren legeak dituzte, beste kopuru batzuekin."
           ]
         },
         {
           "heading": "Quorum motak",
           "paragraphs": [
-            "Bilera irekitzeko quoruma eta erabaki bat hartzeko quoruma ez dira gauza bera. Lehena bilera hasi ahal izateko gutxieneko asistentzia da. Bigarrena proposamen batek, saioa ireki ondoren, onartua izateko behar duen babesa da.",
-            "Erabakiek hiru gehiengoetako bat eskatu ohi dute. Gehiengo soilak aldeko boto gehiago eskatzen ditu kontrakoak baino: {{votes_for}} aldeko, {{votes_against}} kontrako eta {{abstentions}} abstentziorekin, proposamena onartzen da. Gehiengo osoak oinarri finko baten erdia baino gehiago eskatzen du, adibidez eskubidedun bazkide guztiena: {{eligible}} bazkiderekin, {{majority}} aldeko boto behar dira. Gehiengo kualifikatua proportzio handiagoa da, askotan bi heren, estatutuak aldatzea bezalako erabakietarako: {{eligible}} bazkideren bi herenak {{two_thirds}} dira.",
+            "Bertaratze-quoruma, edo eratze-quoruma, bilera hasi ahal izateko bertaratu behar den gutxieneko bazkide kopurua da. Bozketa-quoruma proposamen batek, saioa ireki ondoren, onartua izateko behar duen babesa da. Zentzu hertsian, lehena bakarrik da quoruma: bigarrena gehiengo bat da.",
+            "Gehiengo hori soila izan daiteke (aldeko boto gehiago kontrakoak baino), osoa (oinarri finko baten erdia baino gehiago, adibidez eskubidedun bazkide guztiena) edo kualifikatua (proportzio handiagoa, askotan bi heren, estatutuak aldatzea bezalako erabakietarako).",
             "Estatutu askok lehen eta bigarren deialdia ere ezartzen dituzte. Lehenengoan quorumik ez badago, batzarra bigarren deialdian egin daiteke, normalean ordu erdi edo ordubete geroago, quorum txikiagoarekin edo gutxienekorik gabe. Adibidez, lehenengoak bazkideen erdia baino gehiago eska dezake ({{eligible}} bazkidetik {{majority}}) eta bigarrenak bosten bat ({{fifth}}). Zure arauek aurreikusten badute bakarrik aplikatzen da."
           ]
         },
@@ -756,7 +756,7 @@
         {
           "heading": "Quoruma nola kalkulatu",
           "paragraphs": [
-            "Identifikatu eskubidedunak eta aplikatu arauetako kopurua edo ehunekoa. {{eligible}} eskubidedun eta % 50eko quoruma bada, gutxienez {{half}} behar dira. {{eligible}} eskubidedun badaude, % 50 {{half}} dira eta erdia baino gehiago (% 50 + 1) {{majority}}. Egiaztatu zure estatutuek zein formula erabiltzen duten.",
+            "Identifikatu eskubidedunak eta aplikatu arauetako kopurua edo ehunekoa. {{eligible}} eskubidedun bazkiderekin, «% 50» edo «gutxienez erdia» {{half}} dira, eta «erdia baino gehiago» (% 50 + 1) {{majority}}. Egiaztatu zure estatutuek zein formula erabiltzen duten. Quoruma bototan edo partaidetza-kuotetan neurtzen badute, aplikatu ehunekoa guztizko horri, ez pertsona kopuruari.",
             "Zehaztu zatikiak, hutsuneak, etendurak eta berandu iristen direnak. Ez inprobisatu. Eskatu aholkularitza araua argi ez badago."
           ]
         },
@@ -764,7 +764,8 @@
           "heading": "Nor sartzen da quorumean",
           "paragraphs": [
             "Presentzia eta boto kopurua ez datoz beti bat. Abstentzioak, ordezkaritzak eta urruneko parte-hartzea arauen araberakoak dira.",
-            "Erregistratu bereizita eskubidedunak, presentzia, ordezkaritzak, abstentzioak eta emandako botoak."
+            "Erregistratu bereizita eskubidedunak, presentzia, ordezkaritzak, abstentzioak eta emandako botoak.",
+            "Egiaztatu, halaber, noiz neurtzen den quoruma. Arau batzuek bilera irekitzean bakarrik eskatzen dute; beste batzuek, bozketa bakoitzaren aurretik. Bazkide batzuek lehenago alde egiten badute, arau horrek erabakitzen du ondorengo erabakiek balio duten ala ez."
           ]
         },
         {
@@ -867,10 +868,12 @@
       "fixed_label": "Beharrezko bazkide kopurua",
       "percent_label": "Beharrezko ehunekoa",
       "present_label": "Bertaratutako edo ordezkatutako bazkideak",
-      "quick_answer": "Ez dago ehuneko bakarrik: estatutu gehienek eskubidedun bazkideen erdia baino gehiagotan ezartzen dute quoruma, eta bazkide asko dituzten erakundeek askotan heren bat, laurden bat, % 10 edo kopuru finko bat erabiltzen dute.",
+      "quick_answer": "Ez dago ehuneko bakarrik: estatutuek ezartzen dute. Askotan eskubidedun bazkideen erdia edo erdia baino gehiago izaten da, eta heren bat, laurden bat edo % 10 bazkide asko dituzten erakundeetan. Euskadin, elkarteen estatutuek zehaztu behar dituzte batzar nagusia baliozkotasunez eratzeko baldintzak eta erabakiak hartzeko arauak ([Euskadiko Elkarteei buruzko 7/2007 Legea, 9. artikulua](https://www.boe.es/buscar/act.php?id=BOE-A-2011-16287#a9)). Estatu-mailako elkarteetan, estatutuek besterik esaten ez badute, bazkideen heren bat behar da ([1/2002 Lege Organikoa, 12. artikulua](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)).",
       "quick_fixed": "Estatutu batzuek kopuru finko bat erabiltzen dute horren ordez, adibidez {{required}} bazkide, bazkide guztien kopurua edozein dela ere.",
-      "quick_row_fifth": "Bosten bat, ohikoa bigarren deialdian",
+      "quick_row_fifth": "Bosten bat",
       "quick_row_fifth_formula": "Eskubidedun bazkideak zati 5, gora biribilduta",
+      "quick_row_half": "Gutxienez erdia",
+      "quick_row_half_formula": "Eskubidedun bazkideak zati 2, gora biribilduta",
       "quick_row_majority": "Erdia baino gehiago",
       "quick_row_majority_formula": "Eskubidedun bazkideen erdia, behera biribilduta, gehi bat",
       "quick_row_quarter": "Laurden bat",
@@ -880,7 +883,7 @@
       "quick_table_formula": "Kalkulua",
       "quick_table_result": "{{eligible}} eskubidedun bazkiderekin",
       "quick_table_rule": "Araua",
-      "quick_title": "Zer ehuneko da quoruma?",
+      "quick_title": "Zer ehuneko behar da quorumerako?",
       "result_invalid": "Begiratu markatutako eremuak emaitza ikusteko.",
       "result_met": "Quoruma lortu da. Bertan daudenak edo ordezkatuak: {{present}}.",
       "result_missing": "Quoruma ez da lortu. Falta diren bazkideak: {{missing}}.",
@@ -931,8 +934,8 @@
       },
       "quorum_meaning_for_online_voting": {
         "category": "Gida",
-        "description": "Quorumaren esanahia eta online edo bozketa hibridoetan nola kalkulatu eta dokumentatu.",
-        "title": "Quoruma online bozketan"
+        "description": "Quorumaren esanahia, zer ehuneko aplikatzen den eta zenbat bazkide behar dituzun jakiteko kalkulagailua.",
+        "title": "Quoruma: esanahia, ehunekoa eta kalkulagailua"
       },
       "verifiable_voting_explained": {
         "category": "Azalpena",
@@ -4248,7 +4251,7 @@
         "title": "Nola antolatu AGM legez baliozkoa online | Vocdoni"
       },
       "quorum_meaning_for_online_voting": {
-        "description": "Quoruma bilera batek erabaki baliozkoak hartzeko behar duen gutxieneko asistentzia da. Nola kalkulatu, zer ehuneko aplikatzen den eta nor zenbatzen den, baita online bozketetan ere.",
+        "description": "Quoruma bilera batek erabaki baliozkoak hartzeko behar duen gutxieneko asistentzia da. Zer ehuneko aplikatzen den, nola kalkulatu eta nor zenbatzen den.",
         "title": "Quoruma: esanahia, ehunekoa eta kalkulagailua | Vocdoni"
       },
       "verifiable_voting_explained": {

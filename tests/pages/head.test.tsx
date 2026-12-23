@@ -122,7 +122,7 @@ describe('Head meta tags', () => {
 
     expect(node(html, 'Article')).toMatchObject({
       datePublished: '2026-08-26T00:00:00.000Z',
-      dateModified: '2026-12-14T00:00:00.000Z',
+      dateModified: '2026-12-23T00:00:00.000Z',
     })
     expect(node(html, 'FAQPage')?.mainEntity[0].acceptedAnswer.text).toBe(
       'With 120 members, more than half is 61. See the calculator.'

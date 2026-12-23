@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Link } from '@/components/Link'
+import { TextWithLinks } from '@/components/TextWithLinks'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -86,6 +87,11 @@ export function QuorumCalculator() {
       result: EXAMPLE.majority,
     },
     {
+      rule: t('learn.quorum_calculator.quick_row_half', 'At least half'),
+      formula: t('learn.quorum_calculator.quick_row_half_formula', 'Eligible members divided by 2, rounded up'),
+      result: EXAMPLE.half,
+    },
+    {
       rule: t('learn.quorum_calculator.quick_row_third', 'One third'),
       formula: t('learn.quorum_calculator.quick_row_third_formula', 'Eligible members divided by 3, rounded up'),
       result: EXAMPLE.third,
@@ -96,7 +102,7 @@ export function QuorumCalculator() {
       result: EXAMPLE.quarter,
     },
     {
-      rule: t('learn.quorum_calculator.quick_row_fifth', 'One fifth, common on a second call'),
+      rule: t('learn.quorum_calculator.quick_row_fifth', 'One fifth'),
       formula: t('learn.quorum_calculator.quick_row_fifth_formula', 'Eligible members divided by 5, rounded up'),
       result: EXAMPLE.fifth,
     },
@@ -122,10 +128,12 @@ export function QuorumCalculator() {
           {t('learn.quorum_calculator.quick_title', 'What percentage is a quorum?')}
         </h2>
         <p className='text-muted-foreground text-base leading-7'>
-          {t(
-            'learn.quorum_calculator.quick_answer',
-            'There is no single percentage: most bylaws set quorum at more than half of the eligible members, and large membership bodies often use one third, one quarter, 10% or a fixed number.'
-          )}
+          <TextWithLinks
+            text={t(
+              'learn.quorum_calculator.quick_answer',
+              'There is no single percentage: your bylaws set it. It is often half or more than half of the eligible members, and a third, a quarter or 10% in large memberships. Where the bylaws say nothing, the law may set a default. In the UK, a company with more than one member needs two people at a general meeting ([Companies Act 2006, section 318](https://www.legislation.gov.uk/ukpga/2006/46/section/318)). In the US it depends on the state: Vermont asks nonprofits for 10% of the votes ([11B V.S.A. § 7.22](https://legislature.vermont.gov/statutes/section/11B/007/00007.22)).'
+            )}
+          />
         </p>
         <Table className='text-base'>
           <TableHeader>
