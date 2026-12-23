@@ -724,7 +724,7 @@
           "answer": "Zure arauek eskatzen dituztenak baino eskubidedun bazkide gutxiago daudela bertan edo ordezkatuta, eta, beraz, bilerak ezin duela erabaki baliozkorik hartu. {{eligible}} eskubidedun bazkiderekin eta erdia baino gehiagoko arauarekin, {{half}} bertaratuta ez da nahikoa, eta {{majority}} bai."
         },
         {
-          "answer": "Bilerak ezin ditu baliozkotasunez hartu quoruma eskatzen duten erabakiak, eta hartzen dituenak inpugnatu egin daitezke. Jaso quorum-falta aktan, jarraitu atzeratzeko edo berriz deitzeko zure arauei eta bidali deialdi berria, behar izanez gero.",
+          "answer": "Bilerak ezin ditu baliozkotasunez hartu quoruma eskatzen duten erabakiak, eta hartzen dituenak inpugnatu egin daitezke. Zure arauek bigarren deialdia aurreikusten badute, batzarra haiek ezarritako quorum txikiagoarekin egin daiteke, edo gutxienekorik gabe. Jaso quorum-falta aktan, jarraitu atzeratzeko edo berriz deitzeko zure arauei eta bidali deialdi berria, behar izanez gero.",
           "question": "Zer gertatzen da quorumik ez badago?"
         }
       ],
@@ -743,7 +743,7 @@
           "paragraphs": [
             "Bertaratze-quoruma, edo eratze-quoruma, bilera hasi ahal izateko bertaratu behar den gutxieneko bazkide kopurua da. Bozketa-quoruma proposamen batek, saioa ireki ondoren, onartua izateko behar duen babesa da. Zentzu hertsian, lehena bakarrik da quoruma: bigarrena gehiengo bat da.",
             "Gehiengo hori soila izan daiteke (aldeko boto gehiago kontrakoak baino), osoa (oinarri finko baten erdia baino gehiago, adibidez eskubidedun bazkide guztiena) edo kualifikatua (proportzio handiagoa, askotan bi heren, estatutuak aldatzea bezalako erabakietarako).",
-            "Estatutu askok lehen eta bigarren deialdia ere ezartzen dituzte. Lehenengoan quorumik ez badago, batzarra bigarren deialdian egin daiteke, normalean ordu erdi edo ordubete geroago, quorum txikiagoarekin edo gutxienekorik gabe. Adibidez, lehenengoak bazkideen erdia baino gehiago eska dezake ({{eligible}} bazkidetik {{majority}}) eta bigarrenak bosten bat ({{fifth}}). Zure arauek aurreikusten badute bakarrik aplikatzen da."
+            "Estatutu askok lehen eta bigarren deialdia ere ezartzen dituzte. Lehenengoan quorumik ez badago, batzarra bigarren deialdian egin daiteke, normalean ordu erdi edo ordubete geroago, quorum txikiagoarekin edo gutxienekorik gabe. Adibidez, lehenengoak bazkideen erdia baino gehiago eska dezake ({{eligible}} bazkidetik {{majority}}) eta bigarrenak bosten bat ({{fifth}}). Horri esker biltzen dira erakunde handiak jende gutxi joaten denean ere: bigarren deialdiak gutxienekorik eskatzen ez badu, batzarrak balio du bertan edo ordezkatuta dauden bazkideekin. Zure arauek edo legeak aurreikusten badute bakarrik aplikatzen da. Bestela, quoruma ez da jaisten, eta bigarren deialdia gehitzeko estatutuak aldatu behar dira quoruma lortzen duen batzar batean."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "Quoruma nola kalkulatu",
           "paragraphs": [
-            "Identifikatu eskubidedunak eta aplikatu arauetako kopurua edo ehunekoa. {{eligible}} eskubidedun bazkiderekin, «% 50» edo «gutxienez erdia» {{half}} dira, eta «erdia baino gehiago» (% 50 + 1) {{majority}}. Egiaztatu zure estatutuek zein formula erabiltzen duten. Quoruma bototan edo partaidetza-kuotetan neurtzen badute, aplikatu ehunekoa guztizko horri, ez pertsona kopuruari.",
+            "Identifikatu eskubidedunak eta aplikatu arauetako kopurua edo ehunekoa. Ehunekoa eskubidedun bazkide guztien gainean kalkulatzen da, ez bertaratutakoen gainean: {{eligible}} bazkideren heren bat {{third}} bazkide dira, bertaratuta edo ordezkatuta, jende gutxi joan arren. {{eligible}} eskubidedun bazkiderekin, «% 50» edo «gutxienez erdia» {{half}} dira, eta «erdia baino gehiago» (% 50 + 1) {{majority}}. Egiaztatu zure estatutuek zein formula erabiltzen duten. Quoruma bototan edo partaidetza-kuotetan neurtzen badute, aplikatu ehunekoa guztizko horri, ez pertsona kopuruari.",
             "Zehaztu zatikiak, hutsuneak, etendurak eta berandu iristen direnak. Ez inprobisatu. Eskatu aholkularitza araua argi ez badago."
           ]
         },
@@ -868,7 +868,7 @@
       "fixed_label": "Beharrezko bazkide kopurua",
       "percent_label": "Beharrezko ehunekoa",
       "present_label": "Bertaratutako edo ordezkatutako bazkideak",
-      "quick_answer": "Ez dago ehuneko bakarrik: estatutuek ezartzen dute. Askotan eskubidedun bazkideen erdia edo erdia baino gehiago izaten da, eta heren bat, laurden bat edo % 10 bazkide asko dituzten erakundeetan. Euskadin, elkarteen estatutuek zehaztu behar dituzte batzar nagusia baliozkotasunez eratzeko baldintzak eta erabakiak hartzeko arauak ([Euskadiko Elkarteei buruzko 7/2007 Legea, 9. artikulua](https://www.boe.es/buscar/act.php?id=BOE-A-2011-16287#a9)). Estatu-mailako elkarteetan, estatutuek besterik esaten ez badute, bazkideen heren batek bertaratuta edo ordezkatuta egon behar du batzarra eratzeko ([1/2002 Lege Organikoa, 12. artikulua](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)).",
+      "quick_answer": "Ez dago ehuneko bakarrik: estatutuek ezartzen dute. Askotan eskubidedun bazkideen erdia edo erdia baino gehiago izaten da, eta heren bat, laurden bat edo % 10 bazkide asko dituzten erakundeetan. Euskadin, elkarteen estatutuek zehaztu behar dituzte batzar nagusia baliozkotasunez eratzeko baldintzak eta erabakiak hartzeko arauak ([Euskadiko Elkarteei buruzko 7/2007 Legea, 9. artikulua](https://www.boe.es/buscar/act.php?id=BOE-A-2011-16287#a9)). Estatu-mailako elkarteetan, estatutuek besterik esaten ez badute, bazkide guztien heren batek bertaratuta edo ordezkatuta egon behar du batzarra eratzeko ([1/2002 Lege Organikoa, 12. artikulua](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)). Estatutu askok edozein kopuru onartzen dute bigarren deialdian.",
       "quick_fixed": "Estatutu batzuek kopuru finko bat erabiltzen dute horren ordez, adibidez {{required}} bazkide, bazkide guztien kopurua edozein dela ere.",
       "quick_row_fifth": "Bosten bat",
       "quick_row_fifth_formula": "Eskubidedun bazkideak zati 5, gora biribilduta",

@@ -724,7 +724,7 @@
           "answer": "It means fewer eligible members are present or represented than your rules require, so the meeting cannot take valid decisions. With {{eligible}} eligible members and a more-than-half rule, {{half}} present is a lack of quorum and {{majority}} is enough."
         },
         {
-          "answer": "The meeting cannot validly take the decisions that need a quorum, and any it takes can be challenged. Record the shortfall in the minutes, follow your rules for adjourning or reconvening, and give any new notice they require.",
+          "answer": "The meeting cannot validly take the decisions that need a quorum, and any it takes can be challenged. If your rules set a second call, it can go ahead with the lower quorum they ask for, or with no minimum. Record the shortfall in the minutes, follow your rules for adjourning or reconvening, and give any new notice they require.",
           "question": "What happens if there is no quorum?"
         }
       ],
@@ -743,7 +743,7 @@
           "paragraphs": [
             "Strictly speaking, quorum is about attendance: how many members a meeting needs before it can start. Some bylaws also speak of a voting quorum, the support a proposal needs to pass once the meeting is open. That second test is a majority, not a quorum.",
             "The majority can be simple (more votes in favor than against), absolute (more than half of a fixed base, such as all eligible members) or qualified (a higher share, often two thirds, for decisions such as amending the bylaws).",
-            "Some bylaws also set a first and a second call. A second call is a fallback session, usually announced in the same notice for half an hour or an hour later, that can open with a lower quorum if the first one does not reach it. For example, a first call may need more than half of the members ({{majority}} of {{eligible}}) and a second call one fifth ({{fifth}}) or no minimum at all. It only applies when your rules provide for it."
+            "Some bylaws also set a first and a second call. A second call is a fallback session, usually announced in the same notice for half an hour or an hour later, that can open with a lower quorum if the first one does not reach it. For example, a first call may need more than half of the members ({{majority}} of {{eligible}}) and a second call one fifth ({{fifth}}) or no minimum at all. This is what lets large organizations meet when few members attend: with no minimum on the second call, the meeting is valid with whoever is present or represented. It only applies when your rules or the law provide for it. Otherwise the quorum does not drop, and adding a second call means amending the bylaws at a meeting that does reach quorum."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "How to calculate quorum",
           "paragraphs": [
-            "First, identify the eligible membership for that meeting. Then apply the fixed number or percentage stated in your rules. With {{eligible}} eligible members, \"50 percent\" or \"at least half\" means {{half}}, and \"more than half\" (50% + 1) means {{majority}}. Check which wording your bylaws use. If they measure quorum in votes or ownership shares, apply the percentage to that total, not to the number of people.",
+            "First, identify the eligible membership for that meeting. Then apply the fixed number or percentage stated in your rules. The percentage is taken from all eligible members, not from those who turn up: a third of {{eligible}} is {{third}} present or represented, however few attend. With {{eligible}} eligible members, \"50 percent\" or \"at least half\" means {{half}}, and \"more than half\" (50% + 1) means {{majority}}. Check which wording your bylaws use. If they measure quorum in votes or ownership shares, apply the percentage to that total, not to the number of people.",
             "Write down how you will handle fractions, vacancies, suspended memberships, and late arrivals. Do not improvise these choices during the meeting. If the rule is unclear, get qualified advice before the vote opens."
           ]
         },

@@ -724,7 +724,7 @@
           "answer": "Significa que há menos associados com direito a participar presentes ou representados do que as suas regras exigem, então a reunião não pode tomar decisões válidas. Com {{eligible}} associados com direito a participar e uma regra de mais da metade, {{half}} presentes é falta de quórum e {{majority}} bastam."
         },
         {
-          "answer": "A assembleia não pode tomar validamente as decisões que exigem quórum, e as que tomar podem ser contestadas. Registre a falta de quórum em ata, siga as suas regras de adiamento ou nova convocação e envie novo aviso se necessário.",
+          "answer": "A assembleia não pode tomar validamente as decisões que exigem quórum, e as que tomar podem ser contestadas. Se as suas regras preveem uma segunda convocação, a assembleia pode ser instalada com o quórum menor que essas regras fixarem, ou sem mínimo. Registre a falta de quórum em ata, siga as suas regras de adiamento ou nova convocação e envie novo aviso se necessário.",
           "question": "O que acontece sem quórum?"
         }
       ],
@@ -743,7 +743,7 @@
           "paragraphs": [
             "O quórum de instalação e o quórum de deliberação são verificações diferentes. O quórum de instalação é a presença mínima para a assembleia começar. O quórum de deliberação é o número de votos de que uma proposta precisa para ser aprovada depois de aberta a reunião. Em sentido estrito, só o primeiro é um quórum: o segundo é uma maioria.",
             "O quórum de deliberação é uma maioria. Ela pode ser simples (mais votos a favor do que contra), absoluta (mais da metade de uma base definida, como todos os associados) ou qualificada (uma proporção maior, muitas vezes dois terços, para decisões como a alteração do estatuto). Essa última exigência é o que se costuma chamar de quórum qualificado.",
-            "Muitos estatutos e convenções de condomínio também preveem primeira e segunda convocação. Se não houver quórum na primeira, a assembleia pode ser instalada em segunda convocação, em geral meia hora ou uma hora depois, com um quórum menor ou sem mínimo. Por exemplo, a primeira convocação pode exigir mais da metade dos associados ({{majority}} de {{eligible}}) e a segunda um quinto ({{fifth}}). Isso só vale quando as suas regras preveem essa possibilidade."
+            "Muitos estatutos e convenções de condomínio também preveem primeira e segunda convocação. Se não houver quórum na primeira, a assembleia pode ser instalada em segunda convocação, em geral meia hora ou uma hora depois, com um quórum menor ou sem mínimo. Por exemplo, a primeira convocação pode exigir mais da metade dos associados ({{majority}} de {{eligible}}) e a segunda um quinto ({{fifth}}). É assim que entidades grandes conseguem se reunir mesmo com pouca gente: se a segunda convocação não exigir um mínimo, a assembleia é válida com os associados presentes ou representados. Isso só vale quando as suas regras ou a lei preveem essa possibilidade. Caso contrário, o quórum não diminui, e para incluir uma segunda convocação é preciso alterar o estatuto em uma assembleia que atinja o quórum."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "Como calcular o quórum",
           "paragraphs": [
-            "Identifique os associados com direito a participar e aplique o número ou a porcentagem prevista. Com {{eligible}} associados, “50%” ou “pelo menos metade” são {{half}}, e “mais da metade” (50% + 1) são {{majority}}. Confira qual formulação o seu estatuto usa. Se ele medir o quórum em votos ou em frações ideais, aplique a porcentagem a esse total, e não ao número de pessoas.",
+            "Identifique os associados com direito a participar e aplique o número ou a porcentagem prevista. A porcentagem é calculada sobre todos os associados com direito a participar, e não sobre os que comparecem: um terço de {{eligible}} são {{third}} presentes ou representados, mesmo que apareça pouca gente. Com {{eligible}} associados, “50%” ou “pelo menos metade” são {{half}}, e “mais da metade” (50% + 1) são {{majority}}. Confira qual formulação o seu estatuto usa. Se ele medir o quórum em votos ou em frações ideais, aplique a porcentagem a esse total, e não ao número de pessoas.",
             "Defina frações, vagas, suspensões e atrasos. Não improvise. Busque orientação qualificada se a regra não estiver clara."
           ]
         },

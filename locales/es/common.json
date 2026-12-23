@@ -724,7 +724,7 @@
           "answer": "Significa que hay menos miembros con derecho a participar presentes o representados de los que exigen tus normas, así que la reunión no puede tomar decisiones válidas. Con {{eligible}} miembros con derecho a participar y una regla de más de la mitad, {{half}} presentes es falta de quórum y {{majority}} es suficiente."
         },
         {
-          "answer": "La reunión no puede tomar válidamente las decisiones que exigen quórum, y las que tome se pueden impugnar. Anota la falta de quórum en el acta, sigue tus reglas de aplazamiento o nueva convocatoria y envía otro aviso si hace falta.",
+          "answer": "La reunión no puede tomar válidamente las decisiones que exigen quórum, y las que tome se pueden impugnar. Si tus normas prevén una segunda convocatoria, puede celebrarse con el quórum más bajo que fijen, o sin mínimo. Anota la falta de quórum en el acta, sigue tus reglas de aplazamiento o nueva convocatoria y envía otro aviso si hace falta.",
           "question": "¿Qué ocurre si no hay quórum?"
         }
       ],
@@ -743,7 +743,7 @@
           "paragraphs": [
             "El quórum de asistencia, o de constitución, es el número mínimo de miembros que deben asistir para que la reunión pueda empezar. El quórum de votación es el apoyo que necesita una propuesta para aprobarse una vez abierta la sesión. En sentido estricto, solo el primero es un quórum: el segundo es una mayoría.",
             "Esa mayoría puede ser simple (más votos a favor que en contra), absoluta (más de la mitad de una base fija, como todos los miembros con derecho a voto) o cualificada (una proporción más alta, a menudo dos tercios). En las asociaciones de ámbito estatal, si los estatutos no dicen otra cosa, los acuerdos ordinarios se aprueban por mayoría simple de las personas presentes o representadas. Reformar los estatutos o disolver la asociación exige que los votos a favor superen la mitad de esas personas ([Ley Orgánica 1/2002, artículo 12](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)).",
-            "Muchos estatutos fijan además una primera y una segunda convocatoria. Si en la primera no hay quórum, la reunión puede celebrarse en segunda convocatoria, normalmente media hora o una hora después, con un quórum menor o sin mínimo. Por ejemplo, la primera puede exigir más de la mitad de los miembros ({{majority}} de {{eligible}}) y la segunda una quinta parte ({{fifth}}). Solo se aplica si tus normas lo prevén."
+            "Muchos estatutos fijan además una primera y una segunda convocatoria. Si en la primera no hay quórum, la reunión puede celebrarse en segunda convocatoria, normalmente media hora o una hora después, con un quórum menor o sin mínimo. Por ejemplo, la primera puede exigir más de la mitad de los miembros ({{majority}} de {{eligible}}) y la segunda una quinta parte ({{fifth}}). Así pueden reunirse las entidades grandes aunque asista poca gente: si la segunda convocatoria no pide un mínimo, la reunión es válida con quienes estén presentes o representados. Solo se aplica si lo prevén tus normas o la ley. Si no, el quórum no baja, y para añadir una segunda convocatoria hay que reformar los estatutos en una asamblea que sí alcance el quórum."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "Cómo calcular el quórum",
           "paragraphs": [
-            "Identifica primero a los miembros con derecho a participar. Aplica después el número o porcentaje de las reglas. Con {{eligible}} miembros, «el 50 %» o «al menos la mitad» son {{half}}, y «más de la mitad» (50 % + 1) son {{majority}}. Comprueba qué fórmula usan tus estatutos. Si miden el quórum en votos o en cuotas de participación, aplica el porcentaje a ese total y no al número de personas.",
+            "Identifica primero a los miembros con derecho a participar. Aplica después el número o porcentaje de las reglas. El porcentaje se calcula sobre todos los miembros con derecho a participar, no sobre los que asisten: un tercio de {{eligible}} son {{third}} presentes o representados, por poca gente que acuda. Con {{eligible}} miembros, «el 50 %» o «al menos la mitad» son {{half}}, y «más de la mitad» (50 % + 1) son {{majority}}. Comprueba qué fórmula usan tus estatutos. Si miden el quórum en votos o en cuotas de participación, aplica el porcentaje a ese total y no al número de personas.",
             "Define cómo tratar fracciones, vacantes, membresías suspendidas y llegadas tardías. No improvises durante la reunión. Pide asesoramiento cualificado si la regla no está clara."
           ]
         },
@@ -868,7 +868,7 @@
       "fixed_label": "Número de miembros requerido",
       "percent_label": "Porcentaje requerido",
       "present_label": "Miembros presentes o representados",
-      "quick_answer": "No hay un porcentaje único: lo fijan los estatutos. A menudo es la mitad o más de la mitad de los miembros con derecho a participar, y un tercio, un cuarto o el 10 % en entidades con muchos socios. En España, si los estatutos no dicen otra cosa, la asamblea general de una asociación de ámbito estatal queda válidamente constituida con un tercio de los asociados, presentes o representados ([Ley Orgánica 1/2002, artículo 12](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)). Algunas comunidades tienen ley propia: en Cataluña, por lo general, queda constituida sea cual sea el número de presentes o representados ([Código civil de Cataluña, artículo 322-6](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3226)).",
+      "quick_answer": "No hay un porcentaje único: lo fijan los estatutos. A menudo es la mitad o más de la mitad de los miembros con derecho a participar, y un tercio, un cuarto o el 10 % en entidades con muchos socios. En España, si los estatutos no dicen otra cosa, la asamblea general de una asociación de ámbito estatal queda válidamente constituida con un tercio del total de asociados, presentes o representados ([Ley Orgánica 1/2002, artículo 12](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)). Muchos estatutos admiten cualquier número en segunda convocatoria. Algunas comunidades tienen ley propia: en Cataluña, por lo general, queda constituida sea cual sea el número de presentes o representados ([Código civil de Cataluña, artículo 322-6](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3226)).",
       "quick_fixed": "Algunos estatutos usan en su lugar un número fijo, como {{required}} miembros, sea cual sea el número total de miembros.",
       "quick_row_fifth": "Una quinta parte",
       "quick_row_fifth_formula": "Número de miembros con derecho a participar entre 5, redondeado hacia arriba",

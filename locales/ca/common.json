@@ -724,7 +724,7 @@
           "answer": "Vol dir que hi ha menys membres amb dret a participar presents o representats dels que exigeixen les vostres normes, i per tant la reunió no pot prendre decisions vàlides. Amb {{eligible}} membres i una regla de més de la meitat, {{half}} presents és manca de quòrum i {{majority}} és suficient."
         },
         {
-          "answer": "La reunió no pot prendre vàlidament les decisions que exigeixen quòrum, i les que prengui es poden impugnar. Feu constar la manca de quòrum a l'acta, seguiu les vostres normes per ajornar o tornar a convocar i envieu una nova convocatòria si cal.",
+          "answer": "La reunió no pot prendre vàlidament les decisions que exigeixen quòrum, i les que prengui es poden impugnar. Si les vostres normes preveuen una segona convocatòria, es pot fer amb el quòrum més baix que fixin, o sense mínim. Feu constar la manca de quòrum a l'acta, seguiu les vostres normes per ajornar o tornar a convocar i envieu una nova convocatòria si cal.",
           "question": "Què passa si no hi ha quòrum?"
         }
       ],
@@ -743,7 +743,7 @@
           "paragraphs": [
             "El quòrum d'assistència, o de constitució, és el nombre mínim de membres que han d'assistir perquè la reunió pugui començar. El quòrum de votació és el suport que necessita una proposta per aprovar-se un cop oberta la sessió. En sentit estricte, només el primer és un quòrum: el segon és una majoria.",
             "Aquesta majoria pot ser simple (més vots a favor que en contra), absoluta (més de la meitat d'una base fixa, com ara tots els membres amb dret a vot) o qualificada (una proporció més alta, sovint dos terços). A les associacions catalanes, si els estatuts no diuen el contrari, els acords ordinaris s'aproven per majoria simple dels presents o representats ([Codi civil de Catalunya, article 322-8](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3228)). Per modificar els estatuts també n'hi ha prou quan hi ha presents o representats almenys la meitat dels vots socials. Si no s'hi arriba, en segona convocatòria calen dos terços dels vots presents o representats ([article 324-1](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3241)).",
-            "Molts estatuts fixen també una primera i una segona convocatòria. Si en la primera no hi ha quòrum, la reunió es pot fer en segona convocatòria, normalment mitja hora o una hora després, amb un quòrum més baix o sense mínim. Per exemple, la primera pot exigir més de la meitat dels membres ({{majority}} de {{eligible}}) i la segona una cinquena part ({{fifth}}). Només s'aplica si les vostres normes ho preveuen."
+            "Molts estatuts fixen també una primera i una segona convocatòria. Si en la primera no hi ha quòrum, la reunió es pot fer en segona convocatòria, normalment mitja hora o una hora després, amb un quòrum més baix o sense mínim. Per exemple, la primera pot exigir més de la meitat dels membres ({{majority}} de {{eligible}}) i la segona una cinquena part ({{fifth}}). Així es poden reunir les entitats grans encara que hi vagi poca gent: si la segona convocatòria no demana cap mínim, la reunió és vàlida amb els membres que hi hagi presents o representats. Només s'aplica si ho preveuen les vostres normes o la llei. Si no, el quòrum no baixa, i per afegir una segona convocatòria cal modificar els estatuts en una assemblea que sí que arribi al quòrum."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "Com calcular el quòrum",
           "paragraphs": [
-            "Primer, identifiqueu els membres amb dret a participar en aquella reunió. Després, apliqueu el nombre fix o el percentatge dels estatuts. Amb {{eligible}} membres, «el 50 %» o «almenys la meitat» són {{half}}, i «més de la meitat» (50 % + 1) són {{majority}}. Comproveu quina fórmula fan servir els vostres estatuts. Si mesuren el quòrum en vots o en quotes de participació, apliqueu el percentatge a aquest total i no al nombre de persones.",
+            "Primer, identifiqueu els membres amb dret a participar en aquella reunió. Després, apliqueu el nombre fix o el percentatge dels estatuts. El percentatge es calcula sobre tots els membres amb dret a participar, no sobre els que hi assisteixen: un terç de {{eligible}} són {{third}} presents o representats, per poca gent que hi vagi. Amb {{eligible}} membres, «el 50 %» o «almenys la meitat» són {{half}}, i «més de la meitat» (50 % + 1) són {{majority}}. Comproveu quina fórmula fan servir els vostres estatuts. Si mesuren el quòrum en vots o en quotes de participació, apliqueu el percentatge a aquest total i no al nombre de persones.",
             "Definiu com tractareu les fraccions, les vacants, les afiliacions suspeses i les arribades tardanes. No improviseu aquestes decisions durant la reunió. Si la norma no és clara, demaneu assessorament qualificat abans d'obrir la votació."
           ]
         },
@@ -868,7 +868,7 @@
       "fixed_label": "Nombre de membres requerit",
       "percent_label": "Percentatge requerit",
       "present_label": "Membres presents o representats",
-      "quick_answer": "No hi ha un percentatge únic: el fixen els estatuts. Sovint és la meitat o més de la meitat dels membres amb dret a participar, i un terç, un quart o el 10 % en entitats amb molts socis. A Catalunya, si els estatuts no diuen el contrari, l'assemblea general d'una associació es constitueix vàlidament, en general, sigui quin sigui el nombre d'associats presents o representats ([Codi civil de Catalunya, article 322-6](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3226)). A les associacions d'àmbit estatal, la llei demana per defecte que hi hagi un terç dels associats, presents o representats, per constituir l'assemblea ([Llei orgànica 1/2002, article 12](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)).",
+      "quick_answer": "No hi ha un percentatge únic: el fixen els estatuts. Sovint és la meitat o més de la meitat dels membres amb dret a participar, i un terç, un quart o el 10 % en entitats amb molts socis. A Catalunya, si els estatuts no diuen el contrari, l'assemblea general d'una associació es constitueix vàlidament, en general, sigui quin sigui el nombre d'associats presents o representats ([Codi civil de Catalunya, article 322-6](https://www.boe.es/buscar/act.php?id=BOE-A-2008-9293#a3226)). A les associacions d'àmbit estatal, la llei demana per defecte que hi hagi un terç del total d'associats, presents o representats, per constituir l'assemblea ([Llei orgànica 1/2002, article 12](https://www.boe.es/buscar/act.php?id=BOE-A-2002-5852#a12)). Molts estatuts admeten qualsevol nombre en segona convocatòria.",
       "quick_fixed": "Alguns estatuts fan servir en canvi un nombre fix, com ara {{required}} membres, sigui quin sigui el nombre total de membres.",
       "quick_row_fifth": "Una cinquena part",
       "quick_row_fifth_formula": "Nombre de membres amb dret a participar dividit entre 5, arrodonit cap amunt",

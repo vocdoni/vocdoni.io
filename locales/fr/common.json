@@ -724,7 +724,7 @@
           "answer": "Cela signifie que moins de membres habilités sont présents ou représentés que ne l'exigent vos règles : l'assemblée ne peut donc pas prendre de décisions valables. Avec {{eligible}} membres habilités et une règle de plus de la moitié, {{half}} présents, c'est un défaut de quorum, et {{majority}} suffisent."
         },
         {
-          "answer": "L'assemblée ne peut pas prendre valablement les décisions qui exigent un quorum, et celles qu'elle prendrait peuvent être contestées. Notez le défaut de quorum au procès-verbal, suivez vos règles d'ajournement ou de nouvelle convocation et envoyez une nouvelle convocation si elles l'exigent.",
+          "answer": "L'assemblée ne peut pas prendre valablement les décisions qui exigent un quorum, et celles qu'elle prendrait peuvent être contestées. Si vos règles prévoient une seconde convocation, l'assemblée peut se tenir avec le quorum plus bas qu'elles fixent, ou sans minimum. Notez le défaut de quorum au procès-verbal, suivez vos règles d'ajournement ou de nouvelle convocation et envoyez une nouvelle convocation si elles l'exigent.",
           "question": "Que se passe-t-il sans quorum ?"
         }
       ],
@@ -743,7 +743,7 @@
           "paragraphs": [
             "Le quorum pour ouvrir une réunion et la majorité pour prendre une décision sont deux contrôles différents. Le premier est la présence minimale pour que la réunion puisse commencer. La seconde est le soutien dont une proposition a besoin pour être adoptée une fois la séance ouverte.",
             "La majorité peut être simple (plus de voix pour que contre), absolue (plus de la moitié d'une base fixe, par exemple tous les membres habilités) ou qualifiée (une proportion plus élevée, souvent les deux tiers, pour des décisions comme la modification des statuts).",
-            "Certains statuts prévoient aussi une première et une seconde convocation. Si le quorum n'est pas atteint à la première, l'assemblée peut se réunir sur seconde convocation avec un quorum plus bas, voire sans minimum. Par exemple, la première peut exiger plus de la moitié des membres ({{majority}} sur {{eligible}}) et la seconde un cinquième ({{fifth}}). Cela ne s'applique que si vos règles le prévoient."
+            "Certains statuts prévoient aussi une première et une seconde convocation. Si le quorum n'est pas atteint à la première, l'assemblée peut se réunir sur seconde convocation avec un quorum plus bas, voire sans minimum. Par exemple, la première peut exiger plus de la moitié des membres ({{majority}} sur {{eligible}}) et la seconde un cinquième ({{fifth}}). C'est ce qui permet aux grandes organisations de se réunir même quand peu de membres viennent : si la seconde convocation n'exige aucun minimum, l'assemblée est valable avec les membres présents ou représentés. Cela ne s'applique que si vos règles ou la loi le prévoient. Sinon, le quorum ne baisse pas, et pour ajouter une seconde convocation, il faut modifier les statuts lors d'une assemblée qui atteint le quorum."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "Comment calculer le quorum",
           "paragraphs": [
-            "Identifiez les membres habilités, puis appliquez le nombre ou le pourcentage prévu. Avec {{eligible}} membres, « 50 % » ou « au moins la moitié » donnent {{half}}, et « plus de la moitié » (50 % + 1) donne {{majority}}. Vérifiez la formulation de vos statuts. S'ils calculent le quorum en voix ou en parts, appliquez le pourcentage à ce total et non au nombre de personnes.",
+            "Identifiez les membres habilités, puis appliquez le nombre ou le pourcentage prévu. Le pourcentage se calcule sur tous les membres habilités, et non sur ceux qui viennent : un tiers de {{eligible}}, c'est {{third}} membres présents ou représentés, même si peu se déplacent. Avec {{eligible}} membres, « 50 % » ou « au moins la moitié » donnent {{half}}, et « plus de la moitié » (50 % + 1) donne {{majority}}. Vérifiez la formulation de vos statuts. S'ils calculent le quorum en voix ou en parts, appliquez le pourcentage à ce total et non au nombre de personnes.",
             "Définissez le traitement des fractions, sièges vacants, suspensions et arrivées tardives. Demandez un conseil qualifié si la règle reste ambiguë."
           ]
         },

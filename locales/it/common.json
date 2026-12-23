@@ -724,7 +724,7 @@
           "answer": "Significa che i soci aventi diritto presenti o rappresentati sono meno di quanti ne richiedono le tue regole, quindi l'assemblea non può prendere decisioni valide. Con {{eligible}} aventi diritto e una regola di più della metà, {{half}} presenti non bastano, {{majority}} sì."
         },
         {
-          "answer": "L'assemblea non può prendere validamente le decisioni che richiedono il quorum, e quelle prese comunque si possono impugnare. Annota la mancanza a verbale, segui le regole per il rinvio o la nuova convocazione e invia un nuovo avviso se serve.",
+          "answer": "L'assemblea non può prendere validamente le decisioni che richiedono il quorum, e quelle prese comunque si possono impugnare. Se le tue regole prevedono una seconda convocazione, l'assemblea può tenersi con il quorum più basso che fissano, o senza minimo. Annota a verbale la mancanza del quorum, segui le regole per il rinvio o la nuova convocazione e invia un nuovo avviso se serve.",
           "question": "Cosa accade senza quorum?"
         }
       ],
@@ -743,7 +743,7 @@
           "paragraphs": [
             "Il quorum costitutivo, per aprire la riunione, e il quorum deliberativo, per approvare una decisione, sono due verifiche diverse. Il primo è la presenza minima perché l'assemblea possa iniziare. Il secondo è il consenso che una proposta deve ottenere, una volta aperta la seduta, per essere approvata.",
             "Il quorum deliberativo è una maggioranza: semplice (più voti favorevoli che contrari), assoluta (più della metà di una base fissa, per esempio tutti i soci aventi diritto) o qualificata (una quota più alta). Per modificare lo statuto di un'associazione riconosciuta, se lo statuto non dispone altro, servono la presenza di almeno tre quarti degli associati e il voto favorevole della maggioranza dei presenti ([art. 21 c.c.](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art21)).",
-            "Molti statuti prevedono anche una prima e una seconda convocazione. Se in prima convocazione manca il quorum, l'assemblea può riunirsi in seconda convocazione con un quorum più basso o senza alcun minimo. Per esempio, la prima può richiedere più della metà dei soci ({{majority}} su {{eligible}}) e la seconda un quinto ({{fifth}}). Vale solo se le tue regole lo prevedono."
+            "Molti statuti prevedono anche una prima e una seconda convocazione. Se in prima convocazione manca il quorum, l'assemblea può riunirsi in seconda convocazione con un quorum più basso o senza alcun minimo. Per esempio, la prima può richiedere più della metà dei soci ({{majority}} su {{eligible}}) e la seconda un quinto ({{fifth}}). È così che le organizzazioni grandi riescono a riunirsi anche quando partecipano in pochi: se la seconda convocazione non richiede un minimo, l'assemblea è valida con i soci presenti o rappresentati. Vale solo se lo prevedono le tue regole o la legge. Altrimenti il quorum non si abbassa, e per aggiungere una seconda convocazione bisogna modificare lo statuto in un'assemblea che raggiunga il quorum."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "Come calcolare il quorum",
           "paragraphs": [
-            "Individua gli aventi diritto e applica il numero o la percentuale prevista. Con {{eligible}} aventi diritto, «il 50%» o «almeno la metà» equivalgono a {{half}}, mentre «più della metà» (50% + 1) equivale a {{majority}}. Controlla quale formula usa il tuo statuto. Se misura il quorum in voti o in quote, applica la percentuale a quel totale e non al numero di persone.",
+            "Individua gli aventi diritto e applica il numero o la percentuale prevista. La percentuale si calcola su tutti gli aventi diritto, non su chi partecipa: un terzo di {{eligible}} corrisponde a {{third}} soci presenti o rappresentati, anche se vengono in pochi. Con {{eligible}} aventi diritto, «il 50%» o «almeno la metà» equivalgono a {{half}}, mentre «più della metà» (50% + 1) equivale a {{majority}}. Controlla quale formula usa il tuo statuto. Se misura il quorum in voti o in quote, applica la percentuale a quel totale e non al numero di persone.",
             "Definisci frazioni, posti vacanti, sospensioni e ritardi. Non improvvisare. Chiedi assistenza qualificata se la regola non è chiara."
           ]
         },

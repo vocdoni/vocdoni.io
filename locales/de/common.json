@@ -724,7 +724,7 @@
           "answer": "Es sind weniger teilnahmeberechtigte Mitglieder anwesend oder vertreten, als deine Regeln verlangen, daher kann die Versammlung keine gültigen Beschlüsse fassen. Bei {{eligible}} Mitgliedern und der Regel „mehr als die Hälfte“ reichen {{half}} Anwesende nicht, {{majority}} schon."
         },
         {
-          "answer": "Die Versammlung kann Beschlüsse, die ein Quorum erfordern, nicht wirksam fassen, und trotzdem gefasste Beschlüsse können für unwirksam erklärt werden. Halte die fehlende Beschlussfähigkeit im Protokoll fest, befolge deine Regeln für Vertagung oder erneute Einberufung und versende gegebenenfalls eine neue Einladung.",
+          "answer": "Die Versammlung kann Beschlüsse, die ein Quorum erfordern, nicht wirksam fassen, und trotzdem gefasste Beschlüsse können für unwirksam erklärt werden. Sehen deine Regeln eine zweite Einberufung vor, kann die Versammlung mit dem niedrigeren Quorum stattfinden, das sie festlegen, oder ohne Minimum. Halte die fehlende Beschlussfähigkeit im Protokoll fest, befolge deine Regeln für Vertagung oder erneute Einberufung und versende gegebenenfalls eine neue Einladung.",
           "question": "Was passiert ohne Quorum?"
         }
       ],
@@ -743,7 +743,7 @@
           "paragraphs": [
             "Das Quorum, mit dem eine Versammlung beginnen darf, und die Mehrheit, mit der sie einen Beschluss fasst, sind zwei verschiedene Prüfungen. Das Quorum ist die Mindestanwesenheit, ohne die die Versammlung nicht beschlussfähig ist. Die Mehrheit ist die Zustimmung, die ein Antrag nach Eröffnung der Versammlung braucht.",
             "Die Mehrheit kann einfach sein (mehr Ja- als Nein-Stimmen), absolut (mehr als die Hälfte einer festen Bezugsgröße, etwa aller stimmberechtigten Mitglieder) oder qualifiziert (ein höherer Anteil). Für Satzungsänderungen verlangt das BGB bei Vereinen drei Viertel der abgegebenen Stimmen, sofern die Satzung nichts anderes bestimmt ([§ 33 BGB](https://www.gesetze-im-internet.de/bgb/__33.html)).",
-            "Manche Satzungen sehen außerdem eine erste und eine zweite Einberufung vor. Die zweite Einberufung gilt einer Ersatzversammlung, die mit einem niedrigeren Quorum beginnen darf, wenn die erste Versammlung nicht beschlussfähig war. Zum Beispiel kann die erste Einberufung mehr als die Hälfte der Mitglieder verlangen ({{majority}} von {{eligible}}) und die zweite ein Fünftel ({{fifth}}) oder gar kein Minimum. Das gilt nur, wenn deine Satzung es vorsieht."
+            "Manche Satzungen sehen außerdem eine erste und eine zweite Einberufung vor. Die zweite Einberufung gilt einer Ersatzversammlung, die mit einem niedrigeren Quorum beginnen darf, wenn die erste Versammlung nicht beschlussfähig war. Zum Beispiel kann die erste Einberufung mehr als die Hälfte der Mitglieder verlangen ({{majority}} von {{eligible}}) und die zweite ein Fünftel ({{fifth}}) oder gar kein Minimum. So können auch große Organisationen tagen, wenn nur wenige kommen: Verlangt die zweite Einberufung kein Minimum, ist die Versammlung mit den anwesenden oder vertretenen Mitgliedern beschlussfähig. Das gilt nur, wenn deine Satzung oder das Gesetz es vorsieht. Andernfalls sinkt das Quorum nicht, und eine zweite Einberufung lässt sich nur durch eine Satzungsänderung in einer beschlussfähigen Versammlung einführen."
           ]
         },
         {
@@ -756,7 +756,7 @@
         {
           "heading": "So berechnest du das Quorum",
           "paragraphs": [
-            "Ermittle zuerst alle für diese Versammlung teilnahmeberechtigten Mitglieder. Wende dann die feste Zahl oder den Prozentsatz aus deinen Regeln an. Bei {{eligible}} Berechtigten bedeuten „50 Prozent“ oder „mindestens die Hälfte“ {{half}}, „mehr als die Hälfte“ (50 % + 1) dagegen {{majority}}. Prüfe, welche Formulierung deine Satzung verwendet. Bemisst sie das Quorum nach Stimmen oder Anteilen, beziehe den Prozentsatz auf diese Gesamtzahl und nicht auf die Zahl der Personen.",
+            "Ermittle zuerst alle für diese Versammlung teilnahmeberechtigten Mitglieder. Wende dann die feste Zahl oder den Prozentsatz aus deinen Regeln an. Der Prozentsatz bezieht sich auf alle teilnahmeberechtigten Mitglieder, nicht auf die Anwesenden: Ein Drittel von {{eligible}} sind {{third}} anwesende oder vertretene Mitglieder, auch wenn nur wenige kommen. Bei {{eligible}} Berechtigten bedeuten „50 Prozent“ oder „mindestens die Hälfte“ {{half}}, „mehr als die Hälfte“ (50 % + 1) dagegen {{majority}}. Prüfe, welche Formulierung deine Satzung verwendet. Bemisst sie das Quorum nach Stimmen oder Anteilen, beziehe den Prozentsatz auf diese Gesamtzahl und nicht auf die Zahl der Personen.",
             "Lege den Umgang mit Bruchteilen, freien Sitzen, ruhenden Mitgliedschaften und verspäteter Teilnahme fest. Improvisiere diese Entscheidungen nicht während der Sitzung. Hole qualifizierten Rat ein, wenn die Regel vor Beginn unklar ist."
           ]
         },
