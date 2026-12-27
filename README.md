@@ -135,6 +135,10 @@ Until the rollout of [#346](https://github.com/vocdoni/vocdoni.io/issues/346) en
 
 The `stage` branch is a content-only holding branch for `/developers/docs` markdown - it is **not** a deployment environment. No workflow deploys from it, so it has no GitHub environment, no secrets and no Netlify site of its own. Merging docs into `stage` makes them readable within minutes on any live site (production, dev, or a PR preview) that has the docs version selector set to "Stage" (or is opened with `?version=stage` in the URL, which is how you share a link to it) - the browser fetches `content/developers/docs/**` from that branch at runtime, not at build time. See [docs/deployment.md](docs/deployment.md#documentation-versions) for how that fetch works.
 
+### Cloudflare Workers
+
+Netlify is the only host. The repository also holds a Worker, a `wrangler.jsonc` and a manual workflow that prepare a move to Cloudflare Workers; none of them deploys on its own. `pnpm cf:prepare`, `pnpm cf:dev` and `pnpm cf:parity` run it locally. See [docs/cloudflare-migration.md](docs/cloudflare-migration.md) for what exists, the cutover and the rollback.
+
 ## Redirects
 
 All legacy URL redirects (301s) are defined in **`lib/legacyRedirects.ts`** (the single source of truth). `buildNetlifyRedirects` renders them into the `_redirects` file that `plugins/legacy-redirects.ts` emits into `dist/client` at build time (never committed).
