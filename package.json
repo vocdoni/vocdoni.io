@@ -9,7 +9,7 @@
     "build": "node scripts/docs-fetch.mjs && vike build",
     "preview": "vike preview",
     "shadcn": "npx shadcn@latest",
-    "lint": "tsc && prettier --check ./components ./lib ./layouts ./netlify ./pages ./plugins ./tests",
+    "lint": "tsc && prettier --check ./cloudflare ./components ./lib ./layouts ./netlify ./pages ./plugins ./scripts/cloudflare ./tests",
     "prepare": "husky",
     "test": "node scripts/docs-fetch.mjs && vitest run tests",
     "translations": "i18next-cli extract",
@@ -23,7 +23,10 @@
     "guardrails:translations:non-empty": "node scripts/guardrails/check-non-empty-translations.mjs",
     "guardrails:translations:no-copy": "node scripts/guardrails/check-untranslated-copy.mjs",
     "validate": "pnpm run lint && pnpm run test && pnpm run guardrails",
-    "prerender": "vike prerender"
+    "prerender": "vike prerender",
+    "cf:prepare": "tsx scripts/cloudflare/prepare-assets.ts",
+    "cf:dev": "wrangler dev --port 8787",
+    "cf:parity": "tsx scripts/cloudflare/parity.ts"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
@@ -113,7 +116,8 @@
     "unified": "^11.0.5",
     "unist-util-visit": "^5.1.0",
     "vite": "^7.3.7",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "wrangler": "4.177.0"
   },
   "type": "module"
 }
