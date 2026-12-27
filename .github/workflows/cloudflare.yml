@@ -1,0 +1,314 @@
+name: Deploy to Cloudflare (manual)
+
+# Builds the site and deploys it to a Cloudflare Worker, or a PR as a Preview of the dev Worker. Dispatch only, and
+# inert until vars.CLOUDFLARE_DEPLOY is 'true'. A preview runs the PR's code on this runner before the deploy step,
+# so that code can reach the token: dispatch only trusted PRs.
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: dev, stg, lts or preview
+        type: choice
+        options: [preview, dev, stg, lts]
+        required: true
+      pr:
+        description: Pull request number of a preview, digits only; empty otherwise
+        type: string
+        default: ''
+      head_sha:
+        description: >-
+          Full commit of the PR head that was reviewed. Required with pr; the run fails if the PR has moved on.
+        type: string
+        default: ''
+      docs_sha:
+        description: >-
+          Full vocdoni-docs commit. Empty takes dev's docs main, a preview's lts docs (docs main while lts has no
+          version.json) and the live docs of stg or lts, which fail when they have no version.json. stg and lts need
+          a commit on docs main or a hotfix branch.
+        type: string
+        default: ''
+      api_version:
+        description: >-
+          saas-backend version docs_sha describes (tag or full commit). Required with docs_sha for stg and lts, optional
+          with it otherwise, and ignored without docs_sha.
+        type: string
+        default: ''
+
+# Each job sets its own permissions; the PR's code only runs in deploy, which gets no write access.
+permissions: {}
+
+jobs:
+  deploy:
+    if: ${{ vars.CLOUDFLARE_DEPLOY == 'true' && (inputs.env == 'preview' || github.ref == 'refs/heads/main') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    concurrency:
+      group: cloudflare-${{ inputs.env == 'preview' && format('pr-{0}', inputs.pr) || inputs.env }}
+      cancel-in-progress: ${{ inputs.env == 'preview' }}
+    environment:
+      name: ${{ inputs.env == 'preview' && 'pull request' || inputs.env }}
+      url: ${{ steps.target.outputs.serve_url }}
+    outputs:
+      serve_url: ${{ steps.target.outputs.serve_url }}
+    steps:
+      # Inputs reach the shell only through env, so a dispatch value cannot inject a command.
+      - name: Resolve the ref
+        id: ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_ENV: ${{ inputs.env }}
+          PR: ${{ inputs.pr }}
+          HEAD_SHA: ${{ inputs.head_sha }}
+        run: |
+          set -euo pipefail
+          die() { echo "::error::$*"; exit 1; }
+          if [ "$SITE_ENV" != preview ]; then
+            [ -z "$PR" ] || die "pr is only for a preview"
+            [ -z "$HEAD_SHA" ] || die "head_sha is only for a preview"
+            echo "ref=main" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ "$PR" =~ ^[0-9]+$ ]] || die "pr must be a pull request number, not '$PR'"
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || die "head_sha must be the full 40-character commit that was reviewed"
+          # GitHub computes mergeable in the background; it stays null until then.
+          for _ in 1 2 3 4 5; do
+            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
+            mergeable=$(jq -r .mergeable <<<"$pr")
+            [ "$mergeable" = null ] || break
+            sleep 3
+          done
+          state=$(jq -r .state <<<"$pr")
+          head=$(jq -r '.head.repo.full_name // ""' <<<"$pr")
+          actual=$(jq -r .head.sha <<<"$pr")
+          [ "$state" = open ] || die "PR $PR is $state, not open"
+          # A fork's PR has no secrets here, so it is only built by the pull_request workflows.
+          [ "$head" = "$GITHUB_REPOSITORY" ] || die "PR $PR comes from '$head', not from $GITHUB_REPOSITORY"
+          [ "$actual" = "$HEAD_SHA" ] ||
+            die "PR $PR head is $actual, not head_sha $HEAD_SHA: the PR moved on, review it again"
+          case $mergeable in
+            true) ;;
+            false) die "PR $PR has conflicts, so GitHub has no test merge commit to build: resolve them first" ;;
+            *) die "GitHub has not computed whether PR $PR merges yet: run it again" ;;
+          esac
+          merge=$(jq -r .merge_commit_sha <<<"$pr")
+          [[ "$merge" =~ ^[0-9a-f]{40}$ ]] || die "GitHub has no test merge commit for PR $PR yet: run it again"
+          # The test merge commit of an open PR has the base as first parent and the PR head as second.
+          second=$(gh api "repos/$GITHUB_REPOSITORY/commits/$merge" --jq '.parents[1].sha // ""')
+          [ "$second" = "$HEAD_SHA" ] ||
+            die "test merge commit $merge has second parent '$second', not head_sha $HEAD_SHA"
+          echo "ref=$merge" >>"$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: vocdoni/vocdoni.io
+          ref: ${{ steps.ref.outputs.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-site
+
+      - name: Resolve the docs
+        id: docs
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          DOCS_SHA: ${{ inputs.docs_sha }}
+          API_VERSION: ${{ inputs.api_version }}
+          DOCS_FROM: lts
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/docs-resolve.mjs
+
+      - name: Stop when the docs have no version to take
+        if: steps.docs.outputs.skip == 'true'
+        env:
+          SITE_ENV: ${{ inputs.env }}
+        run: |
+          echo "::error::$SITE_ENV has no version.json to take the docs from, so nothing was deployed."
+          echo "::error::Run it again with docs_sha and api_version."
+          exit 1
+
+      # Previews and dev build for the workers.dev host that serves them: SITE_URL of dev is still the Netlify site.
+      - name: Resolve the target
+        id: target
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          PR: ${{ inputs.pr }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+          HAS_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          set -euo pipefail
+          die() { echo "::error::$*"; exit 1; }
+          [ "$HAS_API_TOKEN" = true ] || die "environment $SITE_ENV needs the secret CLOUDFLARE_API_TOKEN"
+          [ "$HAS_ACCOUNT_ID" = true ] || die "environment $SITE_ENV needs the secret CLOUDFLARE_ACCOUNT_ID"
+          [ -n "$SUBDOMAIN" ] || die "CLOUDFLARE_WORKERS_SUBDOMAIN is not set for $SITE_ENV"
+          url=${SITE_URL%/}
+          worker=vocdoni-io-dev
+          case $SITE_ENV in
+            stg)
+              worker=vocdoni-io-stg
+              [ "$url" = https://stg.vocdoni.net ] || die "SITE_URL of stg is '$url', not https://stg.vocdoni.net"
+              ;;
+            lts)
+              worker=vocdoni-io
+              [ "$url" = https://vocdoni.io ] || die "SITE_URL of lts is '$url', not https://vocdoni.io"
+              ;;
+          esac
+          serve_url=https://$worker.$SUBDOMAIN.workers.dev
+          [ "$SITE_ENV" != preview ] || serve_url=https://pr-$PR-$worker.$SUBDOMAIN.workers.dev
+          case $SITE_ENV in preview | dev) url=$serve_url ;; esac
+          echo "serve_url=$serve_url" >>"$GITHUB_OUTPUT"
+          echo "site_url=$url" >>"$GITHUB_OUTPUT"
+
+      - name: Build
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          SITE_URL: ${{ steps.target.outputs.site_url }}
+          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
+          API_VERSION: ${{ steps.docs.outputs.api_version }}
+          # Every other site is a production deploy of its own Worker, so nothing noindexes it for us.
+          NOINDEX: ${{ inputs.env != 'lts' }}
+          # Production must ship the pricing page's price list: the build fails without it.
+          PRICE_LIST_REQUIRED: ${{ inputs.env == 'lts' }}
+          EMAILJS_PUBLIC_KEY: ${{ vars.EMAILJS_PUBLIC_KEY }}
+          EMAILJS_SERVICE_ID: ${{ vars.EMAILJS_SERVICE_ID }}
+          EMAILJS_TEMPLATE_ID: ${{ vars.EMAILJS_TEMPLATE_ID }}
+          EMAILJS_PRICING_TEMPLATE_ID: ${{ vars.EMAILJS_PRICING_TEMPLATE_ID }}
+          GTM_ID: ${{ vars.GTM_ID }}
+          PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
+          # Unset disables PostHog in the browser.
+          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+          RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+          SAAS_URL: ${{ vars.SAAS_URL }}
+          PLATFORM_URL: ${{ vars.PLATFORM_URL }}
+          APP_URL: ${{ vars.APP_URL }}
+        run: pnpm build
+
+      - name: Prepare the Cloudflare assets
+        run: pnpm cf:prepare
+
+      # wrangler starts workerd as a child, so it gets a process group of its own. The whole group is stopped on
+      # exit, whether the parity cases pass or not.
+      - name: Check the local Worker with the parity cases
+        timeout-minutes: 5
+        env:
+          SITE_ENV: ${{ inputs.env }}
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/wrangler-dev.log"
+          # stop is called from the EXIT trap, which shellcheck does not follow.
+          # shellcheck disable=SC2317
+          stop() {
+            kill -TERM -- "-$pid" 2>/dev/null || true
+            for _ in $(seq 10); do kill -0 -- "-$pid" 2>/dev/null || break; sleep 1; done
+            kill -KILL -- "-$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+          }
+          set -m
+          pnpm exec wrangler dev --port 8787 >"$log" 2>&1 &
+          pid=$!
+          set +m
+          trap stop EXIT
+
+          ready=false
+          for _ in $(seq 60); do
+            if curl -fsS -m 2 http://127.0.0.1:8787/version.json >/dev/null 2>&1; then
+              ready=true
+              break
+            fi
+            kill -0 "$pid" 2>/dev/null || break
+            sleep 1
+          done
+
+          status=0
+          if [ "$ready" = true ]; then
+            if [ "$SITE_ENV" = lts ]; then pnpm cf:parity http://127.0.0.1:8787 || status=$?
+            else pnpm cf:parity http://127.0.0.1:8787 --noindex || status=$?
+            fi
+          elif kill -0 "$pid" 2>/dev/null; then
+            echo "::error::wrangler dev is running but did not serve version.json within 60 seconds"
+            status=1
+          else
+            code=0
+            wait "$pid" || code=$?
+            echo "::error::wrangler dev exited with status $code before serving version.json"
+            status=1
+          fi
+          if [ "$status" -ne 0 ]; then
+            echo "::group::wrangler dev log"
+            cat "$log"
+            echo "::endgroup::"
+          fi
+          exit "$status"
+
+      - name: Deploy to Cloudflare
+        timeout-minutes: 10
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SITE_ENV: ${{ inputs.env }}
+          PR: ${{ inputs.pr }}
+          SERVE_URL: ${{ steps.target.outputs.serve_url }}
+          # Only the production Worker logs crawlers, as only the production Netlify site does.
+          POSTHOG_KEY: ${{ inputs.env == 'lts' && vars.POSTHOG_KEY || '' }}
+          POSTHOG_HOST: ${{ inputs.env == 'lts' && vars.POSTHOG_HOST || '' }}
+        run: |
+          set -euo pipefail
+          vars=()
+          [ -z "$POSTHOG_KEY" ] || vars+=(--var "POSTHOG_KEY:$POSTHOG_KEY")
+          [ -z "$POSTHOG_HOST" ] || vars+=(--var "POSTHOG_HOST:$POSTHOG_HOST")
+          if [ "$SITE_ENV" = preview ]; then
+            pnpm exec wrangler preview --env dev --name "pr-$PR" --json "${vars[@]}" >"$RUNNER_TEMP/preview.json"
+            got=$(jq -r '.preview.urls[0] // ""' "$RUNNER_TEMP/preview.json")
+            [ "$got" = "$SERVE_URL" ] || { echo "::error::wrangler preview gave '$got', not $SERVE_URL"; exit 1; }
+          else
+            pnpm exec wrangler deploy --env "$SITE_ENV" --message "$(git rev-parse HEAD)" "${vars[@]}"
+          fi
+
+      - name: Check what the site serves
+        env:
+          SERVE_URL: ${{ steps.target.outputs.serve_url }}
+        run: |
+          set -euo pipefail
+          want=$(git rev-parse HEAD)
+          for _ in 1 2 3 4 5 6; do
+            live=$(curl -fsS -m 20 "$SERVE_URL/version.json" | jq -r .commit) || live=""
+            if [ "$live" = "$want" ]; then curl -fsS -m 20 "$SERVE_URL/version.json"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::$SERVE_URL serves commit ${live:-unknown}, not $want"
+          exit 1
+
+      - name: Check the deployed site with the parity cases
+        env:
+          SITE_ENV: ${{ inputs.env }}
+          SERVE_URL: ${{ steps.target.outputs.serve_url }}
+        run: |
+          set -euo pipefail
+          if [ "$SITE_ENV" = lts ]; then pnpm cf:parity "$SERVE_URL"; else pnpm cf:parity "$SERVE_URL" --noindex; fi
+
+  # Runs after a successful preview deploy. It checks out nothing, so no PR code runs with this write token.
+  comment:
+    needs: deploy
+    if: ${{ inputs.env == 'preview' && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      # One comment per PR, rewritten on every run. A failed comment must not fail a deploy that succeeded.
+      - name: Comment the preview URL
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          URL: ${{ needs.deploy.outputs.serve_url }}
+          PR: ${{ inputs.pr }}
+        with:
+          script: |
+            const identifier = '<!-- cloudflare preview comment -->'
+            const body = `${identifier}\nPreview available at ${process.env.URL}`
+            const issue = { ...context.repo, issue_number: Number(process.env.PR) }
+            const comments = await github.paginate(github.rest.issues.listComments, issue)
+            const existing = comments.find((comment) => comment.body?.includes(identifier))
+            if (existing) await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body })
+            else await github.rest.issues.createComment({ ...issue, body })
