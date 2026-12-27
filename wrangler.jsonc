@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The top-level name only serves `wrangler dev`; each deployed Worker takes its name from `env`.
+  "name": "vocdoni-io-local",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // Off here and on in each environment: a deploy without `--env` must not publish anything.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/assets/*", "!/images/*", "!/fonts/*", "!/blog/images/*", "!/*.pageContext.json"],
+  },
+  // No `routes`: attaching the production custom domain is the cutover.
+  "env": {
+    "dev": { "name": "vocdoni-io-dev", "workers_dev": true, "preview_urls": true, "previews": {} },
+    "stg": {
+      "name": "vocdoni-io-stg",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": { "CANONICAL_HOST": "stg.vocdoni.net" },
+    },
+    "lts": {
+      "name": "vocdoni-io",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": { "CANONICAL_HOST": "vocdoni.io" },
+    },
+  },
+}
