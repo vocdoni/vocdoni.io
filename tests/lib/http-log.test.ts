@@ -131,4 +131,51 @@ describe('buildHttpLogEvent', () => {
     expect(stamp).toBeGreaterThanOrEqual(before)
     expect(stamp).toBeLessThanOrEqual(Date.now())
   })
+
+  it('builds the host-neutral event for Cloudflare without any netlify_* key', async () => {
+    const event = await buildHttpLogEvent(
+      request({
+        host: 'cloudflare',
+        agentCategory: 'crawler;ai',
+        agentCategorySource: 'cloudflare',
+        requestId: '8a1b2c3d4e5f6789-MAD',
+      }),
+      'phc_test',
+      now
+    )
+
+    expect(event.properties.$lib).toBe('cloudflare-worker')
+    expect(event.properties.agent_category).toBe('crawler;ai')
+    expect(event.properties.agent_category_source).toBe('cloudflare')
+    expect(event.properties.cf_ray).toBe('8a1b2c3d4e5f6789-MAD')
+    expect(event.properties).not.toHaveProperty('netlify_agent_category')
+    expect(event.properties).not.toHaveProperty('netlify_request_id')
+  })
+
+  it('omits the Cloudflare agent properties when they are missing', async () => {
+    const event = await buildHttpLogEvent(
+      request({ host: 'cloudflare', agentCategory: null, agentCategorySource: null, requestId: null }),
+      'phc_test',
+      now
+    )
+
+    expect(event.properties).not.toHaveProperty('agent_category')
+    expect(event.properties).not.toHaveProperty('agent_category_source')
+    expect(event.properties).not.toHaveProperty('cf_ray')
+  })
+
+  it('keeps the Netlify event unchanged when the host is given explicitly', async () => {
+    const event = await buildHttpLogEvent(
+      request({ host: 'netlify', agentCategorySource: 'cloudflare' }),
+      'phc_test',
+      now
+    )
+
+    expect(event.properties.$lib).toBe('netlify-edge')
+    expect(event.properties.netlify_agent_category).toBe('crawler;ai')
+    expect(event.properties.netlify_request_id).toBe('01HREQ')
+    expect(event.properties).not.toHaveProperty('agent_category')
+    expect(event.properties).not.toHaveProperty('agent_category_source')
+    expect(event.properties).not.toHaveProperty('cf_ray')
+  })
 })
