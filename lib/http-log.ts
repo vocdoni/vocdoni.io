@@ -1,7 +1,7 @@
 /**
- * Pure helpers behind the `crawler-log` Netlify edge function, which reports crawler and AI-agent
- * page fetches to PostHog as `$http_log` events (bots never run JavaScript, so the browser SDK never
- * sees them).
+ * Pure helpers behind crawler logging on Netlify (`crawler-log` edge function) and Cloudflare (the Worker),
+ * which reports bot page fetches to PostHog as `$http_log` events (bots never run JavaScript, so the
+ * browser SDK never sees them).
  *
  * This file has no imports at all on purpose: it runs in Deno at the edge and in Node under Vitest,
  * and `lib/analytics.ts` / `plugins/well-known.ts` import the constants and the URL scrubber from
@@ -55,11 +55,15 @@ export interface HttpLogRequest {
   userAgent: string | null
   ip: string | null
   referrer: string | null
-  /** Raw `netlify-agent-category` value, e.g. `crawler;ai`. */
+  /** `netlify-agent-category` on Netlify, the `classifyAgent` category on Cloudflare, e.g. `crawler;ai`. */
   agentCategory: string | null
-  /** `x-nf-request-id`. */
+  /** `x-nf-request-id`, or `cf-ray` on Cloudflare. */
   requestId: string | null
   method: string
+  /** Defaults to `netlify`, whose event shape is unchanged. */
+  host?: 'netlify' | 'cloudflare'
+  /** Only read for `cloudflare`: `cloudflare` when Cloudflare verified the bot, `user-agent` when it was matched. */
+  agentCategorySource?: string | null
 }
 
 /** `http_log_` + first 32 hex chars of SHA-256 over `${ip}:${host}:${userAgent}` (empty strings for nulls). */
@@ -91,9 +95,12 @@ export interface HttpLogEvent {
     method: string
     /** Joins the browser events' `site` super property. */
     site: 'web'
-    $lib: 'netlify-edge'
+    $lib: 'netlify-edge' | 'cloudflare-worker'
     netlify_agent_category?: string
     netlify_request_id?: string
+    agent_category?: string
+    agent_category_source?: string
+    cf_ray?: string
   }
 }
 
@@ -103,6 +110,7 @@ export async function buildHttpLogEvent(
   now: Date = new Date()
 ): Promise<HttpLogEvent> {
   const parsed = new URL(request.url)
+  const cloudflare = request.host === 'cloudflare'
   const properties: HttpLogEvent['properties'] = {
     $process_person_profile: false,
     $current_url: sanitizeAnalyticsUrl(request.url),
@@ -111,12 +119,18 @@ export async function buildHttpLogEvent(
     $raw_user_agent: request.userAgent ?? '',
     method: request.method,
     site: 'web',
-    $lib: 'netlify-edge',
+    $lib: cloudflare ? 'cloudflare-worker' : 'netlify-edge',
   }
   if (request.ip !== null) properties.$ip = request.ip
   if (request.referrer) properties.$referrer = sanitizeAnalyticsUrl(request.referrer)
-  if (request.agentCategory) properties.netlify_agent_category = request.agentCategory
-  if (request.requestId) properties.netlify_request_id = request.requestId
+  if (cloudflare) {
+    if (request.agentCategory) properties.agent_category = request.agentCategory
+    if (request.agentCategorySource) properties.agent_category_source = request.agentCategorySource
+    if (request.requestId) properties.cf_ray = request.requestId
+  } else {
+    if (request.agentCategory) properties.netlify_agent_category = request.agentCategory
+    if (request.requestId) properties.netlify_request_id = request.requestId
+  }
 
   return {
     api_key: apiKey,
