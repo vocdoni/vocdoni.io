@@ -10,6 +10,7 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
   sections live in stable domain folders (`app/`, `home/`, `solutions/`, `blog/`, `case-studies/`, ...).
 - `content/`: Markdoc content. The blog is `content/blog/`; the developer docs come from `vocdoni/vocdoni-docs`,
   downloaded into the git-ignored `content/developers/`.
+- `cloudflare/`: the Worker for the Cloudflare migration. It is not deployed: `netlify/edge-functions/` serves every site.
 - `locales/<lang>/common.json`: i18n resources; the served locales are defined in `locales/index.ts`.
 - `assets/` (imported, hashed) and `public/` (copied as-is). `scripts/`: maintenance, guardrails, the blog cover
   template and the default share card (`scripts/og-image/`). `tests/`: Vitest, mirroring source domains.
@@ -21,6 +22,7 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
   and `test` use the docs production serves.
 - `pnpm validate` = `pnpm lint` (tsc + Prettier) + `pnpm test` (Vitest) + `pnpm guardrails`. Run it before pushing; CI
   runs the same.
+- `pnpm cf:prepare`, `pnpm cf:dev` and `pnpm cf:parity` run the Cloudflare Worker locally after a build; they deploy nothing.
 - `pnpm translations` extracts i18n keys and sorts the locale files. `pnpm shadcn add <component>` adds a shadcn/ui component.
 
 ## Code style
@@ -98,6 +100,8 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
   `netlify/edge-functions/root-locale.ts`, not a `_redirects` rule.
 - The CSP is an allowlist: any new third-party origin must be added to `buildContentSecurityPolicy` in
   `plugins/well-known.ts` first, or the browser silently blocks it.
+- Netlify is the only host. The Cloudflare Workers setup (`cloudflare/`, `wrangler.jsonc`, the manual `cloudflare.yml`
+  workflow) deploys nothing on its own; its runbooks are in [`docs/cloudflare-migration.md`](docs/cloudflare-migration.md).
 - Environments, headers, `NOINDEX`, edge functions and the docs version selector: [`docs/deployment.md`](docs/deployment.md)
   and the [README](README.md#deployment).
 

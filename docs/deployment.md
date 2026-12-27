@@ -117,3 +117,10 @@ on the production site only. Netlify applies env var changes only to deploys mad
 changing them, redeploy (or wait for the next production deploy) for logging to start. The GitHub Actions build variables
 do not reach edge functions, so setting them there does nothing for crawler logging. The function never changes the
 response, and it reports no `status_code` by design: it runs before the response exists.
+
+## Cloudflare Workers
+
+Netlify is the only host, and everything above describes it. The Worker in `cloudflare/`, `wrangler.jsonc` and the
+manual `cloudflare.yml` workflow prepare a move to Cloudflare Workers and deploy nothing on their own. What exists, how
+to run it locally, the differences from Netlify and the cutover and rollback runbooks are in
+[cloudflare-migration.md](cloudflare-migration.md).
