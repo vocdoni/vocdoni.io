@@ -209,7 +209,8 @@ jobs:
             { cat "$log"; exit 1; }
           pnpm cf:parity http://127.0.0.1:8787 $NOINDEX_FLAG || { cat "$log"; exit 1; }
 
-      # The secret lives in the `production` and `develop` environments only, so no PR job can read it.
+      # A PR can edit this file, so the token is safe only while `production` and `develop` accept deployments from
+      # `lts` and `main` alone (docs/deployment.md#cloudflare-workers).
       - name: Deploy to Cloudflare
         if: github.event_name == 'push' && vars.CLOUDFLARE_DEPLOY == 'true'
         timeout-minutes: 10
