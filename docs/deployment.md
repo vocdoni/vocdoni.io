@@ -18,15 +18,15 @@ in `pages/+config.ts`, so `pnpm dev` serves the same trailing-slash URLs as prod
 
 Security headers (an enforced Content-Security-Policy, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`,
 `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`) are emitted into `_headers` by
-`buildNetlifyHeaders` in `plugins/well-known.ts`. The CSP is an allowlist where every origin is traced to the
+`buildHeadersFile` in `plugins/well-known.ts`. The CSP is an allowlist where every origin is traced to the
 integration that loads it, so any new third-party origin (a script, an iframe embed, a hotlinked image host, an API
 endpoint, or a tag added through the GTM container) must be added to `buildContentSecurityPolicy` first, or the browser
 silently blocks it (console CSP violation, no page error).
 
-Two deliberate omissions, explained in that file: HSTS stays at Netlify's default because `includeSubDomains` /
-`preload` would bind every `*.vocdoni.io` subdomain (an infra-wide decision), and COEP would break the YouTube and
-Cal.com iframes. The dev server never applies `_headers`, so verify header changes on a Netlify deploy preview, not
-locally.
+HSTS is not emitted there: `pnpm cf:prepare` adds it as `max-age` only (`HSTS_VALUE` in `lib/cloudflare-assets.ts`),
+because `includeSubDomains` / `preload` would bind every `*.vocdoni.io` subdomain (an infra-wide decision). COEP is
+left out because it would break the YouTube and Cal.com iframes. `pnpm dev` never applies `_headers`, so verify header
+changes with `pnpm build && pnpm cf:prepare && pnpm cf:dev` or on a pull request preview.
 
 ## NOINDEX
 
@@ -62,67 +62,79 @@ are in the CSP `connect-src`; a new one needs `buildContentSecurityPolicy` updat
   The environment-dependent tokens (`API_BASE_URL`, `EXAMPLES_*`) follow the selected version's `environment`
   (`lib/docs/versions.ts`): Production shows production, Stage shows staging.
 - Stage-only pages are not navigable yet. A slug that exists on the branch but was never prerendered here has no route,
-  so the sidebar renders it as an inert entry with a "new" badge and the pager skips it. Phase 2 is a Netlify rewrite
-  that serves those URLs from the docs shell; until it lands, a new page is only readable once it reaches `main`.
+  so the sidebar renders it as an inert entry with a "new" badge and the pager skips it. Phase 2 serves those URLs
+  from the docs shell; until it lands, a new page is only readable once it reaches `main`.
 - The markdown pipeline is lazy: `lib/docs/remote-load.ts` is the only client-reachable module importing
   `lib/docs/pipeline.ts`, and it is reached through a dynamic `import()`. Readers on the baked version never download
   it. Never import `@/lib/docs/markdown` or `@/lib/docs/nav` for values from client code: both hold an eager glob of
   every doc.
 
-## Edge functions
-
-Netlify edge functions live in `netlify/edge-functions/` and are declared to the CLI by `netlify.toml`. The workflow
-uploads with `netlify deploy --no-build`, which bundles them; that is why the deploy runs through the Netlify CLI rather
-than a deploy action. Keep edge functions as a thin shell over a pure, unit-tested module in `lib/`, and keep
-`netlify.toml` free of redirect and header rules: those are generated into `dist/client` and toml rules would silently
-take precedence.
-
-### Root locale redirect
-
-`netlify/edge-functions/root-locale.ts` answers `/` with a 302 to `/<locale>/`. The locale is the `nf_lang` cookie when it
-names a supported locale, else the `Accept-Language` entries, ordered by q-value, matched under `matchLocale` in
-`lib/locale-match.ts` (exact region, then base language, then region code), else `en`. A `Language=` rule cannot do
-this, because Netlify reads only the first `Accept-Language` entry. The declaration uses `onError: 'bypass'`: if the
-function fails, the prerendered shell at `/index.html` is served and client-side detection takes over. The response is
-`Vary: Accept-Language, Cookie` with `no-store`, so a cache never hands one visitor's locale to another. `nf_lang` is a
-contract with `setLocalePreference`, which writes only the locale code. `pnpm dev` serves the shell at `/`, so this
-redirect is verified only on a deploy preview.
-
-### Crawler logging
-
-`netlify/edge-functions/crawler-log.ts` reports each page fetch by a crawler or AI agent to PostHog as a `$http_log`
-event, sent to `<POSTHOG_HOST>/i/v0/e/`. It runs only for `GET` requests of documents (extensionless paths and `.html`,
-`.md`, `.txt`, `.xml`, `.json`, except Vike's `*.pageContext.json` navigation payloads) whose `netlify-agent-category`
-header contains `ai-agent` or `crawler` (for example `crawler;ai` or `ai-agent;user`; human browsers are categorised
-`browser` and never reach it), and it skips static assets. It is enabled by setting `POSTHOG_KEY` and, optionally,
-`POSTHOG_HOST` (default `https://eu.i.posthog.com`) as environment variables on the Netlify site with the Functions scope,
-on the production site only. Netlify applies env var changes only to deploys made afterwards, so after setting or
-changing them, redeploy (or wait for the next `lts` deploy) for logging to start. The GitHub Actions build variables do
-not reach edge functions, so setting them there does nothing for crawler logging. The function never changes the
-response, and it reports no `status_code` by design: it runs before the response exists.
-
 ## Cloudflare Workers
 
-Netlify serves every site. The same build also deploys to Cloudflare Workers, on `workers.dev` addresses only:
+Cloudflare Workers serves the site as static assets: `pnpm cf:prepare` adapts the built `_headers` and `_redirects` in
+place, and one Worker, `cloudflare/worker.ts`, answers in front of the assets. It does the
+[root locale redirect](#root-locale-redirect), [crawler logging](#crawler-logging) and markdown negotiation (a client
+whose `Accept` prefers `text/markdown` gets the markdown twin of a page). Keep the Worker a thin shell over pure,
+unit-tested modules in `lib/`.
 
-| Push to | `wrangler.jsonc` environment | Worker           |
-| ------- | ---------------------------- | ---------------- |
-| `main`  | `dev`                        | `vocdoni-io-dev` |
-| `lts`   | `lts`                        | `vocdoni-io`     |
+| Trigger        | `wrangler.jsonc` environment | Worker                               | Address                                                 |
+| -------------- | ---------------------------- | ------------------------------------ | ------------------------------------------------------- |
+| Push to `lts`  | `lts`                        | `vocdoni-io`                         | `https://vocdoni.io`                                    |
+| Push to `main` | `dev`                        | `vocdoni-io-dev`                     | `https://vocdoni-io-dev.<subdomain>.workers.dev`        |
+| Pull request   | `dev`                        | Preview `pr-<n>` of `vocdoni-io-dev` | `https://pr-<n>-vocdoni-io-dev.<subdomain>.workers.dev` |
 
-`cloudflare/worker.ts` does the work of the three Netlify edge functions, and `pnpm cf:prepare` adapts the built
-`_headers` and `_redirects` in place, so a prepared build must not go to Netlify. Every run of `deploy-netlify.yml`, pull
-requests included, checks the Worker on the runner with `pnpm cf:parity`. The deploy step needs:
+`<subdomain>` is the `CLOUDFLARE_WORKERS_SUBDOMAIN` variable. The production Worker also answers on
+`vocdoni-io.<subdomain>.workers.dev`, and every `workers.dev` address is served with `X-Robots-Tag: noindex`. The
+`vocdoni.io` domain is attached to the Worker outside `wrangler.jsonc`.
 
-- the repository variables `CLOUDFLARE_DEPLOY` (`true` enables it), `CLOUDFLARE_ACCOUNT_ID` and
-  `CLOUDFLARE_WORKERS_SUBDOMAIN`;
-- the deployment branches of the `production` environment restricted to `lts`, and those of `develop` to `main`
-  (Settings > Environments). A pull request runs its own copy of the workflow, so without this anyone who can push a
-  branch can name either environment and read its secrets;
-- the secret `CLOUDFLARE_API_TOKEN` in those two environments, added after restricting them and never repository-wide.
+`.github/workflows/deploy.yml` builds the site and checks the Worker on the runner with `pnpm cf:parity` on every run,
+pull requests included. A push then deploys with `wrangler deploy` and repeats the check against the Worker's
+`workers.dev` address.
+
+The deploy needs the secret `CLOUDFLARE_API_TOKEN`, held by the `production` and `develop` environments only, never
+repository-wide. Before adding it, restrict the deployment branches of `production` to `lts` and those of `develop` to
+`main` (Settings > Environments): a pull request runs its own copy of `deploy.yml`, so without this anyone who can push
+a branch can name either environment and read its secrets. The preview job uses `develop` and always runs from `main`,
+so it satisfies the restriction.
 
 To run it locally: `pnpm build && pnpm cf:prepare && pnpm cf:dev`, then
 `pnpm cf:parity http://127.0.0.1:8787` (add `--noindex` for a `NOINDEX=true` build).
 
 To undo a deploy, choose Rollback on an earlier version in the dashboard (Workers & Pages, the Worker, Deployments), and
 revert the change on the branch, or the next push publishes it again.
+
+### Pull request previews
+
+`deploy.yml` uploads the pull request's build as an artifact, and `.github/workflows/preview.yml` publishes it with
+`wrangler preview` and comments the address on the pull request.
+
+- Only pull requests from a branch of this repository get one. A fork gets the build and the runner check.
+- The address is public.
+- It serves the pull request's static build with the Worker and `wrangler.jsonc` of `main`. A change to either is
+  checked only by the runner check in `deploy.yml`, or locally with `pnpm cf:dev`.
+- Closing the pull request does not remove it. Cloudflare keeps 100 previews per Worker on the free plan and deletes
+  the one deployed to least recently.
+
+### Root locale redirect
+
+The Worker answers `/` with a 302 to `/<locale>/`. The locale is the `nf_lang` cookie when it names a supported locale,
+else the `Accept-Language` entries, ordered by q-value, matched under `matchLocale` in `lib/locale-match.ts` (exact
+region, then base language, then region code), else `en`. A `_redirects` rule cannot do this, because it cannot branch
+on a request header. If the Worker throws, the prerendered shell at `/index.html` is served from the assets and
+client-side detection takes over. The response is `Vary: Accept-Language, Cookie` with `no-store`, so a cache never
+hands one visitor's locale to another. `nf_lang` is a contract with `setLocalePreference`, which writes only the locale
+code. `pnpm dev` serves the shell at `/`, so verify this redirect with `pnpm cf:dev` or on a pull request preview.
+
+### Crawler logging
+
+The Worker reports each page fetch by a crawler or AI agent to PostHog as a `$http_log` event, sent to
+`<POSTHOG_HOST>/i/v0/e/`. It reports only `GET` requests of documents (extensionless paths and `.html`, `.md`, `.txt`,
+`.xml`, `.json`, except Vike's `*.pageContext.json` navigation payloads) that `classifyAgent` in
+`lib/agent-category.ts` recognises: by Cloudflare's verified bot category when the request has one, else by its user
+agent. The event carries `agent_category` (for example `crawler;ai` or `ai-agent;user`), `agent_category_source`
+(`cloudflare` or `user-agent`, which can be spoofed), `cf_ray` and `$lib: cloudflare-worker`.
+
+Logging is on when the Worker has `POSTHOG_KEY`; `POSTHOG_HOST` is optional (default `https://eu.i.posthog.com`). The
+deploy step passes both to `wrangler deploy` as `--var` from the GitHub environment, and only `production` defines
+them, so a changed value applies from the next `lts` deploy. Reporting never changes the response, and there is no
+`status_code` by design: the event is built before the response exists.
