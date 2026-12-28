@@ -1,0 +1,170 @@
+name: Preview
+
+# Publishes the PR build that site.yml uploaded. It runs on `main` (workflow_run uses the default branch's
+# file) and holds the Cloudflare token, so it never checks out or runs code from the PR. vocdoni-docs calls it from
+# its own workflow_run, for the previews of its PRs.
+on:
+  workflow_call:
+  workflow_run:
+    workflows:
+      - Deploy
+    types:
+      - completed
+
+permissions: {}
+
+jobs:
+  preview:
+    # Dependabot's runs get no secrets, so they could not publish.
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.actor.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: develop
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    concurrency:
+      group: preview-pr-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.id }}
+      cancel-in-progress: true
+
+    steps:
+      - name: Resolve the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+          # The name site.yml's caller built the preview for.
+          PREFIX: ${{ github.repository == 'vocdoni/vocdoni.io' && 'pr' || 'docs-pr' }}
+        run: |
+          set -euo pipefail
+          skip() { echo "::notice::$*"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; }
+          die() { echo "::error::$*"; exit 1; }
+          [[ $PR =~ ^[0-9]+$ ]] || skip "the workflow run has no pull request"
+          [[ $HEAD_SHA =~ ^[0-9a-f]{40}$ ]] || die "the workflow run has an unexpected head sha"
+          [[ $SUBDOMAIN =~ ^[a-z0-9-]+$ ]] || die "CLOUDFLARE_WORKERS_SUBDOMAIN is not a valid subdomain"
+          # A newer push has its own run, so a stale head is skipped rather than published.
+          pull=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$HEAD_SHA" \
+            '.state == "open" and .base.ref == "main" and .head.repo.full_name == $repo and .head.sha == $sha' \
+            <<<"$pull" >/dev/null || skip "pull request $PR is not an open same-repo pull request at $HEAD_SHA"
+          {
+            echo "skip=false"
+            echo "number=$PR"
+            echo "name=$PREFIX-$PR"
+            echo "url=https://$PREFIX-$PR-vocdoni-io-dev.$SUBDOMAIN.workers.dev"
+          } >> "$GITHUB_OUTPUT"
+
+      # Checked out from main, so the Worker and wrangler config that publish the preview are trusted.
+      - name: Checkout main
+        if: steps.pr.outputs.skip != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: vocdoni/vocdoni.io
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Node.js
+        if: steps.pr.outputs.skip != 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.22.3'
+
+      - name: Install pnpm
+        if: steps.pr.outputs.skip != 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: '10.33.3'
+
+      - name: Install dependencies
+        if: steps.pr.outputs.skip != 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Download the site
+        if: steps.pr.outputs.skip != 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist/client
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      # The site is PR output. A symlink could make wrangler publish a file from the runner, so refuse anything
+      # that is not a regular file or directory before wrangler runs.
+      - name: Check the site is plain, prepared files
+        if: steps.pr.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          die() { echo "::error::$*"; exit 1; }
+          [ -z "$(find dist/client ! -type f ! -type d -print -quit)" ] || die "dist/client holds a symlink or other special file"
+          for file in _headers _redirects en/index.html .well-known/api-catalog; do
+            [ -f "dist/client/$file" ] || die "dist/client/$file is missing"
+          done
+          grep -qF 'https://:worker.:subdomain.workers.dev/*' dist/client/_headers ||
+            die "dist/client was not prepared by pnpm cf:prepare"
+
+      # The token is set on this step alone. The preview runs under `main`'s Worker and config, so it checks
+      # the site and the two URLs below, not a PR's own Worker changes.
+      - name: Publish the preview
+        if: steps.pr.outputs.skip != 'true'
+        timeout-minutes: 10
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PR: ${{ steps.pr.outputs.number }}
+          NAME: ${{ steps.pr.outputs.name }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          PREVIEW_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          set -euo pipefail
+          output=$(pnpm exec wrangler preview --env dev --name "$NAME" --tag "${HEAD_SHA:0:12}" \
+            --message "PR #$PR at $HEAD_SHA" --json)
+          printf '%s\n' "$output"
+          got=$(jq -er '.preview.urls[0]' <<<"$output")
+          strip() { s="${1#https://}"; echo "${s%/}"; }
+          [ "$(strip "$got")" = "$(strip "$PREVIEW_URL")" ] ||
+            { echo "::error::wrangler published $got, expected $PREVIEW_URL"; exit 1; }
+
+      # A failed comment must not fail a preview that is already published.
+      - name: Comment the preview URL
+        if: steps.pr.outputs.skip != 'true'
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+          PREVIEW_URL: ${{ steps.pr.outputs.url }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        with:
+          script: |
+            const identifier = '<!-- site preview -->'
+            const { PR, PREVIEW_URL, HEAD_SHA } = process.env
+            // The preview serves this PR's static build with the Worker and wrangler config of main.
+            const body = [
+              identifier,
+              `Preview of \`${HEAD_SHA.slice(0, 7)}\` available at ${PREVIEW_URL}`,
+              'The Worker and wrangler config are those of vocdoni.io\'s `main`.',
+            ].join('\n')
+            const { owner, repo } = context.repo
+            const issue_number = Number(PR)
+
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number })
+            const existing = comments.find((comment) => comment.body?.includes(identifier))
+            if (existing) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body })
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body })
+
+      # A new hostname takes a minute or two to reach every location (#363).
+      - name: Probe the preview
+        if: steps.pr.outputs.skip != 'true'
+        env:
+          PREVIEW_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          set -euo pipefail
+          for path in /en/ /.well-known/api-catalog; do
+            curl -fsS -o /dev/null --retry 18 --retry-delay 10 --retry-all-errors "$PREVIEW_URL$path"
+          done

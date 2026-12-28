@@ -40,12 +40,6 @@ describe('resolveTokens', () => {
     expect(tokenMap().PRODUCTION_API_BASE_URL).toBe('https://api.vocdoni.io')
   })
 
-  it('names no internal staging host in any shipped doc', () => {
-    for (const slug of allDocSlugs()) {
-      expect(loadDoc(slug, 'en')?.html, slug).not.toMatch(/platform-stg|api-stg/)
-    }
-  })
-
   it('takes the environment-dependent tokens from the environment it is given', () => {
     expect(tokenMap('staging')).toMatchObject({
       API_BASE_URL: DEVELOPERS_ENVIRONMENTS.staging.apiBaseUrl,
@@ -57,6 +51,14 @@ describe('resolveTokens', () => {
       EXAMPLES_DASHBOARD_URL: 'https://app.vocdoni.io/integrators/',
       EXAMPLES_ENVIRONMENT: 'production',
     })
+  })
+
+  it('sends integrators to TRY for tests, never to staging', () => {
+    expect(tokenMap('try')).toMatchObject({
+      EXAMPLES_ENVIRONMENT: 'TRY',
+      API_BASE_URL: 'https://api-try.vocdoni.io',
+    })
+    expect(JSON.stringify(tokenMap())).not.toMatch(/-stg\./)
   })
 
   it('leaves no unresolved token in any shipped doc', () => {

@@ -1,13 +1,13 @@
-// Checks a running site against the parity cases: `pnpm cf:parity <baseUrl> [--target cloudflare|netlify] [--noindex]`.
+// Checks a running site against the parity cases: `pnpm cf:parity <baseUrl> [--noindex]`.
 // Read-only GETs with redirects left unfollowed, at most 4 in flight, so production sees a light load.
 import { pathToFileURL } from 'node:url'
 
-import { buildParityCases, type ParityCase, type ParityTarget } from './parity-cases.ts'
+import { buildParityCases, type ParityCase } from './parity-cases.ts'
 
 const CONCURRENCY = 4
 const USER_AGENT = 'vocdoni-parity-check'
 const REQUEST_TIMEOUT_MS = 15_000
-export const USAGE = 'usage: parity.ts <baseUrl> [--target cloudflare|netlify] [--noindex]'
+export const USAGE = 'usage: parity.ts <baseUrl> [--noindex]'
 
 /** The reasons a response misses a case; empty when it matches. */
 export async function checkResponse(parityCase: ParityCase, response: Response, baseUrl: string): Promise<string[]> {
@@ -71,19 +71,12 @@ export async function runParity(
   return results
 }
 
-export function parseArgs(argv: string[]): { baseUrl: string; target: ParityTarget; noindex: boolean } {
+export function parseArgs(argv: string[]): { baseUrl: string; noindex: boolean } {
   let baseUrl: string | undefined
-  let target: ParityTarget = 'cloudflare'
   let noindex = false
-  for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i]
+  for (const arg of argv) {
     if (arg === '--noindex') noindex = true
-    else if (arg === '--target') {
-      const value = argv[++i]
-      if (value !== 'cloudflare' && value !== 'netlify')
-        throw new Error(`--target takes cloudflare or netlify\n${USAGE}`)
-      target = value
-    } else if (arg.startsWith('-') || baseUrl !== undefined) throw new Error(`unexpected argument ${arg}\n${USAGE}`)
+    else if (arg.startsWith('-') || baseUrl !== undefined) throw new Error(`unexpected argument ${arg}\n${USAGE}`)
     else baseUrl = arg
   }
   if (baseUrl === undefined) throw new Error(`missing base URL\n${USAGE}`)
@@ -92,19 +85,19 @@ export function parseArgs(argv: string[]): { baseUrl: string; target: ParityTarg
   } catch {
     throw new Error(`invalid base URL ${baseUrl}\n${USAGE}`)
   }
-  return { baseUrl, target, noindex }
+  return { baseUrl, noindex }
 }
 
 async function main() {
-  const { baseUrl, target, noindex } = parseArgs(process.argv.slice(2))
+  const { baseUrl, noindex } = parseArgs(process.argv.slice(2))
   const workersDev = new URL(baseUrl).hostname.endsWith('.workers.dev')
-  const cases = buildParityCases({ target, noindex, workersDev })
+  const cases = buildParityCases({ noindex, workersDev })
   const results = await runParity(baseUrl, cases)
   const failed = results.filter((result) => result.problems.length > 0)
 
   for (const { parityCase, problems } of failed)
     console.log(`FAIL ${parityCase.name} (${parityCase.path}): ${problems.join('; ')}`)
-  console.log(`${cases.length - failed.length}/${cases.length} cases match ${baseUrl} (target ${target})`)
+  console.log(`${cases.length - failed.length}/${cases.length} cases match ${baseUrl}`)
   process.exitCode = failed.length > 0 ? 1 : 0
 }
 

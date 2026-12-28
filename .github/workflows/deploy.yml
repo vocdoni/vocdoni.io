@@ -1,0 +1,68 @@
+name: Deploy
+
+#   push to main              -> dev, stg and lts, each with its own docs (dev: vocdoni-docs main; stg, lts: the ones live)
+#   dispatch by vocdoni-infra -> stg or lts, with the docs its release manifest pins
+#   pull request              -> a build with production's docs, which preview.yml publishes, and one with staging's
+#
+# site.yml builds and deploys. A site that apply never deployed has no version.json and is skipped.
+on:
+  push:
+    branches: [main]
+  # No branch filter: retargeting a stacked PR does not start a run. preview.yml publishes only the PRs against main.
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      env:
+        type: choice
+        options: [stg, lts]
+        required: true
+      docs_sha:
+        description: Full 40-character vocdoni-docs commit, on its main or a hotfix branch
+        required: true
+      api_version:
+        description: saas-backend version those docs describe, as in the release manifest
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  main:
+    if: github.event_name == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [dev, stg, lts]
+    uses: ./.github/workflows/site.yml
+    with:
+      env: ${{ matrix.env }}
+    secrets: inherit
+
+  # Only main's workflow deploys, so a branch cannot redefine it.
+  dispatch:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/site.yml
+    with:
+      env: ${{ inputs.env }}
+      docs_sha: ${{ inputs.docs_sha }}
+      api_version: ${{ inputs.api_version }}
+    secrets: inherit
+
+  # preview.yml skips fork and Dependabot PRs, so theirs only build.
+  preview:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/site.yml
+    with:
+      env: preview
+      site_ref: ${{ github.ref }}
+      docs_from: lts
+      preview: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' && format('pr-{0}', github.event.number) || '' }}
+
+  # A renderer change on main reaches both sites at once, so it must also build with the docs staging serves.
+  stg-docs:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/site.yml
+    with:
+      env: preview
+      site_ref: ${{ github.ref }}
+      docs_from: stg

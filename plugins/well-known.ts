@@ -15,24 +15,34 @@ import { DEFAULT_POSTHOG_HOST } from '../lib/http-log'
 /**
  * Emits the agent-discovery artifacts into the client build output (and serves the
  * same content in dev via middleware). All content is derived at build time from the
- * repo's single sources of truth (`lib/developers.ts`, `content/developers/docs/`,
- * `content/blog/`) so nothing can drift.
+ * repo's single sources of truth (`lib/developers.ts`, `content/developers/docs/`
+ * filled by `scripts/docs-fetch.mjs`, `content/blog/`) so nothing can drift.
  *
  * Files emitted (all under `dist/client`):
  *   /.well-known/api-catalog   RFC 9727 linkset+json
  *   /llms.txt                  curated llmstxt.org index (English; see Options.llmsLocales)
  *   /llms-full.txt             complete enumeration of routes and markdown mirrors
- *   /_headers                  Netlify Link: + security headers (X-Robots-Tag on non-production deploys)
+ *   /version.json              what the build is: environment, site commit, CI run, docs commit, API version
+ *   /_headers                  Link: + security headers (X-Robots-Tag on non-production deploys)
  *
  * Agent skills are NOT hosted here: they live in vocdoni/vocdoni-integrator-sdk and are
  * published via the vocdoni/skills marketplace, which the discovery links point to
  * (see lib/seo-head.tsx and the docs skill link) rather than vendoring a copy.
  *
  * The site is fully prerendered with no runtime server, so real HTTP Link headers come from
- * Netlify reading `_headers`, alongside the `<link rel>` tags in `lib/seo-head.tsx` and these
- * static files. Mirrors `plugins/docs-markdown.ts` and
+ * `_headers`, which Cloudflare applies to the static assets, alongside the `<link rel>` tags in
+ * `lib/seo-head.tsx` and these static files. Mirrors `plugins/docs-markdown.ts` and
  * `plugins/legacy-redirects.ts`: generated at build, never committed.
  */
+
+export interface SiteVersion {
+  env: string
+  commit: string
+  /** URL of the CI run, null for a local build. */
+  build: string | null
+  docs_sha: string | null
+  api_version: string | null
+}
 
 interface Options {
   hostname: string
@@ -50,6 +60,8 @@ interface Options {
   posthogHost?: string
   /** SaaS backend the pricing calculator fetches from, allowlisted in the CSP connect-src. */
   saasUrl?: string
+  /** What this build is: the content of /version.json, which vocdoni-infra compares with its release manifests. */
+  version?: SiteVersion
 }
 
 // --- pure builders (unit-tested) --------------------------------------------
@@ -72,30 +84,27 @@ export function buildApiCatalog(hostname: string, defaultLocale = 'en'): string 
 }
 
 // Content types the static host cannot infer from the file name. Shared by the artifact table
-// below (which drives the dev middleware and the build output) and by buildNetlifyHeaders, so the
-// emitter and `_headers` can never disagree. `.txt` and `.json` are left to Netlify, which already
-// gets them right.
+// below (which drives the dev middleware and the build output) and by buildHeadersFile, so the
+// emitter and `_headers` can never disagree. `.txt` and `.json` are left to the host, which
+// types them from the extension.
 const TEXT = 'text/plain; charset=utf-8'
 const API_CATALOG_TYPE = 'application/linkset+json'
 
 // Raw-markdown mirrors emitted by `plugins/docs-markdown.ts` and `plugins/blog-markdown.ts`:
 //   /<locale>/developers/docs.md, /<locale>/developers/docs/<slug>.md, /<locale>/blog/<slug>.md
-// Wildcards rather than the ~385 enumerated paths. Netlify documents `*` as matching any character
-// within a path segment but does not say whether it also crosses `/`; these three shapes are
-// correct under either reading, because nothing else below those prefixes ends in `.md`.
+// Wildcards rather than the ~385 enumerated paths. Each `*` before the last is one whole
+// segment, and `pnpm cf:prepare` turns those into `:segN` placeholders, since Cloudflare allows one splat per path.
 const RAW_MARKDOWN_PATHS = ['/*/developers/docs.md', '/*/developers/docs/*.md', '/*/blog/*.md']
 
-// Netlify `_headers`: a path pattern on its own line, then two-space-indented header lines. Every
+// `_headers`: a path pattern on its own line, then two-space-indented header lines. Every
 // matching rule is applied, so the `/*` block below keeps adding its Link headers to the raw
 // markdown URLs that the later blocks also match.
 const block = (path: string, headers: string[]) => [path, ...headers].join('\n')
 
 // --- security headers (ISO 27001 A.8.23 / A.8.26) ---------------------------
-// Netlify itself only sends `Strict-Transport-Security: max-age=31536000`; every other security
-// header is absent unless emitted here. Three deliberate omissions:
-//  - HSTS stays Netlify's default: `includeSubDomains`/`preload` would bind every *.vocdoni.io
-//    subdomain (app, APIs, ...) to HTTPS ~forever, an infra-wide decision that is not this repo's
-//    to take alone.
+// Cloudflare sends none of these headers itself. HSTS is not emitted here: `pnpm cf:prepare` adds it as
+// `max-age` only (`HSTS_VALUE` in `lib/cloudflare-assets.ts`), because `includeSubDomains`/`preload` would bind
+// every *.vocdoni.io subdomain. Two deliberate choices:
 //  - Cross-Origin-Embedder-Policy: `require-corp` would break the YouTube and Cal.com iframes.
 //  - Cross-Origin-Resource-Policy is `cross-origin` on purpose: og:images, the raw-markdown
 //    mirrors, llms.txt and the ARD manifests exist precisely to be fetched from other origins.
@@ -125,7 +134,7 @@ function buildContentSecurityPolicy(posthogHost: string, saasUrl: string): strin
     "font-src 'self'",
     // PostHog ingestion (lib/analytics.ts), Plausible events, GA4 hits, the contact form
     // (@emailjs/browser), the Cal.com embed's data fetches, and the developer-docs version
-    // selector's dynamic stage-content fetching (raw.githubusercontent.com and api.github.com), and
+    // selector's runtime fetching of TRY's docs (raw.githubusercontent.com and api.github.com), and
     // the pricing calculator's price list (lib/pricing/api.ts).
     `connect-src 'self' ${posthogHost} ${new URL(saasUrl).origin} https://plausible.io https://api.emailjs.com ${googleAnalytics} https://*.analytics.google.com https://app.cal.com https://raw.githubusercontent.com https://api.github.com`,
     // YouTube embeds (the facade uses -nocookie), the Cal.com booking dialog, the reCAPTCHA
@@ -152,8 +161,8 @@ const securityHeaders = (posthogHost: string, saasUrl: string) => [
 ]
 
 // Link headers mirroring the <link rel> tags in lib/seo-head.tsx, so the RFC 8288 header check
-// passes on every Netlify deploy.
-export function buildNetlifyHeaders(
+// passes on every deploy.
+export function buildHeadersFile(
   noindex = false,
   posthogHost = DEFAULT_POSTHOG_HOST,
   defaultLocale = 'en',
@@ -172,21 +181,22 @@ export function buildNetlifyHeaders(
     '</.well-known/ai-catalog.json>; rel="ai-catalog"',
   ]
   const headers = [...links.map((l) => `  Link: ${l}`), ...securityHeaders(posthogHost, saasUrl)]
-  // Dev and preview deploys are production deploys of their own Netlify site, so Netlify does not
-  // add this for us. Only the production branch is indexable.
+  // Only production is indexable; the other sites and previews are full builds, so the build says so itself.
   if (noindex) headers.unshift('  X-Robots-Tag: noindex, nofollow')
 
   const blocks = [
     block('/*', headers),
-    // The catalog file is extensionless, so Netlify sniffs it as `text/plain`. RFC 9727 wants
+    // The catalog file is extensionless, so the host cannot type it. RFC 9727 wants
     // `application/linkset+json`, which the dev middleware already serves.
     block('/.well-known/api-catalog', [`  Content-Type: ${API_CATALOG_TYPE}`]),
+    // The record of what a deploy serves: a cached copy would show the previous one as live.
+    block('/version.json', ['  Cache-Control: no-store']),
     // The `.md` mirrors must stay fetchable - agents consume them, and seo-head advertises them via
     // <link rel="alternate" type="text/markdown"> - but must not be indexed: search crawlers follow
     // those tags, parse the markdown as HTML and then report it as a page with no <title>.
     // `noindex` only; `nofollow` would be counterproductive on a file whose whole job is links.
     ...RAW_MARKDOWN_PATHS.map((p) => block(p, ['  X-Robots-Tag: noindex'])),
-    // ARD manifests (plugins/ard.ts). Netlify already types `.json` correctly, so `Content-Type`
+    // ARD manifests (plugins/ard.ts). The host already types `.json`, so `Content-Type`
     // is belt and braces; `Access-Control-Allow-Origin` is the load-bearing one, because registries
     // fetch these cross-origin and a missing header makes the manifest unreadable to them.
     ...ARD_OUTPUT_PATHS.map((p) =>
@@ -242,11 +252,21 @@ export function artifactsFor(options: Options): Artifact[] {
       devServable: true,
       build: (root: string, content?: LlmsContent) => buildLlmsFull(context(root, options.defaultLocale, content)),
     },
+    ...(options.version
+      ? [
+          {
+            file: 'version.json',
+            contentType: 'application/json',
+            devServable: true,
+            build: () => JSON.stringify({ schema: 1, ...options.version }) + '\n',
+          },
+        ]
+      : []),
     {
       file: '_headers',
       contentType: TEXT,
       devServable: false,
-      build: () => buildNetlifyHeaders(options.noindex, options.posthogHost, options.defaultLocale, options.saasUrl),
+      build: () => buildHeadersFile(options.noindex, options.posthogHost, options.defaultLocale, options.saasUrl),
     },
   ]
 }

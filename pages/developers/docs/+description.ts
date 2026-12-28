@@ -1,4 +1,3 @@
-import { getMetaByKey } from '@/lib/page-meta'
+import { docDescription } from '@/lib/docs/doc-head'
 
-export default (pageContext: Vike.PageContextServer) =>
-  getMetaByKey(pageContext, 'meta.developers.overview.description')
+export default (pageContext: Vike.PageContextServer) => docDescription(pageContext)

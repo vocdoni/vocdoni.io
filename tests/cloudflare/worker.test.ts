@@ -107,7 +107,6 @@ describe('crawler log', () => {
     expect(body.properties.agent_category_source).toBe('user-agent')
     expect(body.properties.cf_ray).toBe('8f00-CDG')
     expect(body.properties.$ip).toBe('203.0.113.7')
-    expect(body.properties).not.toHaveProperty('netlify_agent_category')
   })
 
   it('uses POSTHOG_HOST when set', async () => {
@@ -311,6 +310,25 @@ describe('markdown negotiation', () => {
     expect(await response.text()).toBe('# Intro')
   })
 
+  it("keeps the twin's own link and x-robots-tag headers", async () => {
+    const assets = assetsFrom({
+      '/en/developers/docs/intro.md': {
+        status: 200,
+        headers: { 'content-type': 'text/plain', link: '</llms.txt>; rel="alternate"', 'x-robots-tag': 'noindex' },
+        body: '# Intro',
+      },
+      '/en/developers/docs/intro': { status: 200, body: '<html>' },
+    })
+
+    const response = await run(
+      { ASSETS: assets },
+      request('https://vocdoni.io/en/developers/docs/intro', { headers: { accept: 'text/markdown' } })
+    )
+
+    expect(response.headers.get('link')).toBe('</llms.txt>; rel="alternate"')
+    expect(response.headers.get('x-robots-tag')).toBe('noindex')
+  })
+
   it('falls through to the HTML when the twin is missing', async () => {
     const assets = assetsFrom({ '/en/developers/docs/intro': { status: 200, body: '<html>' } })
 
@@ -320,6 +338,19 @@ describe('markdown negotiation', () => {
     )
 
     expect(await response.text()).toBe('<html>')
+  })
+
+  it('serves the HTML to a browser without fetching the twin', async () => {
+    const assets = assetsFrom({ ...markdownTwin, '/en/developers/docs/intro': { status: 200, body: '<html>' } })
+    const accept = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+
+    const response = await run(
+      { ASSETS: assets },
+      request('https://vocdoni.io/en/developers/docs/intro', { headers: { accept } })
+    )
+
+    expect(await response.text()).toBe('<html>')
+    expect(assets.fetch).toHaveBeenCalledTimes(1)
   })
 
   it('serves HTML to a HEAD request that asks for markdown', async () => {

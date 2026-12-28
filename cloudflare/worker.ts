@@ -61,7 +61,6 @@ function reportCrawler(request: Request, env: Env, ctx: ExecutionContext): void 
         agentCategorySource: agent.source,
         requestId: request.headers.get('cf-ray'),
         method: request.method,
-        host: 'cloudflare',
       },
       env.POSTHOG_KEY
     )

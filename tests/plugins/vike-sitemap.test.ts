@@ -53,7 +53,7 @@ describe('buildRobotsTxt', () => {
   })
 
   it('stops advertising the sitemap on noindex deploys but keeps the site crawlable', () => {
-    const robots = buildRobotsTxt('https://vocdoni-io-dev.netlify.app', true)
+    const robots = buildRobotsTxt('https://vocdoni-io-dev.example.workers.dev', true)
     expect(robots).not.toContain('Sitemap:')
     // Still `Allow: /` on purpose - a blocked crawl would never read the X-Robots-Tag header.
     expect(robots).toContain('Allow: /')

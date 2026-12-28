@@ -4,10 +4,8 @@ on:
   push:
     branches-ignore:
       - gh-pages
+  # No branch filter: a stacked PR needs the checks too, and retargeting it does not start them.
   pull_request:
-    branches:
-      - main
-      - lts
 
 jobs:
   validate:
@@ -33,7 +31,7 @@ jobs:
       - name: Get pnpm store directory
         shell: bash
         run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+          echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
 
       - name: Setup pnpm cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -67,5 +65,15 @@ jobs:
 
           git log -1 --format=%B "${{ github.sha }}" | pnpm exec commitlint
 
+      - name: Resolve the docs
+        id: docs
+        env:
+          SITE_ENV: preview
+          DOCS_FROM: lts
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/docs-resolve.mjs
+
       - name: Validate repository
+        env:
+          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
         run: pnpm validate

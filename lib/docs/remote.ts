@@ -1,11 +1,11 @@
 import type { DocFileMap } from '@/lib/docs/pipeline'
-import { DOCS_GITHUB_REPO } from '@/lib/docs/versions'
+import { DOCS_GITHUB_REPO, type DocsDeployment } from '@/lib/docs/versions'
 
 // ---------------------------------------------------------------------------
-// Client-side fetch layer for branch-backed documentation versions.
+// Client-side fetch layer for the documentation versions that are not baked.
 //
-// A remote version (see lib/docs/versions.ts) points at a branch of the public
-// repo. Its markdown is listed through the GitHub tree API and downloaded from
+// A remote version (see lib/docs/versions.ts) points at a commit of
+// vocdoni-docs. Its markdown is listed through the GitHub tree API and downloaded from
 // raw.githubusercontent.com, then handed to the pure pipeline in
 // lib/docs/pipeline.ts as a `DocFileMap`. Both origins are allowlisted in the
 // CSP connect-src (see plugins/well-known.ts).
@@ -19,24 +19,23 @@ import { DOCS_GITHUB_REPO } from '@/lib/docs/versions'
 // machinery and imports the pipeline for types only.
 // ---------------------------------------------------------------------------
 
-// Matches the key format the pipeline parses (`/content/developers/docs/<locale>/<slug>.md`)
-// minus the leading slash, which is how GitHub reports repo-relative paths.
-const CONTENT_PATH_PREFIX = 'content/developers/docs/'
+// vocdoni-docs keeps docs/ and changelog/ at its root; the pipeline's keys put them under this folder.
+const KEY_PREFIX = '/content/developers/'
+const SOURCE_RE = /^(?:docs\/[a-z]{2}(?:-[a-z]{2})?|changelog\/(?!unreleased\/)[^/]+)\/[^/]+\.md$/
 
 const GITHUB_API_BASE = 'https://api.github.com'
 const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com'
 
 // GitHub raw is served through a CDN with a ~5 minute cache, so a shorter TTL
 // here would only add requests that return the same bytes. The product promise
-// is "merge to the branch, reload the page a few minutes later".
+// is "deploy the docs to TRY, reload the page a few minutes later".
 export const DOCS_REMOTE_CACHE_TTL_MS = 5 * 60 * 1000
 
 const CACHE_KEY_PREFIX = 'docs-remote-files:'
 
 // --- Failures ---------------------------------------------------------------
 
-// `not-found` means the branch (or its docs folder) does not exist, which the UI
-// can phrase as a configuration problem. Everything else is `network`.
+// `not-found` means the commit (or its docs folder) does not exist. Everything else is `network`.
 export type DocsRemoteErrorKind = 'not-found' | 'network'
 
 export class DocsRemoteError extends Error {
@@ -61,25 +60,25 @@ export const docsRemoteErrorKind = (error: unknown): DocsRemoteErrorKind =>
 // --- Pure mapping -----------------------------------------------------------
 
 export interface RemoteDocFile {
-  /** Repo-relative path, e.g. `content/developers/docs/en/quickstart.md`. */
+  /** Repo-relative path, e.g. `docs/en/quickstart.md`. */
   path: string
-  /** Absolute raw.githubusercontent.com URL for that path on the branch. */
+  /** Absolute raw.githubusercontent.com URL for that path at the commit. */
   url: string
 }
 
-/** Raw URL for one repo-relative path on a branch. */
-export function rawDocUrl(branch: string, path: string): string {
-  return `${GITHUB_RAW_BASE}/${DOCS_GITHUB_REPO}/${encodeURIComponent(branch)}/${path}`
+/** Raw URL for one repo-relative path at a commit. */
+export function rawDocUrl(ref: string, path: string): string {
+  return `${GITHUB_RAW_BASE}/${DOCS_GITHUB_REPO}/${encodeURIComponent(ref)}/${path}`
 }
 
-/** Repo-relative content path for a locale + slug, mirroring the build-time layout. */
+/** Repo-relative path of the doc for a locale + slug. */
 export function remoteDocPath(locale: string, slug: string): string {
-  return `${CONTENT_PATH_PREFIX}${locale}/${slug}.md`
+  return `docs/${locale}/${slug}.md`
 }
 
-/** GitHub tree API endpoint listing every blob on a branch. */
-export function treeUrl(branch: string): string {
-  return `${GITHUB_API_BASE}/repos/${DOCS_GITHUB_REPO}/git/trees/${encodeURIComponent(branch)}?recursive=1`
+/** GitHub tree API endpoint listing every blob at a commit. */
+export function treeUrl(ref: string): string {
+  return `${GITHUB_API_BASE}/repos/${DOCS_GITHUB_REPO}/git/trees/${encodeURIComponent(ref)}?recursive=1`
 }
 
 interface GitTreeResponse {
@@ -89,12 +88,12 @@ interface GitTreeResponse {
 
 /**
  * Maps a GitHub tree API payload to the docs markdown blobs it contains.
- * Pure: the branch is only used to build the raw URLs.
+ * Pure: the ref is only used to build the raw URLs.
  *
  * A truncated listing (very large repos) simply yields fewer files; the docs
  * folder sorts early enough that this repo never hits the limit.
  */
-export function docFilesFromTree(payload: unknown, branch: string): RemoteDocFile[] {
+export function docFilesFromTree(payload: unknown, ref: string): RemoteDocFile[] {
   const tree = (payload as GitTreeResponse | null)?.tree
   if (!Array.isArray(tree)) return []
 
@@ -105,21 +104,21 @@ export function docFilesFromTree(payload: unknown, branch: string): RemoteDocFil
     if (node.type !== 'blob') continue
     const path = node.path
     if (typeof path !== 'string') continue
-    if (!path.startsWith(CONTENT_PATH_PREFIX) || !path.endsWith('.md')) continue
-    files.push({ path, url: rawDocUrl(branch, path) })
+    if (!SOURCE_RE.test(path)) continue
+    files.push({ path, url: rawDocUrl(ref, path) })
   }
   return files
 }
 
 /**
  * Builds the `DocFileMap` the pipeline expects. Keys are the repo-relative
- * paths prefixed with `/`, matching the build-time `import.meta.glob` keys
+ * paths under KEY_PREFIX, matching the build-time `import.meta.glob` keys
  * (`/content/developers/docs/en/quickstart.md`).
  */
 export function toDocFileMap(entries: Array<{ path: string; source: string }>): DocFileMap {
   const files: DocFileMap = {}
   for (const entry of entries) {
-    files[entry.path.startsWith('/') ? entry.path : `/${entry.path}`] = entry.source
+    files[KEY_PREFIX + entry.path] = entry.source
   }
   return files
 }
@@ -145,11 +144,11 @@ export interface DocsCacheOptions {
   ttlMs?: number
 }
 
-// Per-branch in-memory memo, so switching pages (or back and forth between
+// Per-commit in-memory memo, so switching pages (or back and forth between
 // versions) never re-parses the sessionStorage envelope.
 const memo = new Map<string, CacheEntry>()
 
-export const docsCacheKey = (branch: string): string => `${CACHE_KEY_PREFIX}${branch}`
+export const docsCacheKey = (ref: string): string => `${CACHE_KEY_PREFIX}${ref}`
 
 // Reading `window.sessionStorage` can itself throw (blocked cookies/storage), so
 // the access - not just the get/set - lives inside the try.
@@ -168,24 +167,24 @@ const resolveStorage = (options: DocsCacheOptions): DocsCacheStorage | null =>
 const isFresh = (entry: CacheEntry, now: number, ttlMs: number) => now - entry.at >= 0 && now - entry.at < ttlMs
 
 /**
- * Returns the cached file map for a branch when it is still within the TTL.
+ * Returns the cached file map for a commit when it is still within the TTL.
  * Every storage access is guarded: a throwing, missing or corrupted entry is
  * reported as a miss so the caller falls back to the network.
  */
-export function readCachedDocFiles(branch: string, options: DocsCacheOptions = {}): DocFileMap | null {
+export function readCachedDocFiles(ref: string, options: DocsCacheOptions = {}): DocFileMap | null {
   const now = options.now ?? Date.now()
   const ttlMs = options.ttlMs ?? DOCS_REMOTE_CACHE_TTL_MS
 
-  const memoized = memo.get(branch)
+  const memoized = memo.get(ref)
   if (memoized && isFresh(memoized, now, ttlMs)) return memoized.files
-  if (memoized) memo.delete(branch)
+  if (memoized) memo.delete(ref)
 
   const storage = resolveStorage(options)
   if (!storage) return null
 
   let serialized: string | null = null
   try {
-    serialized = storage.getItem(docsCacheKey(branch))
+    serialized = storage.getItem(docsCacheKey(ref))
   } catch {
     return null
   }
@@ -202,41 +201,41 @@ export function readCachedDocFiles(branch: string, options: DocsCacheOptions = {
 
   if (!isFresh(entry, now, ttlMs)) {
     try {
-      storage.removeItem(docsCacheKey(branch))
+      storage.removeItem(docsCacheKey(ref))
     } catch {
       // Nothing to do if the entry cannot be evicted; the TTL check above already rejected it.
     }
     return null
   }
 
-  memo.set(branch, entry)
+  memo.set(ref, entry)
   return entry.files
 }
 
 /**
- * Caches a file map for a branch in memory and (best effort) in sessionStorage.
+ * Caches a file map for a commit in memory and (best effort) in sessionStorage.
  * Quota and serialization failures are swallowed - the memo still holds it.
  */
-export function writeCachedDocFiles(branch: string, files: DocFileMap, options: DocsCacheOptions = {}): void {
+export function writeCachedDocFiles(ref: string, files: DocFileMap, options: DocsCacheOptions = {}): void {
   const at = options.now ?? Date.now()
-  memo.set(branch, { at, files })
+  memo.set(ref, { at, files })
 
   const storage = resolveStorage(options)
   if (!storage) return
   try {
-    storage.setItem(docsCacheKey(branch), JSON.stringify({ at, files }))
+    storage.setItem(docsCacheKey(ref), JSON.stringify({ at, files }))
   } catch {
     // Quota exceeded or storage disabled: the in-module memo is enough for this session.
   }
 }
 
-/** Drops the cached map for a branch (or every branch). Used by tests. */
-export function clearCachedDocFiles(branch?: string, options: DocsCacheOptions = {}): void {
-  const branches = branch ? [branch] : Array.from(memo.keys())
-  for (const name of branches) memo.delete(name)
+/** Drops the cached map for a commit (or every commit). Used by tests. */
+export function clearCachedDocFiles(ref?: string, options: DocsCacheOptions = {}): void {
+  const refs = ref ? [ref] : Array.from(memo.keys())
+  for (const name of refs) memo.delete(name)
   const storage = resolveStorage(options)
   if (!storage) return
-  for (const name of branches) {
+  for (const name of refs) {
     try {
       storage.removeItem(docsCacheKey(name))
     } catch {
@@ -278,30 +277,30 @@ async function request(impl: FetchLike, url: string, signal?: AbortSignal): Prom
 }
 
 /**
- * Lists and downloads every documentation markdown file on a branch and returns
+ * Lists and downloads every documentation markdown file at a commit and returns
  * it as a `DocFileMap` keyed the same way as the build-time content glob.
  *
- * Results are cached per branch (in-module memo + sessionStorage, ~5 min TTL).
- * Throws a `DocsRemoteError`: `not-found` when the branch or its docs folder is
+ * Results are cached per commit (in-module memo + sessionStorage, ~5 min TTL).
+ * Throws a `DocsRemoteError`: `not-found` when the commit or its docs folder is
  * missing, `network` for everything else.
  */
-export async function fetchRemoteDocFiles(branch: string, options: FetchRemoteDocsOptions = {}): Promise<DocFileMap> {
-  const cached = readCachedDocFiles(branch, options)
+export async function fetchRemoteDocFiles(ref: string, options: FetchRemoteDocsOptions = {}): Promise<DocFileMap> {
+  const cached = readCachedDocFiles(ref, options)
   if (cached) return cached
 
   const impl = resolveFetch(options)
-  const treeResponse = await request(impl, treeUrl(branch), options.signal)
+  const treeResponse = await request(impl, treeUrl(ref), options.signal)
 
   let payload: unknown
   try {
     payload = await treeResponse.json()
   } catch {
-    throw new DocsRemoteError('network', `Could not parse the git tree listing for "${branch}"`)
+    throw new DocsRemoteError('network', `Could not parse the git tree listing for "${ref}"`)
   }
 
-  const entries = docFilesFromTree(payload, branch)
+  const entries = docFilesFromTree(payload, ref)
   if (!entries.length) {
-    throw new DocsRemoteError('not-found', `Branch "${branch}" has no documentation content`)
+    throw new DocsRemoteError('not-found', `Commit "${ref}" has no documentation content`)
   }
 
   const sources = await Promise.all(
@@ -312,6 +311,58 @@ export async function fetchRemoteDocFiles(branch: string, options: FetchRemoteDo
   )
 
   const files = toDocFileMap(sources)
-  writeCachedDocFiles(branch, files, options)
+  writeCachedDocFiles(ref, files, options)
   return files
+}
+
+// --- Which commit an environment runs ---------------------------------------
+
+const DEPLOYMENT_KEY_PREFIX = 'docs-deployment:'
+const SHA_RE = /^[0-9a-f]{40}$/
+
+/** `task=deploy` leaves out the per-PR markers vocdoni-infra records in the same environment. */
+export function deploymentsUrl(environment: string): string {
+  return `${GITHUB_API_BASE}/repos/${DOCS_GITHUB_REPO}/deployments?environment=${environment}&task=deploy&per_page=1`
+}
+
+/** The deployment in a GitHub deployments listing, or null when there is none or it names no full commit. */
+export function deploymentFrom(listing: unknown): DocsDeployment | null {
+  const payload = Array.isArray(listing) ? (listing[0] as { payload?: unknown } | undefined)?.payload : null
+  const { sha, api_version: apiVersion } = (payload ?? {}) as { sha?: unknown; api_version?: unknown }
+  if (typeof sha !== 'string' || !SHA_RE.test(sha)) return null
+  return { sha, apiVersion: typeof apiVersion === 'string' ? apiVersion : null }
+}
+
+/**
+ * The docs an environment runs, cached like the files above. Null when unknown: the reader then keeps the baked docs,
+ * so this never rejects.
+ */
+export async function fetchDocsDeployment(
+  environment: string,
+  options: FetchRemoteDocsOptions = {}
+): Promise<DocsDeployment | null> {
+  const storage = resolveStorage(options)
+  const now = options.now ?? Date.now()
+  const key = DEPLOYMENT_KEY_PREFIX + environment
+  try {
+    const cached = JSON.parse(storage?.getItem(key) ?? 'null') as { at: number; deployment: DocsDeployment } | null
+    const age = cached ? now - cached.at : -1
+    if (cached && age >= 0 && age < DOCS_REMOTE_CACHE_TTL_MS && SHA_RE.test(cached.deployment.sha))
+      return cached.deployment
+  } catch {
+    // A blocked storage or a corrupted entry is a miss.
+  }
+  try {
+    const response = await request(resolveFetch(options), deploymentsUrl(environment), options.signal)
+    const deployment = deploymentFrom(await response.json())
+    try {
+      if (deployment) storage?.setItem(key, JSON.stringify({ at: now, deployment }))
+    } catch {
+      // A full storage only costs another request on the next page load.
+    }
+    return deployment
+  } catch (error) {
+    console.warn('[docs-version] cannot tell which docs run in', environment, error)
+    return null
+  }
 }

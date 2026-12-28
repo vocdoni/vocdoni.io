@@ -1,7 +1,5 @@
 import { LEGACY_REDIRECTS } from '../../lib/legacyRedirects.ts'
 
-export type ParityTarget = 'cloudflare' | 'netlify'
-
 export interface ParityCase {
   name: string
   path: string
@@ -12,7 +10,6 @@ export interface ParityCase {
   /** Exact value, pattern, or `null` for a header that must be absent. */
   headers?: Record<string, string | RegExp | null>
   bodyIncludes?: string
-  cloudflareOnly?: boolean
 }
 
 const HSTS = { 'strict-transport-security': 'max-age=31536000' }
@@ -22,7 +19,7 @@ const BROWSER_ACCEPT = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/
 const VARY_ACCEPT = /(^|,\s*)Accept(\s*,|$)/
 
 function redirectCases(): ParityCase[] {
-  // Both slash forms: Netlify and the Worker must answer the source with or without the trailing slash.
+  // Both slash forms: the Worker must answer the source with or without the trailing slash.
   const cases = LEGACY_REDIRECTS.flatMap(({ from, to }) =>
     [from, `${from}/`].map((path): ParityCase => ({ name: `legacy ${path}`, path, status: 301, location: to }))
   )
@@ -158,11 +155,16 @@ function fileCases(): ParityCase[] {
     { name: '_redirects is not served', path: '/_redirects', status: 404 },
     { name: 'missing asset is 404', path: '/assets/nope.js', status: 404 },
     {
+      name: 'version.json is never cached',
+      path: '/version.json',
+      status: 200,
+      headers: { 'cache-control': 'no-store' },
+    },
+    {
       name: '/en/index.html is canonicalised',
       path: '/en/index.html',
       status: 301,
       location: '/en/',
-      cloudflareOnly: true,
     },
   ]
 }
@@ -175,22 +177,19 @@ function notFoundCases(): ParityCase[] {
       path: '/ca/nope-parity',
       status: 404,
       bodyIncludes: 'lang="ca"',
-      cloudflareOnly: true,
     },
   ]
 }
 
 /** The expected behaviour of a site. `noindex` is the `NOINDEX` build of a non-production deploy. */
 export function buildParityCases({
-  target,
   noindex,
   workersDev = false,
 }: {
-  target: ParityTarget
   noindex: boolean
   workersDev?: boolean
 }): ParityCase[] {
-  const cases = [
+  return [
     ...redirectCases(),
     ...slashCases(),
     ...rootCases(),
@@ -199,5 +198,4 @@ export function buildParityCases({
     ...fileCases(),
     ...notFoundCases(),
   ]
-  return cases.filter((c) => target === 'cloudflare' || !c.cloudflareOnly)
 }

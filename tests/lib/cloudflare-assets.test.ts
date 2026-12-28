@@ -6,15 +6,15 @@ import {
   toCloudflareHeaders,
   toCloudflareRedirects,
 } from '@/lib/cloudflare-assets'
-import { buildNetlifyRedirects, LEGACY_REDIRECTS } from '@/lib/legacyRedirects'
-import { buildNetlifyHeaders } from '@/plugins/well-known'
+import { buildRedirectsFile, LEGACY_REDIRECTS } from '@/lib/legacyRedirects'
+import { buildHeadersFile } from '@/plugins/well-known'
 
 const WORKERS_DEV = 'https://:worker.:subdomain.workers.dev/*'
 const count = (text: string, needle: string) => text.split(needle).length - 1
 
 describe('toCloudflareHeaders', () => {
-  it('rewrites two-splat paths from the Netlify output with named placeholders', () => {
-    const out = toCloudflareHeaders(buildNetlifyHeaders())
+  it('rewrites two-splat paths from the build output with named placeholders', () => {
+    const out = toCloudflareHeaders(buildHeadersFile())
     expect(out).toContain('/:seg1/developers/docs/*.md\n')
     expect(out).toContain('/:seg1/blog/*.md\n')
     // One splat stays as it is.
@@ -29,20 +29,20 @@ describe('toCloudflareHeaders', () => {
   })
 
   it('adds HSTS once, to the /* block', () => {
-    const out = toCloudflareHeaders(buildNetlifyHeaders())
+    const out = toCloudflareHeaders(buildHeadersFile())
     expect(count(out, 'Strict-Transport-Security')).toBe(1)
     const root = out.slice(0, out.indexOf('\n\n'))
     expect(root).toContain(`  Strict-Transport-Security: ${HSTS_VALUE}`)
   })
 
   it('appends the workers.dev noindex block once', () => {
-    const out = toCloudflareHeaders(buildNetlifyHeaders())
+    const out = toCloudflareHeaders(buildHeadersFile())
     expect(out).toContain(`${WORKERS_DEV}\n  X-Robots-Tag: noindex\n`)
     expect(count(out, WORKERS_DEV)).toBe(1)
   })
 
   it('is idempotent for both the production and the noindex build', () => {
-    for (const text of [buildNetlifyHeaders(), buildNetlifyHeaders(true)]) {
+    for (const text of [buildHeadersFile(), buildHeadersFile(true)]) {
       const once = toCloudflareHeaders(text)
       expect(toCloudflareHeaders(once)).toBe(once)
     }
@@ -111,7 +111,7 @@ describe('toCloudflareHeaders', () => {
 
 describe('toCloudflareRedirects', () => {
   it('doubles every legacy rule', () => {
-    const legacy = buildNetlifyRedirects()
+    const legacy = buildRedirectsFile()
     const out = toCloudflareRedirects(legacy)
     const rules = out.split('\n').filter((line) => line.startsWith('/'))
     expect(rules).toHaveLength(LEGACY_REDIRECTS.length * 2)
@@ -132,7 +132,7 @@ describe('toCloudflareRedirects', () => {
   })
 
   it('is idempotent', () => {
-    const once = toCloudflareRedirects(buildNetlifyRedirects())
+    const once = toCloudflareRedirects(buildRedirectsFile())
     expect(toCloudflareRedirects(once)).toBe(once)
   })
 

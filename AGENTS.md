@@ -8,7 +8,8 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
 - `pages/`: Vike routes (`+Page.tsx`, `+config.ts`). `layouts/`: page wrappers. `hooks/`, `lib/`: reusable logic.
 - `components/`: `ui/` holds shadcn primitives and other shared, domain-free UI primitives, `shadcn-studio/` imported or adapted studio blocks only, and custom
   sections live in stable domain folders (`app/`, `home/`, `solutions/`, `blog/`, `case-studies/`, ...).
-- `content/`: Markdoc content. The blog is `content/blog/`, the developer docs `content/developers/docs/`.
+- `content/`: Markdoc content. The blog is `content/blog/`; the developer docs come from `vocdoni/vocdoni-docs`,
+  downloaded into the git-ignored `content/developers/`.
 - `locales/<lang>/common.json`: i18n resources; the served locales are defined in `locales/index.ts`.
 - `assets/` (imported, hashed) and `public/` (copied as-is). `scripts/`: maintenance, guardrails, the blog cover
   template and the default share card (`scripts/og-image/`). `tests/`: Vitest, mirroring source domains.
@@ -16,6 +17,8 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
 ## Commands
 
 - `pnpm dev`, `pnpm build`, `pnpm preview`, `pnpm prerender`.
+- `DOCS_DIR=../vocdoni-docs pnpm dev` serves a local docs checkout and reloads on its edits; without it `dev`, `build`
+  and `test` use the docs production serves.
 - `pnpm validate` = `pnpm lint` (tsc + Prettier) + `pnpm test` (Vitest) + `pnpm guardrails`. Run it before pushing; CI
   runs the same.
 - `pnpm translations` extracts i18n keys and sorts the locale files. `pnpm shadcn add <component>` adds a shadcn/ui component.
@@ -89,14 +92,14 @@ procedures in `.agents/skills/` (symlinked from `.claude/skills/`).
 
 ## Deployment and release
 
-- Netlify, one workflow: a push to `lts` deploys production (`vocdoni.io`, the only indexable deploy), a push to `main`
-  deploys the dev site with `NOINDEX=true`, and pull requests get noindexed previews. `main` is the development branch;
-  a release is a merge of `main` into `lts`, so only merge into `main` what you are willing to release next.
+- Cloudflare Workers, deployed by `.github/workflows/deploy.yml`. Merging to `main` deploys the dev, staging and
+  production sites, each with the docs it already serves, so merge only what may be public now. A PR from this
+  repository gets a noindexed preview with production's docs (`preview.yml`).
 - Redirects: edit `lib/legacyRedirects.ts` only; a renamed route needs an entry or indexed URLs 404. The bare `/` is
-  `netlify/edge-functions/root-locale.ts`, not a `_redirects` rule.
+  answered by `cloudflare/worker.ts`, not a `_redirects` rule.
 - The CSP is an allowlist: any new third-party origin must be added to `buildContentSecurityPolicy` in
   `plugins/well-known.ts` first, or the browser silently blocks it.
-- Environments, headers, `NOINDEX`, edge functions, the docs version selector and the content-only `stage` branch:
+- Environments, headers, `NOINDEX`, the Worker, previews and the docs version selector:
   [`docs/deployment.md`](docs/deployment.md) and the [README](README.md#deployment).
 
 ## Keep this file current

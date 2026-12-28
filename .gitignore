@@ -169,3 +169,6 @@ squirrel
 
 # Local reference clone of the integrator SDK (not part of the site)
 .sdk/
+
+# Developer docs, written by scripts/docs-fetch.mjs from vocdoni/vocdoni-docs
+/content/developers/

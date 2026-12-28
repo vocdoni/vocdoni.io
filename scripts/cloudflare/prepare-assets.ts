@@ -1,5 +1,5 @@
 /**
- * Rewrites the Netlify `_headers` and `_redirects` files in a build output into the Cloudflare
+ * Rewrites the `_headers` and `_redirects` files of a build output into the Cloudflare
  * Workers Static Assets form, in place, and checks the file limits Cloudflare enforces and that no redirect
  * hides a file.
  *
@@ -7,7 +7,7 @@
  *   pnpm exec tsx scripts/cloudflare/prepare-assets.ts            # default: dist/client
  *   pnpm exec tsx scripts/cloudflare/prepare-assets.ts some/dir
  *
- * Run after `pnpm build`. The Netlify deploy never calls it.
+ * Run after `pnpm build`.
  */
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
