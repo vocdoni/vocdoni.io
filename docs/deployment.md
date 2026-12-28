@@ -74,8 +74,9 @@ are in the CSP `connect-src`; a new one needs `buildContentSecurityPolicy` updat
 Cloudflare Workers serves the site as static assets: `pnpm cf:prepare` adapts the built `_headers` and `_redirects` in
 place, and one Worker, `cloudflare/worker.ts`, answers in front of the assets. It does the
 [root locale redirect](#root-locale-redirect), [crawler logging](#crawler-logging) and markdown negotiation (a client
-whose `Accept` prefers `text/markdown` gets the markdown twin of a page). Keep the Worker a thin shell over pure,
-unit-tested modules in `lib/`.
+whose `Accept` prefers `text/markdown` gets the markdown twin of a page), and answers with a 301 for slashless and
+uppercase paths and, in production, for `www` and `http` requests (`CANONICAL_HOST`). Keep the Worker a thin shell over
+pure, unit-tested modules in `lib/`.
 
 | Trigger        | `wrangler.jsonc` environment | Worker                               | Address                                                 |
 | -------------- | ---------------------------- | ------------------------------------ | ------------------------------------------------------- |
@@ -113,7 +114,7 @@ revert the change on the branch, or the next push publishes it again.
 - It serves the pull request's static build with the Worker and `wrangler.jsonc` of `main`. A change to either is
   checked only by the runner check in `deploy.yml`, or locally with `pnpm cf:dev`.
 - Closing the pull request does not remove it. Cloudflare keeps 100 previews per Worker on the free plan and deletes
-  the one deployed to least recently.
+  the least recently deployed one.
 
 ### Root locale redirect
 

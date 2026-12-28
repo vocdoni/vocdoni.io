@@ -123,9 +123,9 @@ export function markdownTwinFor(pathname: string, locales: readonly string[]): s
 
 /**
  * Add a field name to a `Vary` header without discarding what is already there. The twin comes
- * from the static assets, which may set their own `Vary` (commonly `Accept-Encoding`); replacing that outright would
- * tell shared caches to stop varying on the thing it does vary on. Case-insensitive, order
- * preserving, and a `*` value stays `*` because it already covers everything.
+ * from the static assets, which may set their own `Vary` (commonly `Accept-Encoding`); replacing
+ * that outright would tell shared caches to stop varying on the thing it does vary on.
+ * Case-insensitive, order preserving, and a `*` value stays `*` because it already covers everything.
  */
 export function mergeVary(existing: string | null | undefined, field: string): string {
   const current = (existing ?? '')
