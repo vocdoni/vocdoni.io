@@ -116,8 +116,10 @@ requests included, checks the Worker on the runner with `pnpm cf:parity`. The de
 
 - the repository variables `CLOUDFLARE_DEPLOY` (`true` enables it), `CLOUDFLARE_ACCOUNT_ID` and
   `CLOUDFLARE_WORKERS_SUBDOMAIN`;
-- the secret `CLOUDFLARE_API_TOKEN` in the `production` and `develop` environments. Never make it repository-wide: pull
-  request jobs would be able to read a token that deploys production.
+- the deployment branches of the `production` environment restricted to `lts`, and those of `develop` to `main`
+  (Settings > Environments). A pull request runs its own copy of the workflow, so without this anyone who can push a
+  branch can name either environment and read its secrets;
+- the secret `CLOUDFLARE_API_TOKEN` in those two environments, added after restricting them and never repository-wide.
 
 To run it locally: `pnpm build && pnpm cf:prepare && pnpm cf:dev`, then
 `pnpm cf:parity http://127.0.0.1:8787` (add `--noindex` for a `NOINDEX=true` build).
