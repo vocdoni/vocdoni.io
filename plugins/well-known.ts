@@ -30,8 +30,7 @@ import { DEFAULT_POSTHOG_HOST } from '../lib/http-log'
  *
  * The site is fully prerendered with no runtime server, so real HTTP Link headers come from
  * `_headers`, which Cloudflare applies to the static assets, alongside the `<link rel>` tags in
- * `lib/seo-head.tsx` and these
- * static files. Mirrors `plugins/docs-markdown.ts` and
+ * `lib/seo-head.tsx` and these static files. Mirrors `plugins/docs-markdown.ts` and
  * `plugins/legacy-redirects.ts`: generated at build, never committed.
  */
 

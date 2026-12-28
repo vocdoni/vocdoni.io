@@ -13,10 +13,12 @@ permissions: {}
 
 jobs:
   preview:
+    # Dependabot's runs get no secrets, so they could not publish.
     if: >-
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_repository.full_name == github.repository
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.actor.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: develop
@@ -121,8 +123,10 @@ jobs:
           [ "$(strip "$got")" = "$(strip "$PREVIEW_URL")" ] ||
             { echo "::error::wrangler published $got, expected $PREVIEW_URL"; exit 1; }
 
+      # A failed comment must not fail a preview that is already published.
       - name: Comment the preview URL
         if: steps.pr.outputs.skip != 'true'
+        continue-on-error: true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PR: ${{ steps.pr.outputs.number }}

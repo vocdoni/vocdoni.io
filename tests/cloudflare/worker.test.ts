@@ -310,7 +310,7 @@ describe('markdown negotiation', () => {
     expect(await response.text()).toBe('# Intro')
   })
 
-  it('keeps the twin own link and x-robots-tag headers', async () => {
+  it("keeps the twin's own link and x-robots-tag headers", async () => {
     const assets = assetsFrom({
       '/en/developers/docs/intro.md': {
         status: 200,

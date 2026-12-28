@@ -39,8 +39,8 @@ function NavTree({ onNavigate }: { onNavigate?: () => void }) {
               const active = normalize(item.href) === current
               // A branch can introduce pages this build never prerendered. They
               // have no route, so they render as inert entries rather than links
-              // that 404. Phase 2 serves them from the docs shell;
-              // until then the badge is the whole story.
+              // that 404. Phase 2 serves them from the docs shell; until
+              // then the badge is the whole story.
               if (!bakedSlugs.has(item.slug)) {
                 return (
                   <li key={item.slug}>
