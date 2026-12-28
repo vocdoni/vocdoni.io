@@ -554,14 +554,62 @@ const receipts = await client.elections.signInfo(processId, { authToken })
 ```
 :::
 
-Looking up whether specific members voted is an admin task, not a voter one:
+Looking up who voted is an admin task, not a voter one. It takes a manager/admin of the owning
+organization, or an API key with the scopes below:
 
-- **GET** `/processes/{processId}/participants` (`client.elections.participants()`) - requires a
-  manager/admin of the owning organization, or a `voting:write` API key. Matches organization
-  members by one field (`email`, `phone`, `memberNumber` or `nationalId`) and reports each match's
-  per-question voted status.
+- **GET** `/processes/{processId}/voters` (`client.elections.voters()`) - `voting:write` **and**
+  `members:write`. The paginated [list of members who voted](#listing-the-voters).
+- **GET** `/processes/{processId}/participants` (`client.elections.participants()`) -
+  `voting:write`. Matches organization members by one field (`email`, `phone`, `memberNumber` or
+  `nationalId`) and reports each match's per-question voted status. It
+  [refuses the same processes](#when-the-voters-stay-private) as the voters list.
 - **GET** `/processes/{processId}/participants/{participantId}` - public, but a placeholder for
   now: it validates the ids and always returns `null`.
+
+### Listing the voters
+
+`GET /processes/{processId}/voters` returns the members the CSP signed a ballot for on at least one
+published question, latest signature first. It takes `page` (default 1), `limit` (default 10, at most
+100) and `questionId`, which narrows the list to one published question:
+
+:::code-tabs
+
+```bash
+curl "$B/processes/$PROCESS/voters?page=1&limit=50" -H "Authorization: Bearer $TOKEN"
+# -> { "voters": [ { "memberId": "...", "name": "Ada", "surname": "Lovelace",
+#                    "email": "ada@example.org", "memberNumber": "A-101",
+#                    "questions": [ { "questionId": "...", "upstreamId": "...",
+#                                     "hasSigned": true, "hasVoted": true } ] } ],
+#      "pagination": { "currentPage": 1, "lastPage": 1, "totalItems": 1, ... } }
+```
+```ts
+const { voters, pagination } = await client.elections.voters(processId, { page: 1, limit: 50 })
+```
+:::
+
+Each entry reports every question in scope:
+
+| Field | Meaning |
+| --- | --- |
+| `hasSigned` | The CSP signed the member's ballot for this question. |
+| `hasVoted` | The vote is on chain. |
+| `hasVotedUnknown` | Present and `true` when the chain could not be asked: `hasVoted` is not reliable, so ask again. |
+
+A member who has since left the organization is listed with `memberId` and `questions` only, and a draft
+process returns an empty page.
+
+To follow a vote live, poll page 1: every request reads current data, and new voters come first. Voting
+again moves a member back to the top, so walking the pages while the vote is open can repeat or skip
+someone; `pagination.totalItems` is exact.
+
+### When the voters stay private
+
+Both `/voters` and `/participants` refuse a process whose voters must not be revealed:
+
+| Status | Code | When |
+| --- | --- | --- |
+| `403` | `40049` | The census is [anonymous](/developers/docs/census#anonymous-voting). Permanent. |
+| `409` | `40915` | A published question is `secretUntilTheEnd` and not every published question has ended (`ENDED`, `RESULTS` or `CANCELED`). Retry after the end. |
 
 ## Doing the signing yourself
 
