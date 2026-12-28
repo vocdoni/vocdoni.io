@@ -1,6 +1,6 @@
 /**
- * Locale matching for the bare-root redirect. Dependency free, so the Deno edge function
- * (`netlify/edge-functions/root-locale.ts`) and Vitest can both import it.
+ * Locale matching for the bare-root redirect. Dependency free, so the Worker
+ * (`cloudflare/worker.ts`) and Vitest can both import it.
  */
 
 /**

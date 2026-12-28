@@ -38,11 +38,10 @@ export type ConsentValue = typeof CONSENT_ACCEPTED | typeof CONSENT_REJECTED
 const ROOT_DOMAIN = 'vocdoni.io'
 
 /**
- * Hosts outside `vocdoni.io` - localhost, Netlify previews, staging - get a
- * host-only cookie, so they never join production identities. This deliberately
- * matches posthog-js, which force-disables `cross_subdomain_cookie` on
- * `netlify.app`, so consent and analytics agree about what counts as its own
- * origin.
+ * Hosts outside `vocdoni.io` - localhost, the `workers.dev` dev site and previews - get a
+ * host-only cookie, so they never join production identities. posthog-js cannot reach
+ * `.vocdoni.io` from there either, since `workers.dev` is a public suffix, so consent and
+ * analytics agree about what counts as its own origin.
  */
 export function consentCookieDomain(hostname: string): string | null {
   if (hostname === ROOT_DOMAIN || hostname.endsWith(`.${ROOT_DOMAIN}`)) return `.${ROOT_DOMAIN}`

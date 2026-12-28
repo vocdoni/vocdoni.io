@@ -23,7 +23,7 @@ describe('setLocalePreference', () => {
     expect(store['vocdoni-locale-preference']).toBe('es')
   })
 
-  it('writes the nf_lang cookie so Netlify overrides the Language condition at /', () => {
+  it('writes the nf_lang cookie the Worker reads at /', () => {
     const writtenCookies: string[] = []
     // Simulate a browser document with a cookie setter we can observe.
     vi.stubGlobal('window', {

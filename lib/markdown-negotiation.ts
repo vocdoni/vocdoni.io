@@ -6,11 +6,10 @@
  * `plugins/blog-markdown.ts` emit one `.md` file per doc/post into `dist/client` at build time, so
  * negotiation is only a mapping (page URL -> twin URL) plus an `Accept` decision.
  *
- * The site is fully prerendered with no runtime server, and Netlify's `_redirects` can only branch
- * on country/language/role/cookie/query - never on an arbitrary request header. So the decision has
- * to run in a Netlify edge function (`netlify/edge-functions/markdown-negotiation.ts`), which is a
- * Deno runtime. Everything that can be decided without the network lives here instead: dependency
- * free, unit tested (`tests/lib/markdown-negotiation.test.ts`) and importable from both sides.
+ * The site is fully prerendered with no runtime server, and `_redirects` cannot branch on an
+ * arbitrary request header, so the decision runs in the Worker (`cloudflare/worker.ts`). Everything
+ * that can be decided without the network lives here instead: dependency free, unit tested
+ * (`tests/lib/markdown-negotiation.test.ts`) and importable from both sides.
  *
  * Reference: https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/
  */
@@ -123,8 +122,8 @@ export function markdownTwinFor(pathname: string, locales: readonly string[]): s
 }
 
 /**
- * Add a field name to a `Vary` header without discarding what is already there. The twin is served
- * by Netlify, which sets its own `Vary` (commonly `Accept-Encoding`); replacing that outright would
+ * Add a field name to a `Vary` header without discarding what is already there. The twin comes
+ * from the static assets, which may set their own `Vary` (commonly `Accept-Encoding`); replacing that outright would
  * tell shared caches to stop varying on the thing it does vary on. Case-insensitive, order
  * preserving, and a `*` value stays `*` because it already covers everything.
  */

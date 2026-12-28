@@ -67,10 +67,9 @@ describe('consent cookie scope', () => {
   })
 
   it('keeps previews, staging and localhost host-only', () => {
-    // Must agree with posthog-js, which force-disables cross-subdomain cookies
-    // on netlify.app: neither may join production identities.
+    // Must agree with posthog-js: workers.dev is a public suffix, so neither may join production identities.
     expect(consentCookieDomain('localhost')).toBeNull()
-    expect(consentCookieDomain('deploy-preview-12--vocdoni.netlify.app')).toBeNull()
+    expect(consentCookieDomain('pr-12-vocdoni-io-dev.example.workers.dev')).toBeNull()
     // A lookalike registrable domain must not match the suffix check.
     expect(consentCookieDomain('notvocdoni.io')).toBeNull()
     expect(consentCookieDomain('vocdoni.io.evil.test')).toBeNull()

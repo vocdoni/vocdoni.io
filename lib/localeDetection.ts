@@ -46,7 +46,8 @@ export function getLocalePreference(): Locale | null {
 
 /**
  * Saves the locale preference to localStorage and to the `nf_lang` cookie, which
- * `netlify/edge-functions/root-locale.ts` reads to pick the locale for `/`.
+ * `cloudflare/worker.ts` reads to pick the locale for `/`. The name stays as it is:
+ * visitors hold the cookie for a year.
  */
 export function setLocalePreference(locale: Locale): void {
   if (typeof window === 'undefined') {

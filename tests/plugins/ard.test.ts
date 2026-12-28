@@ -97,9 +97,9 @@ describe('buildAiCatalogDocument', () => {
   })
 
   it('advertises the deploy host, not the production domain, on preview deploys', () => {
-    const preview = buildAiCatalogDocument('https://deploy-preview-42--vocdoni.netlify.app', 'en')
+    const preview = buildAiCatalogDocument('https://pr-42-vocdoni-io-dev.example.workers.dev', 'en')
     const llms = preview.entries.find((e) => e.url.endsWith('/llms.txt'))
-    expect(llms?.url).toBe('https://deploy-preview-42--vocdoni.netlify.app/llms.txt')
+    expect(llms?.url).toBe('https://pr-42-vocdoni-io-dev.example.workers.dev/llms.txt')
     // Identity stays stable even though location moved.
     expect(llms?.identifier).toBe('urn:air:vocdoni.io:discovery:llms-txt')
   })
