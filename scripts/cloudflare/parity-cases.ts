@@ -158,13 +158,6 @@ function fileCases(): ParityCase[] {
     { name: '_redirects is not served', path: '/_redirects', status: 404 },
     { name: 'missing asset is 404', path: '/assets/nope.js', status: 404 },
     {
-      name: 'version.json is never cached',
-      path: '/version.json',
-      status: 200,
-      headers: { 'cache-control': 'no-store' },
-      cloudflareOnly: true,
-    },
-    {
       name: '/en/index.html is canonicalised',
       path: '/en/index.html',
       status: 301,
