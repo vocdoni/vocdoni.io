@@ -82,9 +82,9 @@ organizations requires MFA (`409`, `40198`).
 
 | Code | HTTP | Meaning |
 | --- | --- | --- |
+| `40168` | 401 | Challenge or ceremony unknown, used or expired: start again. |
+| `40169` | 429 | Too many attempts; retry after the `Retry-After` delay. |
 | `40186` | 401 | Wrong verification code. |
-| `40190` | 401 | Challenge or ceremony unknown, used or expired: start again. |
-| `40191` | 429 | Too many attempts; retry after the `Retry-After` delay. |
 | `40192` | 403 | The method is not available for this account, or no usable factor is left (ask support). |
 | `40193` | 401 | Passkey verification failed. |
 | `40194` | 401 | The change needs a recent authentication: step up. |
