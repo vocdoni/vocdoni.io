@@ -121,8 +121,8 @@ the census may still add an email or SMS code:
 ```
 
 - `authFields` must be exactly `["nationalId"]`, else `400` (error code `40037`).
-- The service must have a certificate gateway configured, else `400` (error code `40025`). Staging has
-  one; production does not offer certificate censuses yet.
+- The service must have a certificate gateway configured, else `400` (error code `40025`). TRY
+  and production do not offer certificate censuses yet.
 - Members whose `nationalId` is not a valid DNI or NIE, check letter included, are left out and listed
   in `missingData`. Matching ignores case, separators and leading zeros.
 

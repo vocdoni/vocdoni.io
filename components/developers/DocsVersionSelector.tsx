@@ -16,7 +16,9 @@ export function DocsVersionSelector() {
   const { version, setVersionId } = useDocsVersion()
   const labels = docsVersionLabels(t)
 
-  if (DOCS_VERSIONS.length < 2) return null
+  // An unlisted version shows while it is open, so its reader can go back to production.
+  const versions = DOCS_VERSIONS.filter(({ id, unlisted }) => !unlisted || id === version.id)
+  if (versions.length < 2) return null
 
   return (
     <div className='mb-4 px-3'>
@@ -28,7 +30,7 @@ export function DocsVersionSelector() {
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {DOCS_VERSIONS.map((docsVersion) => (
+          {versions.map((docsVersion) => (
             <SelectItem key={docsVersion.id} value={docsVersion.id}>
               {labels[docsVersion.id] ?? docsVersion.labelDefault}
             </SelectItem>

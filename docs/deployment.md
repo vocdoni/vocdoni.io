@@ -49,7 +49,7 @@ and compile it client-side (`lib/docs/remote.ts` â†’ `lib/docs/remote-load.ts` â
 are in the CSP `connect-src`; a new one needs `buildContentSecurityPolicy` updated first.
 
 - No deploy ever runs from `stage`. It is a content branch: writers merge markdown into it and reload any deploy
-  (production, dev, a preview) with the stage version selected. The turnaround is a page reload plus the ~5 minute
+  (production, dev, a preview) with `?version=stage`; the selector leaves it out because staging is internal. The turnaround is a page reload plus the ~5 minute
   GitHub raw CDN/session cache, not a build.
 - The selection lives in the URL as `?version=<id>` (for example `/developers/docs/quickstart?version=stage`), so a link
   to a specific version can be shared. Opening such a link selects and persists that version; picking one in the

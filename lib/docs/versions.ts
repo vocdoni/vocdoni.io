@@ -15,6 +15,8 @@ export interface DocsVersion {
   branch?: string
   // The SaaS environment the version's examples and {{TOKEN}} API URLs point at.
   environment: DevelopersEnvironment
+  // Left out of the public selector; opens with `?version=<id>`.
+  unlisted?: boolean
 }
 
 // GitHub repo slug the remote (branch-backed) versions are fetched from.
@@ -33,6 +35,7 @@ export const DOCS_VERSIONS: DocsVersion[] = [
     labelDefault: 'Stage',
     branch: 'stage',
     environment: 'staging',
+    unlisted: true,
   },
 ]
 

@@ -11,11 +11,11 @@ All endpoints share one base URL. Authenticated endpoints expect an `Authorizati
 
 ### Environments
 
-The SaaS API runs in two independent environments. Accounts, organizations and API keys exist in only one of them, so you sign up separately on each dashboard, and a key from one will not authenticate against the other. The examples in these docs call {{EXAMPLES_ENVIRONMENT}} (`{{API_BASE_URL}}`). The docs version selector switches them: the Production version shows production URLs and the Stage version shows staging ones.
+The SaaS API runs in two independent environments. Accounts, organizations and API keys exist in only one of them, so you sign up separately on each dashboard, and a key from one will not authenticate against the other. The examples in these docs call {{EXAMPLES_ENVIRONMENT}} (`{{API_BASE_URL}}`).
 
 | Environment | API base URL | Dashboard (sign up here) | Use it for |
 | --- | --- | --- | --- |
-| Staging | `{{STAGING_API_BASE_URL}}` | [Staging dashboard]({{STAGING_DASHBOARD_URL}}) | Wiring up and testing your integration against the latest build. Treat its data as disposable. |
+| TRY | `{{TRY_API_BASE_URL}}` | [TRY dashboard]({{TRY_DASHBOARD_URL}}) | Wiring up and testing your integration. Treat its data as disposable. |
 | Production | `{{PRODUCTION_API_BASE_URL}}` | [Production dashboard]({{PRODUCTION_DASHBOARD_URL}}) | Live elections. |
 
 :::code-tabs
@@ -34,8 +34,8 @@ const { enabled, usage } = await client.organizations.getIntegratorInfo()
 ```
 :::
 
-> [!TIP] Start on staging
-> While the API is in alpha, build against staging first and switch to production once your flow is stable.
+> [!TIP] Start on TRY
+> While the API is in alpha, build against TRY first and switch to production once your flow is stable.
 
 The [OpenAPI specification]({{SWAGGER_URL}}) is the full contract. Two routes the service also answers
 are operational and integrators can ignore them: `GET /metrics` (monitoring, behind an operator-only
