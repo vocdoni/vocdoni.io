@@ -37,7 +37,7 @@ describe('resolveTokens', () => {
 
   it('points production at the live dashboard and API', () => {
     expect(tokenMap().PRODUCTION_DASHBOARD_URL).toBe('https://platform.vocdoni.io')
-    expect(tokenMap().PRODUCTION_API_BASE_URL).toBe('https://saas-api-lts.vocdoni.net')
+    expect(tokenMap().PRODUCTION_API_BASE_URL).toBe('https://api.vocdoni.io')
   })
 
   it('takes the environment-dependent tokens from the environment it is given', () => {
