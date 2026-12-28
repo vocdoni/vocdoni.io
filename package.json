@@ -9,7 +9,7 @@
     "build": "vike build",
     "preview": "vike preview",
     "shadcn": "npx shadcn@latest",
-    "lint": "tsc && prettier --check ./cloudflare ./components ./lib ./layouts ./netlify ./pages ./plugins ./scripts/cloudflare ./tests",
+    "lint": "tsc && prettier --check ./cloudflare ./components ./lib ./layouts ./pages ./plugins ./scripts/cloudflare ./tests",
     "prepare": "husky",
     "test": "vitest run tests",
     "translations": "i18next-cli extract",

@@ -3,7 +3,7 @@ import { dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
-import { buildNetlifyRedirects, LEGACY_REDIRECTS } from '@/lib/legacyRedirects'
+import { buildRedirectsFile, LEGACY_REDIRECTS } from '@/lib/legacyRedirects'
 import { localeDefault, locales } from '@/locales'
 
 const PAGES_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../pages')
@@ -52,7 +52,7 @@ describe('LEGACY_REDIRECTS source of truth', () => {
   })
 
   it('never redirects a path that is, or prefixes, a real route', () => {
-    // Netlify matches `_redirects` rules by path, so a `from` must neither equal nor prefix any live URL.
+    // `_redirects` runs before the asset lookup, so a `from` equal to a live URL would hide it; prefixes are refused too.
     for (const { from } of LEGACY_REDIRECTS) {
       expect(REAL_URLS.has(from)).toBe(false)
       for (const real of REAL_URLS) expect(real.startsWith(from)).toBe(false)
@@ -93,9 +93,9 @@ describe('LEGACY_REDIRECTS source of truth', () => {
   })
 })
 
-describe('buildNetlifyRedirects', () => {
+describe('buildRedirectsFile', () => {
   it('emits one 301 line per redirect, most-specific first', () => {
-    const lines = buildNetlifyRedirects()
+    const lines = buildRedirectsFile()
       .split('\n')
       .filter((line) => line && !line.startsWith('#'))
     expect(lines).toHaveLength(LEGACY_REDIRECTS.length)

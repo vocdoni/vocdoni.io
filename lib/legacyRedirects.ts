@@ -8,9 +8,9 @@ import { withTrailingSlash } from './url-form'
  *
  * Old URLs from the previous (multilingual) website now 404. We recover them with real HTTP 301s,
  * never JavaScript or <meta refresh> (bad for SEO). Because the site is statically prerendered, the
- * 301 must be issued by the host/edge: `buildNetlifyRedirects` renders this list into the
- * `_redirects` file that `plugins/legacy-redirects.ts` emits into the client build output (never
- * committed), which every Netlify deploy - production, dev and PR previews - reads.
+ * 301 must be issued by the host: `buildRedirectsFile` renders this list into `_redirects`, which
+ * `pnpm cf:prepare` adapts for Cloudflare on every deploy. `plugins/legacy-redirects.ts` emits it into the
+ * client build output (never committed).
  *
  * `to` is always a final, locale-prefixed URL (e.g. `/en/app`) so the redirect lands in a single hop
  * and never chains through the bare-URL locale canonicalization (`/app` -> `<meta refresh>` -> `/en/app`).
@@ -96,8 +96,8 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = buildRedirects()
 const bySpecificity = (a: LegacyRedirect, b: LegacyRedirect) =>
   b.from.length - a.from.length || a.from.localeCompare(b.from)
 
-/** Render the Netlify `_redirects` file body (real 301s, read by Netlify and Cloudflare Pages). */
-export function buildNetlifyRedirects(redirects: LegacyRedirect[] = LEGACY_REDIRECTS): string {
+/** Renders the `_redirects` file body: one `from  to  301` rule per line, most specific first. */
+export function buildRedirectsFile(redirects: LegacyRedirect[] = LEGACY_REDIRECTS): string {
   const header = '# Legacy URL redirects (issue #70) - generated from lib/legacyRedirects.ts. Do not edit by hand.\n\n'
   const lines = [...redirects].sort(bySpecificity).map(({ from, to }) => `${from}  ${to}  301`)
   return `${header}${lines.join('\n')}\n`

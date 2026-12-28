@@ -1,12 +1,12 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import type { Plugin } from 'vite'
-import { buildNetlifyRedirects } from '../lib/legacyRedirects'
+import { buildRedirectsFile } from '../lib/legacyRedirects'
 
 /**
- * Emits the Netlify `_redirects` file into the client build output from the single source of truth
- * in `lib/legacyRedirects.ts`. Netlify reads this file and issues real 301s on every deploy -
- * production, the dev site and PR previews alike.
+ * Emits `_redirects` into the client build output from the single source of truth
+ * in `lib/legacyRedirects.ts`. `pnpm cf:prepare` adapts it, and Cloudflare issues real 301s from it on
+ * production, the dev site and PR previews.
  *
  * Mirrors `plugins/vike-sitemap.ts`: generated at build time, never committed, so it cannot drift.
  */
@@ -29,7 +29,7 @@ export function legacyRedirectsPlugin(): Plugin {
       ran = true
 
       await fs.mkdir(clientOutDir, { recursive: true })
-      const content = buildNetlifyRedirects()
+      const content = buildRedirectsFile()
       await fs.writeFile(path.join(clientOutDir, '_redirects'), content, 'utf8')
     },
   }
