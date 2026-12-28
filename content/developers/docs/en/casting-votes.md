@@ -146,9 +146,9 @@ A relayed vote can wait a while for its block, so `client.jobs.waitFor` (from `@
 > and with Twilio's wording rather than Vocdoni's. Do not tell voters to expect a particular sender or
 > text.
 
-> [!TIP] Testing SMS codes on staging
-> Staging sends no SMS to phone numbers starting with `+442079460`, `+34600000` or `+5511900000`: the
-> code for such a number is its **last 6 digits** (`+442079460123` gets `460123`). Cooldowns, caps,
+> [!TIP] Testing SMS codes on TRY
+> TRY sends no SMS to phone numbers starting with `+447700900`, `+120255501` or `+34600000`: the
+> code for such a number is its **last 6 digits** (`+447700900123` gets `900123`). Cooldowns, caps,
 > expiry and resends behave as for real numbers, so you can test the whole SMS flow, wrong and expired
 > codes included, without a handset. Production ignores these prefixes.
 

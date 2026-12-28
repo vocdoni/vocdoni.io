@@ -40,6 +40,12 @@ describe('resolveTokens', () => {
     expect(tokenMap().PRODUCTION_API_BASE_URL).toBe('https://api.vocdoni.io')
   })
 
+  it('names no internal staging host in any shipped doc', () => {
+    for (const slug of allDocSlugs()) {
+      expect(loadDoc(slug, 'en')?.html, slug).not.toMatch(/platform-stg|api-stg/)
+    }
+  })
+
   it('takes the environment-dependent tokens from the environment it is given', () => {
     expect(tokenMap('staging')).toMatchObject({
       API_BASE_URL: DEVELOPERS_ENVIRONMENTS.staging.apiBaseUrl,
