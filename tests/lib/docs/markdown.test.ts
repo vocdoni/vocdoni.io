@@ -36,7 +36,7 @@ describe('resolveTokens', () => {
   })
 
   it('points production at the live dashboard and API', () => {
-    expect(tokenMap().PRODUCTION_DASHBOARD_URL).toBe('https://platform.vocdoni.io')
+    expect(tokenMap().PRODUCTION_DASHBOARD_URL).toBe('https://app.vocdoni.io/integrators/')
     expect(tokenMap().PRODUCTION_API_BASE_URL).toBe('https://api.vocdoni.io')
   })
 
@@ -54,7 +54,7 @@ describe('resolveTokens', () => {
     })
     expect(tokenMap()).toMatchObject({
       API_BASE_URL: DEVELOPERS_ENVIRONMENTS.production.apiBaseUrl,
-      EXAMPLES_DASHBOARD_URL: 'https://platform.vocdoni.io',
+      EXAMPLES_DASHBOARD_URL: 'https://app.vocdoni.io/integrators/',
       EXAMPLES_ENVIRONMENT: 'production',
     })
   })
@@ -277,7 +277,7 @@ describe('loadDoc with a token map', () => {
     const doc = loadDoc('quickstart', 'en', files)
 
     expect(doc?.html).toContain(`${DEVELOPERS_ENVIRONMENTS.production.apiBaseUrl}/processes`)
-    expect(doc?.frontmatter.reference?.items[0].href).toBe('https://platform.vocdoni.io')
+    expect(doc?.frontmatter.reference?.items[0].href).toBe('https://app.vocdoni.io/integrators/')
   })
 })
 
