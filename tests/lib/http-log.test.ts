@@ -79,7 +79,11 @@ describe('buildHttpLogEvent', () => {
   const now = new Date('2026-10-26T12:00:00.000Z')
 
   it('builds an anonymous $http_log event with the documented properties', async () => {
-    const event = await buildHttpLogEvent(request({ referrer: 'https://example.com/a?token=s&x=1' }), 'phc_test', now)
+    const event = await buildHttpLogEvent(
+      request({ referrer: 'https://example.com/a?token=s&x=1', agentCategorySource: 'cloudflare' }),
+      'phc_test',
+      now
+    )
 
     expect(event.api_key).toBe('phc_test')
     expect(event.event).toBe('$http_log')
@@ -95,9 +99,10 @@ describe('buildHttpLogEvent', () => {
       $referrer: 'https://example.com/a?x=1',
       method: 'GET',
       site: 'web',
-      $lib: 'netlify-edge',
-      netlify_agent_category: 'crawler;ai',
-      netlify_request_id: '01HREQ',
+      $lib: 'cloudflare-worker',
+      agent_category: 'crawler;ai',
+      agent_category_source: 'cloudflare',
+      cf_ray: '01HREQ',
     })
   })
 
@@ -119,8 +124,6 @@ describe('buildHttpLogEvent', () => {
     expect(event.properties.$raw_user_agent).toBe('')
     expect(event.properties).not.toHaveProperty('$ip')
     expect(event.properties).not.toHaveProperty('$referrer')
-    expect(event.properties).not.toHaveProperty('netlify_agent_category')
-    expect(event.properties).not.toHaveProperty('netlify_request_id')
     expect(event.properties.$process_person_profile).toBe(false)
   })
 
@@ -132,48 +135,13 @@ describe('buildHttpLogEvent', () => {
     expect(stamp).toBeLessThanOrEqual(Date.now())
   })
 
-  it('builds the host-neutral event for Cloudflare without any netlify_* key', async () => {
-    const event = await buildHttpLogEvent(
-      request({
-        host: 'cloudflare',
-        agentCategory: 'crawler;ai',
-        agentCategorySource: 'cloudflare',
-        requestId: '8a1b2c3d4e5f6789-MAD',
-      }),
-      'phc_test',
-      now
-    )
-
-    expect(event.properties.$lib).toBe('cloudflare-worker')
-    expect(event.properties.agent_category).toBe('crawler;ai')
-    expect(event.properties.agent_category_source).toBe('cloudflare')
-    expect(event.properties.cf_ray).toBe('8a1b2c3d4e5f6789-MAD')
-    expect(event.properties).not.toHaveProperty('netlify_agent_category')
-    expect(event.properties).not.toHaveProperty('netlify_request_id')
-  })
-
   it('omits the Cloudflare agent properties when they are missing', async () => {
     const event = await buildHttpLogEvent(
-      request({ host: 'cloudflare', agentCategory: null, agentCategorySource: null, requestId: null }),
+      request({ agentCategory: null, agentCategorySource: null, requestId: null }),
       'phc_test',
       now
     )
 
-    expect(event.properties).not.toHaveProperty('agent_category')
-    expect(event.properties).not.toHaveProperty('agent_category_source')
-    expect(event.properties).not.toHaveProperty('cf_ray')
-  })
-
-  it('keeps the Netlify event unchanged when the host is given explicitly', async () => {
-    const event = await buildHttpLogEvent(
-      request({ host: 'netlify', agentCategorySource: 'cloudflare' }),
-      'phc_test',
-      now
-    )
-
-    expect(event.properties.$lib).toBe('netlify-edge')
-    expect(event.properties.netlify_agent_category).toBe('crawler;ai')
-    expect(event.properties.netlify_request_id).toBe('01HREQ')
     expect(event.properties).not.toHaveProperty('agent_category')
     expect(event.properties).not.toHaveProperty('agent_category_source')
     expect(event.properties).not.toHaveProperty('cf_ray')

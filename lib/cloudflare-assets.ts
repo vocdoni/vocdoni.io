@@ -1,4 +1,4 @@
-// Pure transforms of Netlify `_headers` and `_redirects` into the Cloudflare Workers Static Assets form.
+// Pure transforms of the build's `_headers` and `_redirects` into the Cloudflare Workers Static Assets form.
 // No imports, so the tsx script can load it as-is. Only a narrow grammar is accepted, and the rest throws with
 // the line quoted: Cloudflare silently drops or misreads what it cannot parse.
 
@@ -93,8 +93,8 @@ function parseHeaders(text: string): HeaderItem[] {
 }
 
 /**
- * Rewrites a Netlify `_headers` file for Cloudflare. Adds HSTS to the `/*` block, which Netlify
- * sends by default and Cloudflare does not, and a noindex block for workers.dev hosts.
+ * Rewrites a `_headers` file for Cloudflare. Adds HSTS to the `/*` block, which Cloudflare does not send
+ * by itself, and a noindex block for workers.dev hosts.
  */
 export function toCloudflareHeaders(text: string): string {
   const items = parseHeaders(text)
@@ -126,8 +126,8 @@ export function toCloudflareHeaders(text: string): string {
 }
 
 /**
- * Rewrites a Netlify `_redirects` file for Cloudflare. A static source is emitted with and without
- * its trailing slash, because Netlify redirects both forms and Cloudflare matches exactly.
+ * Rewrites a `_redirects` file for Cloudflare. A static source is emitted with and without
+ * its trailing slash, because Cloudflare matches a static source exactly.
  */
 export function toCloudflareRedirects(text: string): string {
   const out: string[] = []
@@ -206,8 +206,8 @@ export function toCloudflareRedirects(text: string): string {
 }
 
 /**
- * Throws when a redirect source is also a file of the build: Netlify serves the file, since no rule is
- * forced, but Cloudflare runs `_redirects` before the asset lookup and would hide it.
+ * Throws when a redirect source is also a file of the build: Cloudflare runs `_redirects` before the asset
+ * lookup and would hide the file.
  * `files` are relative to the asset directory, with "/" separators.
  */
 export function checkRedirectsShadowNoFile(redirects: string, files: string[]): void {
