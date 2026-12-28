@@ -17,7 +17,7 @@ export const DEVELOPERS_DASHBOARD_URL =
 // dashboards are literal (not PLATFORM_URL) so a CTA override can't mislabel the production row.
 export const DEVELOPERS_ENVIRONMENTS = {
   staging: { dashboardUrl: 'https://platform-stg.vocdoni.io', apiBaseUrl: 'https://saas-api-stg.vocdoni.net' },
-  production: { dashboardUrl: 'https://platform.vocdoni.io', apiBaseUrl: 'https://saas-api-lts.vocdoni.net' },
+  production: { dashboardUrl: 'https://platform.vocdoni.io', apiBaseUrl: 'https://api.vocdoni.io' },
 } as const
 
 export type DevelopersEnvironment = keyof typeof DEVELOPERS_ENVIRONMENTS
