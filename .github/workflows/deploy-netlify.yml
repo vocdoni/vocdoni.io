@@ -12,6 +12,8 @@ name: Deploy to Netlify
 #   variables NETLIFY_SITE_NAME, SITE_URL, GTM_ID, PLAUSIBLE_DOMAIN, RECAPTCHA_SITE_KEY
 #   variables POSTHOG_KEY (production only), POSTHOG_HOST (optional), SAAS_URL (optional)
 # NETLIFY_AUTH_TOKEN and the EMAILJS_* variables are repository-wide.
+#
+# Pushes also deploy the same build to a Cloudflare Worker (docs/deployment.md#cloudflare-workers).
 
 on:
   push:
@@ -191,3 +193,44 @@ jobs:
             const existing = comments.find((comment) => comment.body?.includes(identifier))
             if (existing) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body })
             else await github.rest.issues.createComment({ owner, repo, issue_number, body })
+
+      # Runs after the Netlify upload because cf:prepare rewrites dist/client in place for Cloudflare.
+      - name: Check the Cloudflare Worker locally
+        timeout-minutes: 5
+        env:
+          NOINDEX_FLAG: ${{ !(github.event_name == 'push' && github.ref_name == 'lts') && '--noindex' || '' }}
+        run: |
+          set -euo pipefail
+          pnpm cf:prepare
+          log="$RUNNER_TEMP/wrangler-dev.log"
+          pnpm exec wrangler dev --port 8787 >"$log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          curl -fsS -o /dev/null --retry 60 --retry-delay 1 --retry-all-errors http://127.0.0.1:8787/en/ 2>/dev/null ||
+            { cat "$log"; exit 1; }
+          pnpm cf:parity http://127.0.0.1:8787 $NOINDEX_FLAG || { cat "$log"; exit 1; }
+
+      # The secret lives in the `production` and `develop` environments only, so no PR job can read it.
+      - name: Deploy to Cloudflare
+        if: github.event_name == 'push' && vars.CLOUDFLARE_DEPLOY == 'true'
+        timeout-minutes: 10
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+          WRANGLER_ENV: ${{ github.ref_name == 'lts' && 'lts' || 'dev' }}
+          WORKER: ${{ github.ref_name == 'lts' && 'vocdoni-io' || 'vocdoni-io-dev' }}
+          NOINDEX_FLAG: ${{ github.ref_name != 'lts' && '--noindex' || '' }}
+          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+        run: |
+          set -euo pipefail
+          vars=()
+          [ -z "$POSTHOG_KEY" ] || vars+=(--var "POSTHOG_KEY:$POSTHOG_KEY")
+          [ -z "$POSTHOG_HOST" ] || vars+=(--var "POSTHOG_HOST:$POSTHOG_HOST")
+          pnpm exec wrangler deploy --env "$WRANGLER_ENV" --message "$GITHUB_SHA" "${vars[@]}"
+          # A new version takes a moment to reach every location.
+          for _ in 1 2 3; do
+            sleep 10
+            if pnpm cf:parity "https://$WORKER.$SUBDOMAIN.workers.dev" $NOINDEX_FLAG; then exit 0; fi
+          done
+          exit 1
