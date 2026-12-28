@@ -100,3 +100,27 @@ on the production site only. Netlify applies env var changes only to deploys mad
 changing them, redeploy (or wait for the next `lts` deploy) for logging to start. The GitHub Actions build variables do
 not reach edge functions, so setting them there does nothing for crawler logging. The function never changes the
 response, and it reports no `status_code` by design: it runs before the response exists.
+
+## Cloudflare Workers
+
+Netlify serves every site. The same build also deploys to Cloudflare Workers, on `workers.dev` addresses only:
+
+| Push to | `wrangler.jsonc` environment | Worker           |
+| ------- | ---------------------------- | ---------------- |
+| `main`  | `dev`                        | `vocdoni-io-dev` |
+| `lts`   | `lts`                        | `vocdoni-io`     |
+
+`cloudflare/worker.ts` does the work of the three Netlify edge functions, and `pnpm cf:prepare` adapts the built
+`_headers` and `_redirects` in place, so a prepared build must not go to Netlify. Every run of `deploy-netlify.yml`, pull
+requests included, checks the Worker on the runner with `pnpm cf:parity`. The deploy step needs:
+
+- the repository variables `CLOUDFLARE_DEPLOY` (`true` enables it), `CLOUDFLARE_ACCOUNT_ID` and
+  `CLOUDFLARE_WORKERS_SUBDOMAIN`;
+- the secret `CLOUDFLARE_API_TOKEN` in the `production` and `develop` environments. Never make it repository-wide: pull
+  request jobs would be able to read a token that deploys production.
+
+To run it locally: `pnpm build && pnpm cf:prepare && pnpm cf:dev`, then
+`pnpm cf:parity http://127.0.0.1:8787` (add `--noindex` for a `NOINDEX=true` build).
+
+To undo a deploy, choose Rollback on an earlier version in the dashboard (Workers & Pages, the Worker, Deployments), and
+revert the change on the branch, or the next push publishes it again.
