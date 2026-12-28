@@ -93,8 +93,8 @@ Create a `.env.local` file to override any variable locally. All of the followin
 | `EMAILJS_TEMPLATE_ID` | EmailJS template ID for the contact form |
 | `EMAILJS_PRICING_TEMPLATE_ID` | EmailJS template ID for the /pricing request form (separate from the contact form) |
 | `GTM_ID` | Google Tag Manager container ID |
-| `POSTHOG_KEY` | Public PostHog browser-ingestion key. Must be the **same** `phc_` key as app.vocdoni.io. Also set it on the Netlify site with the Functions scope for crawler logging ([details](docs/deployment.md#crawler-logging)) |
-| `POSTHOG_HOST` | PostHog browser-ingestion host, optional (defaults to the EU cluster). If you override it, set the same value on the Netlify site (Functions scope) so crawler logging reports to the same host |
+| `POSTHOG_KEY` | Public PostHog browser-ingestion key. Must be the **same** `phc_` key as app.vocdoni.io. The deploy workflow passes the same value to the Worker for crawler logging ([details](docs/deployment.md#crawler-logging)) |
+| `POSTHOG_HOST` | PostHog browser-ingestion host, optional (defaults to the EU cluster). Crawler logging reports to the same host |
 | `PLAUSIBLE_DOMAIN` | Plausible Analytics domain |
 | `SAAS_URL` | SaaS backend base URL, the same `SAAS_URL` as vocdoni-app; the pricing calculator reads `GET /pricing` from it. Defaults to the development backend; production sets it in its GitHub environment (allowlisted in the CSP) |
 | `RECAPTCHA_SITE_KEY` | reCAPTCHA v3 site key |
@@ -103,24 +103,22 @@ Create a `.env.local` file to override any variable locally. All of the followin
 
 ## Deployment
 
-Everything deploys to Netlify from a single workflow (`.github/workflows/deploy-netlify.yml`). The Netlify site, its public URL and every build-time value come from the GitHub environment the trigger selects, so the workflow never hardcodes a site:
+Cloudflare Workers serves the site ([details](docs/deployment.md#cloudflare-workers)). `.github/workflows/deploy.yml` builds and deploys it, and `.github/workflows/preview.yml` publishes the pull request previews. The trigger selects the GitHub environment the build-time values and the deploy secret come from:
 
-| Trigger        | Environment    | Result                                                                      |
-| -------------- | -------------- | --------------------------------------------------------------------------- |
-| Push to `lts`  | `production`   | Production deploy at `vocdoni.io`. The only indexable deploy.               |
-| Push to `main` | `develop`      | Production deploy of the dev site, shipped with `X-Robots-Tag: noindex`.    |
-| Pull request   | `pull request` | Deploy preview at `deploy-preview-<n>--<site>.netlify.app`, also noindexed. |
+| Trigger        | Environment    | Result                                                                                      |
+| -------------- | -------------- | ------------------------------------------------------------------------------------------- |
+| Push to `lts`  | `production`   | Production at `vocdoni.io`. The only indexable deploy.                                      |
+| Push to `main` | `develop`      | The dev site, shipped with `X-Robots-Tag: noindex`.                                         |
+| Pull request   | `pull request` | A [preview](docs/deployment.md#pull-request-previews), also noindexed, linked in a comment. |
 
-Every environment defines the `NETLIFY_SITE_ID` secret, which decides _where_ the deploy lands. Alongside it:
+Variables and secrets:
 
-- `SITE_URL` - branch pushes only (`production`, `develop`). The public base URL the build bakes into canonical tags, `og:image` and the sitemap. PR previews compute their own, so the variable is unread there.
-- `NETLIFY_SITE_NAME` - PR previews only. The site's Netlify _name_ (the `dev-vocdoni-io` in `dev-vocdoni-io.netlify.app`), used purely as a string to spell that preview's base URL: `https://deploy-preview-<n>--<NETLIFY_SITE_NAME>.netlify.app`.
+- Repository-wide: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_WORKERS_SUBDOMAIN` (the `<subdomain>` in the account's `<worker>.<subdomain>.workers.dev` addresses) and the `EMAILJS_*` variables.
+- `production`: `SITE_URL`, the public base URL the build bakes into canonical tags, `og:image` and the sitemap. The dev site and the previews derive theirs from `CLOUDFLARE_WORKERS_SUBDOMAIN`.
+- `production`: `GTM_ID`, `PLAUSIBLE_DOMAIN`, `POSTHOG_KEY`, `POSTHOG_HOST`, `RECAPTCHA_SITE_KEY` and `SAAS_URL`. An unset analytics variable cleanly disables that script, which is what you want outside production; `POSTHOG_HOST` is optional and defaults to the EU cluster. Without `RECAPTCHA_SITE_KEY` the contact form returns `config_error` on submit. `SAAS_URL` defaults to the development backend; production must set it to `https://saas-api-lts.vocdoni.net`, or it quotes prices from dev.
+- `production` and `develop`: the secret `CLOUDFLARE_API_TOKEN`, under the [branch restriction](docs/deployment.md#cloudflare-workers) that keeps pull requests from reading it. The `pull request` environment holds nothing.
 
-`NETLIFY_SITE_ID` and `NETLIFY_SITE_NAME` address the same site from opposite directions: the id decides which site receives the upload, the name only spells the hostname the build will advertise. Nothing cross-checks them, so pointing them at different sites still deploys successfully - the files just land on one site while every canonical tag, `og:image` and sitemap entry names another.
-
-- `GTM_ID`, `PLAUSIBLE_DOMAIN`, `POSTHOG_KEY`, `RECAPTCHA_SITE_KEY` - build-time values. Leaving any of the analytics variables unset cleanly disables that script, which is what you want outside production; `POSTHOG_HOST` is optional and defaults to the EU cluster. `RECAPTCHA_SITE_KEY` should be set everywhere or the contact form returns `config_error` on submit. `SAAS_URL` is optional and defaults to the development backend; the production environment must set it to `https://saas-api-lts.vocdoni.net`, or production quotes prices from dev.
-
-`NETLIFY_AUTH_TOKEN` and the `EMAILJS_*` variables are repository-wide. A missing `SITE_URL` on a branch push, or `NETLIFY_SITE_NAME` on a PR, fails the job rather than baking a wrong canonical URL.
+A push without the token, the account id or the subdomain, or a push to `lts` without `SITE_URL`, fails the job before the build.
 
 ### Releasing
 
@@ -130,17 +128,17 @@ Under this flow `lts` carries no commits of its own, so the merge normally fast-
 
 ### Documentation staging
 
-The `stage` branch is a content-only holding branch for `/developers/docs` markdown - it is **not** a deployment environment. No workflow deploys from it, so it has no GitHub environment, no secrets and no Netlify site of its own. Merging docs into `stage` makes them readable within minutes on any live site (production, dev, or a PR preview) that has the docs version selector set to "Stage" (or is opened with `?version=stage` in the URL, which is how you share a link to it) - the browser fetches `content/developers/docs/**` from that branch at runtime, not at build time. See [docs/deployment.md](docs/deployment.md#documentation-versions) for how that fetch works.
+The `stage` branch is a content-only holding branch for `/developers/docs` markdown - it is **not** a deployment environment. No workflow deploys from it, so it has no GitHub environment, no secrets and no Worker of its own. Merging docs into `stage` makes them readable within minutes on any live site (production, dev, or a PR preview) that has the docs version selector set to "Stage" (or is opened with `?version=stage` in the URL, which is how you share a link to it) - the browser fetches `content/developers/docs/**` from that branch at runtime, not at build time. See [docs/deployment.md](docs/deployment.md#documentation-versions) for how that fetch works.
 
 To ship stage content for real, promote it through the release flow above: merge it into `main`, then `main` into `lts`.
 
 ## Redirects
 
-All legacy URL redirects (301s) are defined in **`lib/legacyRedirects.ts`** (the single source of truth). `buildNetlifyRedirects` renders them into the `_redirects` file that `plugins/legacy-redirects.ts` emits into `dist/client` at build time (never committed).
+All legacy URL redirects (301s) are defined in **`lib/legacyRedirects.ts`** (the single source of truth). `buildRedirectsFile` renders them into the `_redirects` file that `plugins/legacy-redirects.ts` emits into `dist/client` at build time (never committed).
 
 To add, change, or remove a redirect, edit `lib/legacyRedirects.ts` only.
 
-The bare `/` is not in `_redirects`: it is a 302 from the `netlify/edge-functions/root-locale.ts` edge function, which picks the `nf_lang` cookie first, then the full `Accept-Language` list, then `/en/`. `setLocalePreference` (`lib/localeDetection.ts`) writes `nf_lang` with the locale code only, for one year, `SameSite=Lax; Secure`. Every page URL uses the trailing-slash form (`lib/url-form.ts`).
+The bare `/` is not in `_redirects`: it is a 302 from the Worker ([details](docs/deployment.md#root-locale-redirect)), which picks the `nf_lang` cookie first, then the full `Accept-Language` list, then `/en/`. `setLocalePreference` (`lib/localeDetection.ts`) writes `nf_lang` with the locale code only, for one year, `SameSite=Lax; Secure`. Every page URL uses the trailing-slash form (`lib/url-form.ts`).
 
 ## Contributing
 
