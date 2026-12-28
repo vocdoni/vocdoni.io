@@ -141,8 +141,9 @@ jobs:
           pnpm cf:parity http://127.0.0.1:8787 $NOINDEX_FLAG || { cat "$log"; exit 1; }
 
       # The build is the artifact preview.yml publishes. Hidden files are needed for .well-known/ and .vite/.
+      # preview.yml skips Dependabot, so its build is not uploaded.
       - name: Upload the site for the preview
-        if: github.event_name == 'pull_request' && steps.site.outputs.site_url != ''
+        if: github.event_name == 'pull_request' && steps.site.outputs.site_url != '' && github.actor != 'dependabot[bot]'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site

@@ -116,7 +116,7 @@ Variables and secrets:
 - Repository-wide: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_WORKERS_SUBDOMAIN` (the `<subdomain>` in the account's `<worker>.<subdomain>.workers.dev` addresses) and the `EMAILJS_*` variables.
 - `production`: `SITE_URL`, the public base URL the build bakes into canonical tags, `og:image` and the sitemap. The dev site and the previews derive theirs from `CLOUDFLARE_WORKERS_SUBDOMAIN`.
 - `production`: `GTM_ID`, `PLAUSIBLE_DOMAIN`, `POSTHOG_KEY`, `POSTHOG_HOST`, `RECAPTCHA_SITE_KEY` and `SAAS_URL`. An unset analytics variable cleanly disables that script, which is what you want outside production; `POSTHOG_HOST` is optional and defaults to the EU cluster. Without `RECAPTCHA_SITE_KEY` the contact form returns `config_error` on submit. `SAAS_URL` defaults to the development backend; production must set it to `https://saas-api-lts.vocdoni.net`, or it quotes prices from dev.
-- `production` and `develop`: the secret `CLOUDFLARE_API_TOKEN`, under the [branch restriction](docs/deployment.md#cloudflare-workers) that keeps pull requests from reading it. The `pull request` environment holds nothing.
+- `production` and `develop`: the secret `CLOUDFLARE_API_TOKEN`. Both environments need the [branch restriction](docs/deployment.md#cloudflare-workers); without it, a pull request can read the token. The `pull request` environment holds nothing.
 
 A push without the token, the account id or the subdomain, or a push to `lts` without `SITE_URL`, fails the job before the build.
 

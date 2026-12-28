@@ -67,7 +67,7 @@ describe('consent cookie scope', () => {
   })
 
   it('keeps previews, staging and localhost host-only', () => {
-    // Must agree with posthog-js: workers.dev is a public suffix, so neither may join production identities.
+    // These hosts must never join production identities.
     expect(consentCookieDomain('localhost')).toBeNull()
     expect(consentCookieDomain('pr-12-vocdoni-io-dev.example.workers.dev')).toBeNull()
     // A lookalike registrable domain must not match the suffix check.

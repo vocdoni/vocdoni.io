@@ -39,9 +39,8 @@ const ROOT_DOMAIN = 'vocdoni.io'
 
 /**
  * Hosts outside `vocdoni.io` - localhost, the `workers.dev` dev site and previews - get a
- * host-only cookie, so they never join production identities. posthog-js cannot reach
- * `.vocdoni.io` from there either, since `workers.dev` is a public suffix, so consent and
- * analytics agree about what counts as its own origin.
+ * host-only cookie, so they never join production identities. posthog-js may share its cookie
+ * across the account's `workers.dev` subdomain, but cannot reach `.vocdoni.io` from there either.
  */
 export function consentCookieDomain(hostname: string): string | null {
   if (hostname === ROOT_DOMAIN || hostname.endsWith(`.${ROOT_DOMAIN}`)) return `.${ROOT_DOMAIN}`
