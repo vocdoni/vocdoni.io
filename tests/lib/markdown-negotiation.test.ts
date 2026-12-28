@@ -142,7 +142,7 @@ describe('mergeVary', () => {
     expect(mergeVary('', 'Accept')).toBe('Accept')
   })
 
-  it('keeps what Netlify already set', () => {
+  it('keeps what the response already set', () => {
     // Clobbering this is the bug: caches would stop varying on encoding.
     expect(mergeVary('Accept-Encoding', 'Accept')).toBe('Accept-Encoding, Accept')
     expect(mergeVary('Accept-Encoding, Cookie', 'Accept')).toBe('Accept-Encoding, Cookie, Accept')

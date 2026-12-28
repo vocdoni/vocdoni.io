@@ -28,7 +28,7 @@ import matter from 'gray-matter'
  * are non-fatal: the plugin warns and skips the file rather than breaking the build.
  *
  * The site is fully prerendered with no runtime server; this static JSON is served as-is
- * by Netlify. Mirrors plugins/well-known.ts (also generated at build, never committed).
+ * from the Worker's static assets. Mirrors plugins/well-known.ts (also generated at build, never committed).
  */
 
 export const SKILLS_SCHEMA_URI = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json'

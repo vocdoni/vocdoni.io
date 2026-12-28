@@ -27,12 +27,12 @@ const viteconfig = ({ mode }: ConfigEnv) => {
 
   // Absolute URLs (canonical, og:image, sitemap, RSS) are built from this. CI passes SITE_URL per
   // deploy: production uses the canonical domain, while the dev site and preview deploys pass their
-  // own URL (see .github/workflows/deploy-netlify.yml) so shared links resolve to the host that
+  // own URL (see .github/workflows/deploy.yml) so shared links resolve to the host that
   // actually serves that build's assets. Local builds fall back to prod.
   const siteUrl = process.env.SITE_URL || 'https://vocdoni.io'
 
-  // Only the production deploy is indexable. The dev site and PR previews are production deploys of
-  // their own Netlify site, so Netlify does not noindex them for us - the build has to.
+  // Only the production deploy is indexable. The dev site and PR previews are full builds, so the
+  // build marks them noindex itself.
   const noindex = process.env.NOINDEX === 'true'
 
   // The pricing calculator's API (lib/pricing/api.ts): the define and the CSP share it. SAAS_URL

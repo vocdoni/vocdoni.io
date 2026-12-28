@@ -64,7 +64,7 @@ function buildRss(host: string, defaultLocale: string, posts: FeedItem[]): strin
       // Link to the post's actual content locale (its canonical URL), not the
       // default locale, so posts that only exist in another language aren't
       // pointed at a fallback URL.
-      // <link> uses the trailing-slash form Netlify serves; <guid> stays byte-for-byte
+      // <link> uses the trailing-slash form the site serves; <guid> stays byte-for-byte
       // unchanged so feed readers don't re-announce every post as new (a changed guid
       // triggers "new item" in every reader that has already seen the feed).
       const guidUrl = escapeXml(`${site}/${post.locale}/blog/${post.slug}`)

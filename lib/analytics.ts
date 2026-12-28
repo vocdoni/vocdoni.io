@@ -9,8 +9,8 @@ import { sanitizeAnalyticsUrl } from '@/lib/http-log'
  *
  * The two halves join through a single `distinct_id` surviving the hop between
  * subdomains. posthog-js writes its persistence cookie on `.vocdoni.io` (the
- * `cross_subdomain_cookie` default, which it disables by itself on netlify.app
- * previews), the cookie name derives from the project token, and both sites
+ * `cross_subdomain_cookie` default; on a `workers.dev` host it stays on that account's
+ * subdomain), the cookie name derives from the project token, and both sites
  * ship the same token - so both read and write the same cookie. That only holds
  * while both run with cookie persistence, which is why the consent choice is
  * itself a shared cookie (`lib/cookieConsent.ts`).
@@ -307,9 +307,9 @@ const loadPosthogModule = () => {
  *   campaign attribution that makes marketing-sourced revenue measurable.
  *
  * `cross_subdomain_cookie` is deliberately left at its default rather than
- * pinned to `true`: the default is already `true` for vocdoni.io, and posthog-js
- * turns it off by itself on netlify.app, which is exactly what deploy previews
- * need so they never join production identities.
+ * pinned to `true`: the default is already `true` for vocdoni.io. On `workers.dev`
+ * the cookie cannot leave the account's subdomain, since `workers.dev` is a public
+ * suffix, so the dev site and previews never join production identities.
  */
 export const initializePosthog = ({ key, host, consent, locale }: PosthogInitConfig): void => {
   if (posthogInitStarted) return

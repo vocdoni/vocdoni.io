@@ -12,8 +12,9 @@ const FILE_EXTENSIONS = new Set(
 )
 
 /**
- * Appends a trailing slash, the form Netlify serves with 200 (`en/pricing/index.html`). Only a
- * `FILE_EXTENSIONS` suffix on the last segment counts as a file. Query and hash stay after the slash.
+ * Appends a trailing slash, the form the Worker serves with 200 (`en/pricing/index.html`);
+ * the slashless form is a 301 to it. Only a `FILE_EXTENSIONS` suffix on the last segment
+ * counts as a file. Query and hash stay after the slash.
  */
 export function withTrailingSlash(path: string): string {
   if (!path) return path
