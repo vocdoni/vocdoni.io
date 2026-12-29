@@ -131,13 +131,10 @@ export async function fetchDocs({ env = process.env, root = ROOT, fetchImpl = fe
 
   const current = readSource(root)
   try {
-    let source = env.DOCS_REF
+    const source = env.DOCS_REF
       ? { docs_sha: env.DOCS_REF, api_version: env.API_VERSION || null }
       : await siteVersion(SITES.lts, fetchImpl)
-    if (!source) {
-      warn(`docs-fetch: ${SITES.lts} has no version.json; using the head of ${DOCS_REPO}`)
-      source = { docs_sha: await docsHead(fetchImpl), api_version: null }
-    }
+    if (!source) throw new Error(`${SITES.lts} has no version.json`)
     if (current?.docs_sha === source.docs_sha && current.api_version === source.api_version) return
     const url = `https://codeload.github.com/${DOCS_REPO}/tar.gz/${source.docs_sha}`
     const response = await fetchImpl(url, { signal: timeout() })

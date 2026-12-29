@@ -126,8 +126,6 @@ A deploy without the token, the account id or the subdomain fails before the bui
 
 Merging to `main` publishes to vocdoni.io. It never changes the developer docs there: `releases/lts.yaml` in vocdoni-infra decides them. `curl https://vocdoni.io/version.json` shows the site commit, the docs commit and the API version.
 
-Until the rollout of [#346](https://github.com/vocdoni/vocdoni.io/issues/346) ends, vocdoni.io is still published from the `lts` branch. Do not merge `main` into it before then: `main`'s workflows do not run on `lts`, so nothing would deploy and nothing would fail. Hotfixes go directly on `lts`.
-
 The docs selector offers TRY's docs when they differ from production's: see [docs/deployment.md](docs/deployment.md#documentation-versions).
 
 ## Redirects

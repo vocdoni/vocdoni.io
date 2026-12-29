@@ -118,8 +118,7 @@ address, and waits until [`/version.json`](#versionjson) at the public address n
 API version.
 
 The deploy needs the secret `CLOUDFLARE_API_TOKEN`, held by the `production` and `develop` environments only, never
-repository-wide. Before adding it, restrict the deployment branches of both to `main` (Settings > Environments;
-`production` also needs `lts` while that branch publishes): a pull request runs its own copy of the workflows, so
+repository-wide. Before adding it, restrict the deployment branches of both to `main` (Settings > Environments): a pull request runs its own copy of the workflows, so
 without this anyone who can push a branch can name an environment and read its secrets. The preview job uses `develop` and always runs from `main`, so it satisfies the restriction. The same
 goes for `develop` in vocdoni-docs, which deploys the dev site and its own previews through these workflows.
 

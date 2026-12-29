@@ -32,9 +32,9 @@ describe('resolveDocs', () => {
     ).rejects.toThrow('500')
   })
 
-  it('takes the head of vocdoni-docs for dev, and for a preview while no site reports its docs', async () => {
+  it('takes the head of vocdoni-docs for dev, and the docs of a site for a preview', async () => {
     expect((await resolveDocs({ siteEnv: 'dev' }, web(live))).docs_ref).toBe(HEAD)
-    expect((await resolveDocs({ siteEnv: 'preview', from: 'lts' }, web(missing))).docs_ref).toBe(HEAD)
+    await expect(resolveDocs({ siteEnv: 'preview', from: 'lts' }, web(missing))).rejects.toThrow('no version.json')
     expect((await resolveDocs({ siteEnv: 'preview', from: 'stg' }, web(live))).docs_ref).toBe(SHA)
   })
 
