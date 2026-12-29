@@ -21,7 +21,7 @@ import { DOCS_GITHUB_REPO, type DocsDeployment } from '@/lib/docs/versions'
 
 // vocdoni-docs keeps docs/ and changelog/ at its root; the pipeline's keys put them under this folder.
 const KEY_PREFIX = '/content/developers/'
-const SOURCE_RE = /^(?:docs\/[a-z]{2}(?:-[a-z]{2})?|changelog\/(?!unreleased\/)[^/]+)\/[^/]+\.md$/
+const SOURCE_RE = /^(?:docs\/[a-z]{2}(?:-[a-z]{2})?\/[^/]+|changelog\/[a-z0-9]+(?:-[a-z0-9]+)*)\.md$/
 
 const GITHUB_API_BASE = 'https://api.github.com'
 const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com'

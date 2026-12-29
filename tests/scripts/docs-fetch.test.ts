@@ -1,38 +1,42 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { gzipSync } from 'node:zlib'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import {
-  fetchDocs,
-  markdownFromDir,
-  markdownFromTarball,
-  readSource,
-  siteVersion,
-  writeDocs,
-} from '@/scripts/docs-fetch.mjs'
+import { docsTags, fetchDocs, markdownFromDir, readSource, siteVersion, writeDocs } from '@/scripts/docs-fetch.mjs'
 
-const SHA = 'a'.repeat(40)
 const HEAD = 'b'.repeat(40)
-const LIVE = { schema: 1, env: 'lts', commit: HEAD, build: null, docs_sha: SHA, api_version: 'v4.1.0' }
-
-const block = (name: string, body: string, type = '0') => {
-  const data = Buffer.from(body)
-  const header = Buffer.alloc(512)
-  header.write(name, 0)
-  header.write(data.length.toString(8).padStart(11, '0'), 124)
-  header.write(type, 156)
-  return Buffer.concat([header, data, Buffer.alloc((512 - (data.length % 512)) % 512)])
-}
-const tarball = (...blocks: Buffer[]) => gzipSync(Buffer.concat([...blocks, Buffer.alloc(1024)]))
-const overview = block('docs-x/docs/en/overview.md', '---\ntitle: Overview\n---\nÀ\n')
+let LIVE: Record<string, unknown>
 
 let root: string
+let repo: string
+let SHA: string
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), 'docs-fetch-'))
+  repo = mkdtempSync(path.join(tmpdir(), 'docs-repo-'))
+  git('init', '-q', '-b', 'main')
+  SHA = commit('docs/en/overview.md', '---\ntitle: Overview\n---\nÀ\n')
+  LIVE = { schema: 1, env: 'lts', commit: HEAD, build: null, docs_sha: SHA, api_version: 'v4.1.0' }
 })
-afterEach(() => rmSync(root, { recursive: true, force: true }))
+afterEach(() => {
+  for (const dir of [root, repo]) rmSync(dir, { recursive: true, force: true })
+})
+
+// vocdoni-docs, without the configuration of whoever runs the tests.
+const git = (...args: string[]) =>
+  execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], {
+    encoding: 'utf8',
+    env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_COMMITTER_DATE: '2027-01-12T10:00:00Z' },
+  }).trim()
+/** Commits one file and returns the commit. */
+const commit = (file: string, text: string) => {
+  mkdirSync(path.join(repo, path.dirname(file)), { recursive: true })
+  writeFileSync(path.join(repo, file), text)
+  git('add', '-A')
+  git('commit', '-q', '-m', file)
+  return git('rev-parse', 'HEAD')
+}
 
 /** Answers from `routes` by URL prefix; anything else is a network failure. */
 const web = (routes: Record<string, () => Response>) =>
@@ -41,28 +45,26 @@ const web = (routes: Record<string, () => Response>) =>
     if (!hit) throw new TypeError('fetch failed')
     return routes[hit]()
   })
-const archive = () => new Response(new Uint8Array(tarball(overview)))
 const page = () => readFileSync(path.join(root, 'content/developers/docs/en/overview.md'), 'utf8')
 
-describe('markdownFromTarball', () => {
-  it('takes only markdown files under docs/ and changelog/', () => {
-    const long = `docs-x/docs/en/${'l'.repeat(100)}.md`
-    const files = markdownFromTarball(
-      tarball(
-        block('pax_global_header', '52 comment=x\n', 'g'),
-        overview,
-        block('docs-x/changelog/v1.0.0/a.md', 'A'),
-        block('docs-x/README.md', 'no'),
-        block('docs-x/docs/en/image.png', 'no'),
-        block('docs-x/docs/../../evil.md', 'no'),
-        block('docs-x/docs/en/link.md', '', '2'),
-        block('PaxHeader', `${long.length + 10} path=${long}\n`, 'x'),
-        block('docs-x/docs/en/short.md', 'long')
-      )
-    )
-    expect([...files.keys()]).toEqual(['docs/en/overview.md', 'changelog/v1.0.0/a.md', `docs/en/${'l'.repeat(100)}.md`])
-    expect(files.get('docs/en/overview.md')).toContain('À')
+describe('docsTags', () => {
+  it('lists the version tags of the history with their changelog entries', () => {
+    commit('changelog/README.md', 'no')
+    commit('changelog/a.md', 'A')
+    git('tag', '-a', 'v1.9.0', '-m', 'API v4.0.0')
+    commit('changelog/b.md', 'B')
+    git('tag', '-a', 'v1.10.0', '-m', 'API v4.1.0')
+    git('tag', 'other')
+    const head = commit('changelog/c.md', 'C')
+    git('tag', '-a', 'v2.0.0', '-m', 'API v5.0.0')
+    git('checkout', '-q', `${head}~1`)
+    expect(docsTags(repo)).toEqual([
+      { date: '2027-01-12', message: 'API v4.0.0', files: ['changelog/a.md'] },
+      { date: '2027-01-12', message: 'API v4.1.0', files: ['changelog/a.md', 'changelog/b.md'] },
+    ])
   })
+
+  it('finds none outside a git repository', () => expect(docsTags(root)).toEqual([]))
 })
 
 describe('markdownFromDir', () => {
@@ -88,7 +90,7 @@ describe('writeDocs', () => {
     writeDocs(
       new Map([
         ['docs/en/overview.md', 'o'],
-        ['changelog/v1.0.0/a.md', '---\ntitle: A\n---\nText'],
+        ['changelog/a.md', '---\ntitle: A\n---\nText'],
       ]),
       source,
       root
@@ -125,39 +127,42 @@ describe('siteVersion', () => {
 
 describe('fetchDocs', () => {
   const warn = vi.fn()
-  const codeload = 'https://codeload.github.com/vocdoni/vocdoni-docs/tar.gz/'
 
-  it('downloads DOCS_REF, once', async () => {
-    const fetchImpl = web({ [codeload + SHA]: archive })
-    await fetchDocs({ env: { CI: 'true', DOCS_REF: SHA, API_VERSION: 'v4.1.0' }, root, fetchImpl, warn })
-    await fetchDocs({ env: { CI: 'true', DOCS_REF: SHA, API_VERSION: 'v4.1.0' }, root, fetchImpl, warn })
-    expect(page()).toContain('Overview')
-    expect(readSource(root)).toEqual({ docs_sha: SHA, api_version: 'v4.1.0' })
-    expect(fetchImpl).toHaveBeenCalledTimes(1)
+  const offline = web({})
+
+  it('takes DOCS_REF with its changelog, once', async () => {
+    commit('changelog/a.md', '---\ntitle: A\n---\nText')
+    git('tag', '-a', 'v1.0.0', '-m', 'API v4.1.0')
+    const env = { CI: 'true', DOCS_REF: git('rev-parse', 'HEAD'), API_VERSION: 'v4.1.0' }
+    await fetchDocs({ env, root, fetchImpl: offline, repoUrl: repo, warn })
+    await fetchDocs({ env, root, fetchImpl: offline, repoUrl: '/nonexistent', warn })
+    expect(page()).toContain('À')
+    expect(readFileSync(path.join(root, 'content/developers/docs/en/changelog.md'), 'utf8')).toContain(
+      '## January 12, 2027 · API v4.1.0\n\n### A'
+    )
+    expect(readSource(root)).toMatchObject({ docs_sha: env.DOCS_REF, api_version: 'v4.1.0' })
   })
 
-  it('downloads again when the pages are gone', async () => {
-    const fetchImpl = web({ [codeload + SHA]: archive })
-    await fetchDocs({ env: { DOCS_REF: SHA }, root, fetchImpl, warn })
+  it('fetches again when the pages are gone', async () => {
+    await fetchDocs({ env: { DOCS_REF: SHA }, root, fetchImpl: offline, repoUrl: repo, warn })
     rmSync(path.join(root, 'content/developers/docs'), { recursive: true })
-    await fetchDocs({ env: { DOCS_REF: SHA }, root, fetchImpl, warn })
+    await fetchDocs({ env: { DOCS_REF: SHA }, root, fetchImpl: offline, repoUrl: repo, warn })
     expect(page()).toContain('Overview')
   })
 
   it('takes the docs production serves when nothing is set', async () => {
-    const fetchImpl = web({ 'https://vocdoni.io/version.json': () => Response.json(LIVE), [codeload + SHA]: archive })
-    await fetchDocs({ env: {}, root, fetchImpl, warn })
+    const fetchImpl = web({ 'https://vocdoni.io/version.json': () => Response.json(LIVE) })
+    await fetchDocs({ env: {}, root, fetchImpl, repoUrl: repo, warn })
     expect(readSource(root)?.docs_sha).toBe(SHA)
   })
 
   it('takes the head of vocdoni-docs while production has no version.json', async () => {
     const fetchImpl = web({
       'https://vocdoni.io/version.json': () => new Response('', { status: 404 }),
-      'https://api.github.com/repos/vocdoni/vocdoni-docs/commits/main': () => new Response(HEAD),
-      [codeload + HEAD]: archive,
+      'https://api.github.com/repos/vocdoni/vocdoni-docs/commits/main': () => new Response(SHA),
     })
-    await fetchDocs({ env: {}, root, fetchImpl, warn })
-    expect(readSource(root)?.docs_sha).toBe(HEAD)
+    await fetchDocs({ env: {}, root, fetchImpl, repoUrl: repo, warn })
+    expect(readSource(root)?.docs_sha).toBe(SHA)
   })
 
   it('keeps an existing copy when offline, and fails naming DOCS_DIR without one', async () => {
@@ -170,9 +175,9 @@ describe('fetchDocs', () => {
   it('is strict in CI', async () => {
     writeDocs(new Map([['docs/en/overview.md', 'kept']]), { docs_sha: HEAD, api_version: null }, root)
     await expect(fetchDocs({ env: { CI: 'true' }, root, fetchImpl: web({}), warn })).rejects.toThrow('DOCS_REF')
-    await expect(fetchDocs({ env: { CI: 'true', DOCS_REF: SHA }, root, fetchImpl: web({}), warn })).rejects.toThrow(
-      'fetch failed'
-    )
+    await expect(
+      fetchDocs({ env: { CI: 'true', DOCS_REF: SHA }, root, fetchImpl: offline, repoUrl: '/nonexistent', warn })
+    ).rejects.toThrow('cannot get the developer docs')
     await expect(fetchDocs({ env: { DOCS_REF: 'main' }, root, fetchImpl: web({}), warn })).rejects.toThrow(
       '40-character'
     )

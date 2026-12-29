@@ -60,7 +60,9 @@ describe('DocsVersionProvider opened at ?version=try', () => {
     open(new Promise((resolve) => (answer = resolve)))
     answer({ sha: SHA, apiVersion: null })
     const { loadRemoteDocsData } = await import('@/lib/docs/remote-load')
-    await waitFor(() => expect(loadRemoteDocsData).toHaveBeenCalledWith(SHA, 'overview', 'en', 'try'))
+    await waitFor(() =>
+      expect(loadRemoteDocsData).toHaveBeenCalledWith(SHA, 'overview', 'en', 'try', { apiVersion: null })
+    )
     expect(shown()).toBe('try')
     expect(window.location.search).toBe('?version=try')
     expect(notice()).toBeUndefined()

@@ -29,7 +29,7 @@ const viteconfig = ({ mode }: ConfigEnv) => {
 
   // dev, stg, lts or preview in CI (.github/workflows/site.yml).
   const siteEnv = process.env.SITE_ENV || 'local'
-  const docsSource = readSource() ?? { docs_sha: null, api_version: null }
+  const docsSource = readSource() ?? { docs_sha: null, api_version: null, tags: [] }
   const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env
   const build = GITHUB_RUN_ID ? `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}` : null
 
@@ -125,6 +125,7 @@ const viteconfig = ({ mode }: ConfigEnv) => {
       __COMMIT_SHA__: JSON.stringify(commit.slice(0, 7)),
       __DOCS_SHA__: JSON.stringify(docsSource.docs_sha),
       __API_VERSION__: JSON.stringify(docsSource.api_version),
+      __DOCS_TAGS__: JSON.stringify(docsSource.tags ?? []),
     },
   })
 }
