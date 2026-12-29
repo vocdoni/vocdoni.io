@@ -109,7 +109,7 @@ Cloudflare Workers serves the site ([details](docs/deployment.md#cloudflare-work
 | ------------------------- | ------------------- | ------------------------------------------------------------------------------------------- |
 | Push to `main`            | dev, stg and lts    | dev: the head of vocdoni-docs `main`. stg and lts: the ones each site already serves.       |
 | Dispatch by vocdoni-infra | stg or lts          | The ones its release manifest pins.                                                         |
-| Pull request              | a preview           | Production's. A second job only builds, with staging's.                                     |
+| Pull request              | a preview           | Production's. `stg-docs.yml` also builds with staging's, without publishing.                |
 
 lts is `vocdoni.io` and the only indexable deploy: the others ship `X-Robots-Tag: noindex`. A push skips stg or lts while its site has no `/version.json`, that is, until vocdoni-infra deploys it for the first time.
 
@@ -126,7 +126,7 @@ A deploy without the token, the account id or the subdomain fails before the bui
 
 Merging to `main` publishes to vocdoni.io. It never changes the developer docs there: `releases/lts.yaml` in vocdoni-infra decides them. `curl https://vocdoni.io/version.json` shows the site commit, the docs commit and the API version.
 
-Until the rollout of [#346](https://github.com/vocdoni/vocdoni.io/issues/346) ends, vocdoni.io is still published from the `lts` branch.
+Until the rollout of [#346](https://github.com/vocdoni/vocdoni.io/issues/346) ends, vocdoni.io is still published from the `lts` branch. Do not merge `main` into it before then: `main`'s workflows do not run on `lts`, so nothing would deploy and nothing would fail. Hotfixes go directly on `lts`.
 
 The docs selector offers TRY's docs when they differ from production's: see [docs/deployment.md](docs/deployment.md#documentation-versions).
 

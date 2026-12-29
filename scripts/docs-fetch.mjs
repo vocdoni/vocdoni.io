@@ -77,8 +77,9 @@ export function writeDocs(files, source, root = ROOT) {
   writeFileSync(path.join(out, 'source.json'), `${JSON.stringify(source)}\n`)
 }
 
-/** What content/developers/ holds, or null when it is empty. Both fields are null for a DOCS_DIR copy. */
+/** What content/developers/ holds, or null when its pages are gone. Both fields are null for a DOCS_DIR copy. */
 export function readSource(root = ROOT) {
+  if (!existsSync(path.join(root, OUT, 'docs/en/overview.md'))) return null
   try {
     return JSON.parse(readFileSync(path.join(root, OUT, 'source.json'), 'utf8'))
   } catch {
@@ -92,8 +93,6 @@ export async function siteVersion(url, fetchImpl = fetch) {
   try {
     response = await fetchImpl(`${url}/version.json`, { signal: timeout() })
   } catch (error) {
-    // Rollout only: stg.vocdoni.net has no DNS record until its site exists.
-    if (url === SITES.stg && error?.cause?.code === 'ENOTFOUND') return null
     throw new Error(`${url}/version.json: ${error.message}`)
   }
   if (response.status === 404) return null

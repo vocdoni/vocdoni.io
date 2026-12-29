@@ -5,8 +5,6 @@ import { SITE_ENVIRONMENT, type DevelopersEnvironment } from '@/lib/developers'
 
 export interface DocsVersion {
   id: string
-  labelKey: string
-  labelDefault: string
   // The SaaS environment the version's examples and {{TOKEN}} API URLs point at.
   environment: DevelopersEnvironment
   /** Fetched by the browser instead of baked. */
@@ -31,15 +29,11 @@ const BAKED_API_VERSION = typeof __API_VERSION__ !== 'undefined' ? __API_VERSION
 export const DOCS_VERSIONS: DocsVersion[] = [
   {
     id: 'production',
-    labelKey: 'developers.docs.version.production',
-    labelDefault: 'Production',
     environment: 'production',
     apiVersion: BAKED_API_VERSION,
   },
   {
     id: 'try',
-    labelKey: 'developers.docs.version.try',
-    labelDefault: 'TRY',
     environment: 'try',
     remote: true,
   },
@@ -47,8 +41,9 @@ export const DOCS_VERSIONS: DocsVersion[] = [
 
 export const DOCS_VERSION_DEFAULT: DocsVersion = DOCS_VERSIONS[0]
 
-// The dev and staging sites bake other docs than production's, so "Production" would be a wrong label there.
-export const DOCS_SELECTOR_ENABLED = SITE_ENVIRONMENT !== 'stg' && SITE_ENVIRONMENT !== 'dev'
+// Elsewhere "Production" would be a wrong label: the dev and staging sites bake other docs, and a build without an API
+// version (a vocdoni-docs PR preview, a local checkout) bakes docs no environment runs.
+export const DOCS_SELECTOR_ENABLED = SITE_ENVIRONMENT !== 'stg' && SITE_ENVIRONMENT !== 'dev' && !!BAKED_API_VERSION
 
 // Shared `?version=stage` links and stored selections open TRY.
 const ALIASES: Record<string, string> = { stage: 'try' }

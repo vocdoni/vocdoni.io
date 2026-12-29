@@ -45,8 +45,7 @@ const sourceUrl = (ref: string, doc: LoadedDoc): string =>
 
 /**
  * Fetches a commit's documentation, compiles the requested page with `{{TOKEN}}` URLs for `environment` and
- * rebuilds the nav from its frontmatter. Rejects with a `DocsRemoteError` when the commit cannot be listed or
- * downloaded.
+ * rebuilds the nav from its frontmatter. Rejects when the commit cannot be listed or downloaded.
  */
 export async function loadRemoteDocsData(
   ref: string,

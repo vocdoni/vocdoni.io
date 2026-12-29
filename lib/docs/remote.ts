@@ -11,7 +11,7 @@ import { DOCS_GITHUB_REPO, type DocsDeployment } from '@/lib/docs/versions'
 // CSP connect-src (see plugins/well-known.ts).
 //
 // The module is deliberately split into pure mapping helpers (tree JSON -> file
-// list, sources -> DocFileMap, cache envelope handling) and the thin async
+// list, sources -> DocFileMap, cache handling) and the thin async
 // wrapper that performs the requests, so everything but the network hop is
 // unit-testable without mocking fetch.
 //
@@ -26,36 +26,7 @@ const SOURCE_RE = /^(?:docs\/[a-z]{2}(?:-[a-z]{2})?|changelog\/(?!unreleased\/)[
 const GITHUB_API_BASE = 'https://api.github.com'
 const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com'
 
-// GitHub raw is served through a CDN with a ~5 minute cache, so a shorter TTL
-// here would only add requests that return the same bytes. The product promise
-// is "deploy the docs to TRY, reload the page a few minutes later".
-export const DOCS_REMOTE_CACHE_TTL_MS = 5 * 60 * 1000
-
 const CACHE_KEY_PREFIX = 'docs-remote-files:'
-
-// --- Failures ---------------------------------------------------------------
-
-// `not-found` means the commit (or its docs folder) does not exist. Everything else is `network`.
-export type DocsRemoteErrorKind = 'not-found' | 'network'
-
-export class DocsRemoteError extends Error {
-  readonly kind: DocsRemoteErrorKind
-  readonly status?: number
-
-  constructor(kind: DocsRemoteErrorKind, message: string, status?: number) {
-    super(message)
-    this.name = 'DocsRemoteError'
-    this.kind = kind
-    this.status = status
-  }
-}
-
-export const isDocsRemoteError = (error: unknown): error is DocsRemoteError => error instanceof DocsRemoteError
-
-// Any non-`DocsRemoteError` rejection (an abort, a thrown TypeError from fetch)
-// is a network failure as far as the UI is concerned.
-export const docsRemoteErrorKind = (error: unknown): DocsRemoteErrorKind =>
-  isDocsRemoteError(error) ? error.kind : 'network'
 
 // --- Pure mapping -----------------------------------------------------------
 
@@ -131,22 +102,14 @@ export interface DocsCacheStorage {
   removeItem(key: string): void
 }
 
-interface CacheEntry {
-  at: number
-  files: DocFileMap
-}
-
 export interface DocsCacheOptions {
   /** Defaults to `window.sessionStorage`; pass `null` to skip persistent caching. */
   storage?: DocsCacheStorage | null
-  /** Injectable clock, defaults to `Date.now()`. */
-  now?: number
-  ttlMs?: number
 }
 
 // Per-commit in-memory memo, so switching pages (or back and forth between
-// versions) never re-parses the sessionStorage envelope.
-const memo = new Map<string, CacheEntry>()
+// versions) never re-parses the sessionStorage entry.
+const memo = new Map<string, DocFileMap>()
 
 export const docsCacheKey = (ref: string): string => `${CACHE_KEY_PREFIX}${ref}`
 
@@ -164,52 +127,23 @@ function defaultStorage(): DocsCacheStorage | null {
 const resolveStorage = (options: DocsCacheOptions): DocsCacheStorage | null =>
   options.storage === undefined ? defaultStorage() : options.storage
 
-const isFresh = (entry: CacheEntry, now: number, ttlMs: number) => now - entry.at >= 0 && now - entry.at < ttlMs
-
 /**
- * Returns the cached file map for a commit when it is still within the TTL.
+ * Returns the cached file map of a commit; its content never changes, so an entry does not expire.
  * Every storage access is guarded: a throwing, missing or corrupted entry is
  * reported as a miss so the caller falls back to the network.
  */
 export function readCachedDocFiles(ref: string, options: DocsCacheOptions = {}): DocFileMap | null {
-  const now = options.now ?? Date.now()
-  const ttlMs = options.ttlMs ?? DOCS_REMOTE_CACHE_TTL_MS
-
   const memoized = memo.get(ref)
-  if (memoized && isFresh(memoized, now, ttlMs)) return memoized.files
-  if (memoized) memo.delete(ref)
+  if (memoized) return memoized
 
-  const storage = resolveStorage(options)
-  if (!storage) return null
-
-  let serialized: string | null = null
   try {
-    serialized = storage.getItem(docsCacheKey(ref))
+    const files = JSON.parse(resolveStorage(options)?.getItem(docsCacheKey(ref)) ?? 'null') as DocFileMap | null
+    if (!files || typeof files !== 'object') return null
+    memo.set(ref, files)
+    return files
   } catch {
     return null
   }
-  if (!serialized) return null
-
-  let entry: CacheEntry
-  try {
-    const parsed = JSON.parse(serialized) as Partial<CacheEntry>
-    if (typeof parsed?.at !== 'number' || !parsed.files || typeof parsed.files !== 'object') return null
-    entry = { at: parsed.at, files: parsed.files as DocFileMap }
-  } catch {
-    return null
-  }
-
-  if (!isFresh(entry, now, ttlMs)) {
-    try {
-      storage.removeItem(docsCacheKey(ref))
-    } catch {
-      // Nothing to do if the entry cannot be evicted; the TTL check above already rejected it.
-    }
-    return null
-  }
-
-  memo.set(ref, entry)
-  return entry.files
 }
 
 /**
@@ -217,13 +151,9 @@ export function readCachedDocFiles(ref: string, options: DocsCacheOptions = {}):
  * Quota and serialization failures are swallowed - the memo still holds it.
  */
 export function writeCachedDocFiles(ref: string, files: DocFileMap, options: DocsCacheOptions = {}): void {
-  const at = options.now ?? Date.now()
-  memo.set(ref, { at, files })
-
-  const storage = resolveStorage(options)
-  if (!storage) return
+  memo.set(ref, files)
   try {
-    storage.setItem(docsCacheKey(ref), JSON.stringify({ at, files }))
+    resolveStorage(options)?.setItem(docsCacheKey(ref), JSON.stringify(files))
   } catch {
     // Quota exceeded or storage disabled: the in-module memo is enough for this session.
   }
@@ -250,29 +180,14 @@ type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
 
 export interface FetchRemoteDocsOptions extends DocsCacheOptions {
   fetch?: FetchLike
+  /** Injectable clock, defaults to `Date.now()`. */
+  now?: number
   signal?: AbortSignal
 }
 
-const resolveFetch = (options: FetchRemoteDocsOptions): FetchLike => {
-  const impl = options.fetch ?? (typeof globalThis.fetch === 'function' ? globalThis.fetch.bind(globalThis) : undefined)
-  if (!impl) throw new DocsRemoteError('network', 'fetch is unavailable in this environment')
-  return impl
-}
-
-async function request(impl: FetchLike, url: string, signal?: AbortSignal): Promise<Response> {
-  let response: Response
-  try {
-    response = await impl(url, { signal })
-  } catch (error) {
-    throw new DocsRemoteError('network', `Request to ${url} failed: ${(error as Error)?.message ?? 'unknown error'}`)
-  }
-  if (!response.ok) {
-    throw new DocsRemoteError(
-      response.status === 404 ? 'not-found' : 'network',
-      `Request to ${url} failed with ${response.status}`,
-      response.status
-    )
-  }
+async function request(url: string, { fetch = globalThis.fetch, signal }: FetchRemoteDocsOptions): Promise<Response> {
+  const response = await fetch(url, { signal })
+  if (!response.ok) throw new Error(`Request to ${url} failed with ${response.status}`)
   return response
 }
 
@@ -280,34 +195,19 @@ async function request(impl: FetchLike, url: string, signal?: AbortSignal): Prom
  * Lists and downloads every documentation markdown file at a commit and returns
  * it as a `DocFileMap` keyed the same way as the build-time content glob.
  *
- * Results are cached per commit (in-module memo + sessionStorage, ~5 min TTL).
- * Throws a `DocsRemoteError`: `not-found` when the commit or its docs folder is
- * missing, `network` for everything else.
+ * Results are cached per commit (in-module memo + sessionStorage). Rejects when the commit cannot be listed or
+ * downloaded, or has no docs.
  */
 export async function fetchRemoteDocFiles(ref: string, options: FetchRemoteDocsOptions = {}): Promise<DocFileMap> {
   const cached = readCachedDocFiles(ref, options)
   if (cached) return cached
 
-  const impl = resolveFetch(options)
-  const treeResponse = await request(impl, treeUrl(ref), options.signal)
+  const entries = docFilesFromTree(await (await request(treeUrl(ref), options)).json(), ref)
+  if (!entries.length) throw new Error(`Commit "${ref}" has no documentation content`)
 
-  let payload: unknown
-  try {
-    payload = await treeResponse.json()
-  } catch {
-    throw new DocsRemoteError('network', `Could not parse the git tree listing for "${ref}"`)
-  }
-
-  const entries = docFilesFromTree(payload, ref)
-  if (!entries.length) {
-    throw new DocsRemoteError('not-found', `Commit "${ref}" has no documentation content`)
-  }
-
+  // shortcut: one request per file, changelog entries included; fetch a single bundle when they reach the hundreds.
   const sources = await Promise.all(
-    entries.map(async (entry) => {
-      const response = await request(impl, entry.url, options.signal)
-      return { path: entry.path, source: await response.text() }
-    })
+    entries.map(async (entry) => ({ path: entry.path, source: await (await request(entry.url, options)).text() }))
   )
 
   const files = toDocFileMap(sources)
@@ -318,6 +218,8 @@ export async function fetchRemoteDocFiles(ref: string, options: FetchRemoteDocsO
 // --- Which commit an environment runs ---------------------------------------
 
 const DEPLOYMENT_KEY_PREFIX = 'docs-deployment:'
+// GitHub allows 60 anonymous API requests per hour and address; a TRY deploy shows on a reload a few minutes later.
+export const DOCS_DEPLOYMENT_TTL_MS = 5 * 60 * 1000
 const SHA_RE = /^[0-9a-f]{40}$/
 
 /** `task=deploy` leaves out the per-PR markers vocdoni-infra records in the same environment. */
@@ -334,8 +236,8 @@ export function deploymentFrom(listing: unknown): DocsDeployment | null {
 }
 
 /**
- * The docs an environment runs, cached like the files above. Null when unknown: the reader then keeps the baked docs,
- * so this never rejects.
+ * The docs an environment runs, or null when it has no usable record; both answers are cached for a few minutes.
+ * Rejects when GitHub cannot be read.
  */
 export async function fetchDocsDeployment(
   environment: string,
@@ -345,24 +247,22 @@ export async function fetchDocsDeployment(
   const now = options.now ?? Date.now()
   const key = DEPLOYMENT_KEY_PREFIX + environment
   try {
-    const cached = JSON.parse(storage?.getItem(key) ?? 'null') as { at: number; deployment: DocsDeployment } | null
+    const cached = JSON.parse(storage?.getItem(key) ?? 'null') as {
+      at: number
+      deployment: DocsDeployment | null
+    } | null
     const age = cached ? now - cached.at : -1
-    if (cached && age >= 0 && age < DOCS_REMOTE_CACHE_TTL_MS && SHA_RE.test(cached.deployment.sha))
-      return cached.deployment
+    if (cached && age >= 0 && age < DOCS_DEPLOYMENT_TTL_MS) {
+      if (cached.deployment === null || SHA_RE.test(cached.deployment.sha)) return cached.deployment
+    }
   } catch {
     // A blocked storage or a corrupted entry is a miss.
   }
+  const deployment = deploymentFrom(await (await request(deploymentsUrl(environment), options)).json())
   try {
-    const response = await request(resolveFetch(options), deploymentsUrl(environment), options.signal)
-    const deployment = deploymentFrom(await response.json())
-    try {
-      if (deployment) storage?.setItem(key, JSON.stringify({ at: now, deployment }))
-    } catch {
-      // A full storage only costs another request on the next page load.
-    }
-    return deployment
-  } catch (error) {
-    console.warn('[docs-version] cannot tell which docs run in', environment, error)
-    return null
+    storage?.setItem(key, JSON.stringify({ at: now, deployment }))
+  } catch {
+    // A full storage only costs another request on the next page load.
   }
+  return deployment
 }

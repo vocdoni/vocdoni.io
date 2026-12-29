@@ -2,7 +2,6 @@ import { flattenDocsNav, type DocsNav } from '@/components/developers/docs-nav'
 import { useDocsVersion } from '@/hooks/useDocsVersion'
 import type { DocsPageData } from '@/lib/docs/nav'
 import type { LoadedDoc } from '@/lib/docs/pipeline'
-import { docsRemoteErrorKind, type DocsRemoteErrorKind } from '@/lib/docs/remote'
 import type { RemoteDocsData } from '@/lib/docs/remote-load'
 import { isRemoteVersion, type DocsVersion } from '@/lib/docs/versions'
 import * as React from 'react'
@@ -36,7 +35,7 @@ interface RemoteState {
   key: string
   loading: boolean
   data: RemoteDocsData | null
-  error: DocsRemoteErrorKind | null
+  error: boolean
 }
 
 export interface DocsData {
@@ -44,8 +43,8 @@ export interface DocsData {
   nav: DocsNav
   /** True while a remote version is being fetched and compiled. */
   loading: boolean
-  /** Set when the remote load failed; the baked content stays on screen. */
-  error: DocsRemoteErrorKind | null
+  /** The remote load failed; the baked content stays on screen. */
+  error: boolean
   /** A remote version is selected. It may still be loading, failed, or absent. */
   isRemote: boolean
   /**
@@ -85,14 +84,14 @@ function useDocsDataValue(): DocsData {
     }
 
     let cancelled = false
-    setState({ key, loading: true, data: null, error: null })
+    setState({ key, loading: true, data: null, error: false })
 
     // Dynamic so the markdown pipeline stays out of the entry chunk.
     import('@/lib/docs/remote-load')
       .then(({ loadRemoteDocsData }) => loadRemoteDocsData(ref, slug, locale, environment))
       .then((data) => {
         if (cancelled) return
-        setState({ key, loading: false, data, error: null })
+        setState({ key, loading: false, data, error: false })
       })
       .catch((error: unknown) => {
         if (cancelled) return
@@ -100,7 +99,7 @@ function useDocsDataValue(): DocsData {
         // cause (a CSP block, a Node global the pipeline should not touch, a
         // rate-limited API) is swallowed and has to be rediscovered by hand.
         console.error('[docs-version] failed to load remote docs', { ref, slug, locale }, error)
-        setState({ key, loading: false, data: null, error: docsRemoteErrorKind(error) })
+        setState({ key, loading: false, data: null, error: true })
       })
 
     return () => {
@@ -125,7 +124,7 @@ function useDocsDataValue(): DocsData {
       doc: remote?.data?.doc ?? baked.doc,
       nav: remote?.data?.nav ?? baked.nav,
       loading: remote?.loading ?? (isRemote && !ref),
-      error: remote?.error ?? null,
+      error: remote?.error ?? false,
       isRemote,
       showingRemote: Boolean(remote?.data?.doc),
       version,

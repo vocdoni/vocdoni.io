@@ -68,9 +68,10 @@ its payload is `{ sha, api_version }`. Picking TRY makes the browser fetch `docs
 `buildContentSecurityPolicy` updated first.
 
 - The selector is hidden when there is no TRY entry to offer: the record cannot be read, it names no full 40-character
-  commit, or it names the commit already baked into the build. The reader then gets the baked docs. The `dev` and `stg`
-  sites never show it, because their baked docs are not production's. STG is internal and never listed. The record is
-  cached for ~5 minutes per session, so a TRY deploy shows after a page reload, not a build.
+  commit, or it names the commit already baked into the build. The reader then gets the baked docs, with a notice if they
+  asked for TRY and the record could not be read. The `dev` and `stg` sites and builds without an API version (previews
+  of vocdoni-docs, local checkouts) never show it, because their baked docs are not production's. STG is internal and
+  never listed. The record is cached for ~5 minutes per session, so a TRY deploy shows after a page reload, not a build.
 - The selection lives in the URL as `?version=<id>` (for example `/developers/docs/quickstart?version=try`), so a link
   to a specific version can be shared. Opening such a link selects and persists that version; picking one in the
   selector writes the param back to the address bar (and drops it for the default), and it survives client-side
@@ -113,7 +114,8 @@ attached to their Workers outside `wrangler.jsonc`.
 
 `.github/workflows/site.yml` builds the site and checks the Worker on the runner with `pnpm cf:parity` on every run,
 pull requests included. A deploy then runs `wrangler deploy`, repeats the check against the Worker's `workers.dev`
-address, and waits until the public address serves the new commit in [`/version.json`](#versionjson).
+address, and waits until [`/version.json`](#versionjson) at the public address names the new site commit, docs commit and
+API version.
 
 The deploy needs the secret `CLOUDFLARE_API_TOKEN`, held by the `production` and `develop` environments only, never
 repository-wide. Before adding it, restrict the deployment branches of both to `main` (Settings > Environments;

@@ -136,6 +136,14 @@ describe('fetchDocs', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1)
   })
 
+  it('downloads again when the pages are gone', async () => {
+    const fetchImpl = web({ [codeload + SHA]: archive })
+    await fetchDocs({ env: { DOCS_REF: SHA }, root, fetchImpl, warn })
+    rmSync(path.join(root, 'content/developers/docs'), { recursive: true })
+    await fetchDocs({ env: { DOCS_REF: SHA }, root, fetchImpl, warn })
+    expect(page()).toContain('Overview')
+  })
+
   it('takes the docs production serves when nothing is set', async () => {
     const fetchImpl = web({ 'https://vocdoni.io/version.json': () => Response.json(LIVE), [codeload + SHA]: archive })
     await fetchDocs({ env: {}, root, fetchImpl, warn })

@@ -13,6 +13,6 @@ const SEMVER_TAG = /^v?\d+\.\d+\.\d+/
 
 /** "v4.1.0 · TRY", or the label alone while saas-backend has no version tag. */
 export function docsVersionLabel(t: TFunction, version: DocsVersion): string {
-  const label = docsVersionLabels(t)[version.id] ?? version.labelDefault
+  const label = docsVersionLabels(t)[version.id] ?? version.id
   return SEMVER_TAG.test(version.apiVersion ?? '') ? `${version.apiVersion} · ${label}` : label
 }

@@ -8,11 +8,6 @@ import {
 import { DOCS_VERSION_DEFAULT } from '@/lib/docs/versions'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/lib/docs/remote', async (orig) => ({
-  ...(await orig<object>()),
-  fetchDocsDeployment: vi.fn(async () => null),
-}))
-
 function stubLocalStorage(initial: Record<string, string> = {}) {
   const store = new Map(Object.entries(initial))
   const localStorage = {

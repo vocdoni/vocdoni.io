@@ -24,13 +24,9 @@ on:
         type: string
         default: ''
       docs_from:
-        description: For a preview without docs_sha, the site whose docs it takes (lts or stg)
+        description: For a preview without docs_sha, the site whose docs it takes; stg only builds, nothing is published
         type: string
         default: lts
-      preview:
-        description: Name preview.yml publishes this preview under; empty only builds
-        type: string
-        default: ''
 
 jobs:
   site:
@@ -67,7 +63,11 @@ jobs:
         if: steps.docs.outputs.skip != 'true'
         env:
           SITE_ENV: ${{ inputs.env }}
-          PREVIEW: ${{ inputs.preview }}
+          # The name preview.yml publishes this build under. It skips fork and Dependabot PRs, so theirs only build.
+          PREVIEW: >-
+            ${{ inputs.env == 'preview' && inputs.docs_from == 'lts' &&
+            github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' &&
+            format('{0}-{1}', github.repository == 'vocdoni/vocdoni.io' && 'pr' || 'docs-pr', github.event.number) || '' }}
           SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
           ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
@@ -90,7 +90,11 @@ jobs:
             preview) url=${PREVIEW:+https://$PREVIEW-vocdoni-io-dev.$SUBDOMAIN.workers.dev} ;;
             *) die "no site for $SITE_ENV" ;;
           esac
-          { echo "url=$url"; echo "worker_url=https://$worker.$SUBDOMAIN.workers.dev"; } >>"$GITHUB_OUTPUT"
+          {
+            echo "url=$url"
+            echo "worker_url=https://$worker.$SUBDOMAIN.workers.dev"
+            echo "preview=$PREVIEW"
+          } >>"$GITHUB_OUTPUT"
 
       - name: Build
         if: steps.docs.outputs.skip != 'true'
@@ -120,7 +124,7 @@ jobs:
       - name: No page names staging
         if: steps.docs.outputs.skip != 'true' && inputs.env != 'stg'
         run: |
-          if grep -rlE 'platform-stg\.vocdoni|saas-api-stg\.vocdoni|stg\.vocdoni\.net' dist/client --include='*.html' --include='*.md' --include='*.txt'; then
+          if grep -rlE -e '-stg\.vocdoni|stg\.vocdoni\.net' dist/client --include='*.html' --include='*.md' --include='*.txt'; then
             echo "::error::these files name the internal staging environment"; exit 1
           fi
 
@@ -141,7 +145,7 @@ jobs:
 
       # preview.yml publishes this artifact. Hidden files are needed for .well-known/ and .vite/.
       - name: Upload the site for the preview
-        if: inputs.env == 'preview' && inputs.preview != ''
+        if: steps.target.outputs.preview != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
@@ -178,11 +182,13 @@ jobs:
         if: steps.docs.outputs.skip != 'true' && inputs.env != 'preview'
         env:
           URL: ${{ steps.target.outputs.url }}
+          DOCS_REF: ${{ steps.docs.outputs.docs_ref }}
+          API_VERSION: ${{ steps.docs.outputs.api_version }}
         run: |
-          want=$(git rev-parse HEAD)
+          want="$(git rev-parse HEAD) $DOCS_REF ${API_VERSION:-null}"
           for _ in 1 2 3 4 5 6; do
-            live=$(curl -fsS -m 20 "$URL/version.json" | jq -r .commit) || live=""
-            if [ "$live" = "$want" ]; then curl -fsS -m 20 "$URL/version.json"; exit 0; fi
+            live=$(curl -fsS -m 20 "$URL/version.json" | jq -r '"\(.commit) \(.docs_sha) \(.api_version)"') || live=""
+            if [ "$live" = "$want" ]; then echo "$live"; exit 0; fi
             sleep 10
           done
-          echo "::error::$URL serves commit ${live:-unknown}, not $want"; exit 1
+          echo "::error::$URL serves (commit, docs, API version) ${live:-unknown}, not $want"; exit 1

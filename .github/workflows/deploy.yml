@@ -2,7 +2,7 @@ name: Deploy
 
 #   push to main              -> dev, stg and lts, each with its own docs (dev: vocdoni-docs main; stg, lts: the ones live)
 #   dispatch by vocdoni-infra -> stg or lts, with the docs its release manifest pins
-#   pull request              -> a build with production's docs, which preview.yml publishes, and one with staging's
+#   pull request              -> a build with production's docs, which preview.yml publishes
 #
 # site.yml builds and deploys. A site that apply never deployed has no version.json and is skipped.
 on:
@@ -48,7 +48,6 @@ jobs:
       api_version: ${{ inputs.api_version }}
     secrets: inherit
 
-  # preview.yml skips fork and Dependabot PRs, so theirs only build.
   preview:
     if: github.event_name == 'pull_request'
     uses: ./.github/workflows/site.yml
@@ -56,13 +55,3 @@ jobs:
       env: preview
       site_ref: ${{ github.ref }}
       docs_from: lts
-      preview: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' && format('pr-{0}', github.event.number) || '' }}
-
-  # A renderer change on main reaches both sites at once, so it must also build with the docs staging serves.
-  stg-docs:
-    if: github.event_name == 'pull_request'
-    uses: ./.github/workflows/site.yml
-    with:
-      env: preview
-      site_ref: ${{ github.ref }}
-      docs_from: stg

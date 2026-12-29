@@ -40,7 +40,7 @@ jobs:
           PR: ${{ github.event.workflow_run.pull_requests[0].number }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
-          # The name site.yml's caller built the preview for.
+          # The name site.yml built the preview for.
           PREFIX: ${{ github.repository == 'vocdoni/vocdoni.io' && 'pr' || 'docs-pr' }}
         run: |
           set -euo pipefail
@@ -70,21 +70,9 @@ jobs:
           ref: main
           persist-credentials: false
 
-      - name: Setup Node.js
+      - name: Install the site's tools
         if: steps.pr.outputs.skip != 'true'
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '22.22.3'
-
-      - name: Install pnpm
-        if: steps.pr.outputs.skip != 'true'
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: '10.33.3'
-
-      - name: Install dependencies
-        if: steps.pr.outputs.skip != 'true'
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup-site
 
       - name: Download the site
         if: steps.pr.outputs.skip != 'true'

@@ -3,9 +3,7 @@ import {
   clearCachedDocFiles,
   docFilesFromTree,
   docsCacheKey,
-  DOCS_REMOTE_CACHE_TTL_MS,
-  docsRemoteErrorKind,
-  DocsRemoteError,
+  DOCS_DEPLOYMENT_TTL_MS,
   fetchDocsDeployment,
   fetchRemoteDocFiles,
   rawDocUrl,
@@ -151,32 +149,18 @@ describe('toDocFileMap', () => {
 })
 
 describe('docs remote cache', () => {
-  it('returns a written map back within the TTL and drops it afterwards', () => {
+  it('reads an entry written by an earlier page load (memo cold)', () => {
     const storage = memoryStorage()
-    writeCachedDocFiles(REF, { '/a.md': 'a' }, { storage, now: 1_000 })
+    writeCachedDocFiles(REF, { '/a.md': 'a' }, { storage })
+    clearCachedDocFiles(REF, { storage: null })
 
-    expect(readCachedDocFiles(REF, { storage, now: 1_000 })).toEqual({ '/a.md': 'a' })
-    expect(readCachedDocFiles(REF, { storage, now: 1_000 + DOCS_REMOTE_CACHE_TTL_MS - 1 })).toEqual({
-      '/a.md': 'a',
-    })
-    expect(readCachedDocFiles(REF, { storage, now: 1_000 + DOCS_REMOTE_CACHE_TTL_MS })).toBeNull()
-    expect(storage.store.has(docsCacheKey(REF))).toBe(false)
-  })
-
-  it('reads an entry written by an earlier session (memo cold)', () => {
-    const storage = memoryStorage({
-      [docsCacheKey(REF)]: JSON.stringify({ at: 500, files: { '/a.md': 'a' } }),
-    })
-
-    expect(readCachedDocFiles(REF, { storage, now: 600 })).toEqual({ '/a.md': 'a' })
+    expect(readCachedDocFiles(REF, { storage })).toEqual({ '/a.md': 'a' })
   })
 
   it('treats corrupted entries as a miss', () => {
-    const storage = memoryStorage({ [docsCacheKey(REF)]: '{not json' })
-    expect(readCachedDocFiles(REF, { storage, now: 1 })).toBeNull()
-
-    const shaped = memoryStorage({ [docsCacheKey(REF)]: JSON.stringify({ files: { '/a.md': 'a' } }) })
-    expect(readCachedDocFiles(REF, { storage: shaped, now: 1 })).toBeNull()
+    for (const entry of ['{not json', 'null', '1']) {
+      expect(readCachedDocFiles(REF, { storage: memoryStorage({ [docsCacheKey(REF)]: entry }) })).toBeNull()
+    }
   })
 
   it('survives a storage that throws on read and on write', () => {
@@ -192,17 +176,17 @@ describe('docs remote cache', () => {
       },
     }
 
-    expect(() => writeCachedDocFiles(REF, { '/a.md': 'a' }, { storage: throwing, now: 10 })).not.toThrow()
+    expect(() => writeCachedDocFiles(REF, { '/a.md': 'a' }, { storage: throwing })).not.toThrow()
     // The in-module memo still answers even though nothing was persisted.
-    expect(readCachedDocFiles(REF, { storage: throwing, now: 10 })).toEqual({ '/a.md': 'a' })
+    expect(readCachedDocFiles(REF, { storage: throwing })).toEqual({ '/a.md': 'a' })
 
     clearCachedDocFiles(REF, { storage: null })
-    expect(readCachedDocFiles(REF, { storage: throwing, now: 10 })).toBeNull()
+    expect(readCachedDocFiles(REF, { storage: throwing })).toBeNull()
   })
 
   it('skips persistence entirely when no storage is available', () => {
-    expect(() => writeCachedDocFiles(REF, { '/a.md': 'a' }, { storage: null, now: 10 })).not.toThrow()
-    expect(readCachedDocFiles(REF, { storage: null, now: 10 })).toEqual({ '/a.md': 'a' })
+    expect(() => writeCachedDocFiles(REF, { '/a.md': 'a' }, { storage: null })).not.toThrow()
+    expect(readCachedDocFiles(REF, { storage: null })).toEqual({ '/a.md': 'a' })
   })
 })
 
@@ -216,50 +200,29 @@ describe('fetchRemoteDocFiles', () => {
       return okResponse(doc('Overview', 'get_started', 0))
     })
 
-    const files = await fetchRemoteDocFiles(REF, { fetch: fetchMock, storage, now: 1_000 })
+    const files = await fetchRemoteDocFiles(REF, { fetch: fetchMock, storage })
     expect(Object.keys(files)).toEqual(['/content/developers/docs/en/overview.md'])
     expect(fetchMock).toHaveBeenCalledTimes(2)
 
-    const again = await fetchRemoteDocFiles(REF, { fetch: fetchMock, storage, now: 1_100 })
+    const again = await fetchRemoteDocFiles(REF, { fetch: fetchMock, storage })
     expect(again).toEqual(files)
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
-  it('reports a missing commit as not-found', async () => {
-    const fetchMock = vi.fn(async () => errorResponse(404))
-    await expect(fetchRemoteDocFiles(REF, { fetch: fetchMock, storage: null })).rejects.toMatchObject({
-      kind: 'not-found',
-      status: 404,
-    })
-  })
-
-  it('reports a commit without docs as not-found', async () => {
-    const fetchMock = vi.fn(async () => okResponse(JSON.stringify(treePayload([{ path: 'README.md' }]))))
-    await expect(fetchRemoteDocFiles(REF, { fetch: fetchMock, storage: null })).rejects.toMatchObject({
-      kind: 'not-found',
-    })
-  })
-
-  it('reports server and transport failures as network errors', async () => {
-    const serverError = vi.fn(async () => errorResponse(503))
-    await expect(fetchRemoteDocFiles(REF, { fetch: serverError, storage: null })).rejects.toMatchObject({
-      kind: 'network',
-      status: 503,
-    })
-
-    const offline = vi.fn(async () => {
-      throw new TypeError('Failed to fetch')
-    })
-    await expect(fetchRemoteDocFiles(REF, { fetch: offline, storage: null })).rejects.toMatchObject({
-      kind: 'network',
-    })
-  })
-
-  it('does not cache a failed load', async () => {
+  it('rejects when the commit is missing, has no docs or cannot be read, and caches nothing', async () => {
     const storage = memoryStorage()
-    const failing = vi.fn(async () => errorResponse(500))
-    await expect(fetchRemoteDocFiles(REF, { fetch: failing, storage, now: 1 })).rejects.toBeInstanceOf(DocsRemoteError)
-    expect(readCachedDocFiles(REF, { storage, now: 1 })).toBeNull()
+    const load = (answer: () => Promise<Response>) => fetchRemoteDocFiles(REF, { fetch: vi.fn(answer), storage })
+
+    await expect(load(async () => errorResponse(404))).rejects.toThrow('404')
+    await expect(load(async () => okResponse(JSON.stringify(treePayload([{ path: 'README.md' }]))))).rejects.toThrow(
+      'no documentation content'
+    )
+    await expect(
+      load(async () => {
+        throw new TypeError('Failed to fetch')
+      })
+    ).rejects.toThrow('Failed to fetch')
+    expect(readCachedDocFiles(REF, { storage })).toBeNull()
   })
 })
 
@@ -280,18 +243,22 @@ describe('fetchDocsDeployment', () => {
     )
   })
 
-  it('answers null, never an error, when there is no usable record', async () => {
+  it('answers null when there is no usable record, and asks again only after the TTL', async () => {
     expect(await fetchDocsDeployment('try', { fetch: record({ sha: 'main' }), storage: null })).toBeNull()
-    expect(await fetchDocsDeployment('try', { fetch: vi.fn(async () => okResponse('[]')), storage: null })).toBeNull()
-    expect(await fetchDocsDeployment('try', { fetch: vi.fn(async () => errorResponse(403)), storage: null })).toBeNull()
-  })
-})
 
-describe('docsRemoteErrorKind', () => {
-  it('classifies unknown rejections as network failures', () => {
-    expect(docsRemoteErrorKind(new DocsRemoteError('not-found', 'gone'))).toBe('not-found')
-    expect(docsRemoteErrorKind(new DocsRemoteError('network', 'oops'))).toBe('network')
-    expect(docsRemoteErrorKind(new Error('boom'))).toBe('network')
-    expect(docsRemoteErrorKind(undefined)).toBe('network')
+    const storage = memoryStorage()
+    const empty = vi.fn(async () => okResponse('[]'))
+    expect(await fetchDocsDeployment('try', { fetch: empty, storage, now: 1 })).toBeNull()
+    expect(await fetchDocsDeployment('try', { fetch: empty, storage, now: DOCS_DEPLOYMENT_TTL_MS })).toBeNull()
+    expect(empty).toHaveBeenCalledTimes(1)
+    await fetchDocsDeployment('try', { fetch: empty, storage, now: DOCS_DEPLOYMENT_TTL_MS + 1 })
+    expect(empty).toHaveBeenCalledTimes(2)
+  })
+
+  it('rejects when GitHub cannot be read, and does not cache that', async () => {
+    const storage = memoryStorage()
+    const limited = vi.fn(async () => errorResponse(403))
+    await expect(fetchDocsDeployment('try', { fetch: limited, storage })).rejects.toThrow('403')
+    expect(storage.store.size).toBe(0)
   })
 })
