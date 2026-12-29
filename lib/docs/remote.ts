@@ -103,7 +103,7 @@ export interface DocsCacheStorage {
 }
 
 export interface DocsCacheOptions {
-  /** Defaults to `window.sessionStorage`; pass `null` to skip persistent caching. */
+  /** Defaults to the browser's; pass `null` to skip persistent caching. */
   storage?: DocsCacheStorage | null
 }
 
@@ -115,17 +115,19 @@ export const docsCacheKey = (ref: string): string => `${CACHE_KEY_PREFIX}${ref}`
 
 // Reading `window.sessionStorage` can itself throw (blocked cookies/storage), so
 // the access - not just the get/set - lives inside the try.
-function defaultStorage(): DocsCacheStorage | null {
+function defaultStorage(area: 'sessionStorage' | 'localStorage'): DocsCacheStorage | null {
   if (typeof window === 'undefined') return null
   try {
-    return window.sessionStorage
+    return window[area]
   } catch {
     return null
   }
 }
 
-const resolveStorage = (options: DocsCacheOptions): DocsCacheStorage | null =>
-  options.storage === undefined ? defaultStorage() : options.storage
+const resolveStorage = (
+  options: DocsCacheOptions,
+  area: 'sessionStorage' | 'localStorage' = 'sessionStorage'
+): DocsCacheStorage | null => (options.storage === undefined ? defaultStorage(area) : options.storage)
 
 /**
  * Returns the cached file map of a commit; its content never changes, so an entry does not expire.
@@ -218,7 +220,8 @@ export async function fetchRemoteDocFiles(ref: string, options: FetchRemoteDocsO
 // --- Which commit an environment runs ---------------------------------------
 
 const DEPLOYMENT_KEY_PREFIX = 'docs-deployment:'
-// GitHub allows 60 anonymous API requests per hour and address; a TRY deploy shows on a reload a few minutes later.
+// Every docs reader asks, and GitHub allows 60 anonymous API requests per hour and address: tabs share the answer,
+// failures included. A TRY deploy shows on a reload a few minutes later.
 export const DOCS_DEPLOYMENT_TTL_MS = 5 * 60 * 1000
 const SHA_RE = /^[0-9a-f]{40}$/
 
@@ -236,33 +239,42 @@ export function deploymentFrom(listing: unknown): DocsDeployment | null {
 }
 
 /**
- * The docs an environment runs, or null when it has no usable record; both answers are cached for a few minutes.
- * Rejects when GitHub cannot be read.
+ * The docs an environment runs, or null when it has no usable record. Rejects when GitHub cannot be read. All three
+ * answers are cached for a few minutes.
  */
 export async function fetchDocsDeployment(
   environment: string,
   options: FetchRemoteDocsOptions = {}
 ): Promise<DocsDeployment | null> {
-  const storage = resolveStorage(options)
+  const storage = resolveStorage(options, 'localStorage')
   const now = options.now ?? Date.now()
   const key = DEPLOYMENT_KEY_PREFIX + environment
-  try {
-    const cached = JSON.parse(storage?.getItem(key) ?? 'null') as {
-      at: number
-      deployment: DocsDeployment | null
-    } | null
-    const age = cached ? now - cached.at : -1
-    if (cached && age >= 0 && age < DOCS_DEPLOYMENT_TTL_MS) {
-      if (cached.deployment === null || SHA_RE.test(cached.deployment.sha)) return cached.deployment
+  const remember = (answer: { deployment: DocsDeployment | null } | { failed: true }) => {
+    try {
+      storage?.setItem(key, JSON.stringify({ at: now, ...answer }))
+    } catch {
+      // A full storage only costs another request on the next page load.
     }
+  }
+
+  let cached: { at: number; deployment?: DocsDeployment | null; failed?: boolean } | null = null
+  try {
+    cached = JSON.parse(storage?.getItem(key) ?? 'null')
   } catch {
     // A blocked storage or a corrupted entry is a miss.
   }
-  const deployment = deploymentFrom(await (await request(deploymentsUrl(environment), options)).json())
-  try {
-    storage?.setItem(key, JSON.stringify({ at: now, deployment }))
-  } catch {
-    // A full storage only costs another request on the next page load.
+  const age = cached ? now - cached.at : -1
+  if (cached && age >= 0 && age < DOCS_DEPLOYMENT_TTL_MS) {
+    if (cached.failed) throw new Error('GitHub could not be read a few minutes ago')
+    if (cached.deployment === null || SHA_RE.test(cached.deployment?.sha ?? '')) return cached.deployment ?? null
   }
-  return deployment
+
+  try {
+    const deployment = deploymentFrom(await (await request(deploymentsUrl(environment), options)).json())
+    remember({ deployment })
+    return deployment
+  } catch (error) {
+    remember({ failed: true })
+    throw error
+  }
 }

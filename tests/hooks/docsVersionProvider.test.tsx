@@ -38,6 +38,7 @@ function open(record: Promise<DocsDeployment | null>) {
 }
 const shown = () => screen.getByRole('status').textContent
 const notice = () => screen.queryByRole('alert')?.textContent
+const stored = () => window.localStorage.getItem('docs-version')
 
 describe('DocsVersionProvider opened at ?version=try', () => {
   beforeEach(() => {
@@ -64,13 +65,16 @@ describe('DocsVersionProvider opened at ?version=try', () => {
     expect(shown()).toBe('try')
     expect(window.location.search).toBe('?version=try')
     expect(notice()).toBeUndefined()
+    expect(stored()).toBe('try')
   })
 
   it('shows production, a clean address and the notice when the record cannot be read', async () => {
+    window.localStorage.setItem('docs-version', 'try')
     open(Promise.reject(new Error('403')))
     await waitFor(() => expect(notice()).toContain('Could not load the TRY content'))
     expect(shown()).toBe('production')
     expect(window.location.search).toBe('')
+    expect(stored()).toBe('production')
   })
 
   it('shows production without a notice when TRY has no record', async () => {
@@ -78,5 +82,6 @@ describe('DocsVersionProvider opened at ?version=try', () => {
     await waitFor(() => expect(window.location.search).toBe(''))
     expect(shown()).toBe('production')
     expect(notice()).toBeUndefined()
+    expect(stored()).toBe('production')
   })
 })

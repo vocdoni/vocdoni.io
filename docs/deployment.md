@@ -71,9 +71,9 @@ its payload is `{ sha, api_version }`. Picking TRY makes the browser fetch `docs
   commit, or it names the commit already baked into the build. The reader then gets the baked docs, with a notice if they
   asked for TRY and the record could not be read. The `dev` and `stg` sites and builds without an API version (previews
   of vocdoni-docs, local checkouts) never show it, because their baked docs are not production's. STG is internal and
-  never listed. The record is cached for ~5 minutes per session, so a TRY deploy shows after a page reload, not a build.
+  never listed. The record is cached for ~5 minutes per browser, so a TRY deploy shows after a page reload, not a build.
 - The selection lives in the URL as `?version=<id>` (for example `/developers/docs/quickstart?version=try`), so a link
-  to a specific version can be shared. Opening such a link selects and persists that version; picking one in the
+  to a specific version can be shared. Opening such a link selects that version and, if it is offered, persists it; picking one in the
   selector writes the param back to the address bar (and drops it for the default), and it survives client-side
   navigation. The resolution order is query param, then the `docs-version` localStorage entry, then the default
   (`hooks/useDocsVersion.ts`). `?version=stage` opens TRY.

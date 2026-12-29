@@ -93,10 +93,10 @@ const DocsVersionContext = React.createContext<DocsVersionContextValue | undefin
 /**
  * Provides the active docs version, production or TRY, and a setter. Renders the default version
  * during SSR and initial hydration (to avoid a mismatch), then reconciles
- * with the `?version=` query param (which wins and is persisted) or the
+ * with the `?version=` query param (which wins) or the
  * stored preference in an effect.
  *
- * Once TRY's record settles it keeps the address bar in sync with the version on screen: a
+ * Once TRY's record settles it stores the version on screen and keeps the address bar in sync with it: a
  * non-default version is written back as `?version=<id>` (and the param is
  * dropped for the default) so the URL can be copied and shared as-is. This
  * re-runs on every client-side navigation because Vike's pushState carries
@@ -133,7 +133,6 @@ export function DocsVersionProvider({ children }: { children: React.ReactNode })
 
   React.useEffect(() => {
     const queried = getDocsVersion(getQueryDocsVersionId(window.location.search) ?? '')
-    if (queried) setStoredDocsVersionId(queried.id)
     setVersionIdState(resolveDocsVersionId(queried?.id ?? getStoredDocsVersionId()))
     setResolved(true)
   }, [])
@@ -142,7 +141,6 @@ export function DocsVersionProvider({ children }: { children: React.ReactNode })
     const known = getDocsVersion(id)
     if (!known) return
     setVersionIdState(known.id)
-    setStoredDocsVersionId(known.id)
   }, [])
 
   const versions = React.useMemo(() => selectableVersions(tryDocs), [tryDocs])
@@ -156,6 +154,8 @@ export function DocsVersionProvider({ children }: { children: React.ReactNode })
   React.useEffect(() => {
     // Until TRY's record settles, the version on screen may still change.
     if (!resolved || tryDocs === undefined) return
+    // The version on screen, not the one asked for: a TRY that was not there must not come back on a later visit.
+    setStoredDocsVersionId(version.id)
     const { pathname, search, hash } = window.location
     const next = withDocsVersionParam(search, version.id)
     if (next === search) return

@@ -230,7 +230,7 @@ describe('fetchDocsDeployment', () => {
   const SHA = 'c'.repeat(40)
   const record = (payload: unknown) => vi.fn(async () => okResponse(JSON.stringify([{ payload }])))
 
-  it('reads the newest deploy record, once per session', async () => {
+  it('reads the newest deploy record, once within the TTL', async () => {
     const storage = memoryStorage()
     const fetchMock = record({ sha: SHA, api_version: 'v4.1.0' })
     const want = { sha: SHA, apiVersion: 'v4.1.0' }
@@ -255,10 +255,13 @@ describe('fetchDocsDeployment', () => {
     expect(empty).toHaveBeenCalledTimes(2)
   })
 
-  it('rejects when GitHub cannot be read, and does not cache that', async () => {
+  it('rejects when GitHub cannot be read, and asks again only after the TTL', async () => {
     const storage = memoryStorage()
     const limited = vi.fn(async () => errorResponse(403))
-    await expect(fetchDocsDeployment('try', { fetch: limited, storage })).rejects.toThrow('403')
-    expect(storage.store.size).toBe(0)
+    const load = (now: number) => fetchDocsDeployment('try', { fetch: limited, storage, now })
+    await expect(load(1)).rejects.toThrow('403')
+    await expect(load(2)).rejects.toThrow('a few minutes ago')
+    expect(limited).toHaveBeenCalledTimes(1)
+    await expect(load(DOCS_DEPLOYMENT_TTL_MS + 1)).rejects.toThrow('403')
   })
 })
