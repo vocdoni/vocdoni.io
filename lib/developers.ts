@@ -23,13 +23,13 @@ export const DEVELOPERS_ENVIRONMENTS = {
   },
   try: {
     label: 'TRY',
-    dashboardUrl: 'https://platform-try.vocdoni.io',
-    apiBaseUrl: 'https://saas-api-try.vocdoni.net',
+    dashboardUrl: 'https://try.vocdoni.io/integrators/',
+    apiBaseUrl: 'https://api-try.vocdoni.io',
   },
   production: {
     label: 'production',
-    dashboardUrl: 'https://platform.vocdoni.io',
-    apiBaseUrl: 'https://saas-api-lts.vocdoni.net',
+    dashboardUrl: 'https://app.vocdoni.io/integrators/',
+    apiBaseUrl: 'https://api.vocdoni.io',
   },
 } as const
 

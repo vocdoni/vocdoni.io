@@ -36,8 +36,8 @@ describe('resolveTokens', () => {
   })
 
   it('points production at the live dashboard and API', () => {
-    expect(tokenMap().PRODUCTION_DASHBOARD_URL).toBe('https://platform.vocdoni.io')
-    expect(tokenMap().PRODUCTION_API_BASE_URL).toBe('https://saas-api-lts.vocdoni.net')
+    expect(tokenMap().PRODUCTION_DASHBOARD_URL).toBe('https://app.vocdoni.io/integrators/')
+    expect(tokenMap().PRODUCTION_API_BASE_URL).toBe('https://api.vocdoni.io')
   })
 
   it('takes the environment-dependent tokens from the environment it is given', () => {
@@ -48,7 +48,7 @@ describe('resolveTokens', () => {
     })
     expect(tokenMap()).toMatchObject({
       API_BASE_URL: DEVELOPERS_ENVIRONMENTS.production.apiBaseUrl,
-      EXAMPLES_DASHBOARD_URL: 'https://platform.vocdoni.io',
+      EXAMPLES_DASHBOARD_URL: 'https://app.vocdoni.io/integrators/',
       EXAMPLES_ENVIRONMENT: 'production',
     })
   })
@@ -56,7 +56,7 @@ describe('resolveTokens', () => {
   it('sends integrators to TRY for tests, never to staging', () => {
     expect(tokenMap('try')).toMatchObject({
       EXAMPLES_ENVIRONMENT: 'TRY',
-      API_BASE_URL: 'https://saas-api-try.vocdoni.net',
+      API_BASE_URL: 'https://api-try.vocdoni.io',
     })
     expect(JSON.stringify(tokenMap())).not.toMatch(/-stg\./)
   })
@@ -279,7 +279,7 @@ describe('loadDoc with a token map', () => {
     const doc = loadDoc('quickstart', 'en', files)
 
     expect(doc?.html).toContain(`${DEVELOPERS_ENVIRONMENTS.production.apiBaseUrl}/processes`)
-    expect(doc?.frontmatter.reference?.items[0].href).toBe('https://platform.vocdoni.io')
+    expect(doc?.frontmatter.reference?.items[0].href).toBe('https://app.vocdoni.io/integrators/')
   })
 })
 
