@@ -70,6 +70,7 @@ function useDocsDataValue(): DocsData {
 
   const ref = version.ref
   const environment = version.environment
+  const apiVersion = version.apiVersion
   const isRemote = isRemoteVersion(version)
   const slug = baked.doc.slug
   const locale = baked.doc.locale
@@ -88,7 +89,7 @@ function useDocsDataValue(): DocsData {
 
     // Dynamic so the markdown pipeline stays out of the entry chunk.
     import('@/lib/docs/remote-load')
-      .then(({ loadRemoteDocsData }) => loadRemoteDocsData(ref, slug, locale, environment))
+      .then(({ loadRemoteDocsData }) => loadRemoteDocsData(ref, slug, locale, environment, { apiVersion }))
       .then((data) => {
         if (cancelled) return
         setState({ key, loading: false, data, error: false })
@@ -105,7 +106,7 @@ function useDocsDataValue(): DocsData {
     return () => {
       cancelled = true
     }
-  }, [ref, environment, key, slug, locale])
+  }, [ref, environment, apiVersion, key, slug, locale])
 
   // Ignore anything left over from a previous slug/version/locale: at this
   // point in the render the effect that replaces it has not run yet.

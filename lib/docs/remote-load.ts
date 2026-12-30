@@ -29,12 +29,16 @@ export interface RemoteDocsData {
 
 const CHANGELOG_KEY = '/content/developers/changelog/'
 
-// The changelog page is generated, as scripts/docs-fetch.mjs does for the baked docs.
-function withChangelog(files: DocFileMap): DocFileMap {
+const BAKED_TAGS = typeof __DOCS_TAGS__ !== 'undefined' ? __DOCS_TAGS__ : []
+
+// The changelog page is generated, as scripts/docs-fetch.mjs does for the baked docs. The tags are this build's, so
+// entries only the remote docs have go under the remote API version.
+function withChangelog(files: DocFileMap, apiVersion?: string | null): DocFileMap {
   const entries = Object.entries(files)
     .filter(([key]) => key.startsWith(CHANGELOG_KEY))
     .map(([key, source]) => [`changelog/${key.slice(CHANGELOG_KEY.length)}`, source])
-  return { ...files, '/content/developers/docs/en/changelog.md': changelogDoc(Object.fromEntries(entries)) }
+  const page = changelogDoc(Object.fromEntries(entries), BAKED_TAGS, apiVersion)
+  return { ...files, '/content/developers/docs/en/changelog.md': page }
 }
 
 // The changelog page has no source file of its own: link to the folder it is made from.
@@ -52,9 +56,9 @@ export async function loadRemoteDocsData(
   slug: string,
   locale: Locale,
   environment: DevelopersEnvironment,
-  options: FetchRemoteDocsOptions = {}
+  options: FetchRemoteDocsOptions & { apiVersion?: string | null } = {}
 ): Promise<RemoteDocsData> {
-  const files = withChangelog(await fetchRemoteDocFiles(ref, options))
+  const files = withChangelog(await fetchRemoteDocFiles(ref, options), options.apiVersion)
   const doc = loadDoc(slug, locale, files, { tokens: tokenMap(environment) })
   const nav = buildDocsNav(locale, listDocsMeta(files))
 

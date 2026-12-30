@@ -57,6 +57,12 @@ A push to `main` reads `docs_sha` and `api_version` from the live file of `stg` 
 (`scripts/docs-resolve.mjs`), so it never changes their docs. Only a dispatch from vocdoni-infra does, with the values
 of its release manifest. A site that answers 404 is skipped, and any other invalid answer fails the job.
 
+A dispatch or a re-run of one by anyone but vocdoni-infra's bot is skipped. To repeat a failed one, run vocdoni-infra's
+apply again.
+
+The changelog page is generated from the `changelog/` files and the `vX.Y.Z` tags of vocdoni-docs (`lib/docs/changelog.mjs`):
+an entry goes under the first tag that has it, with the tag's date and the API version of its message.
+
 ## Documentation versions
 
 `/developers/docs` pages ship with the markdown baked in at build time, and the sidebar has a version selector

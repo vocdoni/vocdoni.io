@@ -61,7 +61,7 @@ afterEach(() => {
 })
 
 describe('docFilesFromTree', () => {
-  it('keeps only markdown blobs under docs/ and the released changelog', () => {
+  it('keeps only markdown blobs under docs/ and the changelog entries', () => {
     const files = docFilesFromTree(
       treePayload([
         { path: 'docs/en/quickstart.md' },
@@ -70,17 +70,14 @@ describe('docFilesFromTree', () => {
         { path: 'docs/en/diagram.png' },
         { path: 'content/blog/en/post.md' },
         { path: 'README.md' },
-        { path: 'changelog/v1.0.0/a.md' },
-        { path: 'changelog/unreleased/b.md' },
+        { path: 'changelog/a.md' },
+        { path: 'changelog/README.md' },
+        { path: 'changelog/old/b.md' },
       ]),
       REF
     )
 
-    expect(files.map((file) => file.path)).toEqual([
-      'docs/en/quickstart.md',
-      'docs/es/quickstart.md',
-      'changelog/v1.0.0/a.md',
-    ])
+    expect(files.map((file) => file.path)).toEqual(['docs/en/quickstart.md', 'docs/es/quickstart.md', 'changelog/a.md'])
     expect(files[0].url).toBe('https://raw.githubusercontent.com/vocdoni/vocdoni-docs/abc123/docs/en/quickstart.md')
   })
 
