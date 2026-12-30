@@ -81,13 +81,15 @@ describe('loadRemoteDocsData', () => {
   })
 
   it('generates the changelog page and links it to the folder it is made from', async () => {
-    const sources = { ...SOURCES, 'changelog/v1.0.0/a.md': '---\ntitle: New field\n---\nText' }
+    const sources = { ...SOURCES, 'changelog/a.md': '---\ntitle: New field\n---\nText' }
     const { doc: loaded } = await loadRemoteDocsData(REF, 'changelog', 'en', 'try', {
       fetch: fakeFetch(sources),
       storage: null,
+      apiVersion: 'v4.1.0',
     })
 
     expect(loaded?.html).toContain('New field')
+    expect(loaded?.html).toContain('API v4.1.0')
     expect(loaded?.rawHref).toBe('https://github.com/vocdoni/vocdoni-docs/tree/abc123/changelog')
   })
 

@@ -1,7 +1,7 @@
 import path from 'node:path'
 import type { Plugin } from 'vite'
 
-import { markdownFromDir, writeDocs } from '../scripts/docs-fetch.mjs'
+import { docsTags, markdownFromDir, writeDocs } from '../scripts/docs-fetch.mjs'
 
 /**
  * With DOCS_DIR, copies a vocdoni-docs checkout into content/developers/ again whenever it changes, so an edit there
@@ -18,7 +18,8 @@ export function docsSourcePlugin(): Plugin {
       const sync = (file: string) => {
         if (!sources.some((source) => file.startsWith(source + path.sep))) return
         try {
-          writeDocs(markdownFromDir(dir), { docs_sha: null, api_version: null }, server.config.root)
+          const source = { docs_sha: null, api_version: null, tags: docsTags(dir) }
+          writeDocs(markdownFromDir(dir), source, server.config.root)
         } catch (error) {
           // A file saved halfway through an edit must not stop the server.
           server.config.logger.error(`docs-source: ${(error as Error).message}`)

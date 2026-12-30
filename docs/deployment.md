@@ -60,6 +60,9 @@ of its release manifest. A site that answers 404 is skipped, and any other inval
 A dispatch or a re-run of one by anyone but vocdoni-infra's bot is skipped. To repeat a failed one, run vocdoni-infra's
 apply again.
 
+The changelog page is generated from the `changelog/` files and the `vX.Y.Z` tags of vocdoni-docs (`lib/docs/changelog.mjs`):
+an entry goes under the first tag that has it, with the tag's date and the API version of its message.
+
 ## Documentation versions
 
 `/developers/docs` pages ship with the markdown baked in at build time, and the sidebar has a version selector
