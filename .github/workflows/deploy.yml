@@ -38,9 +38,11 @@ jobs:
       env: ${{ matrix.env }}
     secrets: inherit
 
-  # Only main's workflow deploys, so a branch cannot redefine it.
+  # Only main's workflow deploys, so a branch cannot redefine it. Only vocdoni-infra, whose PRs are reviewed, may start it.
   dispatch:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+      && github.triggering_actor == 'vocdoni-infra-bot[bot]'
     uses: ./.github/workflows/site.yml
     with:
       env: ${{ inputs.env }}

@@ -57,6 +57,12 @@ A push to `main` reads `docs_sha` and `api_version` from the live file of `stg` 
 (`scripts/docs-resolve.mjs`), so it never changes their docs. Only a dispatch from vocdoni-infra does, with the values
 of its release manifest. A site that answers 404 is skipped, and any other invalid answer fails the job.
 
+A dispatch or a re-run of one by anyone but vocdoni-infra's bot is skipped. To repeat a failed one, run vocdoni-infra's
+apply again.
+
+The changelog page is generated from the `changelog/` files and the `vX.Y.Z` tags of vocdoni-docs (`lib/docs/changelog.mjs`):
+an entry goes under the first tag that has it, with the tag's date and the API version of its message.
+
 ## Documentation versions
 
 `/developers/docs` pages ship with the markdown baked in at build time, and the sidebar has a version selector
@@ -118,8 +124,9 @@ address, and waits until [`/version.json`](#versionjson) at the public address n
 API version.
 
 The deploy needs the secret `CLOUDFLARE_API_TOKEN`, held by the `production` and `develop` environments only, never
-repository-wide. Before adding it, restrict the deployment branches of both to `main` (Settings > Environments): a pull request runs its own copy of the workflows, so
-without this anyone who can push a branch can name an environment and read its secrets. The preview job uses `develop` and always runs from `main`, so it satisfies the restriction. The same
+repository-wide. Before adding it, restrict the deployment branches of both to `main` (Settings > Environments): a pull
+request runs its own copy of the workflows, so without this anyone who can push a branch can name an environment and
+read its secrets. The preview job uses `develop` and always runs from `main`, so it satisfies the restriction. The same
 goes for `develop` in vocdoni-docs, which deploys the dev site and its own previews through these workflows.
 
 To run it locally: `pnpm build && pnpm cf:prepare && pnpm cf:dev`, then

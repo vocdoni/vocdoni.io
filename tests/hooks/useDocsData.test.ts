@@ -44,6 +44,8 @@ describe('DocsDataProvider', () => {
 
     render(React.createElement(DocsDataProvider, null, null))
 
-    await waitFor(() => expect(loadRemoteDocsData).toHaveBeenCalledWith('abc123', 'quickstart', 'en', 'try'))
+    await waitFor(() =>
+      expect(loadRemoteDocsData).toHaveBeenCalledWith('abc123', 'quickstart', 'en', 'try', expect.anything())
+    )
   })
 })

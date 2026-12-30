@@ -29,6 +29,8 @@ declare const SITE_ENV: string
 // The docs commit and saas-backend version baked into the build, null for a local docs checkout
 declare const __DOCS_SHA__: string | null
 declare const __API_VERSION__: string | null
+// The version tags of vocdoni-docs up to that commit, oldest first
+declare const __DOCS_TAGS__: import('./lib/docs/changelog.mjs').DocsTag[]
 // Extend Vike types
 declare namespace Vike {
   interface Config {
