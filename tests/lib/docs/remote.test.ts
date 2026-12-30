@@ -261,4 +261,18 @@ describe('fetchDocsDeployment', () => {
     expect(limited).toHaveBeenCalledTimes(1)
     await expect(load(DOCS_DEPLOYMENT_TTL_MS + 1)).rejects.toThrow('403')
   })
+
+  it('takes the record another tab got while its own request failed, and keeps it', async () => {
+    const storage = memoryStorage()
+    let fail: (response: Response) => void = () => {}
+    const slow = fetchDocsDeployment('try', {
+      fetch: () => new Promise((resolve) => (fail = resolve)),
+      storage,
+      now: 1,
+    })
+    const want = await fetchDocsDeployment('try', { fetch: record({ sha: SHA }), storage, now: 1 })
+    fail(errorResponse(403))
+    expect(await slow).toEqual(want)
+    expect(await fetchDocsDeployment('try', { fetch: vi.fn(), storage, now: 2 })).toEqual(want)
+  })
 })

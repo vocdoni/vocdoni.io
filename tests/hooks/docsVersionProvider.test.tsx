@@ -11,7 +11,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('@/lib/docs/versions', async (orig) => ({ ...(await orig<object>()), DOCS_SELECTOR_ENABLED: true }))
 vi.mock('@/lib/docs/remote', () => ({ fetchDocsDeployment: vi.fn() }))
 vi.mock('@/lib/docs/remote-load', () => ({ loadRemoteDocsData: vi.fn(async () => ({ doc: null, nav: [] })) }))
-vi.mock('vike-react/usePageContext', () => ({ usePageContext: () => ({ urlPathname: '/developers/docs' }) }))
+const page = vi.hoisted(() => ({ urlPathname: '/developers/docs' }))
+vi.mock('vike-react/usePageContext', () => ({ usePageContext: () => ({ urlPathname: page.urlPathname }) }))
 vi.mock('vike-react/useData', () => ({ useData: () => ({ doc: { slug: 'overview', locale: 'en' }, nav: [] }) }))
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -27,7 +28,7 @@ const Version = () => <output>{useDocsVersion().version.id}</output>
 function open(record: Promise<DocsDeployment | null>) {
   window.history.replaceState(null, '', '/developers/docs?version=try')
   vi.mocked(fetchDocsDeployment).mockReturnValue(record)
-  render(
+  const tree = () => (
     <DocsVersionProvider>
       <DocsDataProvider>
         <Version />
@@ -35,6 +36,12 @@ function open(record: Promise<DocsDeployment | null>) {
       </DocsDataProvider>
     </DocsVersionProvider>
   )
+  const { rerender } = render(tree())
+  return (urlPathname: string) => {
+    page.urlPathname = urlPathname
+    window.history.pushState(null, '', urlPathname)
+    rerender(tree())
+  }
 }
 const shown = () => screen.getByRole('status').textContent
 const notice = () => screen.queryByRole('alert')?.textContent
@@ -47,6 +54,7 @@ describe('DocsVersionProvider opened at ?version=try', () => {
   })
   afterEach(() => {
     cleanup()
+    page.urlPathname = '/developers/docs'
     vi.restoreAllMocks()
   })
 
@@ -68,6 +76,15 @@ describe('DocsVersionProvider opened at ?version=try', () => {
     expect(window.location.search).toBe('?version=try')
     expect(notice()).toBeUndefined()
     expect(stored()).toBe('try')
+  })
+
+  it('keeps the choice of another tab when it moves to another page', async () => {
+    const navigate = open(Promise.resolve({ sha: SHA, apiVersion: null }))
+    await waitFor(() => expect(stored()).toBe('try'))
+    window.localStorage.setItem('docs-version', 'production')
+    navigate('/developers/docs/census')
+    await waitFor(() => expect(window.location.search).toBe('?version=try'))
+    expect(stored()).toBe('production')
   })
 
   it('shows production, a clean address and the notice when the record cannot be read', async () => {

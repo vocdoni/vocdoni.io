@@ -247,33 +247,41 @@ export async function fetchDocsDeployment(
   options: FetchRemoteDocsOptions = {}
 ): Promise<DocsDeployment | null> {
   const storage = resolveStorage(options, 'localStorage')
-  const now = options.now ?? Date.now()
+  const clock = () => options.now ?? Date.now()
   const key = DEPLOYMENT_KEY_PREFIX + environment
   const remember = (answer: { deployment: DocsDeployment | null } | { failed: true }) => {
     try {
-      storage?.setItem(key, JSON.stringify({ at: now, ...answer }))
+      storage?.setItem(key, JSON.stringify({ at: clock(), ...answer }))
     } catch {
       // A full storage only costs another request on the next page load.
     }
   }
 
-  let cached: { at: number; deployment?: DocsDeployment | null; failed?: boolean } | null = null
-  try {
-    cached = JSON.parse(storage?.getItem(key) ?? 'null')
-  } catch {
-    // A blocked storage or a corrupted entry is a miss.
+  /** The answer some tab got within the TTL, or null. */
+  const recall = (): { deployment: DocsDeployment | null; failed?: boolean } | null => {
+    try {
+      const cached = JSON.parse(storage?.getItem(key) ?? 'null')
+      const age = clock() - cached.at
+      if (!(age >= 0 && age < DOCS_DEPLOYMENT_TTL_MS)) return null
+      return cached.failed || cached.deployment === null || SHA_RE.test(cached.deployment.sha) ? cached : null
+    } catch {
+      // A blocked storage or a corrupted entry is a miss.
+      return null
+    }
   }
-  const age = cached ? now - cached.at : -1
-  if (cached && age >= 0 && age < DOCS_DEPLOYMENT_TTL_MS) {
-    if (cached.failed) throw new Error('GitHub could not be read a few minutes ago')
-    if (cached.deployment === null || SHA_RE.test(cached.deployment?.sha ?? '')) return cached.deployment ?? null
-  }
+
+  const cached = recall()
+  if (cached?.failed) throw new Error('GitHub could not be read a few minutes ago')
+  if (cached) return cached.deployment
 
   try {
     const deployment = deploymentFrom(await (await request(deploymentsUrl(environment), options)).json())
     remember({ deployment })
     return deployment
   } catch (error) {
+    // Another tab may have read it meanwhile.
+    const other = recall()
+    if (other && !other.failed) return other.deployment
     remember({ failed: true })
     throw error
   }

@@ -155,7 +155,12 @@ export function DocsVersionProvider({ children }: { children: React.ReactNode })
     // Until TRY's record settles, the version on screen may still change.
     if (!resolved || tryDocs === undefined) return
     // The version on screen, not the one asked for: a TRY that was not there must not come back on a later visit.
+    // Not on navigation, which would undo a choice made in another tab.
     setStoredDocsVersionId(version.id)
+  }, [resolved, tryDocs, version.id])
+
+  React.useEffect(() => {
+    if (!resolved || tryDocs === undefined) return
     const { pathname, search, hash } = window.location
     const next = withDocsVersionParam(search, version.id)
     if (next === search) return
