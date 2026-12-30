@@ -181,13 +181,12 @@ describe('fetchDocs', () => {
     expect(readSource(root)?.docs_sha).toBe(SHA)
   })
 
-  it('takes the head of vocdoni-docs while production has no version.json', async () => {
-    const fetchImpl = web({
-      'https://vocdoni.io/version.json': () => new Response('', { status: 404 }),
-      'https://api.github.com/repos/vocdoni/vocdoni-docs/commits/main': () => new Response(SHA),
-    })
-    await fetchDocs({ env: {}, root, fetchImpl, repoUrl: repo, warn })
-    expect(readSource(root)?.docs_sha).toBe(SHA)
+  it('fails without a copy when production has no version.json, and keeps one', async () => {
+    const fetchImpl = web({ 'https://vocdoni.io/version.json': () => new Response('', { status: 404 }) })
+    await expect(fetchDocs({ env: {}, root, fetchImpl, warn })).rejects.toThrow('no version.json')
+    writeDocs(new Map([['docs/en/overview.md', 'kept']]), { docs_sha: HEAD, api_version: null }, root)
+    await fetchDocs({ env: {}, root, fetchImpl, warn })
+    expect(page()).toBe('kept')
   })
 
   it('keeps an existing copy when offline, and fails naming DOCS_DIR without one', async () => {

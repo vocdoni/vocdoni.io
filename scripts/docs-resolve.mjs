@@ -39,8 +39,7 @@ export async function resolveDocs({ siteEnv, docsSha, apiVersion, from }, fetchI
   const live = await siteVersion(SITES[site], fetchImpl)
   if (live) return { docs_ref: live.docs_sha, api_version: live.api_version, skip: false }
   if (released) return { docs_ref: '', api_version: '', skip: true }
-  // Rollout only: no site reports its docs yet.
-  return { docs_ref: await docsHead(fetchImpl), api_version: '', skip: false }
+  throw new Error(`${SITES[site]} has no version.json`)
 }
 
 async function main() {
