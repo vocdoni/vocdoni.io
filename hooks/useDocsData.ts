@@ -11,7 +11,7 @@ import { useData } from 'vike-react/useData'
 // Single read point for the documentation UI.
 //
 // On the baked (production) version this is `useData()` with a few constant
-// extras, so nothing changes: no fetch, no markdown pipeline, no extra render.
+// extras, so nothing changes: no docs fetch, no markdown pipeline, no extra render.
 // On a remote version it lazily loads lib/docs/remote-load (the only
 // client-reachable module that imports the markdown pipeline) and swaps in the
 // freshly compiled doc + nav once they arrive, keeping the baked content on
