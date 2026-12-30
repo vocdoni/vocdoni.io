@@ -7,6 +7,7 @@ export const DOCS_REPO: string
 export const SITES: { stg: string; lts: string }
 export const SHA_RE: RegExp
 export const VERSION_RE: RegExp
+export function gitEnv(env?: Record<string, string | undefined>): NodeJS.ProcessEnv
 export function docsTags(dir: string): DocsTag[]
 export function markdownFromDir(dir: string): Map<string, string>
 export function writeDocs(files: Map<string, string>, source: DocsSource, root?: string): void

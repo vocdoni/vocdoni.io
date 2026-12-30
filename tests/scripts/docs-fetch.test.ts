@@ -4,7 +4,15 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { docsTags, fetchDocs, markdownFromDir, readSource, siteVersion, writeDocs } from '@/scripts/docs-fetch.mjs'
+import {
+  docsTags,
+  fetchDocs,
+  gitEnv,
+  markdownFromDir,
+  readSource,
+  siteVersion,
+  writeDocs,
+} from '@/scripts/docs-fetch.mjs'
 
 const HEAD = 'b'.repeat(40)
 let LIVE: Record<string, unknown>
@@ -27,7 +35,7 @@ afterEach(() => {
 const git = (...args: string[]) =>
   execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], {
     encoding: 'utf8',
-    env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_COMMITTER_DATE: '2027-01-12T10:00:00Z' },
+    env: { ...gitEnv(), GIT_CONFIG_GLOBAL: '/dev/null', GIT_COMMITTER_DATE: '2027-01-12T10:00:00Z' },
   }).trim()
 /** Commits one file and returns the commit. */
 const commit = (file: string, text: string) => {
@@ -62,6 +70,17 @@ describe('docsTags', () => {
       { date: '2027-01-12', message: 'API v4.0.0', files: ['changelog/a.md'] },
       { date: '2027-01-12', message: 'API v4.1.0', files: ['changelog/a.md', 'changelog/b.md'] },
     ])
+  })
+
+  it('reads the directory it is given, whatever GIT_DIR a hook has', () => {
+    commit('changelog/a.md', 'A')
+    git('tag', '-a', 'v1.0.0', '-m', 'API v4.0.0')
+    vi.stubEnv('GIT_DIR', '/nonexistent')
+    try {
+      expect(docsTags(repo)).toHaveLength(1)
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
 
   it('finds none outside a git repository', () => expect(docsTags(root)).toEqual([]))
@@ -141,6 +160,12 @@ describe('fetchDocs', () => {
       '## January 12, 2027 · API v4.1.0\n\n### A'
     )
     expect(readSource(root)).toMatchObject({ docs_sha: env.DOCS_REF, api_version: 'v4.1.0' })
+  })
+
+  it('fetches again over a copy without tags', async () => {
+    writeDocs(new Map([['docs/en/overview.md', 'old']]), { docs_sha: SHA, api_version: null }, root)
+    await fetchDocs({ env: { DOCS_REF: SHA }, root, fetchImpl: offline, repoUrl: repo, warn })
+    expect(page()).toContain('À')
   })
 
   it('fetches again when the pages are gone', async () => {

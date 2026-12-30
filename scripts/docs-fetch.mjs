@@ -21,12 +21,18 @@ const SOURCE_RE =
 
 const timeout = () => AbortSignal.timeout(30_000)
 
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', timeout: 60_000 })
+/** The environment without the variables that point git at another repository than -C, as it sets them for hooks. */
+export function gitEnv(env = process.env) {
+  const { GIT_DIR, GIT_WORK_TREE, GIT_INDEX_FILE, GIT_COMMON_DIR, GIT_OBJECT_DIRECTORY, GIT_PREFIX, ...rest } = env
+  return rest
+}
+
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8', timeout: 60_000, env: gitEnv() })
 
 /** Clones vocdoni-docs with its tags into `dir` at `sha`, which may be the head of a pull request. */
 function clone(url, sha, dir) {
   git('clone', '-q', '--no-checkout', url, dir)
-  git('-C', dir, 'fetch', '-q', 'origin', sha)
+  git('-C', dir, 'fetch', '-q', url, sha)
   git('-C', dir, 'checkout', '-q', '--detach', sha)
 }
 
@@ -143,7 +149,8 @@ export async function fetchDocs({
       warn(`docs-fetch: ${SITES.lts} has no version.json; using the head of ${DOCS_REPO}`)
       source = { docs_sha: await docsHead(fetchImpl), api_version: null }
     }
-    if (current?.docs_sha === source.docs_sha && current.api_version === source.api_version) return
+    // A copy without tags has a changelog page built without them.
+    if (current?.tags && current.docs_sha === source.docs_sha && current.api_version === source.api_version) return
     const dir = mkdtempSync(path.join(tmpdir(), 'vocdoni-docs-'))
     try {
       clone(repoUrl, source.docs_sha, dir)
